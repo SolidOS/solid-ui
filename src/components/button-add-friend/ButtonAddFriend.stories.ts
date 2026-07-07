@@ -1,6 +1,6 @@
 import { html } from 'lit'
 import { DataBrowserContext } from 'pane-registry'
-import { defineAuthStoryRender, USER_OPTIONS } from '@/storybook'
+import { USER_OPTIONS } from '@/storybook'
 
 import './ButtonAddFriend'
 
@@ -50,13 +50,13 @@ function createMockContext (friendExists: boolean, simulateError: boolean): Data
 	} as unknown as DataBrowserContext
 }
 
-const render = defineAuthStoryRender<StoryArgs>(({ subject, friendExists, simulateError }) => {
+const render = ({ subject, friendExists, simulateError }: StoryArgs) => {
 	const context = createMockContext(friendExists, simulateError)
 
 	return html`
 		<solid-ui-button-add-friend .context=${context} subject=${subject}></solid-ui-button-add-friend>
 	`
-})
+}
 
 export default meta
 
