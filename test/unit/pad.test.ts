@@ -48,7 +48,18 @@ describe('notepad', () => {
     if (!part) {
       throw new Error('Expected notepad to render an input part')
     }
-    return { padDoc, subject, chunk, me, part }
+    return { padDoc, subject, chunk, me, part, table }
+  }
+
+  function setRemoteContent (chunk: RdfLib.NamedNode, padDoc: RdfLib.NamedNode, text: string) {
+    store.removeMatches(chunk, ns.sioc('content'), null, padDoc)
+    store.add(chunk, ns.sioc('content'), text, padDoc)
+  }
+
+  function cleanupFixture ({ padDoc, subject, chunk }: { padDoc: RdfLib.NamedNode, subject: RdfLib.NamedNode, chunk: RdfLib.NamedNode }) {
+    store.removeMatches(subject, null, null, padDoc)
+    store.removeMatches(chunk, null, null, padDoc)
+    store.removeMatches(null, null, chunk, padDoc)
   }
 
   beforeEach(() => stubUpdater((_del, _ins, cb) => cb?.(null, true, '', { status: 200 } as Response)))
@@ -173,5 +184,83 @@ describe('notepad', () => {
     store.removeMatches(subject, null, null, padDoc)
     store.removeMatches(chunk, null, null, padDoc)
     store.removeMatches(null, null, chunk, padDoc)
+  })
+
+  it('deletes all current content values when saving a line', () => {
+    vi.useFakeTimers()
+    const update = stubUpdater((_del, _ins, cb) => cb?.(null, true, '', { status: 200 } as Response))
+    const { padDoc, subject, chunk, part } = setupExistingPadFixture()
+    store.add(chunk, ns.sioc('content'), 'stale value', padDoc)
+
+    part.value = 'replacement'
+    part.dispatchEvent(new window.Event('input', { bubbles: true }))
+    vi.advanceTimersByTime(400)
+
+    const deletes = update.mock.calls[0][0]
+    expect(deletes).toHaveLength(2)
+    expect(deletes.every(statement => statement.predicate.sameTerm(ns.sioc('content')))).toBe(true)
+
+    store.removeMatches(subject, null, null, padDoc)
+    store.removeMatches(chunk, null, null, padDoc)
+    store.removeMatches(null, null, chunk, padDoc)
+  })
+
+  it('does not overwrite a line with unsaved typing when a remote refresh syncs', () => {
+    vi.useFakeTimers()
+    const fixture = setupExistingPadFixture()
+    const { part, table, chunk, padDoc } = fixture
+
+    part.value = 'my unsaved typing'
+    part.dispatchEvent(new window.Event('input', { bubbles: true }))
+    setRemoteContent(chunk, padDoc, 'remote text')
+    table.syncFromStore()
+
+    expect(part.value).toBe('my unsaved typing')
+    cleanupFixture(fixture)
+  })
+
+  it('does not overwrite a line whose PATCH is still in flight', () => {
+    vi.useFakeTimers()
+    stubUpdater(() => { /* PATCH never completes */ })
+    const fixture = setupExistingPadFixture()
+    const { part, table, chunk, padDoc } = fixture
+
+    part.value = 'sending'
+    part.dispatchEvent(new window.Event('input', { bubbles: true }))
+    vi.advanceTimersByTime(400)
+    expect(part.state).toBe(1)
+
+    setRemoteContent(chunk, padDoc, 'remote text')
+    table.syncFromStore()
+
+    expect(part.value).toBe('sending')
+    expect(part.state).toBe(1)
+    cleanupFixture(fixture)
+  })
+
+  it('applies remote changes to lines without local edits', () => {
+    const fixture = setupExistingPadFixture()
+    const { part, table, chunk, padDoc } = fixture
+
+    setRemoteContent(chunk, padDoc, 'remote text')
+    table.syncFromStore()
+
+    expect(part.value).toBe('remote text')
+    cleanupFixture(fixture)
+  })
+
+  it('reloads through the shared coalesced resource refresh', async () => {
+    const fixture = setupExistingPadFixture()
+    const { table, padDoc } = fixture
+    const { solidLogicSingleton } = await import('solid-logic')
+    const refresh = vi.spyOn(solidLogicSingleton.resource, 'refreshResource')
+      .mockResolvedValue({ added: [], removed: [], deleted: false })
+
+    table.reloadAndSync()
+    await Promise.resolve()
+
+    expect(refresh).toHaveBeenCalledWith(padDoc.uri)
+    refresh.mockRestore()
+    cleanupFixture(fixture)
   })
 })

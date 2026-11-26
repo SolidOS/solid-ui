@@ -11,6 +11,7 @@ import { beep } from '../utils'
 import { log } from './debug'
 import { solidLogicSingleton } from 'solid-logic'
 import { style } from './style'
+import '../components/error-state'
 export {
   renderParticipants,
   participationObject,
@@ -40,7 +41,12 @@ class NotepadPart extends HTMLElement {
   value?: string
   state?: Number
   lastSent?: String
+  pendingInput?: boolean
 }
+
+// A line with typing not yet saved must not be overwritten by a remote refresh.
+const hasUnsavedLocalEdit = (part: NotepadPart): boolean =>
+  Boolean(part.pendingInput) || (part.state !== undefined && part.state !== 0)
 /** Figure out a random color from my webid
  *
  * @param {NamedNode} author - The author of text being displayed
@@ -338,8 +344,14 @@ export function notepad (
     const updateStore = function (part: NotepadPart) {
       const chunk: any = part.subject
       setPartStyle(part, undefined, true)
-      const old = (kb.any(chunk, ns.sioc('content')) as any).value
-      const del = [st(chunk, ns.sioc('content'), old, padDoc)]
+      const currentContent = kb.statementsMatching(
+        chunk,
+        ns.sioc('content'),
+        undefined,
+        padDoc
+      )
+      const old = (currentContent[0]?.object as any)?.value
+      const del = currentContent
       let ins
       if (part.value) {
         ins = [st(chunk, ns.sioc('content'), part.value as any, padDoc)]
@@ -402,7 +414,9 @@ export function notepad (
               // Transient server error – retry after a short delay
               part.lastSent = undefined
               part.state = 0
+              part.pendingInput = true
               setTimeout(() => {
+                part.pendingInput = false
                 if (part.state === 0 || part.state === undefined) {
                   part.state = 1
                   updateStore(part)
@@ -435,6 +449,7 @@ export function notepad (
             updateStore(part)
           } else {
             part.state = 0 // clear lock
+            flushQueuedReload()
           }
         }
       })
@@ -458,8 +473,10 @@ export function notepad (
         case undefined:
           // Debounce: wait for a pause in typing before sending PATCH
           if (inputDebounceTimer !== null) clearTimeout(inputDebounceTimer)
+          part.pendingInput = true
           inputDebounceTimer = setTimeout(() => {
             inputDebounceTimer = null
+            part.pendingInput = false
             if (part.state === 0 || part.state === undefined) {
               part.state = 1 // being updated
               updateStore(part)
@@ -581,25 +598,20 @@ export function notepad (
     })
   }
 
-  const consistencyCheck = function () {
+  const consistencyIssues = function (): string[] {
     const found: { [uri: string]: boolean } = {}
-    let failed = 0
-    function complain2 (msg) {
-      complain(msg)
-      failed++
-    }
+    const issues: string[] = []
 
     if (!kb.the(subject, PAD('next'))) {
-      complain2('No initial next pointer')
-      return false // can't do linked list
+      return ['No initial next pointer']
     }
-    // var chunk = kb.the(subject, PAD('next'))
     let prev = subject
     let chunk
     for (;;) {
       chunk = kb.the(prev, PAD('next'))
       if (!chunk) {
-        complain2('No next pointer from ' + prev)
+        issues.push('No next pointer from ' + prev)
+        break
       }
       if (chunk.sameTerm(subject)) {
         break
@@ -607,39 +619,116 @@ export function notepad (
       prev = chunk
       const label = chunk.uri.split('#')[1]
       if (found[chunk.uri]) {
-        complain2('Loop!')
-        return false
+        issues.push('Loop through ' + label)
+        break
       }
 
       found[chunk.uri] = true
       let k = kb.each(chunk, PAD('next')).length
       if (k !== 1) {
-        complain2('Should be 1 not ' + k + ' next pointer for ' + label)
+        issues.push('Should be 1 not ' + k + ' next pointer for ' + label)
       }
 
       k = kb.each(chunk, PAD('indent')).length
       if (k > 1) {
-        complain2('Should be 0 or 1 not ' + k + ' indent for ' + label)
+        issues.push('Should be 0 or 1 not ' + k + ' indent for ' + label)
       }
 
       k = kb.each(chunk, ns.sioc('content')).length
       if (k !== 1) {
-        complain2('Should be 1 not ' + k + ' contents for ' + label)
+        issues.push('Should be 1 not ' + k + ' contents for ' + label)
       }
 
       k = kb.each(chunk, ns.dc('author')).length
       if (k !== 1) {
-        complain2('Should be 1 not ' + k + ' author for ' + label)
+        issues.push('Should be 1 not ' + k + ' author for ' + label)
       }
-
-      const sts = kb.statementsMatching(undefined, ns.sioc('contents'))
-      sts.forEach(function (st) {
-        if (!found[st.subject.value]) {
-          complain2('Loose chunk! ' + st.subject.value)
+    }
+    kb.statementsMatching(undefined, ns.sioc('content'), undefined, padDoc)
+      .forEach(statement => {
+        if (!found[statement.subject.value] && !statement.subject.sameTerm(subject)) {
+          issues.push('Loose chunk! ' + statement.subject.value)
         }
       })
+    return issues
+  }
+
+  const consistencyCheck = function () {
+    const issues = consistencyIssues()
+    issues.forEach(issue => complain(issue))
+    return issues.length === 0
+  }
+
+  const showConsistencyError = function (issues: string[]) {
+    const errorState = dom.createElement('solid-ui-error-state') as HTMLElement & {
+      title: string
+      message: string
     }
-    return !failed
+    errorState.title = 'Pad data needs attention'
+    errorState.message = [
+      ...issues,
+      '',
+      `Source document: ${padDoc.uri}`,
+      'You can open this resource in the Source pane to inspect or edit the RDF directly.'
+    ].join('\n')
+    const repairButton = dom.createElement('button')
+    repairButton.type = 'button'
+    repairButton.textContent = 'Repair Pad'
+    repairButton.addEventListener('click', () => {
+      repairButton.disabled = true
+      repairPad(errorState, repairButton)
+    })
+    errorState.appendChild(repairButton)
+    while (table.firstChild) table.removeChild(table.firstChild)
+    table.appendChild(errorState)
+  }
+
+  const repairPad = async (errorState: HTMLElement, repairButton: HTMLButtonElement) => {
+    try {
+      const currentStatements = kb.statementsMatching(undefined, undefined, undefined, padDoc)
+      const deletions: typeof currentStatements = []
+      const reachable = new Set<string>()
+      let current = kb.the(subject, PAD('next')) as NamedNode | null
+      while (current && !current.sameTerm(subject) && !reachable.has(current.value)) {
+        reachable.add(current.value)
+        ;[PAD('next'), ns.sioc('content'), ns.dc('author'), PAD('indent')].forEach(predicate => {
+          const statements = kb.statementsMatching(current, predicate, undefined, padDoc)
+          deletions.push(...statements.slice(1))
+        })
+        current = kb.the(current, PAD('next')) as NamedNode | null
+      }
+      if (deletions.length === 0) {
+        throw new Error('No safe automatic repair was found. Please edit the RDF in the Source pane.')
+      }
+      const response = await store.fetcher._fetch(padDoc.uri)
+      if (!response.ok) throw new Error(`Could not back up the source document (HTTP ${response.status})`)
+      const backupUri = `${padDoc.uri}.repair-backup-${Date.now()}`
+      const backup = await store.fetcher._fetch(backupUri, {
+        method: 'PUT',
+        body: await response.text(),
+        headers: {
+          'Content-Type': response.headers.get('content-type') || 'text/turtle'
+        }
+      })
+      if (!backup.ok) throw new Error(`Could not back up the source document (HTTP ${backup.status})`)
+      if (!updater) throw new Error('No updater is available for Pad repair')
+      updater.update(deletions, [], (_uri, ok, errorMessage) => {
+        if (!ok) {
+          repairButton.disabled = false
+          const message = `Pad repair failed: ${errorMessage}`
+          errorState.setAttribute('message', message)
+          log(message)
+          return
+        }
+        errorState.remove()
+        reloadAndSync()
+      })
+    } catch (error) {
+      repairButton.disabled = false
+      const message = error instanceof Error ? error.message : String(error)
+      errorState.setAttribute('message', message)
+      log(message)
+    }
   }
 
   // Ensure that the display matches the current state of the
@@ -697,12 +786,14 @@ export function notepad (
       // which may be selected by the user
       if (row && manif[chunk.uri]) {
         const part = row.firstChild
-        if (text !== part.value) {
-          part.value = text
+        if (!hasUnsavedLocalEdit(part)) {
+          if (text !== part.value) {
+            part.value = text
+          }
+          setPartStyle(part)
+          part.state = 0 // Clear the state machine
+          delete part.lastSent // DEBUG ONLY
         }
-        setPartStyle(part)
-        part.state = 0 // Clear the state machine
-        delete part.lastSent // DEBUG ONLY
         row = row.nextSibling
       } else {
         newPartAfter(row, chunk, true) // actually before
@@ -723,18 +814,65 @@ export function notepad (
   }
 
   let reloading = false
+  let reloadQueued = false
+
+  const hasPendingChanges = function () {
+    return Array.from(table.children as HTMLCollectionOf<HTMLElement>).some(row => {
+      const state = (row.firstChild as NotepadPart | null)?.state
+      return state === 1 || state === 2 || state === 3 || state === 4
+    })
+  }
 
   const checkAndSync = function () {
     log('    reloaded OK')
     clearStatus()
     if (!consistencyCheck()) {
       complain('CONSISTENCY CHECK FAILED')
+      showConsistencyError(consistencyIssues())
     } else {
       refreshTree(table)
     }
   }
 
+  const maxRetryTimeout = 60000 // ms
+  let refreshRetryTimeout = 1000 // ms
+  let refreshRetryTimer: ReturnType<typeof setTimeout> | null = null
+
+  // Coalesced, PATCH-ordered refresh that keeps in-flight local edits.
+  const refreshAndSync = function (resourceLogic: { refreshResource: (uri: string) => Promise<{ deleted: boolean }> }) {
+    resourceLogic.refreshResource(padDoc.uri).then(changes => {
+      refreshRetryTimeout = 1000
+      if (changes.deleted) {
+        complain('This pad has been deleted: ' + padDoc)
+        return
+      }
+      checkAndSync()
+    }, (err: Error) => {
+      const status = /Status:\s*(\d+)/.exec(String(err?.message))?.[1]
+      if (status) {
+        complain('Error ' + status + ' refreshing the pad. Stopped. ' + padDoc)
+        return
+      }
+      complain('Network error refreshing the pad. Retrying in ' + refreshRetryTimeout / 1000)
+      if (refreshRetryTimer) return
+      refreshRetryTimer = setTimeout(() => {
+        refreshRetryTimer = null
+        refreshAndSync(resourceLogic)
+      }, refreshRetryTimeout)
+      refreshRetryTimeout = Math.min(refreshRetryTimeout * 2, maxRetryTimeout)
+    })
+  }
+
   const reloadAndSync = function () {
+    if (hasPendingChanges()) {
+      reloadQueued = true
+      return
+    }
+    const resourceLogic = solidLogicSingleton.resource
+    if (typeof resourceLogic?.refreshResource === 'function') {
+      refreshAndSync(resourceLogic)
+      return
+    }
     if (reloading) {
       log('   Already reloading - stop')
       return // once only needed
@@ -775,8 +913,17 @@ export function notepad (
     tryReload()
   }
 
+  const flushQueuedReload = function () {
+    if (reloadQueued && !hasPendingChanges()) {
+      reloadQueued = false
+      reloadAndSync()
+    }
+  }
+
   table.refresh = sync // Catch downward propagating refresh events
   table.reloadAndSync = reloadAndSync
+  // Re-render from the store after an external refresh (e.g. a resource subscription).
+  table.syncFromStore = checkAndSync
 
   if (!me) log('Warning: must be logged in for pad to be edited')
 
@@ -789,7 +936,7 @@ export function notepad (
         newChunk() // require at least one line
       }
     } else {
-      log((table.textContent = 'Inconsistent data. Abort'))
+      showConsistencyError(consistencyIssues())
     }
   } else {
     // Make new pad
