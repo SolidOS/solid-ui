@@ -27,7 +27,7 @@ import AdvancedSharingExitConfirmation, { type AdvancedExitChoice } from './Adva
 import styles from './AccessControlModal.styles.css'
 import type { AccessChange, AccessControlError, AccessGrantDraft, AccessGrantRoleChangedEvent, AccessGrantScopeChangedEvent, AccessGrantViewModel, AccessSaveError, AccessSaveScope, AdvancedSharingChangedEvent, GeneralAccessEntry, GeneralAccessRoleChangedEvent, GeneralAccessScopeChangedEvent, InputAccessControlError, PendingAccessGrant, PendingGrantRemovedEvent, RoleChangedEvent, TargetInputEvent, TargetSelectedEvent } from './types'
 import { createAccessGrantDrafts, getAccessGrantViewModels, getAuthenticatedAccessRole, getAuthorizationRole, getAuthorizationSubjectLabel, getChangedAccessGrants, getGeneralAccessEntries, getGeneralAccessScope, getPublicAccessRole, stagePendingAccessGrant, validateAccessGrantScopes } from './accessGrantDrafts'
-import { accessPrincipalOptionsProvider, resolveAccessTarget } from './accessTargetResolver'
+import { ACCESS_DIRECTORY_SOURCES, resolveAccessTarget } from './accessTargetResolver'
 import { applyAccessChanges } from './applyAccessChanges'
 import { buildAccessChanges } from './buildAccessChanges'
 import { accessScopesOverlap } from './accessGrantDrafts'
@@ -622,7 +622,7 @@ export default class AccessControlModal extends DialogComponent<void> {
               .showAdvancedToggle=${this.isContainer() && !this.protectedTarget}
               .advancedSharingOpen=${this.advancedSharingOpen}
               .inputError=${this.inputError}
-              .asyncOptionsProvider=${accessPrincipalOptionsProvider}
+              .directorySources=${ACCESS_DIRECTORY_SOURCES}
               @target-input=${this.onPrincipalInput}
               @target-selected=${this.onPrincipalSelect}
               @role-changed=${this.onAddAccessRoleInput}
