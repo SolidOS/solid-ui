@@ -9,6 +9,7 @@ type PeoplePickerStoryArgs = {
   directorySources: DirectorySource[]
   disabled: boolean
   label: string
+  maxFriendDistance: number
   placeholder: string
   selectionAction: PeoplePickerSelectionAction
 }
@@ -77,6 +78,10 @@ and \`metadata.subjectType\`; metadata is undefined for pasted URLs. The event
 bubbles and crosses shadow boundaries. TypeScript consumers can import
 \`PeoplePickerSelectedEvent\` from \`solid-ui/components/people-picker\`.
 
+When the \`friends\` source is enabled, \`max-friend-distance\` controls how far
+the picker follows \`foaf:knows\` relationships. It defaults to \`3\`; contacts,
+groups, and catalog results are not affected.
+
 Alternatively, set \`selection-action="open-profile"\` to open the selected
 HTTP(S) URL in a new tab. This applies to **all** selected URLs, including
 groups and websites, not only verified WebIDs. The event is still emitted, so
@@ -98,6 +103,10 @@ Browser popup settings may prevent the tab from opening.
     label: {
       control: 'text'
     },
+    maxFriendDistance: {
+      control: { type: 'number', min: 0, step: 1 },
+      description: 'Maximum FOAF friend distance searched when the friends source is enabled.'
+    },
     placeholder: {
       control: 'text'
     },
@@ -111,6 +120,7 @@ Browser popup settings may prevent the tab from opening.
     directorySources: ['friends', 'contacts', 'groups', 'catalog'],
     disabled: false,
     label: 'Search for people',
+    maxFriendDistance: 3,
     placeholder: 'Search people',
     selectionAction: 'none'
   },
@@ -130,6 +140,7 @@ Browser popup settings may prevent the tab from opening.
       <solid-ui-people-picker
         .directorySources=${args.directorySources}
         .disabled=${args.disabled}
+        .maxFriendDistance=${args.maxFriendDistance}
         label=${args.label}
         placeholder=${args.placeholder}
         selection-action=${args.selectionAction}

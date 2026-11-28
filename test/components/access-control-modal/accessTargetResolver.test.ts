@@ -84,7 +84,8 @@ describe('access-control target resolver', () => {
       expect(loadProfileSpy).toHaveBeenCalledWith(me)
       expect(directorySearchSpy).toHaveBeenCalledWith({
         query: 'trusted',
-        sources: ['contacts', 'friends', 'groups']
+        sources: ['contacts', 'friends', 'groups'],
+        maxFoafDistance: 0
       })
       expect(options).toHaveLength(1)
       expect(options[0]).toEqual(expect.objectContaining({

@@ -67,7 +67,7 @@ describe('PeoplePicker directory integration', () => {
     const entry = directoryEntry(source, label)
     const { options } = await renderPicker([source], [entry])
 
-    expect(search).toHaveBeenCalledWith({ query: 'person', sources: [source] })
+    expect(search).toHaveBeenCalledWith({ query: 'person', sources: [source], maxFoafDistance: 3 })
     expect(options).toEqual(expect.arrayContaining([
       expect.objectContaining({
         label,
@@ -97,9 +97,28 @@ describe('PeoplePicker directory integration', () => {
 
     expect(search).toHaveBeenCalledWith({
       query: 'person',
-      sources: ['friends', 'contacts', 'groups', 'catalog']
+      sources: ['friends', 'contacts', 'groups', 'catalog'],
+      maxFoafDistance: 3
     })
     expect(options.map(option => option.label)).toEqual(entries.map(entry => entry.label))
+  })
+
+  it('passes the configured friend distance to directory search', async () => {
+    search.mockResolvedValue([])
+    picker = new PeoplePicker()
+    picker.directorySources = ['friends']
+    picker.maxFriendDistance = 1
+    document.body.append(picker)
+    await picker.updateComplete
+
+    const combobox = picker.shadowRoot?.querySelector('solid-ui-combobox') as Combobox
+    await combobox.asyncOptionsProvider?.('person')
+
+    expect(search).toHaveBeenCalledWith({
+      query: 'person',
+      sources: ['friends'],
+      maxFoafDistance: 1
+    })
   })
 
   it('offers typed HTTP URLs without requiring a directory result', async () => {
