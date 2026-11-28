@@ -1,5 +1,4 @@
 import { defineAsyncComboboxOptionsProvider, type AsyncComboboxOptionsProvider, type ComboboxOptionData } from '@/components/combobox'
-import { directoryEntryOptionIcon } from './AccessControlAddAccess'
 import { label } from '@/utils/label'
 import { solidLogicSingleton, type AccessControlSubjectKind, type DirectoryEntry, type DirectorySource } from 'solid-logic'
 import { sym } from 'rdflib'
@@ -19,7 +18,7 @@ type AccessTargetOption = ComboboxOptionData & {
   targetKind?: 'origin' | 'trustedApp'
 }
 
-const ACCESS_DIRECTORY_SOURCES: DirectorySource[] = ['contacts', 'friends', 'groups']
+export const ACCESS_DIRECTORY_SOURCES: DirectorySource[] = ['contacts', 'friends', 'groups']
 
 async function classifyAccessTarget (principal: string) {
   const normalizedOrigin = normalizeOriginInput(principal)
@@ -45,7 +44,7 @@ async function resolveAccessTargetLabel (
   const subject = sym(resolvedPrincipal.subjectValue)
   await solidLogicSingleton.store.fetcher.load(subject.doc())
   const resolvedLabel = preferredLabel?.trim() || label(subject).trim()
-  if (!resolvedLabel || resolvedLabel === resolvedPrincipal.subjectValue) {
+  if (!resolvedLabel) {
     throw new Error('The access target has no usable display label.')
   }
 
@@ -79,14 +78,6 @@ async function createUrlOption (uri: string): Promise<StringComboboxOptionData |
   return resolved
     ? { label: resolved.label, value: uri }
     : undefined
-}
-
-function directoryEntryToOption (entry: DirectoryEntry, labelValue: string): ComboboxOptionData {
-  return {
-    label: labelValue,
-    value: entry.uri,
-    icon: directoryEntryOptionIcon(entry)
-  }
 }
 
 async function getPreferredAccessPrincipalOptions (query: string): Promise<AccessTargetOption[]> {
@@ -194,7 +185,10 @@ export const accessPrincipalOptionsProvider: AsyncComboboxOptionsProvider =
     }))
     const options = verifiedEntries
       .filter((entry): entry is { entry: DirectoryEntry, label: string } => entry !== undefined)
-      .map(({ entry, label: entryLabel }) => directoryEntryToOption(entry, entryLabel))
+      .map(({ entry, label: entryLabel }) => ({
+        label: entryLabel,
+        value: entry.uri
+      }))
     return dedupeByKey(
       [...preferredOptions, ...trustedAppOptions, ...options],
       option => {

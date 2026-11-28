@@ -85,14 +85,12 @@
         padding: 10px 15px;
         gap: 12px;
         align-items: flex-start;
-        border-radius: 5px;
         border: 1px solid var(--solid-ui-color-slate-200, #E2E8F0);
+        border-radius: 5px;
         background: var(--solid-ui-color-white, #FFF);
 
-        solid-ui-combobox {
+        solid-ui-people-picker {
           width: 100%;
-          --solid-ui-input-border-color: var(--solid-ui-color-slate-200, #E2E8F0);
-          --solid-ui-combobox-option-icon-size: 13px;
         }
 
         .access-principal-error {
@@ -118,8 +116,8 @@
       align-items: center;
       gap: 6px;
       max-width: 100%;
-      border-radius: 5px;
       border: 1px solid var(--solid-ui-color-gray-300, #D1D5DC);
+      border-radius: 5px;
       background: var(--solid-ui-color-gray-50, #F9FAFB);
       color: var(--solid-ui-color-gray-700, #374151);
     }
@@ -127,11 +125,11 @@
     .access-grants-pending-item-label {
       min-width: 0;
       overflow: hidden;
-      text-overflow: ellipsis;
-      white-space: nowrap;
       color: var(--solid-ui-color-gray-500, #6A7282);
       font-size: var(--solid-ui-font-size-xs, .75rem);
       line-height: 1;
+      text-overflow: ellipsis;
+      white-space: nowrap;
     }
 
     .access-grants-pending-item-remove {
@@ -151,8 +149,6 @@
       }
     }
   }
-
-
 
   .access-role-select {
     display: block;

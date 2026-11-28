@@ -1,36 +1,19 @@
 import { customElement, WebComponent } from '@/lib/components'
 import { html, nothing, type PropertyValues } from 'lit'
 import { property, query } from 'lit/decorators.js'
-import { ACCESS_ROLES, type AccessRole, type DirectoryEntry } from 'solid-logic'
-import type { AsyncComboboxOptionsProvider, ComboboxChangeEvent, ComboboxOptionData } from '@/components/combobox'
+import { ACCESS_ROLES, type AccessRole, type DirectorySource } from 'solid-logic'
+import type { ComboboxChangeEvent, ComboboxOptionData } from '@/components/combobox'
+import type { PeoplePickerInputEvent, PeoplePickerSelectedEvent } from '@/components/people-picker'
 
-import '~icons/lucide/book-user'
-import '~icons/lucide/user-round'
-import '~icons/lucide/users'
 import '~icons/lucide/circle-x'
 import '~icons/lucide/globe'
 import '@/components/button'
 import '@/components/combobox'
 import '@/components/combobox-option'
+import '@/components/people-picker'
 
 import styles from './AccessControlAddAccess.styles.css'
 import type { AdvancedSharingChangedDetail, PendingAccessGrant, PendingGrantRemovedDetail, RoleChangedDetail, TargetInputDetail, TargetSelectedDetail } from './types'
-
-export function directoryEntryOptionIcon (entry: DirectoryEntry) {
-  if (entry.sources.includes('contacts') || entry.sources.includes('groups')) {
-    return html`<icon-lucide-book-user></icon-lucide-book-user>`
-  }
-
-  if (entry.sources.includes('friends')) {
-    return html`<icon-lucide-users></icon-lucide-users>`
-  }
-
-  if (entry.sources.includes('catalog')) {
-    return html`<icon-lucide-user-round></icon-lucide-user-round>`
-  }
-
-  return undefined
-}
 
 @customElement('solid-ui-access-control-add-access')
 export default class AccessControlAddAccess extends WebComponent {
@@ -52,7 +35,7 @@ export default class AccessControlAddAccess extends WebComponent {
   accessor disabled = false
 
   @property({ attribute: false })
-  accessor asyncOptionsProvider: AsyncComboboxOptionsProvider | null = null
+  accessor directorySources: DirectorySource[] = []
 
   @property({ type: Boolean })
   accessor showAdvancedToggle = false
@@ -80,16 +63,15 @@ export default class AccessControlAddAccess extends WebComponent {
     }))
   }
 
-  private onPrincipalInput (event: Event) {
-    const value = this.getEventValue(event)
+  private onPeopleInput (event: PeoplePickerInputEvent) {
     this.dispatchEvent(new CustomEvent<TargetInputDetail>('target-input', {
-      detail: { value },
+      detail: event.detail,
       bubbles: true,
       composed: true
     }))
   }
 
-  private onPrincipalSelect (event: ComboboxChangeEvent) {
+  private onPersonSelected (event: PeoplePickerSelectedEvent) {
     const option = event.detail.option as ComboboxOptionData & { targetKind?: 'origin' | 'trustedApp' }
     if (typeof option.value !== 'string') {
       return
@@ -128,19 +110,6 @@ export default class AccessControlAddAccess extends WebComponent {
     }
   }
 
-  private onPendingGrantRemove (index: number) {
-    this.dispatchEvent(new CustomEvent<PendingGrantRemovedDetail>('pending-grant-removed', {
-      detail: { index },
-      bubbles: true,
-      composed: true
-    }))
-  }
-
-  private getEventValue (event: Event): string {
-    const target = event.currentTarget as { value?: string | null } | null
-    return typeof target?.value === 'string' ? target.value : ''
-  }
-
   protected render () {
     return html`
       <section class="access-grants-form" aria-label="Add access">
@@ -165,17 +134,15 @@ export default class AccessControlAddAccess extends WebComponent {
         </div>
         <div class="access-grants-form-main">
           <div class="access-grants-input">
-            <solid-ui-combobox
-              class="access-principal-combobox"
+            <solid-ui-people-picker
               .disabled=${this.disabled}
               label="Add person, group or software agent URL."
-              .srOnlyLabel=${true}
-              .value=${this.principalInputValue}
               placeholder="Paste a link or enter a name"
-              .asyncOptionsProvider=${this.asyncOptionsProvider}
-              @input=${this.onPrincipalInput}
-              @change=${this.onPrincipalSelect}
-            ></solid-ui-combobox>
+              .value=${this.principalInputValue}
+              .directorySources=${this.directorySources}
+              @people-input=${this.onPeopleInput}
+              @person-selected=${this.onPersonSelected}
+            ></solid-ui-people-picker>
             ${this.inputError
               ? html`<p class="access-principal-error" role="alert">${this.inputError}</p>`
               : nothing}
@@ -196,6 +163,14 @@ export default class AccessControlAddAccess extends WebComponent {
         </div>
       </section>
     `
+  }
+
+  private onPendingGrantRemove (index: number) {
+    this.dispatchEvent(new CustomEvent<PendingGrantRemovedDetail>('pending-grant-removed', {
+      detail: { index },
+      bubbles: true,
+      composed: true
+    }))
   }
 
   private renderPendingAccessGrants () {
