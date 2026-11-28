@@ -2,7 +2,7 @@ import { customElement, WebComponent } from '@/lib/components'
 import { html } from 'lit'
 import { property } from 'lit/decorators.js'
 import { solidLogicSingleton, type DirectoryEntry, type DirectorySource } from 'solid-logic'
-import type { ComboboxChangeEvent, ComboboxOptionData } from '@/components/combobox'
+import type { AsyncComboboxOptionsProvider, ComboboxChangeEvent, ComboboxOptionData } from '@/components/combobox'
 import * as debug from '@/lib/debug'
 
 import '@/components/combobox'
@@ -46,9 +46,23 @@ export default class PeoplePicker extends WebComponent {
   @property({ type: String, attribute: 'selection-action' })
   accessor selectionAction: PeoplePickerSelectionAction = 'none'
 
+  @property({ attribute: false })
+  accessor optionsProvider: AsyncComboboxOptionsProvider | null = null
+
+  private readonly comboboxOptionsProvider: AsyncComboboxOptionsProvider = (query) => this.getOptions(query)
+  private latestInputValue = ''
+
   private async getOptions (query: string): Promise<ComboboxOptionData[]> {
+    if (this.optionsProvider) {
+      return this.optionsProvider(query)
+    }
+
     const options: ComboboxOptionData[] = []
-    const trimmedQuery = query.trim()
+    const inputQuery = this.latestInputValue &&
+      this.latestInputValue.toLowerCase() === query.toLowerCase()
+      ? this.latestInputValue
+      : query
+    const trimmedQuery = inputQuery.trim()
 
     const typedUrl = this.getTypedHttpUrl(trimmedQuery)
     if (typedUrl) {
@@ -62,10 +76,18 @@ export default class PeoplePicker extends WebComponent {
       return options
     }
 
-    const entries = await solidLogicSingleton.directory.search({
-      query: trimmedQuery,
-      sources: this.directorySources
-    })
+    let entries: DirectoryEntry[]
+    try {
+      entries = await solidLogicSingleton.directory.search({
+        query: trimmedQuery,
+        sources: this.directorySources
+      })
+    } catch (error) {
+      if (options.length > 0) {
+        return options
+      }
+      throw error
+    }
 
     return [
       ...options,
@@ -131,6 +153,7 @@ export default class PeoplePicker extends WebComponent {
   private onInput (event: Event) {
     const target = event.currentTarget as { value?: string | null } | null
     const value = typeof target?.value === 'string' ? target.value : ''
+    this.latestInputValue = value
     this.dispatchEvent(new CustomEvent<PeoplePickerInputEvent['detail']>('people-input', {
       detail: { value },
       bubbles: true,
@@ -175,7 +198,7 @@ export default class PeoplePicker extends WebComponent {
         .srOnlyLabel=${true}
         .value=${this.value}
         placeholder=${this.placeholder}
-        .asyncOptionsProvider=${(query: string) => this.getOptions(query)}
+        .asyncOptionsProvider=${this.comboboxOptionsProvider}
         @input=${this.onInput}
         @change=${this.onSelect}
       ></solid-ui-combobox>

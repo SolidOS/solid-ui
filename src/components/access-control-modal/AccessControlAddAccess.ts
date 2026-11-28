@@ -14,6 +14,7 @@ import '@/components/people-picker'
 
 import styles from './AccessControlAddAccess.styles.css'
 import type { AdvancedSharingChangedDetail, PendingAccessGrant, PendingGrantRemovedDetail, RoleChangedDetail, TargetInputDetail, TargetSelectedDetail } from './types'
+import { accessPrincipalOptionsProvider } from './accessTargetResolver'
 
 @customElement('solid-ui-access-control-add-access')
 export default class AccessControlAddAccess extends WebComponent {
@@ -140,6 +141,7 @@ export default class AccessControlAddAccess extends WebComponent {
               placeholder="Paste a link or enter a name"
               .value=${this.principalInputValue}
               .directorySources=${this.directorySources}
+              .optionsProvider=${accessPrincipalOptionsProvider}
               @people-input=${this.onPeopleInput}
               @person-selected=${this.onPersonSelected}
             ></solid-ui-people-picker>
