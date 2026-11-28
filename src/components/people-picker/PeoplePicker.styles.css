@@ -1,0 +1,9 @@
+:host {
+  display: block;
+
+  .people-picker__input {
+    width: 100%;
+    --solid-ui-input-border-color: var(--solid-ui-color-slate-200, #E2E8F0);
+    --solid-ui-combobox-option-icon-size: 13px;
+  }
+}

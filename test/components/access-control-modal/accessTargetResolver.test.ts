@@ -26,6 +26,28 @@ describe('access-control target resolver', () => {
     })
   })
 
+  it('keeps a URL as the fallback label for a classified target without profile labels', async () => {
+    const classifySpy = vi.spyOn(solidLogicSingleton.acl, 'classifyAccessControlSubject')
+      .mockResolvedValueOnce({
+        kind: 'agentGroup',
+        subjectValue: 'https://example.test/groups/team.ttl#this'
+      })
+    const loadSpy = vi.spyOn(solidLogicSingleton.store.fetcher, 'load')
+        .mockResolvedValueOnce([])
+
+    await expect(resolveAccessTarget(
+      'https://example.test/groups/team.ttl#this',
+      'https://example.test/groups/team.ttl#this'
+    )).resolves.toEqual({
+      subjectType: 'agentGroup',
+      subjectValue: 'https://example.test/groups/team.ttl#this',
+      label: 'https://example.test/groups/team.ttl#this'
+    })
+
+    classifySpy.mockRestore()
+    loadSpy.mockRestore()
+  })
+
   it('returns a non-selectable prompt for a short query', async () => {
     await expect(accessPrincipalOptionsProvider('x')).resolves.toEqual([{
       label: 'Type at least 2 characters to search',
@@ -62,7 +84,8 @@ describe('access-control target resolver', () => {
       expect(loadProfileSpy).toHaveBeenCalledWith(me)
       expect(directorySearchSpy).toHaveBeenCalledWith({
         query: 'trusted',
-        sources: ['contacts', 'friends', 'groups']
+        sources: ['contacts', 'friends', 'groups'],
+        maxFoafDistance: 0
       })
       expect(options).toHaveLength(1)
       expect(options[0]).toEqual(expect.objectContaining({

@@ -20,6 +20,7 @@ import type LoginModal from '../components/login-modal/LoginModal'
 import type LogoutButton from '../components/logout-button/LogoutButton'
 import type Menu from '../components/menu/Menu'
 import type MenuItem from '../components/menu-item/MenuItem'
+import type PeoplePicker from '../components/people-picker/PeoplePicker'
 import type PhotoCapture from '../components/photo-capture/PhotoCapture'
 import type PhotoCaptureModal from '../components/photo-capture-modal/PhotoCaptureModal'
 import type Provider from '../components/provider/Provider'
@@ -55,6 +56,7 @@ declare global {
     'solid-ui-logout-button': LogoutButton
     'solid-ui-menu': Menu
     'solid-ui-menu-item': MenuItem
+    'solid-ui-people-picker': PeoplePicker
     'solid-ui-photo-capture': PhotoCapture
     'solid-ui-photo-capture-modal': PhotoCaptureModal
     'solid-ui-provider': Provider
