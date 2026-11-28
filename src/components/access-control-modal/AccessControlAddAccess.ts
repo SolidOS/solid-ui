@@ -141,6 +141,7 @@ export default class AccessControlAddAccess extends WebComponent {
               placeholder="Paste a link or enter a name"
               .value=${this.principalInputValue}
               .directorySources=${this.directorySources}
+              .maxFriendDistance=${0}
               .optionsProvider=${accessPrincipalOptionsProvider}
               @people-input=${this.onPeopleInput}
               @person-selected=${this.onPersonSelected}
