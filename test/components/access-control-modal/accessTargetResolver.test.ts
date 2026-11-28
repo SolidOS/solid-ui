@@ -33,7 +33,7 @@ describe('access-control target resolver', () => {
         subjectValue: 'https://example.test/groups/team.ttl#this'
       })
     const loadSpy = vi.spyOn(solidLogicSingleton.store.fetcher, 'load')
-      .mockResolvedValueOnce(sym('https://example.test/groups/team.ttl'))
+        .mockResolvedValueOnce([])
 
     await expect(resolveAccessTarget(
       'https://example.test/groups/team.ttl#this',

@@ -19,6 +19,7 @@ const sourceCases: Array<{
 
 function directoryEntry (source: DirectorySource, label: string): DirectoryEntry {
   return {
+    kind: source === 'groups' ? 'group' : 'person',
     uri: `https://${source}.example/${encodeURIComponent(label)}`,
     label,
     subjectType: source === 'groups' ? 'agentGroup' : 'agent',
