@@ -22,6 +22,10 @@ export type PeoplePickerSelectedEvent = CustomEvent<ComboboxChangeEvent['detail'
   metadata?: PeoplePickerSelectionMetadata
 }>
 export type PeoplePickerSelectionAction = 'none' | 'open-profile'
+export type PeoplePickerOptionsProvider = (
+  query: string,
+  options?: { maxFriendDistance: number }
+) => Promise<ComboboxOptionData[]>
 
 @customElement('solid-ui-people-picker')
 export default class PeoplePicker extends WebComponent {
@@ -32,6 +36,9 @@ export default class PeoplePicker extends WebComponent {
 
   @property({ attribute: false })
   accessor directorySources: DirectorySource[] = []
+
+  @property({ type: Number, attribute: 'max-friend-distance' })
+  accessor maxFriendDistance = 3
 
   @property({ type: Boolean })
   accessor disabled = false
@@ -47,14 +54,14 @@ export default class PeoplePicker extends WebComponent {
   accessor selectionAction: PeoplePickerSelectionAction = 'none'
 
   @property({ attribute: false })
-  accessor optionsProvider: AsyncComboboxOptionsProvider | null = null
+  accessor optionsProvider: PeoplePickerOptionsProvider | null = null
 
   private readonly comboboxOptionsProvider: AsyncComboboxOptionsProvider = (query) => this.getOptions(query)
   private latestInputValue = ''
 
   private async getOptions (query: string): Promise<ComboboxOptionData[]> {
     if (this.optionsProvider) {
-      return this.optionsProvider(query)
+      return this.optionsProvider(query, { maxFriendDistance: this.maxFriendDistance })
     }
 
     const options: ComboboxOptionData[] = []
@@ -80,7 +87,8 @@ export default class PeoplePicker extends WebComponent {
     try {
       entries = await solidLogicSingleton.directory.search({
         query: trimmedQuery,
-        sources: this.directorySources
+        sources: this.directorySources,
+        maxFoafDistance: this.maxFriendDistance
       })
     } catch (error) {
       if (options.length > 0) {
