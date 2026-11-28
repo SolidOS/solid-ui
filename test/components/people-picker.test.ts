@@ -122,6 +122,45 @@ describe('PeoplePicker directory integration', () => {
     ])
   })
 
+  it('preserves mixed-case URL input through the combobox selection', async () => {
+    const mixedCaseUrl = 'https://example.test/Profile/Card?token=AbC#Me'
+    await renderPicker([], [])
+    const combobox = picker.shadowRoot?.querySelector('solid-ui-combobox') as Combobox
+    const input = combobox.shadowRoot?.querySelector<HTMLInputElement>('input')
+    const listener = vi.fn()
+    picker.addEventListener('person-selected', listener)
+
+    if (!input) {
+      throw new Error('PeoplePicker combobox input was not rendered.')
+    }
+
+    input.focus()
+    input.value = mixedCaseUrl
+    input.dispatchEvent(new Event('input', { bubbles: true, composed: true }))
+
+    await vi.waitFor(() => {
+      expect(combobox.shadowRoot?.querySelector('[role="option"]')).not.toBeNull()
+    }, { timeout: 5000 })
+    combobox.shadowRoot?.querySelector<HTMLElement>('[role="option"]')?.dispatchEvent(
+      new MouseEvent('mousedown', { bubbles: true })
+    )
+
+    expect(listener).toHaveBeenCalledOnce()
+    expect(listener.mock.calls[0][0].detail.option.value).toBe(mixedCaseUrl)
+  })
+
+  it('keeps a typed URL option when directory search fails', async () => {
+    search.mockRejectedValue(new Error('Directory unavailable'))
+    const { provider } = await renderPicker(['friends'], [])
+
+    await expect(provider?.('https://example.test/Profile/Card?token=AbC#Me')).resolves.toEqual([
+      {
+        label: 'https://example.test/Profile/Card?token=AbC#Me',
+        value: 'https://example.test/Profile/Card?token=AbC#Me'
+      }
+    ])
+  })
+
   it('emits the selection and metadata without opening a tab by default', async () => {
     const entry = directoryEntry('friends', 'Friend Person')
     const { options } = await renderPicker(['friends'], [entry])
