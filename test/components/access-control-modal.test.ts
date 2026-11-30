@@ -2,7 +2,7 @@
 
 import { beforeEach, describe, expect, it, vi } from 'vitest'
 import { sym } from 'rdflib'
-import type { AccessMode } from 'solid-logic'
+import type { AccessMode, AccessRole } from 'solid-logic'
 import { isAbsoluteHttpUri, isOriginUrl } from '../../src/components/access-control-modal/helpers'
 
 const planGrant = vi.fn()
@@ -829,6 +829,43 @@ describe('AccessControlModal submit', () => {
     expect(applyPlan).toHaveBeenCalledTimes(2)
   })
 
+  it.each<{ role: AccessRole, modes: AccessMode[] }>([
+    { role: 'Editor', modes: ['Read', 'Write'] },
+    { role: 'Commenter', modes: ['Append', 'Read'] },
+    { role: 'Appender', modes: ['Append'] }
+  ])('saves public $role access with the requested modes', async ({ role, modes }) => {
+    const { applyAccessChanges } = await import('../../src/components/access-control-modal/applyAccessChanges')
+    const errors = await applyAccessChanges('https://example.com/resource.ttl', [{
+      subject: { type: 'agentClass', iri: 'http://xmlns.com/foaf/0.1/Agent' },
+      label: 'Anyone with the Link',
+      role
+    }])
+
+    expect(errors).toEqual([])
+    expect(planGrant).toHaveBeenCalledExactlyOnceWith(
+      'https://example.com/resource.ttl',
+      { type: 'agentClass', iri: 'http://xmlns.com/foaf/0.1/Agent' },
+      modes
+    )
+    expect(applyPlan).toHaveBeenCalledTimes(1)
+  })
+
+  it.each(['Owner', 'Admin'] as const)('rejects programmatic public %s access without applying a plan', async role => {
+    const { applyAccessChanges } = await import('../../src/components/access-control-modal/applyAccessChanges')
+    const errors = await applyAccessChanges('https://example.com/resource.ttl', [{
+      subject: { type: 'agentClass', iri: 'http://xmlns.com/foaf/0.1/Agent' },
+      label: 'Anyone with the Link',
+      role
+    }])
+
+    expect(errors).toEqual([expect.objectContaining({
+      role,
+      message: `Public access does not support the ${role} role.`
+    })])
+    expect(planGrant).not.toHaveBeenCalled()
+    expect(applyPlan).not.toHaveBeenCalled()
+  })
+
   it('reads the selected role from the rendered combobox change event', async () => {
     const element = document.createElement('solid-ui-access-control-modal') as any
     document.body.appendChild(element)
@@ -959,7 +996,7 @@ describe('AccessControlModal submit', () => {
     expect(element.getDialogTitle()).toBe('Manage Access of "this resource"')
   })
 
-  it('hides no access in the add selector, keeps it in the authenticated selector, and exposes dokieli public roles', async () => {
+  it('offers public roles without Owner or Admin while retaining authenticated roles', async () => {
     const element = document.createElement('solid-ui-access-control-modal') as any
     document.body.appendChild(element)
     await element.updateComplete
@@ -983,7 +1020,8 @@ describe('AccessControlModal submit', () => {
     expect(addOptions).toContain('Viewer')
     expect(authenticatedOptions).toContain('No Access')
     expect(authenticatedOptions).toContain('Editor')
-    expect(publicOptions).toEqual(['No Access', 'Viewer'])
+    expect(publicOptions).toEqual(['No Access', 'Viewer', 'Commenter', 'Appender', 'Editor'])
+    expect(authenticatedOptions).toEqual(expect.arrayContaining(['Owner', 'Admin']))
 
     document.body.removeChild(element)
   })
