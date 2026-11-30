@@ -164,7 +164,7 @@ export default class AccessControlGeneralAccess extends WebComponent {
         })}
         ${this.renderGeneralShareRow({
           title: 'Anyone with the Link',
-          description: 'Anyone on the internet with the link can view.',
+          description: 'The selected role applies to anyone on the internet with the link.',
           variant: 'public'
         })}
       </section>
