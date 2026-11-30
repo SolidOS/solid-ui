@@ -23,7 +23,7 @@ import './AccessControlErrors'
 
 import styles from './AccessControlModal.styles.css'
 import type { AccessChange, AccessControlError, AccessGrantDraft, AccessGrantRoleChangedEvent, AccessGrantScopeChangedEvent, AccessGrantViewModel, AccessSaveError, AccessSaveScope, AdvancedSharingChangedEvent, InputAccessControlError, PendingAccessGrant, PendingGrantRemovedEvent, RoleChangedEvent, TargetInputEvent, TargetSelectedEvent } from './types'
-import { createAccessGrantDrafts, getAccessGrantIds, getAccessGrantViewModels, getAuthenticatedAccessRole, getAuthorizationSubjectLabel, getChangedAccessGrants, getPublicAccessRole, getSharedAuthorization } from './accessGrantDrafts'
+import { createAccessGrantDrafts, getAccessGrantIds, getAccessGrantViewModels, getAccessSubjectLabel, getAuthenticatedAccessRole, getAuthorizationSubjectLabel, getChangedAccessGrants, getPublicAccessRole, getSharedAuthorization } from './accessGrantDrafts'
 import { accessPrincipalOptionsProvider, resolveAccessTarget } from './accessTargetResolver'
 import { applyAccessChanges } from './applyAccessChanges'
 import { buildAccessChanges } from './buildAccessChanges'
@@ -94,6 +94,7 @@ export default class AccessControlModal extends DialogComponent<void> {
   private accessGrantLabelRequestVersion = 0
   private accessContextRequestVersion = 0
   private accessContextSubjectUri: string | undefined
+  private stagedGrantSequence = 0
 
   disconnectedCallback (): void {
     this.accessGrantLabelRequestVersion++
@@ -416,9 +417,10 @@ export default class AccessControlModal extends DialogComponent<void> {
 
   private getSharedAccessViewModels (): AccessGrantViewModel[] {
     const pendingViewModels: AccessGrantViewModel[] = this.pendingAccessGrants
-      .filter(grant => grant.role !== 'No Access')
-      .map(grant => ({
-        id: `pending:${grant.subjectType}:${grant.subjectValue}`,
+      .map((grant, index) => ({ grant, index }))
+      .filter(({ grant }) => grant.role !== 'No Access')
+      .map(({ grant, index }) => ({
+        id: `pending:${index}`,
         authorization: {
           agent: grant.subjectType === 'agent' ? [grant.subjectValue] : [],
           agentGroup: grant.subjectType === 'agentGroup' ? [grant.subjectValue] : [],
@@ -582,12 +584,11 @@ export default class AccessControlModal extends DialogComponent<void> {
 
   private onAccessGrantScopeInput (event: AccessGrantScopeChangedEvent) {
     if (!this.canMutate()) return
+    this.clearInputError()
     if (event.detail.id.startsWith('pending:')) {
-      const pendingId = event.detail.id.slice('pending:'.length)
-      this.pendingAccessGrants = this.pendingAccessGrants.map(grant => {
-        const grantId = `${grant.subjectType}:${grant.subjectValue}`
-        return grantId === pendingId ? { ...grant, scope: event.detail.scope } : grant
-      })
+      const index = Number(event.detail.id.slice('pending:'.length))
+      this.pendingAccessGrants = this.pendingAccessGrants.map((grant, grantIndex) =>
+        grantIndex === index ? { ...grant, scope: event.detail.scope } : grant)
       return
     }
 
@@ -612,6 +613,30 @@ export default class AccessControlModal extends DialogComponent<void> {
         message: 'Choose an access role for the pending additions before saving.'
       })
       return
+    }
+
+    if (this.isContainer() && !this.protectedTarget) {
+      const scopes = new Map<string, Array<{ scope: ContainerAccessScope, changed: boolean }>>()
+      for (const entry of this.getSharedAccessViewModels().filter(entry => entry.role !== 'No Access')) {
+        for (const subject of entry.subjects) {
+          const key = `${subject.type}:${subject.iri}`
+          const existing = scopes.get(key) ?? []
+          const selected = entry.scope ?? 'folder+contents'
+          const changed = entry.id.startsWith('pending:') || entry.role !== entry.initialRole || entry.scope !== entry.initialScope
+          if (existing.some(other => (changed || other.changed) &&
+            (selected === 'folder+contents' || other.scope === 'folder+contents' || other.scope === selected))) {
+            this.setInputError({
+              action: 'input',
+              targetUri: subject.iri,
+              label: entry.subjectLabel,
+              message: `Choose non-overlapping folder and contents scopes for ${entry.subjectLabel}.`
+            })
+            return
+          }
+          existing.push({ scope: selected, changed })
+          scopes.set(key, existing)
+        }
+      }
     }
 
     const changedAccessGrants = getChangedAccessGrants(this.accessGrantDrafts)
@@ -734,7 +759,9 @@ export default class AccessControlModal extends DialogComponent<void> {
     }
 
     const newDrafts: AccessGrantDraft[] = this.pendingAccessGrants.map(grant => ({
-      id: `staged:${grant.subjectType}:${grant.subjectValue}`,
+      id: this.isContainer() && !this.protectedTarget && this.advancedSharingOpen
+        ? `staged:${++this.stagedGrantSequence}`
+        : `staged:${grant.subjectType}:${grant.subjectValue}`,
       authorization: {
         agent: grant.subjectType === 'agent' ? [grant.subjectValue] : [],
         agentGroup: grant.subjectType === 'agentGroup' ? [grant.subjectValue] : [],
@@ -753,9 +780,7 @@ export default class AccessControlModal extends DialogComponent<void> {
       }]
     }))
 
-    const draftsById = new Map<string, AccessGrantDraft>(
-      this.accessGrantDrafts.map(draft => [draft.id, draft])
-    )
+    const draftsById = new Map(this.accessGrantDrafts.map(draft => [draft.id, draft]))
     for (const draft of newDrafts) {
       const existing = draftsById.get(draft.id)
       draftsById.set(draft.id, existing ? { ...existing, role: draft.role } : draft)
@@ -777,14 +802,11 @@ export default class AccessControlModal extends DialogComponent<void> {
 
   private onAccessGrantRoleInput (event: AccessGrantRoleChangedEvent) {
     if (!this.canMutate()) return
+    this.clearInputError()
     if (event.detail.id.startsWith('pending:')) {
-      const pendingId = event.detail.id.slice('pending:'.length)
-      this.pendingAccessGrants = this.pendingAccessGrants.map(grant => {
-        const grantId = `${grant.subjectType}:${grant.subjectValue}`
-        return grantId === pendingId
-          ? { ...grant, role: event.detail.role }
-          : grant
-      })
+      const index = Number(event.detail.id.slice('pending:'.length))
+      this.pendingAccessGrants = this.pendingAccessGrants.map((grant, grantIndex) =>
+        grantIndex === index ? { ...grant, role: event.detail.role } : grant)
       this.addAccessRoleValue = event.detail.role
       return
     }
@@ -862,8 +884,64 @@ export default class AccessControlModal extends DialogComponent<void> {
       return false
     }
 
-    const merged = [...this.pendingAccessGrants, result.grant]
-    this.pendingAccessGrants = this.dedupePendingAccessGrants(merged)
+    const grant = result.grant
+    const isSameSubject = (subject: { type: string, iri: string }) =>
+      subject.type === grant.subjectType && subject.iri === grant.subjectValue
+    if (this.isContainer() && !this.protectedTarget && this.advancedSharingOpen) {
+      const pendingMatches = this.pendingAccessGrants
+        .map((item, index) => ({ item, index }))
+        .filter(({ item }) => item.subjectType === grant.subjectType && item.subjectValue === grant.subjectValue)
+      const draftMatches = this.accessGrantDrafts.filter(draft =>
+        draft.role !== 'No Access' && draft.subjects.some(isSameSubject))
+      if (pendingMatches.length + draftMatches.length >= 2) {
+        this.setInputError({
+          action: 'input',
+          targetUri: grant.subjectValue,
+          label: grant.label,
+          message: `${grant.label} already has access.`
+        })
+        return false
+      }
+      const existing = pendingMatches[0]?.item ?? draftMatches[0]
+      if (existing) {
+        const existingScope = existing.scope ?? 'folder+contents'
+        grant.scope = existingScope === 'contents' ? 'folder' : 'contents'
+        if (existingScope === 'folder+contents') {
+          if (pendingMatches.length) {
+            const index = pendingMatches[0].index
+            this.pendingAccessGrants = this.pendingAccessGrants.map((item, itemIndex) =>
+              itemIndex === index ? { ...item, scope: 'folder' } : item)
+          } else {
+            const draft = draftMatches[0]
+            const selected = draft.subjects.find(isSameSubject)!
+            if (draft.subjects.length === 1) {
+              this.accessGrantDrafts = this.accessGrantDrafts.map(item =>
+                item === draft ? { ...item, scope: 'folder' } : item)
+            } else {
+              const remaining = draft.subjects.filter(subject => !isSameSubject(subject))
+              const authorizationFor = (subjects: typeof remaining) => ({
+                ...draft.authorization,
+                agent: subjects.filter(subject => subject.type === 'agent').map(subject => subject.iri),
+                agentGroup: subjects.filter(subject => subject.type === 'agentGroup').map(subject => subject.iri),
+                agentClass: subjects.filter(subject => subject.type === 'agentClass').map(subject => subject.iri),
+                origin: subjects.filter(subject => subject.type === 'origin').map(subject => subject.iri)
+              })
+              const remainingAuthorization = authorizationFor(remaining)
+              this.accessGrantDrafts = this.accessGrantDrafts.flatMap(item => item !== draft
+                ? [item]
+                : [
+                    { ...draft, authorization: remainingAuthorization, subjects: remaining, subjectLabel: getAuthorizationSubjectLabel(remainingAuthorization) },
+                    { ...draft, id: `split:${++this.stagedGrantSequence}`, authorization: authorizationFor([selected]), subjects: [selected], subjectLabel: getAccessSubjectLabel(selected), scope: 'folder' }
+                  ])
+            }
+          }
+        }
+      }
+      this.pendingAccessGrants = [...this.pendingAccessGrants, grant]
+    } else {
+      const merged = [...this.pendingAccessGrants, grant]
+      this.pendingAccessGrants = this.dedupePendingAccessGrants(merged)
+    }
 
     if (this.principalInputValue.trim() === snapshot) {
       this.clearInputError()

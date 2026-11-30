@@ -22,7 +22,9 @@ export async function applyAccessChanges (
           previousSaveScope === 'folder+contents' && saveScope === 'container'
         )
           ? await solidLogicSingleton.acl.planRevokeContainerContents(subjectUri, subject)
-          : await solidLogicSingleton.acl.planRevoke(subjectUri, subject)
+          : previousSaveScope === 'container' || (previousSaveScope === 'folder+contents' && saveScope === 'contents')
+            ? await solidLogicSingleton.acl.planRevokeContainer(subjectUri, subject)
+            : await solidLogicSingleton.acl.planRevoke(subjectUri, subject)
         await solidLogicSingleton.acl.applyPlan(previousPlan)
       }
       const grantPlanner = saveScope === 'folder+contents'
@@ -35,7 +37,9 @@ export async function applyAccessChanges (
       const plan = role === 'No Access'
         ? await (saveScope === 'contents'
           ? solidLogicSingleton.acl.planRevokeContainerContents(subjectUri, subject)
-          : solidLogicSingleton.acl.planRevoke(subjectUri, subject))
+          : saveScope === 'container'
+            ? solidLogicSingleton.acl.planRevokeContainer(subjectUri, subject)
+            : solidLogicSingleton.acl.planRevoke(subjectUri, subject))
         : await grantPlanner(subjectUri, subject, getModes(subject, role))
 
       await solidLogicSingleton.acl.applyPlan(plan)

@@ -100,18 +100,20 @@ export default class AccessControlSharedAccess extends WebComponent {
         <h3>${entry.subjectLabel}</h3>
         ${this.showContainerScope && (this.advancedSharingOpen || entry.scope !== 'folder+contents')
           ? html`
-            <solid-ui-combobox
-              class="access-scope-select access-scope-select--compact"
-              label="Applies To"
-              .srOnlyLabel=${true}
-              .disabled=${this.disabled}
-              .value=${entry.scope ?? 'folder+contents'}
-              @change=${(event: ComboboxChangeEvent) => this.onAccessGrantScopeChange(entry.id, event)}
-            >
-              <solid-ui-combobox-option value="folder+contents">Folder And Contents</solid-ui-combobox-option>
-              <solid-ui-combobox-option value="folder">Folder Only</solid-ui-combobox-option>
-              <solid-ui-combobox-option value="contents">Contents Only</solid-ui-combobox-option>
-            </solid-ui-combobox>
+            <div class="access-scope-control">
+              <solid-ui-combobox
+                class="access-scope-select access-scope-select--compact"
+                label="Applies To"
+                .srOnlyLabel=${true}
+                .disabled=${this.disabled}
+                .value=${entry.scope ?? 'folder+contents'}
+                @change=${(event: ComboboxChangeEvent) => this.onAccessGrantScopeChange(entry.id, event)}
+              >
+                <solid-ui-combobox-option value="folder+contents">Folder And Contents</solid-ui-combobox-option>
+                <solid-ui-combobox-option value="folder">Folder Only</solid-ui-combobox-option>
+                <solid-ui-combobox-option value="contents">Contents Only</solid-ui-combobox-option>
+              </solid-ui-combobox>
+            </div>
           `
           : nothing}
         ${this.renderAuthorizationRole(entry.role, entry.id, entry.subjectLabel)}
