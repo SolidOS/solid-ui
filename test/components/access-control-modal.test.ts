@@ -10,6 +10,7 @@ const planGrantContainer = vi.fn()
 const planGrantContainerContents = vi.fn()
 const planGrantContainerAndContents = vi.fn()
 const planRevoke = vi.fn()
+const planRevokeContainer = vi.fn()
 const planRevokeContainerContents = vi.fn()
 const planPublicRead = vi.fn()
 const applyPlan = vi.fn()
@@ -45,6 +46,7 @@ vi.mock('solid-logic', async (importOriginal) => {
         planGrantContainerAndContents,
         planPublicRead,
         planRevoke,
+        planRevokeContainer,
         planRevokeContainerContents,
         applyPlan,
         findAccessGrants,
@@ -83,6 +85,7 @@ describe('AccessControlModal submit', () => {
     planGrantContainerContents.mockReset()
     planGrantContainerAndContents.mockReset()
     planRevoke.mockReset()
+    planRevokeContainer.mockReset()
     planRevokeContainerContents.mockReset()
     planPublicRead.mockReset()
     applyPlan.mockReset()
@@ -104,6 +107,7 @@ describe('AccessControlModal submit', () => {
     planGrantContainerContents.mockResolvedValue({ target: 'https://example.com/container/.acl', deletes: [], inserts: [] })
     planGrantContainerAndContents.mockResolvedValue({ target: 'https://example.com/container/.acl', deletes: [], inserts: [] })
     planRevokeContainerContents.mockResolvedValue({ target: 'https://example.com/container/.acl', deletes: [], inserts: [] })
+    planRevokeContainer.mockResolvedValue({ target: 'https://example.com/container/.acl', deletes: [], inserts: [] })
     planPublicRead.mockResolvedValue({ target: 'https://example.com/resource.ttl.acl', deletes: [], inserts: [] })
     applyPlan.mockResolvedValue(new Response('ok', { status: 200 }))
     findAccessGrants.mockResolvedValue([])
@@ -1240,6 +1244,108 @@ describe('AccessControlModal submit', () => {
         role: 'Editor'
       })
     ])
+  })
+
+  it('splits a staged combined grant on a second selection and saves independent roles', async () => {
+    const element = document.createElement('solid-ui-access-control-modal') as any
+    const alice = 'https://alice.example.com/profile/card.ttl#me'
+    element.subjectUri = 'https://example.com/container/'
+    element.advancedSharingOpen = true
+
+    await element.queuePendingPrincipal(alice, 'No Access', 'Alice')
+    element.onAddAccessRoleInput(new CustomEvent('role-changed', { detail: { role: 'Viewer' } }))
+    await element.queuePendingPrincipal(alice, 'No Access', 'Alice')
+    element.onAddAccessRoleInput(new CustomEvent('role-changed', { detail: { role: 'Editor' } }))
+
+    const rows = element.getSharedAccessViewModels()
+    expect(rows.map((row: any) => [row.scope, row.role])).toEqual([['folder', 'Viewer'], ['contents', 'Editor']])
+    expect(rows[0].id).not.toBe(rows[1].id)
+    await expect(element.queuePendingPrincipal(alice, 'No Access', 'Alice')).resolves.toBe(false)
+    expect(element.inputError).toBe('Alice already has access.')
+
+    await element.saveAccessChanges('folder+contents')
+    expect(planGrantContainer).toHaveBeenCalledWith(element.subjectUri, { type: 'agent', iri: alice }, ['Read'])
+    expect(planGrantContainerContents).toHaveBeenCalledWith(element.subjectUri, { type: 'agent', iri: alice }, ['Read', 'Write'])
+  })
+
+  it.each([
+    ['folder', 'contents'],
+    ['contents', 'folder']
+  ])('adds the opposite scope to an existing %s grant', async (firstScope, secondScope) => {
+    const element = document.createElement('solid-ui-access-control-modal') as any
+    const alice = 'https://alice.example.com/profile/card.ttl#me'
+    element.subjectUri = 'https://example.com/container/'
+    element.advancedSharingOpen = true
+    element.pendingAccessGrants = [{ subjectType: 'agent', subjectValue: alice, role: 'Viewer', label: 'Alice', scope: firstScope }]
+
+    await element.queuePendingPrincipal(alice, 'Editor', 'Alice')
+    const rows = element.getSharedAccessViewModels()
+    expect(rows.map((row: any) => row.scope)).toEqual([firstScope, secondScope])
+    element.onAccessGrantRoleInput(new CustomEvent('access-grant-role-changed', {
+      detail: { id: rows[1].id, role: 'Appender' }
+    }))
+    expect(element.pendingAccessGrants.map((grant: any) => grant.role)).toEqual(['Viewer', 'Appender'])
+  })
+
+  it('splits only the selected person from an existing shared combined grant', async () => {
+    const element = document.createElement('solid-ui-access-control-modal') as any
+    const alice = 'https://alice.example.com/profile/card.ttl#me'
+    const bob = 'https://bob.example.com/profile/card.ttl#me'
+    element.subjectUri = 'https://example.com/container/'
+    element.advancedSharingOpen = true
+    element.accessGrantDrafts = [{
+      id: 'existing',
+      authorization: { agent: [alice, bob], agentGroup: [], agentClass: [], origin: [], mode: ['Read'] },
+      subjects: [{ type: 'agent', iri: alice }, { type: 'agent', iri: bob }],
+      role: 'Viewer',
+      initialRole: 'Viewer',
+      scope: 'folder+contents',
+      initialScope: 'folder+contents',
+      subjectLabel: 'Alice, Bob'
+    }]
+
+    await element.queuePendingPrincipal(alice, 'Editor', 'Alice')
+    const rows = element.getSharedAccessViewModels()
+    expect(rows.map((row: any) => [row.subjects.map((subject: any) => subject.iri), row.scope]))
+      .toEqual([[[bob], 'folder+contents'], [[alice], 'folder'], [[alice], 'contents']])
+    await element.saveAccessChanges('folder+contents')
+    expect(planRevokeContainerContents).toHaveBeenCalledWith(element.subjectUri, { type: 'agent', iri: alice })
+    expect(planGrantContainer).toHaveBeenCalledWith(element.subjectUri, { type: 'agent', iri: alice }, ['Read'])
+    expect(planGrantContainerContents).toHaveBeenCalledWith(element.subjectUri, { type: 'agent', iri: alice }, ['Read', 'Write'])
+    expect(planGrantContainer.mock.invocationCallOrder[0]).toBeLessThan(planGrantContainerContents.mock.invocationCallOrder[0])
+  })
+
+  it('prevents saving overlapping scopes for the same person', async () => {
+    const element = document.createElement('solid-ui-access-control-modal') as any
+    const alice = 'https://alice.example.com/profile/card.ttl#me'
+    element.subjectUri = 'https://example.com/container/'
+    element.pendingAccessGrants = [
+      { subjectType: 'agent', subjectValue: alice, role: 'Viewer', label: 'Alice', scope: 'folder' },
+      { subjectType: 'agent', subjectValue: alice, role: 'Editor', label: 'Alice', scope: 'folder+contents' }
+    ]
+    await element.saveAccessChanges('folder+contents')
+    expect(element.inputError).toContain('non-overlapping')
+    expect(applyPlan).not.toHaveBeenCalled()
+  })
+
+  it('removes folder-only access without revoking contents access', async () => {
+    const element = document.createElement('solid-ui-access-control-modal') as any
+    const alice = 'https://alice.example.com/profile/card.ttl#me'
+    element.subjectUri = 'https://example.com/container/'
+    element.accessGrantDrafts = [{
+      id: 'folder',
+      authorization: { agent: [alice], agentGroup: [], agentClass: [], origin: [], mode: ['Read'] },
+      subjects: [{ type: 'agent', iri: alice }],
+      role: 'No Access',
+      initialRole: 'Viewer',
+      scope: 'folder',
+      initialScope: 'folder',
+      subjectLabel: 'Alice'
+    }]
+    await element.saveAccessChanges('folder+contents')
+    expect(planRevokeContainer).toHaveBeenCalledWith(element.subjectUri, { type: 'agent', iri: alice })
+    expect(planRevoke).not.toHaveBeenCalled()
+    expect(planRevokeContainerContents).not.toHaveBeenCalled()
   })
 
   it('persists a changed shared access grant on save', async () => {

@@ -13,12 +13,6 @@ export function buildAccessChanges ({
   changedAccessGrants
 }: AccessChangeDrafts): AccessChange[] {
   return [
-    ...pendingAccessGrants.map(grant => ({
-      subject: { type: grant.subjectType, iri: grant.subjectValue },
-      role: grant.role,
-      label: grant.label,
-      scope: grant.scope
-    })),
     ...generalAccessChanges,
     ...changedAccessGrants.flatMap(({ subjects, role, scope, initialScope }) =>
       subjects.map(subject => ({
@@ -28,6 +22,12 @@ export function buildAccessChanges ({
         scope,
         previousScope: initialScope !== scope ? initialScope : undefined
       }))
-    )
+    ).sort((left, right) => Number(Boolean(right.previousScope)) - Number(Boolean(left.previousScope))),
+    ...pendingAccessGrants.map(grant => ({
+      subject: { type: grant.subjectType, iri: grant.subjectValue },
+      role: grant.role,
+      label: grant.label,
+      scope: grant.scope
+    }))
   ]
 }
