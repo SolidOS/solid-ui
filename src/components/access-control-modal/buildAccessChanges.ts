@@ -20,7 +20,7 @@ export function buildAccessChanges ({
         role,
         label: getAccessSubjectLabel(subject),
         scope,
-        previousScope: initialScope !== scope ? initialScope : undefined
+        previousScope: initialScope
       }))
     ).sort((left, right) => Number(Boolean(right.previousScope)) - Number(Boolean(left.previousScope))),
     ...pendingAccessGrants.map(grant => ({
