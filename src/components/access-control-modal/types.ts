@@ -61,6 +61,7 @@ export type PendingAccessGrant = {
   label: string
   scope?: ContainerAccessScope
   targetKind?: 'origin' | 'trustedApp'
+  automaticSplit?: { draftId?: string, previousScope?: ContainerAccessScope }
 }
 
 export type AccessGrantEntry = {

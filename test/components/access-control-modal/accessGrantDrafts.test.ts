@@ -83,6 +83,18 @@ describe('access-control grant drafts', () => {
     })
   })
 
+  it('preserves complementary pending grants when adding or replacing a basic-mode recipient', () => {
+    const alice = { subjectType: 'agent' as const, subjectValue: 'https://alice.example/profile#me', label: 'Alice', role: 'Viewer' as const }
+    const bob = { ...alice, subjectValue: 'https://bob.example/profile#me', label: 'Bob' }
+    const pending = [{ ...alice, scope: 'folder' as const }, { ...alice, scope: 'contents' as const }]
+    const result = stagePendingAccessGrant([], pending, bob, false, 'unused')
+    if ('error' in result) throw new Error(result.error.message)
+    expect(result.pending).toEqual([...pending, bob])
+    const replacement = stagePendingAccessGrant([], result.pending, { ...alice, role: 'Editor', scope: 'folder' }, false, 'unused')
+    if ('error' in replacement) throw new Error(replacement.error.message)
+    expect(replacement.pending).toEqual([{ ...pending[0], role: 'Editor' }, pending[1], bob])
+  })
+
   it('removes general access classes without mutating the authorization', () => {
     const authorization: AccessAuthorization = {
       agent: ['https://alice.example/profile#me'],

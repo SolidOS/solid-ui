@@ -1277,6 +1277,40 @@ describe('AccessControlModal submit', () => {
     document.body.removeChild(element)
   })
 
+  it('refreshes current split subjects without overwriting staged labels', async () => {
+    const { getAuthorizationSubjectLabel } = await import('../../src/components/access-control-modal/accessGrantDrafts')
+    const folder = 'https://example.com/folder/'
+    const alice = 'https://example.com/alice#me'
+    const bob = 'https://example.com/bob#me'
+    const group = 'https://example.com/team#group'
+    const element = document.createElement('solid-ui-access-control-modal') as any
+    element.subjectUri = folder
+    element.accessGrants = [{
+      id: `${folder}.acl#shared`,
+      agent: [alice, bob],
+      agentGroup: [group],
+      agentClass: [],
+      origin: [],
+      mode: ['Read'],
+      accessTo: [folder],
+      default: [folder]
+    }]
+    element.refreshScopedAccessGrantDrafts()
+    element.advancedSharingOpen = true
+    let finish!: () => void
+    load.mockImplementationOnce(() => new Promise(resolve => { finish = () => resolve(undefined) }))
+    const refreshing = element.refreshAccessGrantLabels()
+    await element.queuePendingPrincipal(alice, 'No Access', 'Alice')
+    element.onAddAccessRoleInput(new CustomEvent('role-changed', { detail: { role: 'Editor' } }))
+    expect(element.accessGrantDrafts[0].authorization.agent).toEqual([bob])
+    element.accessGrantDrafts[0].subjectLabel = 'stale'
+    finish()
+    await refreshing
+    expect(element.accessGrantDrafts[0].subjectLabel).toBe(getAuthorizationSubjectLabel(element.accessGrantDrafts[0].authorization))
+    expect(element.accessGrantDrafts[0].subjectLabel).not.toContain('alice')
+    expect(element.accessGrantDrafts.at(-1).subjectLabel).toBe('Alice')
+  })
+
   it('ignores an access context that resolves after the resource changes', async () => {
     let resolveFirst!: (context: any) => void
     let resolveSecond!: (context: any) => void
@@ -1333,6 +1367,68 @@ describe('AccessControlModal submit', () => {
     await element.saveAccessChanges('folder+contents')
     expect(planGrantContainer).toHaveBeenCalledWith(element.subjectUri, { type: 'agent', iri: alice }, ['Read'])
     expect(planGrantContainerContents).toHaveBeenCalledWith(element.subjectUri, { type: 'agent', iri: alice }, ['Read', 'Write'])
+  })
+
+  it('keeps complementary pending grants distinct after switching to basic mode and adding another person', async () => {
+    const element = document.createElement('solid-ui-access-control-modal') as any
+    const alice = 'https://alice.example.com/profile/card.ttl#me'
+    const bob = 'https://bob.example.com/profile/card.ttl#me'
+    element.subjectUri = 'https://example.com/container/'
+    document.body.appendChild(element)
+    await element.updateComplete
+    await vi.waitFor(() => expect(element.accessContextLoading).toBe(false))
+    element.advancedSharingOpen = true
+    await element.queuePendingPrincipal(alice, 'No Access', 'Alice')
+    await element.queuePendingPrincipal(alice, 'No Access', 'Alice')
+    element.finishAdvancedExit('keep')
+    await element.queuePendingPrincipal(bob, 'No Access', 'Bob')
+    expect(element.pendingAccessGrants.map((grant: any) => [grant.subjectValue, grant.scope])).toEqual([
+      [alice, 'folder'], [alice, 'contents'], [bob, 'folder+contents']
+    ])
+    element.onAddAccessRoleInput(new CustomEvent('role-changed', { detail: { role: 'Viewer' } }))
+    expect(element.accessGrantDrafts.map((draft: any) => [draft.subjects[0].iri, draft.scope])).toEqual([
+      [alice, 'folder'], [alice, 'contents'], [bob, 'folder+contents']
+    ])
+    await element.saveAccessChanges('folder+contents')
+    expect(planGrantContainer).toHaveBeenCalledWith(element.subjectUri, { type: 'agent', iri: alice }, ['Read'])
+    expect(planGrantContainerContents).toHaveBeenCalledWith(element.subjectUri, { type: 'agent', iri: alice }, ['Read'])
+    element.remove()
+  })
+
+  it.each(['No Access', 'Editor'] as const)('restores a split existing grant when the %s pending addition is removed', async role => {
+    const element = document.createElement('solid-ui-access-control-modal') as any
+    const alice = 'https://alice.example.com/profile/card.ttl#me'
+    const bob = 'https://bob.example.com/profile/card.ttl#me'
+    element.subjectUri = 'https://example.com/container/'
+    element.advancedSharingOpen = true
+    element.accessGrantDrafts = [{
+      id: 'existing',
+      authorization: { agent: [alice, bob], agentGroup: [], agentClass: [], origin: [], mode: ['Read'] },
+      subjects: [{ type: 'agent', iri: alice }, { type: 'agent', iri: bob }],
+      role: 'Viewer',
+      initialRole: 'Viewer',
+      scope: 'folder+contents',
+      initialScope: 'folder+contents',
+      subjectLabel: 'Alice, Bob'
+    }]
+    await element.queuePendingPrincipal(alice, role, 'Alice')
+    element.onPendingGrantRemoved(new CustomEvent('pending-grant-removed', { detail: { index: 0 } }))
+    expect(element.accessGrantDrafts.map((draft: any) => [draft.subjects[0].iri, draft.scope]))
+      .toEqual([[bob, 'folder+contents'], [alice, 'folder+contents']])
+    await element.saveAccessChanges('folder+contents')
+    expect(planChangeContainerAccess).not.toHaveBeenCalled()
+    expect(applyPlan).not.toHaveBeenCalled()
+  })
+
+  it('restores a split pending grant when its complementary addition is removed', async () => {
+    const element = document.createElement('solid-ui-access-control-modal') as any
+    const alice = 'https://alice.example.com/profile/card.ttl#me'
+    element.subjectUri = 'https://example.com/container/'
+    element.advancedSharingOpen = true
+    await element.queuePendingPrincipal(alice, 'Viewer', 'Alice')
+    await element.queuePendingPrincipal(alice, 'No Access', 'Alice')
+    element.onPendingGrantRemoved(new CustomEvent('pending-grant-removed', { detail: { index: 1 } }))
+    expect(element.pendingAccessGrants).toEqual([expect.objectContaining({ subjectValue: alice, scope: 'folder+contents' })])
   })
 
   it.each([
