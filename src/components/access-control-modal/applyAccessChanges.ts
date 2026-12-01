@@ -9,40 +9,37 @@ export async function applyAccessChanges (
   const errors: AccessSaveError[] = []
   const scope = options.containerScope ?? 'file'
   const isContainer = new URL(subjectUri).pathname.endsWith('/')
+  const acl = solidLogicSingleton.acl
+  const grantPlanners = {
+    file: acl.planGrant,
+    container: acl.planGrantContainer,
+    contents: acl.planGrantContainerContents,
+    'folder+contents': acl.planGrantContainerAndContents
+  }
+  const revokePlanners = {
+    file: acl.planRevoke,
+    container: acl.planRevokeContainer,
+    contents: acl.planRevokeContainerContents,
+    'folder+contents': acl.planRevoke
+  }
 
   for (const { subject, label, role, scope: changeScope, previousScope } of accessChanges) {
     const selectedScope = isContainer ? (changeScope ?? scope) : 'file'
     const saveScope = toAccessSaveScope(selectedScope)
-    const previousSaveScope = isContainer && previousScope
-      ? toAccessSaveScope(previousScope)
-      : 'file'
     try {
-      if (previousScope && previousSaveScope !== saveScope) {
-        const previousPlan = previousSaveScope === 'contents' || (
-          previousSaveScope === 'folder+contents' && saveScope === 'container'
-        )
-          ? await solidLogicSingleton.acl.planRevokeContainerContents(subjectUri, subject)
-          : previousSaveScope === 'container' || (previousSaveScope === 'folder+contents' && saveScope === 'contents')
-            ? await solidLogicSingleton.acl.planRevokeContainer(subjectUri, subject)
-            : await solidLogicSingleton.acl.planRevoke(subjectUri, subject)
-        await solidLogicSingleton.acl.applyPlan(previousPlan)
-      }
-      const grantPlanner = saveScope === 'folder+contents'
-        ? solidLogicSingleton.acl.planGrantContainerAndContents
-        : saveScope === 'container'
-          ? solidLogicSingleton.acl.planGrantContainer
-          : saveScope === 'contents'
-            ? solidLogicSingleton.acl.planGrantContainerContents
-            : solidLogicSingleton.acl.planGrant
-      const plan = role === 'No Access'
-        ? await (saveScope === 'contents'
-          ? solidLogicSingleton.acl.planRevokeContainerContents(subjectUri, subject)
-          : saveScope === 'container'
-            ? solidLogicSingleton.acl.planRevokeContainer(subjectUri, subject)
-            : solidLogicSingleton.acl.planRevoke(subjectUri, subject))
-        : await grantPlanner(subjectUri, subject, getModes(subject, role))
+      const modes = role === 'No Access' || role === 'Mixed permissions' ? undefined : getModes(subject, role)
+      const plan = isContainer && previousScope
+        ? await acl.planChangeContainerAccess(subjectUri, subject, {
+          previousScope,
+          scope: saveScope === 'container' ? 'folder' : saveScope === 'file' ? previousScope : saveScope,
+          modes,
+          revoke: role === 'No Access'
+        })
+        : role === 'No Access'
+          ? await revokePlanners[saveScope](subjectUri, subject)
+          : await grantPlanners[saveScope](subjectUri, subject, requireModes(modes))
 
-      await solidLogicSingleton.acl.applyPlan(plan)
+      await acl.applyPlan(plan)
     } catch (error) {
       errors.push({
         action: role === 'No Access' ? 'revoke' : 'grant',
@@ -65,13 +62,20 @@ function toAccessSaveScope (scope: ContainerAccessScope | AccessSaveScope): Acce
 }
 
 function getModes (subject: AccessChange['subject'], role: AccessChange['role']) {
+  if (role === 'Mixed permissions') throw new Error('Choose an access role before adding access.')
   if (subject.type === 'agentClass' && subject.iri === Public.iri) {
     const publicRole = PUBLIC_ACCESS_ROLES.find(candidate => candidate === role)
     if (!publicRole) {
       throw new Error(`Public access does not support the ${role} role.`)
     }
+
     return solidLogicSingleton.acl.modesFromPublicRole(publicRole)
   }
 
   return solidLogicSingleton.acl.modesFromRole(role)
+}
+
+function requireModes (modes: ReturnType<typeof getModes> | undefined) {
+  if (!modes) throw new Error('Choose an access role before adding access.')
+  return modes
 }

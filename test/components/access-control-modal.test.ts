@@ -4,11 +4,16 @@ import { beforeEach, describe, expect, it, vi } from 'vitest'
 import { sym } from 'rdflib'
 import type { AccessMode, AccessRole } from 'solid-logic'
 import { isAbsoluteHttpUri, isOriginUrl } from '../../src/components/access-control-modal/helpers'
+import type AccessControlModal from '../../src/components/access-control-modal/AccessControlModal'
+import type AccessControlSharedAccess from '../../src/components/access-control-modal/AccessControlSharedAccess'
+import type AccessControlAddAccess from '../../src/components/access-control-modal/AccessControlAddAccess'
+import type AccessControlGeneralAccess from '../../src/components/access-control-modal/AccessControlGeneralAccess'
 
 const planGrant = vi.fn()
 const planGrantContainer = vi.fn()
 const planGrantContainerContents = vi.fn()
 const planGrantContainerAndContents = vi.fn()
+const planChangeContainerAccess = vi.fn()
 const planRevoke = vi.fn()
 const planRevokeContainer = vi.fn()
 const planRevokeContainerContents = vi.fn()
@@ -44,6 +49,7 @@ vi.mock('solid-logic', async (importOriginal) => {
         planGrantContainer,
         planGrantContainerContents,
         planGrantContainerAndContents,
+        planChangeContainerAccess,
         planPublicRead,
         planRevoke,
         planRevokeContainer,
@@ -84,6 +90,7 @@ describe('AccessControlModal submit', () => {
     planGrantContainer.mockReset()
     planGrantContainerContents.mockReset()
     planGrantContainerAndContents.mockReset()
+    planChangeContainerAccess.mockReset()
     planRevoke.mockReset()
     planRevokeContainer.mockReset()
     planRevokeContainerContents.mockReset()
@@ -106,6 +113,7 @@ describe('AccessControlModal submit', () => {
     planGrantContainer.mockResolvedValue({ target: 'https://example.com/container/.acl', deletes: [], inserts: [] })
     planGrantContainerContents.mockResolvedValue({ target: 'https://example.com/container/.acl', deletes: [], inserts: [] })
     planGrantContainerAndContents.mockResolvedValue({ target: 'https://example.com/container/.acl', deletes: [], inserts: [] })
+    planChangeContainerAccess.mockResolvedValue({ target: 'https://example.com/container/.acl', deletes: [], inserts: [] })
     planRevokeContainerContents.mockResolvedValue({ target: 'https://example.com/container/.acl', deletes: [], inserts: [] })
     planRevokeContainer.mockResolvedValue({ target: 'https://example.com/container/.acl', deletes: [], inserts: [] })
     planPublicRead.mockResolvedValue({ target: 'https://example.com/resource.ttl.acl', deletes: [], inserts: [] })
@@ -866,6 +874,27 @@ describe('AccessControlModal submit', () => {
     expect(applyPlan).not.toHaveBeenCalled()
   })
 
+  it.each(['planning', 'patch'] as const)('reports a scope-transition %s failure without a preliminary revoke', async failure => {
+    const { applyAccessChanges } = await import('../../src/components/access-control-modal/applyAccessChanges')
+    if (failure === 'planning') planChangeContainerAccess.mockRejectedValueOnce(new Error('Transition planning failed'))
+    else applyPlan.mockRejectedValueOnce(new Error('Transition PATCH rejected'))
+    const errors = await applyAccessChanges('https://example.com/folder/', [{
+      subject: { type: 'agent', iri: 'https://example.com/alice#me' },
+      label: 'Alice',
+      role: 'Viewer',
+      previousScope: 'folder+contents',
+      scope: 'contents'
+    }])
+    expect(errors).toEqual([expect.objectContaining({
+      message: failure === 'planning' ? 'Transition planning failed' : 'Transition PATCH rejected'
+    })])
+    expect(planRevoke).not.toHaveBeenCalled()
+    expect(planRevokeContainer).not.toHaveBeenCalled()
+    expect(planRevokeContainerContents).not.toHaveBeenCalled()
+    expect(planGrantContainerContents).not.toHaveBeenCalled()
+    expect(applyPlan).toHaveBeenCalledTimes(failure === 'planning' ? 0 : 1)
+  })
+
   it('reads the selected role from the rendered combobox change event', async () => {
     const element = document.createElement('solid-ui-access-control-modal') as any
     document.body.appendChild(element)
@@ -1347,10 +1376,11 @@ describe('AccessControlModal submit', () => {
     expect(rows.map((row: any) => [row.subjects.map((subject: any) => subject.iri), row.scope]))
       .toEqual([[[bob], 'folder+contents'], [[alice], 'folder'], [[alice], 'contents']])
     await element.saveAccessChanges('folder+contents')
-    expect(planRevokeContainerContents).toHaveBeenCalledWith(element.subjectUri, { type: 'agent', iri: alice })
-    expect(planGrantContainer).toHaveBeenCalledWith(element.subjectUri, { type: 'agent', iri: alice }, ['Read'])
+    expect(planChangeContainerAccess).toHaveBeenCalledWith(element.subjectUri, { type: 'agent', iri: alice }, {
+      previousScope: 'folder+contents', scope: 'folder', modes: ['Read'], revoke: false
+    })
     expect(planGrantContainerContents).toHaveBeenCalledWith(element.subjectUri, { type: 'agent', iri: alice }, ['Read', 'Write'])
-    expect(planGrantContainer.mock.invocationCallOrder[0]).toBeLessThan(planGrantContainerContents.mock.invocationCallOrder[0])
+    expect(planChangeContainerAccess.mock.invocationCallOrder[0]).toBeLessThan(planGrantContainerContents.mock.invocationCallOrder[0])
   })
 
   it('prevents saving overlapping scopes for the same person', async () => {
@@ -1381,7 +1411,9 @@ describe('AccessControlModal submit', () => {
       subjectLabel: 'Alice'
     }]
     await element.saveAccessChanges('folder+contents')
-    expect(planRevokeContainer).toHaveBeenCalledWith(element.subjectUri, { type: 'agent', iri: alice })
+    expect(planChangeContainerAccess).toHaveBeenCalledWith(element.subjectUri, { type: 'agent', iri: alice }, {
+      previousScope: 'folder', scope: 'folder', modes: undefined, revoke: true
+    })
     expect(planRevoke).not.toHaveBeenCalled()
     expect(planRevokeContainerContents).not.toHaveBeenCalled()
   })
@@ -1621,9 +1653,13 @@ describe('AccessControlModal submit', () => {
 
     await element.saveAccessChanges('folder+contents')
 
-    expect(planRevokeContainerContents).toHaveBeenCalledWith(subjectUri, subject)
+    expect(planChangeContainerAccess).toHaveBeenCalledExactlyOnceWith(subjectUri, subject, {
+      previousScope: 'folder+contents', scope: 'folder', modes: ['Read'], revoke: false
+    })
     expect(planRevoke).not.toHaveBeenCalled()
-    expect(planGrantContainer).toHaveBeenCalledWith(subjectUri, subject, ['Read'])
+    expect(planRevokeContainerContents).not.toHaveBeenCalled()
+    expect(planGrantContainer).not.toHaveBeenCalled()
+    expect(applyPlan).toHaveBeenCalledTimes(1)
   })
 
   it.skip('offers advanced folder-versus-contents sharing for containers', async () => {
@@ -1694,6 +1730,152 @@ describe('AccessControlModal submit', () => {
     expect(sharedAccess.shadowRoot.querySelector('.access-scope-select')).not.toBeNull()
 
     document.body.removeChild(element)
+  })
+
+  describe('leaving Advanced with unsaved changes', () => {
+    async function openFolder () {
+      const folder = 'https://example.com/folder/'
+      const grants = [{
+        id: `${folder}.acl#alice`,
+        blankNode: false,
+        condition: [],
+        agent: ['https://example.com/alice#me'],
+        agentGroup: [],
+        agentClass: [],
+        origin: [],
+        mode: ['Read'] as AccessMode[],
+        accessTo: [folder],
+        default: [folder]
+      }]
+      findEffectiveAcl.mockResolvedValue({ inherited: false, resource: folder, authorizations: grants })
+      const element = document.createElement('solid-ui-access-control-modal') as AccessControlModal
+      element.subjectUri = folder
+      element.accessGrants = grants
+      document.body.appendChild(element)
+      await element.updateComplete
+      const addAccess = element.shadowRoot!.querySelector<AccessControlAddAccess>('solid-ui-access-control-add-access')!
+      await vi.waitFor(() => expect(addAccess.disabled).toBe(false))
+      const shared = element.shadowRoot!.querySelector<AccessControlSharedAccess>('solid-ui-access-control-shared-access')!
+      const toggle = async (open: boolean) => {
+        addAccess.dispatchEvent(new CustomEvent('advanced-sharing-changed', { detail: { open } }))
+        await element.updateComplete
+      }
+      const changeScope = async () => {
+        shared.dispatchEvent(new CustomEvent('access-grant-scope-changed', {
+          detail: { id: shared.accessGrantViewModels[0].id, scope: 'contents' }
+        }))
+        await element.updateComplete
+      }
+      const choose = async (label: string) => {
+        const button = [...element.shadowRoot!.querySelectorAll('dialog solid-ui-button')]
+          .find(button => button.textContent?.trim() === label)!
+        button.dispatchEvent(new MouseEvent('click', { bubbles: true }))
+        await element.updateComplete
+      }
+      return { element, addAccess, shared, toggle, changeScope, choose }
+    }
+
+    it('switches freely without edits and does not save', async () => {
+      const { element, addAccess, toggle } = await openFolder()
+      try {
+        await toggle(true)
+        await toggle(false)
+        expect(addAccess.advancedSharingOpen).toBe(false)
+        expect(element.shadowRoot!.querySelector('.access-control-mode-confirmation')).toBeNull()
+        expect(applyPlan).not.toHaveBeenCalled()
+      } finally {
+        element.remove()
+      }
+    })
+
+    it.each(['Stay in Advanced', 'Escape', 'Keep Changes and Switch'])('preserves independent edits on %s without saving', async choice => {
+      const { element, addAccess, shared, toggle, changeScope, choose } = await openFolder()
+      try {
+        await toggle(true)
+        await changeScope()
+        await toggle(false)
+        const confirmation = element.shadowRoot!.querySelector<HTMLDialogElement>('.access-control-mode-confirmation')!
+        expect(confirmation).not.toBeNull()
+        expect(addAccess.advancedSharingOpen).toBe(true)
+        if (choice === 'Escape') {
+          confirmation.dispatchEvent(new Event('cancel', { cancelable: true }))
+          await element.updateComplete
+        } else {
+          await choose(choice)
+        }
+        expect(addAccess.advancedSharingOpen).toBe(choice !== 'Keep Changes and Switch')
+        expect(shared.accessGrantViewModels[0].scope).toBe('contents')
+        expect(element.shadowRoot!.querySelector('.access-control-mode-confirmation')).toBeNull()
+        expect(applyPlan).not.toHaveBeenCalled()
+      } finally {
+        element.remove()
+      }
+    })
+
+    it.each(['Discard', 'resource change', 'close'] as const)('ignores a target lookup that finishes after %s', async action => {
+      const { element, addAccess, shared, toggle, changeScope, choose } = await openFolder()
+      try {
+        await toggle(true)
+        await changeScope()
+        let finish!: (value: { kind: 'agent', subjectValue: string }) => void
+        classifyAccessControlSubject.mockImplementationOnce(() => new Promise(resolve => { finish = resolve }))
+        addAccess.dispatchEvent(new CustomEvent('target-selected', {
+          detail: { value: 'https://example.com/bob#me', label: 'Bob' }
+        }))
+        await vi.waitFor(() => expect(finish).toBeTypeOf('function'))
+        if (action === 'Discard') {
+          await toggle(false)
+          await choose('Discard Changes and Switch')
+        } else if (action === 'resource change') {
+          element.subjectUri = 'https://example.com/other/'
+          await element.updateComplete
+        } else {
+          const cancel = [...element.shadowRoot!.querySelectorAll('solid-ui-button')]
+            .find(button => button.textContent?.trim() === 'Cancel')!
+          cancel.dispatchEvent(new MouseEvent('click'))
+        }
+        finish({ kind: 'agent', subjectValue: 'https://example.com/bob#me' })
+        await vi.waitFor(() => expect(load).toHaveBeenCalled())
+        await element.updateComplete
+        expect(addAccess.pendingAccessGrants).toEqual([])
+        expect(shared.accessGrantViewModels).toHaveLength(1)
+        expect(applyPlan).not.toHaveBeenCalled()
+      } finally {
+        element.remove()
+      }
+    })
+
+    it('discards additions, typed targets, role/scope edits and general access edits without saving', async () => {
+      const { element, addAccess, shared, toggle, changeScope, choose } = await openFolder()
+      try {
+        await toggle(true)
+        await changeScope()
+        shared.dispatchEvent(new CustomEvent('access-grant-role-changed', {
+          detail: { id: shared.accessGrantViewModels[0].id, role: 'Editor' }
+        }))
+        addAccess.dispatchEvent(new CustomEvent('target-selected', {
+          detail: { value: 'https://example.com/bob#me', label: 'Bob' }
+        }))
+        await vi.waitFor(() => expect(addAccess.pendingAccessGrants).toHaveLength(1))
+        addAccess.dispatchEvent(new CustomEvent('target-input', { detail: { value: 'unfinished.example' } }))
+        const general = element.shadowRoot!.querySelector<AccessControlGeneralAccess>('solid-ui-access-control-general-access')!
+        general.dispatchEvent(new CustomEvent('public-role-changed', { detail: { role: 'Viewer' } }))
+        general.dispatchEvent(new CustomEvent('authenticated-role-changed', { detail: { role: 'Editor' } }))
+        await element.updateComplete
+        await toggle(false)
+        await choose('Discard Changes and Switch')
+        expect(addAccess.advancedSharingOpen).toBe(false)
+        expect(addAccess.pendingAccessGrants).toEqual([])
+        expect(addAccess.principalInputValue).toBe('')
+        expect(shared.accessGrantViewModels).toHaveLength(1)
+        expect(shared.accessGrantViewModels[0]).toMatchObject({ role: 'Viewer', scope: 'folder+contents' })
+        expect(general.publicAccessRoleValue).toBe('No Access')
+        expect(general.authenticatedAccessRoleValue).toBe('No Access')
+        expect(applyPlan).not.toHaveBeenCalled()
+      } finally {
+        element.remove()
+      }
+    })
   })
 
   it('shows per-agent Applies To selectors in Shared with', async () => {

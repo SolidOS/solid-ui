@@ -3,7 +3,7 @@ import type { AccessMode } from 'solid-logic'
 import { buildAccessChanges } from '../../../src/components/access-control-modal/buildAccessChanges'
 
 describe('buildAccessChanges', () => {
-  it('orders pending, general, and changed shared access changes', () => {
+  it('applies existing changes before potentially overlapping pending additions', () => {
     const pendingAccessGrant = {
       subjectType: 'agent' as const,
       subjectValue: 'https://alice.example/profile#me',
@@ -32,16 +32,16 @@ describe('buildAccessChanges', () => {
       generalAccessChanges: [generalAccessChange],
       changedAccessGrants: [changedAccessGrant]
     })).toEqual([
-      {
-        subject: { type: 'agent', iri: 'https://alice.example/profile#me' },
-        role: 'Editor',
-        label: 'Alice'
-      },
       generalAccessChange,
       {
         subject: { type: 'origin', iri: 'https://example.test' },
         role: 'No Access',
         label: 'example.test'
+      },
+      {
+        subject: { type: 'agent', iri: 'https://alice.example/profile#me' },
+        role: 'Editor',
+        label: 'Alice'
       }
     ])
   })
