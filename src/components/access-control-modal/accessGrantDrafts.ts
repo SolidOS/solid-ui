@@ -233,7 +233,7 @@ export function stagePendingAccessGrant (
   const grant = { ...addition }
   const matches = (subject: AccessSubject) => subject.type === grant.subjectType && subject.iri === grant.subjectValue
   if (!advanced) {
-    const deduped = new Map([...pending, grant].map(item => [`${item.subjectType}:${item.subjectValue}`, item]))
+    const deduped = new Map([...pending, grant].map(item => [JSON.stringify([item.subjectType, item.subjectValue, item.scope ?? 'folder+contents']), item]))
     return { drafts, pending: [...deduped.values()] }
   }
   const pendingIndex = pending.findIndex(item => item.subjectType === grant.subjectType && item.subjectValue === grant.subjectValue)
@@ -255,11 +255,13 @@ export function stagePendingAccessGrant (
     grant.scope = scope === 'contents' ? 'folder' : 'contents'
     if (scope === 'folder+contents') {
       if (pendingIndex >= 0) {
+        grant.automaticSplit = { previousScope: pending[pendingIndex].scope }
         pending = pending.map((item, index) => index === pendingIndex ? { ...item, scope: 'folder' } : item)
       } else {
         const draft = existingDrafts[0]
         const selected = draft.subjects.filter(matches)
         const remaining = draft.subjects.filter(subject => !matches(subject))
+        grant.automaticSplit = { draftId: remaining.length ? splitId : draft.id, previousScope: draft.scope }
         drafts = drafts.flatMap(item => {
           if (item !== draft) return [item]
           if (!remaining.length) return [{ ...draft, scope: 'folder' }]

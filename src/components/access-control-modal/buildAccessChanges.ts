@@ -21,10 +21,6 @@ export function buildAccessChanges ({
       previousScope: initialScope
     }))
   )
-  changed.sort((left, right) => {
-    if (left.subject.type !== right.subject.type || left.subject.iri !== right.subject.iri) return 0
-    return Number(left.role !== 'No Access') - Number(right.role !== 'No Access')
-  })
   return [
     ...generalAccessChanges,
     ...changed,
@@ -34,5 +30,5 @@ export function buildAccessChanges ({
       label: grant.label,
       scope: grant.scope
     }))
-  ]
+  ].sort((left, right) => Number(left.role !== 'No Access') - Number(right.role !== 'No Access'))
 }

@@ -23,7 +23,7 @@ import './AccessControlErrors'
 
 import styles from './AccessControlModal.styles.css'
 import type { AccessChange, AccessControlError, AccessGrantDraft, AccessGrantRoleChangedEvent, AccessGrantScopeChangedEvent, AccessGrantViewModel, AccessSaveError, AccessSaveScope, AdvancedSharingChangedEvent, InputAccessControlError, PendingAccessGrant, PendingGrantRemovedEvent, RoleChangedEvent, TargetInputEvent, TargetSelectedEvent } from './types'
-import { createAccessGrantDrafts, getAccessGrantViewModels, getAuthenticatedAccessRole, getChangedAccessGrants, getPublicAccessRole, stagePendingAccessGrant, validateAccessGrantScopes } from './accessGrantDrafts'
+import { createAccessGrantDrafts, getAccessGrantViewModels, getAuthenticatedAccessRole, getAuthorizationSubjectLabel, getChangedAccessGrants, getPublicAccessRole, stagePendingAccessGrant, validateAccessGrantScopes } from './accessGrantDrafts'
 import { accessPrincipalOptionsProvider, resolveAccessTarget } from './accessTargetResolver'
 import { applyAccessChanges } from './applyAccessChanges'
 import { buildAccessChanges } from './buildAccessChanges'
@@ -196,12 +196,9 @@ export default class AccessControlModal extends DialogComponent<void> {
       this.subjectUri === subjectUri &&
       this.getScopedAccessGrants() === grants
     ) {
-      const labelsById = new Map(createAccessGrantDrafts(grants, {
-        resource: subjectUri, inherited: this.accessContext?.inherited
-      }).map(draft => [draft.id, draft.subjectLabel]))
       this.accessGrantDrafts = this.accessGrantDrafts.map(draft => ({
         ...draft,
-        subjectLabel: labelsById.get(draft.id) ?? draft.subjectLabel
+        subjectLabel: draft.initialRole === 'No Access' ? draft.subjectLabel : getAuthorizationSubjectLabel(draft.authorization)
       }))
     }
   }
@@ -810,7 +807,7 @@ export default class AccessControlModal extends DialogComponent<void> {
     const newDrafts: AccessGrantDraft[] = this.pendingAccessGrants.map(grant => ({
       id: this.isContainer() && !this.protectedTarget && this.advancedSharingOpen
         ? `staged:${++this.stagedGrantSequence}`
-        : `staged:${grant.subjectType}:${grant.subjectValue}`,
+        : `staged:${JSON.stringify([grant.subjectType, grant.subjectValue, grant.scope ?? 'folder+contents'])}`,
       authorization: {
         agent: grant.subjectType === 'agent' ? [grant.subjectValue] : [],
         agentGroup: grant.subjectType === 'agentGroup' ? [grant.subjectValue] : [],
@@ -868,6 +865,20 @@ export default class AccessControlModal extends DialogComponent<void> {
 
   private onPendingGrantRemoved (event: PendingGrantRemovedEvent) {
     if (!this.canMutate()) return
+    const removed = this.pendingAccessGrants[event.detail.index]
+    if (removed?.automaticSplit) {
+      const { draftId, previousScope } = removed.automaticSplit
+      if (draftId) {
+        this.accessGrantDrafts = this.accessGrantDrafts.map(draft =>
+          draft.id === draftId && draft.scope === 'folder' ? { ...draft, scope: previousScope } : draft)
+      } else {
+        this.pendingAccessGrants = this.pendingAccessGrants.map((grant, index) =>
+          index !== event.detail.index && grant.subjectType === removed.subjectType &&
+          grant.subjectValue === removed.subjectValue && grant.scope === 'folder'
+            ? { ...grant, scope: previousScope }
+            : grant)
+      }
+    }
     this.pendingAccessGrants = this.pendingAccessGrants.filter((_, pendingIndex) => pendingIndex !== event.detail.index)
   }
 
