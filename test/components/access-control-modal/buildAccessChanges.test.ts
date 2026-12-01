@@ -56,32 +56,32 @@ describe('buildAccessChanges', () => {
         {
           authorization: { agent: [subject.iri], agentGroup: [], agentClass: [], origin: [], mode: ['Read'] as AccessMode[] },
           subjects: [subject],
-          role: 'Viewer',
-          scope: 'folder',
-          initialScope: 'folder+contents'
+          role: 'Editor',
+          scope: 'folder+contents',
+          initialScope: 'contents'
         },
         {
           authorization: { agent: [subject.iri], agentGroup: [], agentClass: [], origin: [], mode: ['Read'] as AccessMode[] },
           subjects: [subject],
-          role: 'Editor',
-          scope: 'contents',
-          initialScope: undefined
+          role: 'No Access',
+          scope: 'folder',
+          initialScope: 'folder'
         }
       ]
     })).toEqual([
       {
         subject,
-        role: 'Viewer',
+        role: 'No Access',
         label: 'profile',
         scope: 'folder',
-        previousScope: 'folder+contents'
+        previousScope: 'folder'
       },
       {
         subject,
         role: 'Editor',
         label: 'profile',
-        scope: 'contents',
-        previousScope: undefined
+        scope: 'folder+contents',
+        previousScope: 'contents'
       }
     ])
   })
