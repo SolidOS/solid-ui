@@ -2,13 +2,15 @@ import { AccessControlSubjectKind, AccessMode, AccessRole, AccessSubject, Author
 export type AccessAuthorization = Omit<Pick<Authorization, 'agent' | 'agentGroup' | 'agentClass' | 'origin' | 'mode'>, 'mode'> & {
     id?: string;
     mode: readonly AccessMode[];
-};
+} & Partial<Pick<Authorization, 'accessTo' | 'default' | 'condition'>>;
+export type AccessDisplayRole = AccessRole | 'Mixed permissions';
 export type TargetInputDetail = {
     value: string;
 };
 export type TargetSelectedDetail = {
     value: string;
     label: string;
+    subjectType?: AccessControlSubjectKind;
     targetKind?: 'origin' | 'trustedApp';
 };
 export type RoleChangedDetail = {
@@ -46,15 +48,19 @@ export type PendingAccessGrant = {
     label: string;
     scope?: ContainerAccessScope;
     targetKind?: 'origin' | 'trustedApp';
+    automaticSplit?: {
+        draftId?: string;
+        previousScope?: ContainerAccessScope;
+    };
 };
 export type AccessGrantEntry = {
     id: string;
     authorization: AccessAuthorization;
-    role: AccessRole;
+    role: AccessDisplayRole;
     subjectLabel: string;
 };
 export type AccessGrantViewModel = AccessGrantEntry & {
-    initialRole: AccessRole;
+    initialRole: AccessDisplayRole;
     initialScope?: ContainerAccessScope;
     subjects: AccessSubject[];
     scope?: ContainerAccessScope;
@@ -63,7 +69,7 @@ export type AccessGrantDraft = AccessGrantViewModel;
 export type ChangedAccessGrant = {
     authorization: AccessAuthorization;
     subjects: AccessSubject[];
-    role: AccessRole;
+    role: AccessDisplayRole;
     scope?: ContainerAccessScope;
     initialScope?: ContainerAccessScope;
 };
@@ -73,7 +79,7 @@ export type AuthorizationSubjectSet = {
 };
 export type AccessChange = {
     subject: AccessSubject;
-    role: AccessRole;
+    role: AccessDisplayRole;
     label: string;
     scope?: ContainerAccessScope;
     previousScope?: ContainerAccessScope;
@@ -89,7 +95,7 @@ export type AccessSaveError = {
     action: 'grant' | 'revoke';
     targetUri: string;
     label: string;
-    role: AccessRole;
+    role: AccessDisplayRole;
     scope: AccessSaveScope;
     message: string;
 } | {

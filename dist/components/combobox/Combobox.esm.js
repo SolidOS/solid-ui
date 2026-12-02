@@ -10,25 +10,25 @@ import "../../_virtual/~icons/svg-spinners/3-dots-fade.esm.js";
 import "@awesome.me/webawesome/dist/components/popup/popup.js";
 import l from "./Combobox.styles.css.esm.js";
 // src/components/combobox/Combobox.ts
-var u, d, f, p, m, h, g, _, v, y, b, x, S, C, w, T, E, D, O, k, A, j, ee, te, ne, re, ie, ae, oe, M, N, P, F, I, L, R, z, B, V, H, U, W, G, K, se, ce;
-function q(e, t, n) {
+var u, d, f, p, m, h, g, _, v, y, b, x, S, C, w, T, E, D, O, k, A, j, M, ee, te, ne, re, ie, ae, oe, N, P, F, I, L, R, z, B, V, H, U, W, G, K, q, se, ce;
+function J(e, t, n) {
 	le(e, t), t.set(e, n);
 }
 function le(e, t) {
 	if (t.has(e)) throw TypeError("Cannot initialize the same private elements twice on an object");
 }
-function J(e, t, n) {
+function Y(e, t, n) {
 	return e.set(ue(e, t), n), n;
 }
-function Y(e, t) {
+function X(e, t) {
 	return e.get(ue(e, t));
 }
 function ue(e, t, n) {
 	if (typeof e == "function" ? e === t : e.has(t)) return arguments.length < 3 ? t : n;
 	throw TypeError("Private element is not present on this object");
 }
-function X(e, t, n) {
-	return (t = Z(t)) in e ? Object.defineProperty(e, t, {
+function Z(e, t, n) {
+	return (t = fe(t)) in e ? Object.defineProperty(e, t, {
 		value: n,
 		enumerable: !0,
 		configurable: !0,
@@ -58,13 +58,13 @@ function de(e, t, n, r, i, a) {
 			n || Array.isArray(_) || (_ = [_]);
 			var b = {}, x = [], S = i === 3 ? "get" : i === 4 || p ? "set" : "value";
 			d ? (f || p ? b = {
-				get: pe(function() {
+				get: me(function() {
 					return v(this);
 				}, r, "get"),
 				set: function(e) {
 					t[4](this, e);
 				}
-			} : b[S] = v, f || pe(b[S], r, i === 2 ? "" : S)) : f || (b = Object.getOwnPropertyDescriptor(e, r));
+			} : b[S] = v, f || me(b[S], r, i === 2 ? "" : S)) : f || (b = Object.getOwnPropertyDescriptor(e, r));
 		}
 		for (var C = e, w = _.length - 1; w >= 0; w -= n ? 2 : 1) {
 			var T = _[w], E = n ? _[w - 1] : void 0, D = {}, O = {
@@ -124,7 +124,7 @@ function de(e, t, n, r, i, a) {
 	if (arguments.length >= 6) var d = a[Symbol.metadata || Symbol.for("Symbol.metadata")];
 	var f = Object.create(d ?? null), p = function(e, t, n, r) {
 		var i, a, o = [], c = function(t) {
-			return me(t) === e;
+			return he(t) === e;
 		}, u = /* @__PURE__ */ new Map();
 		function d(e) {
 			e && o.push(s.bind(null, e));
@@ -138,7 +138,7 @@ function de(e, t, n, r, i, a) {
 					if (!0 === x || x === 3 && m !== 4 || x === 4 && m !== 3) throw Error("Attempted to decorate a public method/accessor that has the same name as a previously decorated public method/accessor. This is not currently supported by the decorators plugin. Property name was: " + h);
 					u.set(b, !(m > 2) || m);
 				}
-				l(v ? e : e.prototype, p, _, g ? "#" + h : Z(h), m, r, v ? a ||= [] : i ||= [], o, v, g, y, m === 1, v && g ? c : n);
+				l(v ? e : e.prototype, p, _, g ? "#" + h : fe(h), m, r, v ? a ||= [] : i ||= [], o, v, g, y, m === 1, v && g ? c : n);
 			}
 		}
 		return d(i), d(a), o;
@@ -151,11 +151,11 @@ function de(e, t, n, r, i, a) {
 		}
 	};
 }
-function Z(e) {
-	var t = fe(e, "string");
+function fe(e) {
+	var t = pe(e, "string");
 	return typeof t == "symbol" ? t : t + "";
 }
-function fe(e, t) {
+function pe(e, t) {
 	if (typeof e != "object" || !e) return e;
 	var n;
 	if (typeof Symbol < "u" && (n = e[Symbol.toPrimitive]) !== void 0) {
@@ -165,8 +165,8 @@ function fe(e, t) {
 	}
 	return (t === "string" ? String : Number)(e);
 }
-function pe(e, t, n) {
-	typeof t == "symbol" && (t = (t = t.description) ? "[" + t + "]" : "");
+function me(e, t, n) {
+	typeof t == "symbol" && (t = (t = t.description) === void 0 ? "" : "[" + t + "]");
 	try {
 		Object.defineProperty(e, "name", {
 			configurable: !0,
@@ -175,24 +175,24 @@ function pe(e, t, n) {
 	} catch {}
 	return e;
 }
-function me(e) {
+function he(e) {
 	if (Object(e) !== e) throw TypeError("right-hand side of 'in' should be an object, got " + (e === null ? "null" : typeof e));
 	return e;
 }
-function he(e) {
-	return e;
-}
-var Q = class extends Error {};
 function ge(e) {
 	return e;
 }
-D = [e("solid-ui-combobox")];
+var Q = class extends Error {};
+function _e(e) {
+	return e;
+}
+O = [e("solid-ui-combobox")];
 var $;
-new (se = (f = /*#__PURE__*/ new WeakMap(), p = /*#__PURE__*/ new WeakMap(), m = /*#__PURE__*/ new WeakMap(), h = /*#__PURE__*/ new WeakMap(), g = /*#__PURE__*/ new WeakMap(), _ = /*#__PURE__*/ new WeakMap(), v = /*#__PURE__*/ new WeakMap(), y = /*#__PURE__*/ new WeakMap(), b = /*#__PURE__*/ new WeakMap(), x = /*#__PURE__*/ new WeakMap(), S = /*#__PURE__*/ new WeakMap(), C = /*#__PURE__*/ new WeakMap(), w = /*#__PURE__*/ new WeakMap(), ce = (O = a({
+new (se = (p = /*#__PURE__*/ new WeakMap(), m = /*#__PURE__*/ new WeakMap(), h = /*#__PURE__*/ new WeakMap(), g = /*#__PURE__*/ new WeakMap(), _ = /*#__PURE__*/ new WeakMap(), v = /*#__PURE__*/ new WeakMap(), y = /*#__PURE__*/ new WeakMap(), b = /*#__PURE__*/ new WeakMap(), x = /*#__PURE__*/ new WeakMap(), S = /*#__PURE__*/ new WeakMap(), C = /*#__PURE__*/ new WeakMap(), w = /*#__PURE__*/ new WeakMap(), T = /*#__PURE__*/ new WeakMap(), ce = (k = a({
 	type: Boolean,
 	reflect: !0,
 	attribute: "select-only"
-}), A = a({
+}), j = a({
 	type: String,
 	attribute: "async-options-url"
 }), ee = a({
@@ -204,92 +204,92 @@ new (se = (f = /*#__PURE__*/ new WeakMap(), p = /*#__PURE__*/ new WeakMap(), m =
 }), ie = a({
 	type: String,
 	attribute: "async-options-value-field"
-}), oe = a({ type: Function }), N = a({ type: Array }), F = o("input"), L = a({
+}), oe = a({ type: Function }), P = a({ type: Array }), I = o("input"), R = a({
 	type: Boolean,
 	reflect: !0
-}), z = s(), V = s(), U = s(), G = s(), "selectOnly"), d = class extends t {
+}), B = s(), H = s(), W = s(), K = s(), "selectOnly"), f = class extends (u = t) {
 	get [ce]() {
-		return Y(f, this);
+		return X(p, this);
 	}
 	set selectOnly(e) {
-		J(f, this, e);
+		Y(p, this, e);
 	}
 	get asyncOptionsUrl() {
-		return Y(p, this);
+		return X(m, this);
 	}
 	set asyncOptionsUrl(e) {
-		J(p, this, e);
+		Y(m, this, e);
 	}
 	get asyncOptionsResultsField() {
-		return Y(m, this);
+		return X(h, this);
 	}
 	set asyncOptionsResultsField(e) {
-		J(m, this, e);
+		Y(h, this, e);
 	}
 	get asyncOptionsLabelField() {
-		return Y(h, this);
+		return X(g, this);
 	}
 	set asyncOptionsLabelField(e) {
-		J(h, this, e);
+		Y(g, this, e);
 	}
 	get asyncOptionsValueField() {
-		return Y(g, this);
+		return X(_, this);
 	}
 	set asyncOptionsValueField(e) {
-		J(g, this, e);
+		Y(_, this, e);
 	}
 	get asyncOptionsProvider() {
-		return Y(_, this);
+		return X(v, this);
 	}
 	set asyncOptionsProvider(e) {
-		J(_, this, e);
+		Y(v, this, e);
 	}
 	get optionsFallback() {
-		return Y(v, this);
+		return X(y, this);
 	}
 	set optionsFallback(e) {
-		J(v, this, e);
+		Y(y, this, e);
 	}
 	get controlElement() {
-		return Y(y, this);
+		return X(b, this);
 	}
 	set controlElement(e) {
-		J(y, this, e);
+		Y(b, this, e);
 	}
 	get readonly() {
-		return Y(b, this);
+		return X(x, this);
 	}
 	set readonly(e) {
-		J(b, this, e);
+		Y(x, this, e);
 	}
 	get filter() {
-		return Y(x, this);
+		return X(S, this);
 	}
 	set filter(e) {
-		J(x, this, e);
+		Y(S, this, e);
 	}
 	get displayValue() {
-		return Y(S, this);
+		return X(C, this);
 	}
 	set displayValue(e) {
-		J(S, this, e);
+		Y(C, this, e);
 	}
 	get open() {
-		return Y(C, this);
+		return X(w, this);
 	}
 	set open(e) {
-		J(C, this, e);
+		Y(w, this, e);
 	}
 	get activeIndex() {
-		return Y(w, this);
+		return X(T, this);
 	}
 	set activeIndex(e) {
-		J(w, this, e);
+		Y(T, this, e);
 	}
 	constructor() {
-		super(), q(this, f, (T(this), k(this, !1))), q(this, p, j(this, "")), q(this, m, te(this, "")), q(this, h, re(this, "")), q(this, g, ae(this, "")), q(this, _, M(this, null)), q(this, v, P(this, null)), q(this, y, I(this, null)), q(this, b, R(this, !1)), q(this, x, B(this, "")), q(this, S, H(this, "")), q(this, C, W(this, !1)), q(this, w, K(this, -1)), X(this, "openListenersAttached", !1), X(this, "updateDebouncedFilter", c(300, (e) => this.filter = e)), X(this, "asyncOptionsTask", void 0), X(this, "_selectedOption", void 0), X(this, "listboxId", void 0), X(this, "handleDocumentFocusIn", (e) => {
+		super(), J(this, p, (E(this), A(this, !1))), J(this, m, M(this, "")), J(this, h, te(this, "")), J(this, g, re(this, "")), J(this, _, ae(this, "")), J(this, v, N(this, null)), J(this, y, F(this, null)), J(this, b, L(this, null)), J(this, x, z(this, !1)), J(this, S, V(this, "")), J(this, C, U(this, "")), J(this, w, G(this, !1)), J(this, T, q(this, -1)), Z(this, "openListenersAttached", !1), Z(this, "updateDebouncedFilter", c(300, (e) => this.filter = e)), Z(this, "asyncOptionsTask", void 0), Z(this, "_selectedOption", void 0), Z(this, "listboxId", void 0), Z(this, "handleDocumentFocusIn", (e) => {
 			e.composedPath().includes(this) || this.hide();
-		}), X(this, "handleDocumentMouseDown", (e) => {
+		}), Z(this, "handleDocumentMouseDown", (e) => {
 			e.composedPath().includes(this) || this.hide();
 		}), this.listboxId = `listbox-${this.controlTrait.controlId}`;
 	}
@@ -508,14 +508,14 @@ new (se = (f = /*#__PURE__*/ new WeakMap(), p = /*#__PURE__*/ new WeakMap(), m =
 		let n = t.id, r = Number.parseInt(n.replace(`${this.listboxId}-option-`, ""), 10), i = this.getFilteredOptions()[r];
 		i && this.selectOption(i);
 	}
-}, {e: [k, j, te, re, ae, M, P, I, R, B, H, W, K, T], c: [$, E]} = de(d, [
+}, {e: [A, M, te, re, ae, N, F, L, z, V, U, G, q, E], c: [$, D]} = de(f, [
 	[
-		O,
+		k,
 		1,
 		"selectOnly"
 	],
 	[
-		A,
+		j,
 		1,
 		"asyncOptionsUrl"
 	],
@@ -540,45 +540,45 @@ new (se = (f = /*#__PURE__*/ new WeakMap(), p = /*#__PURE__*/ new WeakMap(), m =
 		"asyncOptionsProvider"
 	],
 	[
-		N,
+		P,
 		1,
 		"optionsFallback"
 	],
 	[
-		F,
+		I,
 		1,
 		"controlElement"
 	],
 	[
-		L,
+		R,
 		1,
 		"readonly"
 	],
 	[
-		z,
+		B,
 		1,
 		"filter"
 	],
 	[
-		V,
+		H,
 		1,
 		"displayValue"
 	],
 	[
-		U,
+		W,
 		1,
 		"open"
 	],
 	[
-		G,
+		K,
 		1,
 		"activeIndex"
 	]
-], D, 0, void 0, t), d), u = class extends he {
+], O, 0, void 0, u), f), d = class extends ge {
 	constructor() {
-		super($), X(this, "styles", l), E();
+		super($), Z(this, "styles", l), D();
 	}
-}, X(u, se, void 0), u)();
-export { $ as default, ge as defineAsyncComboboxOptionsProvider };
+}, Z(d, se, void 0), d)();
+export { $ as default, _e as defineAsyncComboboxOptionsProvider };
 
 //# sourceMappingURL=Combobox.esm.js.map

@@ -1,7 +1,7 @@
 import { customElement, WebComponent } from '@/lib/components'
 import { html, nothing } from 'lit'
 import { property, state } from 'lit/decorators.js'
-import { ACCESS_ROLES, type AccessRole, type ContainerAccessScope } from 'solid-logic'
+import { ACCESS_ROLES, type ContainerAccessScope } from 'solid-logic'
 import { findImage } from '@/widgets'
 import type { ComboboxChangeEvent } from '@/components/combobox'
 import { sym } from 'rdflib'
@@ -11,7 +11,7 @@ import '@/components/combobox-option'
 import '~icons/lucide/globe'
 
 import styles from './AccessControlSharedAccess.styles.css'
-import type { AccessGrantRoleChangedDetail, AccessGrantScopeChangedDetail, AccessGrantViewModel } from './types'
+import type { AccessDisplayRole, AccessGrantRoleChangedDetail, AccessGrantScopeChangedDetail, AccessGrantViewModel } from './types'
 
 @customElement('solid-ui-access-control-shared-access')
 export default class AccessControlSharedAccess extends WebComponent {
@@ -100,18 +100,20 @@ export default class AccessControlSharedAccess extends WebComponent {
         <h3>${entry.subjectLabel}</h3>
         ${this.showContainerScope && (this.advancedSharingOpen || entry.scope !== 'folder+contents')
           ? html`
-            <solid-ui-combobox
-              class="access-scope-select access-scope-select--compact"
-              label="Applies To"
-              .srOnlyLabel=${true}
-              .disabled=${this.disabled}
-              .value=${entry.scope ?? 'folder+contents'}
-              @change=${(event: ComboboxChangeEvent) => this.onAccessGrantScopeChange(entry.id, event)}
-            >
-              <solid-ui-combobox-option value="folder+contents">Folder And Contents</solid-ui-combobox-option>
-              <solid-ui-combobox-option value="folder">Folder Only</solid-ui-combobox-option>
-              <solid-ui-combobox-option value="contents">Contents Only</solid-ui-combobox-option>
-            </solid-ui-combobox>
+            <div class="access-scope-control">
+              <solid-ui-combobox
+                class="access-scope-select access-scope-select--compact"
+                label="Applies To"
+                .srOnlyLabel=${true}
+                .disabled=${this.disabled}
+                .value=${entry.scope ?? 'folder+contents'}
+                @change=${(event: ComboboxChangeEvent) => this.onAccessGrantScopeChange(entry.id, event)}
+              >
+                <solid-ui-combobox-option value="folder+contents">Folder And Contents</solid-ui-combobox-option>
+                <solid-ui-combobox-option value="folder">Folder Only</solid-ui-combobox-option>
+                <solid-ui-combobox-option value="contents">Contents Only</solid-ui-combobox-option>
+              </solid-ui-combobox>
+            </div>
           `
           : nothing}
         ${this.renderAuthorizationRole(entry.role, entry.id, entry.subjectLabel)}
@@ -185,7 +187,7 @@ export default class AccessControlSharedAccess extends WebComponent {
     return (initials || value.slice(0, maxWords)).toUpperCase()
   }
 
-  private renderAuthorizationRole (role: AccessRole, id: string, subjectLabel: string) {
+  private renderAuthorizationRole (role: AccessDisplayRole, id: string, subjectLabel: string) {
     return html`
       <solid-ui-combobox
         class="access-role-select access-role-select--compact access-grants-role access-grants-role--editable ${role === 'Owner' ? 'access-grants-role--owner' : ''}"

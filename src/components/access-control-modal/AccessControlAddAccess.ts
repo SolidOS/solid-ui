@@ -90,7 +90,10 @@ export default class AccessControlAddAccess extends WebComponent {
   }
 
   private onPrincipalSelect (event: ComboboxChangeEvent) {
-    const option = event.detail.option as ComboboxOptionData & { targetKind?: 'origin' | 'trustedApp' }
+    const option = event.detail.option as ComboboxOptionData & {
+      subjectType?: PendingAccessGrant['subjectType']
+      targetKind?: 'origin' | 'trustedApp'
+    }
     if (typeof option.value !== 'string') {
       return
     }
@@ -99,6 +102,7 @@ export default class AccessControlAddAccess extends WebComponent {
       detail: {
         value: option.value,
         label: option.label,
+        subjectType: option.subjectType,
         targetKind: option.targetKind
       },
       bubbles: true,

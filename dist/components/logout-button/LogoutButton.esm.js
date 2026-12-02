@@ -7,24 +7,24 @@ import { html as a } from "lit";
 import "../../lib/auth/index.esm.js";
 import "../button/index.esm.js";
 // src/components/logout-button/LogoutButton.ts
-var o, s, c, l, u, d, f;
-function p(e, t, n) {
-	m(e, t), t.set(e, n);
+var o, s, c, l, u, d, f, p;
+function m(e, t, n) {
+	h(e, t), t.set(e, n);
 }
-function m(e, t) {
+function h(e, t) {
 	if (t.has(e)) throw TypeError("Cannot initialize the same private elements twice on an object");
 }
-function h(e, t, n) {
-	return e.set(_(e, t), n), n;
+function g(e, t, n) {
+	return e.set(v(e, t), n), n;
 }
-function g(e, t) {
-	return e.get(_(e, t));
+function _(e, t) {
+	return e.get(v(e, t));
 }
-function _(e, t, n) {
+function v(e, t, n) {
 	if (typeof e == "function" ? e === t : e.has(t)) return arguments.length < 3 ? t : n;
 	throw TypeError("Private element is not present on this object");
 }
-function v(e, t, n, r, i, a) {
+function y(e, t, n, r, i, a) {
 	function o(e, t, n) {
 		return function(r, i) {
 			return n && n(r), e[t].call(r, i);
@@ -45,15 +45,15 @@ function v(e, t, n, r, i, a) {
 		var g, _ = t[0], v = t[3], y = !l;
 		if (!y) {
 			n || Array.isArray(_) || (_ = [_]);
-			var b = {}, S = [], C = i === 3 ? "get" : i === 4 || p ? "set" : "value";
+			var b = {}, x = [], C = i === 3 ? "get" : i === 4 || p ? "set" : "value";
 			d ? (f || p ? b = {
-				get: x(function() {
+				get: S(function() {
 					return v(this);
 				}, r, "get"),
 				set: function(e) {
 					t[4](this, e);
 				}
-			} : b[C] = v, f || x(b[C], r, i === 2 ? "" : C)) : f || (b = Object.getOwnPropertyDescriptor(e, r));
+			} : b[C] = v, f || S(b[C], r, i === 2 ? "" : C)) : f || (b = Object.getOwnPropertyDescriptor(e, r));
 		}
 		for (var w = e, T = _.length - 1; T >= 0; T -= n ? 2 : 1) {
 			var E = _[T], D = n ? _[T - 1] : void 0, O = {}, k = {
@@ -90,16 +90,16 @@ function v(e, t, n, r, i, a) {
 						get: b.get,
 						set: b.set
 					} : b[C], k), p) {
-						if (typeof w == "object" && w) (g = c(w.get, "accessor.get")) && (b.get = g), (g = c(w.set, "accessor.set")) && (b.set = g), (g = c(w.init, "accessor.init")) && S.push(g);
+						if (typeof w == "object" && w) (g = c(w.get, "accessor.get")) && (b.get = g), (g = c(w.set, "accessor.set")) && (b.set = g), (g = c(w.init, "accessor.init")) && x.push(g);
 						else if (w !== void 0) throw TypeError("accessor decorators must return an object with get, set, or init properties or void 0");
-					} else c(w, (f ? "field" : "method") + " decorators", "return") && (f ? S.push(w) : b[C] = w);
+					} else c(w, (f ? "field" : "method") + " decorators", "return") && (f ? x.push(w) : b[C] = w);
 				}
 			} finally {
 				O.v = !0;
 			}
 		}
 		return (f || p) && l.push(function(e, t) {
-			for (var n = S.length - 1; n >= 0; n--) t = S[n].call(e, t);
+			for (var n = x.length - 1; n >= 0; n--) t = x[n].call(e, t);
 			return t;
 		}), f || y || (d ? p ? l.push(o(b, "get"), o(b, "set")) : l.push(i === 2 ? b[C] : o.call.bind(b[C])) : Object.defineProperty(e, r, b)), w;
 	}
@@ -113,7 +113,7 @@ function v(e, t, n, r, i, a) {
 	if (arguments.length >= 6) var d = a[Symbol.metadata || Symbol.for("Symbol.metadata")];
 	var f = Object.create(d ?? null), p = function(e, t, n, r) {
 		var i, a, o = [], c = function(t) {
-			return S(t) === e;
+			return C(t) === e;
 		}, u = /* @__PURE__ */ new Map();
 		function d(e) {
 			e && o.push(s.bind(null, e));
@@ -121,13 +121,13 @@ function v(e, t, n, r, i, a) {
 		for (var f = 0; f < t.length; f++) {
 			var p = t[f];
 			if (Array.isArray(p)) {
-				var m = p[1], h = p[2], g = p.length > 3, _ = 16 & m, v = !!(8 & m), b = (m &= 7) == 0, x = h + "/" + v;
-				if (!b && !g) {
-					var C = u.get(x);
-					if (!0 === C || C === 3 && m !== 4 || C === 4 && m !== 3) throw Error("Attempted to decorate a public method/accessor that has the same name as a previously decorated public method/accessor. This is not currently supported by the decorators plugin. Property name was: " + h);
+				var m = p[1], h = p[2], g = p.length > 3, _ = 16 & m, v = !!(8 & m), y = (m &= 7) == 0, x = h + "/" + v;
+				if (!y && !g) {
+					var S = u.get(x);
+					if (!0 === S || S === 3 && m !== 4 || S === 4 && m !== 3) throw Error("Attempted to decorate a public method/accessor that has the same name as a previously decorated public method/accessor. This is not currently supported by the decorators plugin. Property name was: " + h);
 					u.set(x, !(m > 2) || m);
 				}
-				l(v ? e : e.prototype, p, _, g ? "#" + h : y(h), m, r, v ? a ||= [] : i ||= [], o, v, g, b, m === 1, v && g ? c : n);
+				l(v ? e : e.prototype, p, _, g ? "#" + h : b(h), m, r, v ? a ||= [] : i ||= [], o, v, g, y, m === 1, v && g ? c : n);
 			}
 		}
 		return d(i), d(a), o;
@@ -140,11 +140,11 @@ function v(e, t, n, r, i, a) {
 		}
 	};
 }
-function y(e) {
-	var t = b(e, "string");
+function b(e) {
+	var t = x(e, "string");
 	return typeof t == "symbol" ? t : t + "";
 }
-function b(e, t) {
+function x(e, t) {
 	if (typeof e != "object" || !e) return e;
 	var n;
 	if (typeof Symbol < "u" && (n = e[Symbol.toPrimitive]) !== void 0) {
@@ -154,8 +154,8 @@ function b(e, t) {
 	}
 	return (t === "string" ? String : Number)(e);
 }
-function x(e, t, n) {
-	typeof t == "symbol" && (t = (t = t.description) ? "[" + t + "]" : "");
+function S(e, t, n) {
+	typeof t == "symbol" && (t = (t = t.description) === void 0 ? "" : "[" + t + "]");
 	try {
 		Object.defineProperty(e, "name", {
 			configurable: !0,
@@ -164,24 +164,24 @@ function x(e, t, n) {
 	} catch {}
 	return e;
 }
-function S(e) {
+function C(e) {
 	if (Object(e) !== e) throw TypeError("right-hand side of 'in' should be an object, got " + (e === null ? "null" : typeof e));
 	return e;
 }
-l = [n("solid-ui-logout-button")];
-var C, w = /*#__PURE__*/ new WeakMap();
-f = (u = i({
+u = [n("solid-ui-logout-button")];
+var w, T = /*#__PURE__*/ new WeakMap();
+p = (d = i({
 	context: t,
 	subscribe: !0
-}), "auth"), o = class extends r {
+}), "auth"), s = class extends (o = r) {
 	constructor(...t) {
-		super(...t), p(this, w, (s(this), d(this, e)));
+		super(...t), m(this, T, (c(this), f(this, e)));
 	}
-	get [f]() {
-		return g(w, this);
+	get [p]() {
+		return _(T, this);
 	}
 	set auth(e) {
-		h(w, this, e);
+		g(T, this, e);
 	}
 	render() {
 		return a`
@@ -200,11 +200,11 @@ f = (u = i({
 	onClick(e) {
 		e.preventDefault(), this.click();
 	}
-}, {e: [d, s], c: [C, c]} = v(o, [[
-	u,
+}, {e: [f, c], c: [w, l]} = y(s, [[
+	d,
 	1,
 	"auth"
-]], l, 0, void 0, r), c();
-export { C as default };
+]], u, 0, void 0, o), l();
+export { w as default };
 
 //# sourceMappingURL=LogoutButton.esm.js.map

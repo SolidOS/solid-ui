@@ -7,32 +7,32 @@ import "@awesome.me/webawesome/dist/components/dropdown/dropdown.js";
 import "@awesome.me/webawesome/dist/components/dropdown-item/dropdown-item.js";
 import o from "./Menu.styles.css.esm.js";
 // src/components/menu/Menu.ts
-var s, c, l, u, d, f, p, m, h, g, _, v, y, b, x, S, C, w, T;
-function E(e, t, n) {
-	D(e, t), t.set(e, n);
+var s, c, l, u, d, f, p, m, h, g, _, v, y, b, x, S, C, w, T, E;
+function D(e, t, n) {
+	O(e, t), t.set(e, n);
 }
-function D(e, t) {
+function O(e, t) {
 	if (t.has(e)) throw TypeError("Cannot initialize the same private elements twice on an object");
 }
-function O(e, t, n) {
-	return e.set(A(e, t), n), n;
+function k(e, t, n) {
+	return e.set(j(e, t), n), n;
 }
-function k(e, t) {
-	return e.get(A(e, t));
+function A(e, t) {
+	return e.get(j(e, t));
 }
-function A(e, t, n) {
+function j(e, t, n) {
 	if (typeof e == "function" ? e === t : e.has(t)) return arguments.length < 3 ? t : n;
 	throw TypeError("Private element is not present on this object");
 }
-function j(e, t, n) {
-	return (t = N(t)) in e ? Object.defineProperty(e, t, {
+function M(e, t, n) {
+	return (t = P(t)) in e ? Object.defineProperty(e, t, {
 		value: n,
 		enumerable: !0,
 		configurable: !0,
 		writable: !0
 	}) : e[t] = n, e;
 }
-function M(e, t, n, r, i, a) {
+function N(e, t, n, r, i, a) {
 	function o(e, t, n) {
 		return function(r, i) {
 			return n && n(r), e[t].call(r, i);
@@ -55,13 +55,13 @@ function M(e, t, n, r, i, a) {
 			n || Array.isArray(_) || (_ = [_]);
 			var b = {}, x = [], S = i === 3 ? "get" : i === 4 || p ? "set" : "value";
 			d ? (f || p ? b = {
-				get: F(function() {
+				get: I(function() {
 					return v(this);
 				}, r, "get"),
 				set: function(e) {
 					t[4](this, e);
 				}
-			} : b[S] = v, f || F(b[S], r, i === 2 ? "" : S)) : f || (b = Object.getOwnPropertyDescriptor(e, r));
+			} : b[S] = v, f || I(b[S], r, i === 2 ? "" : S)) : f || (b = Object.getOwnPropertyDescriptor(e, r));
 		}
 		for (var C = e, w = _.length - 1; w >= 0; w -= n ? 2 : 1) {
 			var T = _[w], E = n ? _[w - 1] : void 0, D = {}, O = {
@@ -121,7 +121,7 @@ function M(e, t, n, r, i, a) {
 	if (arguments.length >= 6) var d = a[Symbol.metadata || Symbol.for("Symbol.metadata")];
 	var f = Object.create(d ?? null), p = function(e, t, n, r) {
 		var i, a, o = [], c = function(t) {
-			return I(t) === e;
+			return L(t) === e;
 		}, u = /* @__PURE__ */ new Map();
 		function d(e) {
 			e && o.push(s.bind(null, e));
@@ -135,7 +135,7 @@ function M(e, t, n, r, i, a) {
 					if (!0 === x || x === 3 && m !== 4 || x === 4 && m !== 3) throw Error("Attempted to decorate a public method/accessor that has the same name as a previously decorated public method/accessor. This is not currently supported by the decorators plugin. Property name was: " + h);
 					u.set(b, !(m > 2) || m);
 				}
-				l(v ? e : e.prototype, p, _, g ? "#" + h : N(h), m, r, v ? a ||= [] : i ||= [], o, v, g, y, m === 1, v && g ? c : n);
+				l(v ? e : e.prototype, p, _, g ? "#" + h : P(h), m, r, v ? a ||= [] : i ||= [], o, v, g, y, m === 1, v && g ? c : n);
 			}
 		}
 		return d(i), d(a), o;
@@ -148,11 +148,11 @@ function M(e, t, n, r, i, a) {
 		}
 	};
 }
-function N(e) {
-	var t = P(e, "string");
+function P(e) {
+	var t = F(e, "string");
 	return typeof t == "symbol" ? t : t + "";
 }
-function P(e, t) {
+function F(e, t) {
 	if (typeof e != "object" || !e) return e;
 	var n;
 	if (typeof Symbol < "u" && (n = e[Symbol.toPrimitive]) !== void 0) {
@@ -162,8 +162,8 @@ function P(e, t) {
 	}
 	return (t === "string" ? String : Number)(e);
 }
-function F(e, t, n) {
-	typeof t == "symbol" && (t = (t = t.description) ? "[" + t + "]" : "");
+function I(e, t, n) {
+	typeof t == "symbol" && (t = (t = t.description) === void 0 ? "" : "[" + t + "]");
 	try {
 		Object.defineProperty(e, "name", {
 			configurable: !0,
@@ -172,48 +172,48 @@ function F(e, t, n) {
 	} catch {}
 	return e;
 }
-function I(e) {
+function L(e) {
 	if (Object(e) !== e) throw TypeError("right-hand side of 'in' should be an object, got " + (e === null ? "null" : typeof e));
 	return e;
 }
-function L(e) {
+function R(e) {
 	return e;
 }
-h = [e("solid-ui-menu")];
-var R;
-new (w = (l = /*#__PURE__*/ new WeakMap(), u = /*#__PURE__*/ new WeakMap(), d = /*#__PURE__*/ new WeakMap(), f = /*#__PURE__*/ new WeakMap(), T = (g = r({
+g = [e("solid-ui-menu")];
+var z;
+new (T = (u = /*#__PURE__*/ new WeakMap(), d = /*#__PURE__*/ new WeakMap(), f = /*#__PURE__*/ new WeakMap(), p = /*#__PURE__*/ new WeakMap(), E = (_ = r({
 	type: String,
 	reflect: !0
-}), v = r({
+}), y = r({
 	type: Number,
 	reflect: !0
-}), b = i("wa-dropdown"), S = a(), "placement"), c = class extends t {
+}), x = i("wa-dropdown"), C = a(), "placement"), l = class extends (s = t) {
 	constructor(...e) {
-		super(...e), E(this, l, (p(this), _(this, "bottom-start"))), E(this, u, y(this, 5)), E(this, d, x(this, null)), E(this, f, C(this, [])), j(this, "observer", new MutationObserver(() => this.syncItems()));
+		super(...e), D(this, u, (m(this), v(this, "bottom-start"))), D(this, d, b(this, 5)), D(this, f, S(this, null)), D(this, p, w(this, [])), M(this, "observer", new MutationObserver(() => this.syncItems()));
 	}
-	get [T]() {
-		return k(l, this);
+	get [E]() {
+		return A(u, this);
 	}
 	set placement(e) {
-		O(l, this, e);
+		k(u, this, e);
 	}
 	get distance() {
-		return k(u, this);
+		return A(d, this);
 	}
 	set distance(e) {
-		O(u, this, e);
+		k(d, this, e);
 	}
 	get dropdown() {
-		return k(d, this);
+		return A(f, this);
 	}
 	set dropdown(e) {
-		O(d, this, e);
+		k(f, this, e);
 	}
 	get items() {
-		return k(f, this);
+		return A(p, this);
 	}
 	set items(e) {
-		O(f, this, e);
+		k(p, this, e);
 	}
 	connectedCallback() {
 		super.connectedCallback(), this.syncItems(), this.observer.observe(this, { childList: !0 });
@@ -263,32 +263,32 @@ new (w = (l = /*#__PURE__*/ new WeakMap(), u = /*#__PURE__*/ new WeakMap(), d = 
 		});
 		return n?.dispatchEvent(r), r;
 	}
-}, {e: [_, y, x, C, p], c: [R, m]} = M(c, [
+}, {e: [v, b, S, w, m], c: [z, h]} = N(l, [
 	[
-		g,
+		_,
 		1,
 		"placement"
 	],
 	[
-		v,
+		y,
 		1,
 		"distance"
 	],
 	[
-		b,
+		x,
 		1,
 		"dropdown"
 	],
 	[
-		S,
+		C,
 		1,
 		"items"
 	]
-], h, 0, void 0, t), c), s = class extends L {
+], g, 0, void 0, s), l), c = class extends R {
 	constructor() {
-		super(R), j(this, "styles", o), m();
+		super(z), M(this, "styles", o), h();
 	}
-}, j(s, w, void 0), s)();
-export { R as default };
+}, M(c, T, void 0), c)();
+export { z as default };
 
 //# sourceMappingURL=Menu.esm.js.map

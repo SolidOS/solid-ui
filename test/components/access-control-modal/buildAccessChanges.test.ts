@@ -3,7 +3,7 @@ import type { AccessMode } from 'solid-logic'
 import { buildAccessChanges } from '../../../src/components/access-control-modal/buildAccessChanges'
 
 describe('buildAccessChanges', () => {
-  it('orders pending, general, and changed shared access changes', () => {
+  it('applies existing changes before potentially overlapping pending additions', () => {
     const pendingAccessGrant = {
       subjectType: 'agent' as const,
       subjectValue: 'https://alice.example/profile#me',
@@ -33,15 +33,15 @@ describe('buildAccessChanges', () => {
       changedAccessGrants: [changedAccessGrant]
     })).toEqual([
       {
-        subject: { type: 'agent', iri: 'https://alice.example/profile#me' },
-        role: 'Editor',
-        label: 'Alice'
-      },
-      generalAccessChange,
-      {
         subject: { type: 'origin', iri: 'https://example.test' },
         role: 'No Access',
         label: 'example.test'
+      },
+      generalAccessChange,
+      {
+        subject: { type: 'agent', iri: 'https://alice.example/profile#me' },
+        role: 'Editor',
+        label: 'Alice'
       }
     ])
   })
@@ -56,33 +56,68 @@ describe('buildAccessChanges', () => {
         {
           authorization: { agent: [subject.iri], agentGroup: [], agentClass: [], origin: [], mode: ['Read'] as AccessMode[] },
           subjects: [subject],
-          role: 'Viewer',
-          scope: 'folder',
-          initialScope: 'folder+contents'
+          role: 'Editor',
+          scope: 'folder+contents',
+          initialScope: 'contents'
         },
         {
           authorization: { agent: [subject.iri], agentGroup: [], agentClass: [], origin: [], mode: ['Read'] as AccessMode[] },
           subjects: [subject],
-          role: 'Editor',
-          scope: 'contents',
-          initialScope: undefined
+          role: 'No Access',
+          scope: 'folder',
+          initialScope: 'folder'
         }
       ]
     })).toEqual([
       {
         subject,
-        role: 'Viewer',
+        role: 'No Access',
         label: 'profile',
         scope: 'folder',
-        previousScope: 'folder+contents'
+        previousScope: 'folder'
       },
       {
         subject,
         role: 'Editor',
         label: 'profile',
-        scope: 'contents',
-        previousScope: undefined
+        scope: 'folder+contents',
+        previousScope: 'contents'
       }
     ])
+  })
+
+  it('orders all grouped revocations before scope expansions', () => {
+    const subjects = ['alice', 'bob'].map(name => ({ type: 'agent' as const, iri: `https://${name}.example/profile#me` }))
+    const authorization = { agent: subjects.map(subject => subject.iri), agentGroup: [], agentClass: [], origin: [], mode: ['Read'] as AccessMode[] }
+    const changes = buildAccessChanges({
+      pendingAccessGrants: [],
+      generalAccessChanges: [],
+      changedAccessGrants: [
+        { authorization, subjects, role: 'Editor', scope: 'folder+contents', initialScope: 'contents' },
+        { authorization, subjects, role: 'No Access', scope: 'folder', initialScope: 'folder' }
+      ]
+    })
+    expect(changes.map(change => [change.subject.iri, change.role])).toEqual([
+      [subjects[0].iri, 'No Access'],
+      [subjects[1].iri, 'No Access'],
+      [subjects[0].iri, 'Editor'],
+      [subjects[1].iri, 'Editor']
+    ])
+  })
+
+  it('orders general and pending revocations before all grants', () => {
+    const change = (iri: string, role: 'Viewer' | 'No Access') => ({
+      subject: { type: 'agentClass' as const, iri },
+      role,
+      label: iri
+    })
+    const changes = buildAccessChanges({
+      generalAccessChanges: [change('grant', 'Viewer'), change('revoke', 'No Access')],
+      changedAccessGrants: [],
+      pendingAccessGrants: [
+        { subjectType: 'agent', subjectValue: 'pending', role: 'No Access', label: 'pending' }
+      ]
+    })
+    expect(changes.map(item => item.subject.iri)).toEqual(['revoke', 'pending', 'grant'])
   })
 })

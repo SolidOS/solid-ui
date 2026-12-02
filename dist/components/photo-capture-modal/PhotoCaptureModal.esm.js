@@ -9,32 +9,32 @@ import "../dialog-content/index.esm.js";
 import "../dialog-footer/index.esm.js";
 import o from "./PhotoCaptureModal.styles.css.esm.js";
 // src/components/photo-capture-modal/PhotoCaptureModal.ts
-var s, c, l, u, d, f, p, m, h, g, _, v, y, b, x, S, C, w, T, E, D, O, k, A, j, ee, te, ne, re, M, ie, ae, N, P, F, I, L, R, z, B, V, H, U, W, G, K, q, J, oe, se, ce, le, ue, de, fe, pe, me, he;
+var s, c, l, u, d, f, p, m, h, g, _, v, y, b, x, S, C, w, T, E, D, O, k, A, j, ee, te, ne, re, ie, ae, oe, M, N, P, F, I, L, R, z, B, V, H, U, W, G, K, q, se, ce, le, ue, de, fe, pe, me, J, he, ge;
 function Y(e, t, n) {
-	ge(e, t), t.set(e, n);
+	_e(e, t), t.set(e, n);
 }
-function ge(e, t) {
+function _e(e, t) {
 	if (t.has(e)) throw TypeError("Cannot initialize the same private elements twice on an object");
 }
 function X(e, t, n) {
-	return e.set(_e(e, t), n), n;
+	return e.set(ve(e, t), n), n;
 }
 function Z(e, t) {
-	return e.get(_e(e, t));
+	return e.get(ve(e, t));
 }
-function _e(e, t, n) {
+function ve(e, t, n) {
 	if (typeof e == "function" ? e === t : e.has(t)) return arguments.length < 3 ? t : n;
 	throw TypeError("Private element is not present on this object");
 }
 function Q(e, t, n) {
-	return (t = ye(t)) in e ? Object.defineProperty(e, t, {
+	return (t = be(t)) in e ? Object.defineProperty(e, t, {
 		value: n,
 		enumerable: !0,
 		configurable: !0,
 		writable: !0
 	}) : e[t] = n, e;
 }
-function ve(e, t, n, r, i, a) {
+function ye(e, t, n, r, i, a) {
 	function o(e, t, n) {
 		return function(r, i) {
 			return n && n(r), e[t].call(r, i);
@@ -57,13 +57,13 @@ function ve(e, t, n, r, i, a) {
 			n || Array.isArray(_) || (_ = [_]);
 			var b = {}, x = [], S = i === 3 ? "get" : i === 4 || p ? "set" : "value";
 			d ? (f || p ? b = {
-				get: xe(function() {
+				get: Se(function() {
 					return v(this);
 				}, r, "get"),
 				set: function(e) {
 					t[4](this, e);
 				}
-			} : b[S] = v, f || xe(b[S], r, i === 2 ? "" : S)) : f || (b = Object.getOwnPropertyDescriptor(e, r));
+			} : b[S] = v, f || Se(b[S], r, i === 2 ? "" : S)) : f || (b = Object.getOwnPropertyDescriptor(e, r));
 		}
 		for (var C = e, w = _.length - 1; w >= 0; w -= n ? 2 : 1) {
 			var T = _[w], E = n ? _[w - 1] : void 0, D = {}, O = {
@@ -123,7 +123,7 @@ function ve(e, t, n, r, i, a) {
 	if (arguments.length >= 6) var d = a[Symbol.metadata || Symbol.for("Symbol.metadata")];
 	var f = Object.create(d ?? null), p = function(e, t, n, r) {
 		var i, a, o = [], c = function(t) {
-			return Se(t) === e;
+			return Ce(t) === e;
 		}, u = /* @__PURE__ */ new Map();
 		function d(e) {
 			e && o.push(s.bind(null, e));
@@ -137,7 +137,7 @@ function ve(e, t, n, r, i, a) {
 					if (!0 === x || x === 3 && m !== 4 || x === 4 && m !== 3) throw Error("Attempted to decorate a public method/accessor that has the same name as a previously decorated public method/accessor. This is not currently supported by the decorators plugin. Property name was: " + h);
 					u.set(b, !(m > 2) || m);
 				}
-				l(v ? e : e.prototype, p, _, g ? "#" + h : ye(h), m, r, v ? a ||= [] : i ||= [], o, v, g, y, m === 1, v && g ? c : n);
+				l(v ? e : e.prototype, p, _, g ? "#" + h : be(h), m, r, v ? a ||= [] : i ||= [], o, v, g, y, m === 1, v && g ? c : n);
 			}
 		}
 		return d(i), d(a), o;
@@ -150,11 +150,11 @@ function ve(e, t, n, r, i, a) {
 		}
 	};
 }
-function ye(e) {
-	var t = be(e, "string");
+function be(e) {
+	var t = xe(e, "string");
 	return typeof t == "symbol" ? t : t + "";
 }
-function be(e, t) {
+function xe(e, t) {
 	if (typeof e != "object" || !e) return e;
 	var n;
 	if (typeof Symbol < "u" && (n = e[Symbol.toPrimitive]) !== void 0) {
@@ -164,8 +164,8 @@ function be(e, t) {
 	}
 	return (t === "string" ? String : Number)(e);
 }
-function xe(e, t, n) {
-	typeof t == "symbol" && (t = (t = t.description) ? "[" + t + "]" : "");
+function Se(e, t, n) {
+	typeof t == "symbol" && (t = (t = t.description) === void 0 ? "" : "[" + t + "]");
 	try {
 		Object.defineProperty(e, "name", {
 			configurable: !0,
@@ -174,28 +174,28 @@ function xe(e, t, n) {
 	} catch {}
 	return e;
 }
-function Se(e) {
+function Ce(e) {
 	if (Object(e) !== e) throw TypeError("right-hand side of 'in' should be an object, got " + (e === null ? "null" : typeof e));
 	return e;
 }
-function Ce(e) {
+function we(e) {
 	return e;
 }
-O = [e("solid-ui-photo-capture-modal")];
+k = [e("solid-ui-photo-capture-modal")];
 var $;
-new (me = (l = /*#__PURE__*/ new WeakMap(), u = /*#__PURE__*/ new WeakMap(), d = /*#__PURE__*/ new WeakMap(), f = /*#__PURE__*/ new WeakMap(), p = /*#__PURE__*/ new WeakMap(), m = /*#__PURE__*/ new WeakMap(), h = /*#__PURE__*/ new WeakMap(), g = /*#__PURE__*/ new WeakMap(), _ = /*#__PURE__*/ new WeakMap(), v = /*#__PURE__*/ new WeakMap(), y = /*#__PURE__*/ new WeakMap(), b = /*#__PURE__*/ new WeakMap(), x = /*#__PURE__*/ new WeakMap(), S = /*#__PURE__*/ new WeakMap(), C = /*#__PURE__*/ new WeakMap(), w = /*#__PURE__*/ new WeakMap(), T = /*#__PURE__*/ new WeakMap(), he = (k = i({
+new (he = (u = /*#__PURE__*/ new WeakMap(), d = /*#__PURE__*/ new WeakMap(), f = /*#__PURE__*/ new WeakMap(), p = /*#__PURE__*/ new WeakMap(), m = /*#__PURE__*/ new WeakMap(), h = /*#__PURE__*/ new WeakMap(), g = /*#__PURE__*/ new WeakMap(), _ = /*#__PURE__*/ new WeakMap(), v = /*#__PURE__*/ new WeakMap(), y = /*#__PURE__*/ new WeakMap(), b = /*#__PURE__*/ new WeakMap(), x = /*#__PURE__*/ new WeakMap(), S = /*#__PURE__*/ new WeakMap(), C = /*#__PURE__*/ new WeakMap(), w = /*#__PURE__*/ new WeakMap(), T = /*#__PURE__*/ new WeakMap(), E = /*#__PURE__*/ new WeakMap(), ge = (A = i({
 	type: String,
 	reflect: !0
-}), j = i({
+}), ee = i({
 	type: String,
 	reflect: !0
-}), te = i({
-	type: String,
-	reflect: !0
-}), re = i({
+}), ne = i({
 	type: String,
 	reflect: !0
 }), ie = i({
+	type: String,
+	reflect: !0
+}), oe = i({
 	type: String,
 	reflect: !0
 }), N = i({
@@ -224,111 +224,111 @@ new (me = (l = /*#__PURE__*/ new WeakMap(), u = /*#__PURE__*/ new WeakMap(), d =
 	type: String,
 	attribute: "facing-mode",
 	reflect: !0
-}), oe = a(), ce = a(), ue = a(), fe = a(), "name"), c = class extends t {
+}), ce = a(), ue = a(), fe = a(), me = a(), "name"), l = class extends (s = t) {
 	constructor(...e) {
-		super(...e), Y(this, l, (E(this), A(this, ""))), Y(this, u, ee(this, "Take a photo")), Y(this, d, ne(this, "Take Photo")), Y(this, f, M(this, "Use Photo")), Y(this, p, ae(this, "Retake")), Y(this, m, P(this, "Cancel")), Y(this, h, I(this, "")), Y(this, g, R(this, void 0)), Y(this, _, B(this, "")), Y(this, v, H(this, "image/png")), Y(this, y, W(this, void 0)), Y(this, b, K(this, !0)), Y(this, x, J(this, "user")), Y(this, S, se(this, "")), Y(this, C, le(this, "")), Y(this, w, de(this, !1)), Y(this, T, pe(this, null)), Q(this, "stream", null);
+		super(...e), Y(this, u, (D(this), j(this, ""))), Y(this, d, te(this, "Take a photo")), Y(this, f, re(this, "Take Photo")), Y(this, p, ae(this, "Use Photo")), Y(this, m, M(this, "Retake")), Y(this, h, P(this, "Cancel")), Y(this, g, I(this, "")), Y(this, _, R(this, void 0)), Y(this, v, B(this, "")), Y(this, y, H(this, "image/png")), Y(this, b, W(this, void 0)), Y(this, x, K(this, !0)), Y(this, S, se(this, "user")), Y(this, C, le(this, "")), Y(this, w, de(this, "")), Y(this, T, pe(this, !1)), Y(this, E, J(this, null)), Q(this, "stream", null);
 	}
-	get [he]() {
-		return Z(l, this);
-	}
-	set name(e) {
-		X(l, this, e);
-	}
-	get heading() {
+	get [ge]() {
 		return Z(u, this);
 	}
-	set heading(e) {
+	set name(e) {
 		X(u, this, e);
 	}
-	get captureLabel() {
+	get heading() {
 		return Z(d, this);
 	}
-	set captureLabel(e) {
+	set heading(e) {
 		X(d, this, e);
 	}
-	get confirmLabel() {
+	get captureLabel() {
 		return Z(f, this);
 	}
-	set confirmLabel(e) {
+	set captureLabel(e) {
 		X(f, this, e);
 	}
-	get retakeLabel() {
+	get confirmLabel() {
 		return Z(p, this);
 	}
-	set retakeLabel(e) {
+	set confirmLabel(e) {
 		X(p, this, e);
 	}
-	get cancelLabel() {
+	get retakeLabel() {
 		return Z(m, this);
 	}
-	set cancelLabel(e) {
+	set retakeLabel(e) {
 		X(m, this, e);
 	}
-	get fileNamePrefix() {
+	get cancelLabel() {
 		return Z(h, this);
 	}
-	set fileNamePrefix(e) {
+	set cancelLabel(e) {
 		X(h, this, e);
 	}
-	get mediaConstraints() {
+	get fileNamePrefix() {
 		return Z(g, this);
 	}
-	set mediaConstraints(e) {
+	set fileNamePrefix(e) {
 		X(g, this, e);
 	}
-	get constraints() {
+	get mediaConstraints() {
 		return Z(_, this);
 	}
-	set constraints(e) {
+	set mediaConstraints(e) {
 		X(_, this, e);
 	}
-	get captureFormat() {
+	get constraints() {
 		return Z(v, this);
 	}
-	set captureFormat(e) {
+	set constraints(e) {
 		X(v, this, e);
 	}
-	get captureQuality() {
+	get captureFormat() {
 		return Z(y, this);
 	}
-	set captureQuality(e) {
+	set captureFormat(e) {
 		X(y, this, e);
 	}
-	get showCancelButton() {
+	get captureQuality() {
 		return Z(b, this);
 	}
-	set showCancelButton(e) {
+	set captureQuality(e) {
 		X(b, this, e);
 	}
-	get facingMode() {
+	get showCancelButton() {
 		return Z(x, this);
 	}
-	set facingMode(e) {
+	set showCancelButton(e) {
 		X(x, this, e);
 	}
-	get errorMessage() {
+	get facingMode() {
 		return Z(S, this);
 	}
-	set errorMessage(e) {
+	set facingMode(e) {
 		X(S, this, e);
 	}
-	get previewUrl() {
+	get errorMessage() {
 		return Z(C, this);
 	}
-	set previewUrl(e) {
+	set errorMessage(e) {
 		X(C, this, e);
 	}
-	get startingPreview() {
+	get previewUrl() {
 		return Z(w, this);
 	}
-	set startingPreview(e) {
+	set previewUrl(e) {
 		X(w, this, e);
 	}
-	get value() {
+	get startingPreview() {
 		return Z(T, this);
 	}
-	set value(e) {
+	set startingPreview(e) {
 		X(T, this, e);
+	}
+	get value() {
+		return Z(E, this);
+	}
+	set value(e) {
+		X(E, this, e);
 	}
 	disconnectedCallback() {
 		this.stopStream(), this.revokePreviewUrl(), super.disconnectedCallback();
@@ -460,29 +460,29 @@ new (me = (l = /*#__PURE__*/ new WeakMap(), u = /*#__PURE__*/ new WeakMap(), d =
 		}
 		return { video: !this.facingMode || { facingMode: { ideal: this.facingMode } } };
 	}
-}, {e: [A, ee, ne, M, ae, P, I, R, B, H, W, K, J, se, le, de, pe, E], c: [$, D]} = ve(c, [
+}, {e: [j, te, re, ae, M, P, I, R, B, H, W, K, se, le, de, pe, J, D], c: [$, O]} = ye(l, [
 	[
-		k,
+		A,
 		1,
 		"name"
 	],
 	[
-		j,
+		ee,
 		1,
 		"heading"
 	],
 	[
-		te,
+		ne,
 		1,
 		"captureLabel"
 	],
 	[
-		re,
+		ie,
 		1,
 		"confirmLabel"
 	],
 	[
-		ie,
+		oe,
 		1,
 		"retakeLabel"
 	],
@@ -527,30 +527,30 @@ new (me = (l = /*#__PURE__*/ new WeakMap(), u = /*#__PURE__*/ new WeakMap(), d =
 		"facingMode"
 	],
 	[
-		oe,
+		ce,
 		1,
 		"errorMessage"
 	],
 	[
-		ce,
+		ue,
 		1,
 		"previewUrl"
 	],
 	[
-		ue,
+		fe,
 		1,
 		"startingPreview"
 	],
 	[
-		fe,
+		me,
 		1,
 		"value"
 	]
-], O, 0, void 0, t), c), s = class extends Ce {
+], k, 0, void 0, s), l), c = class extends we {
 	constructor() {
-		super($), Q(this, "styles", o), D();
+		super($), Q(this, "styles", o), O();
 	}
-}, Q(s, me, void 0), s)();
+}, Q(c, he, void 0), c)();
 export { $ as default };
 
 //# sourceMappingURL=PhotoCaptureModal.esm.js.map

@@ -15,32 +15,32 @@ import d from "./FileExplorerHeader.styles.css.esm.js";
 import "./FileExplorerHeaderSummary.esm.js";
 import "./FileExplorerHeaderControls.esm.js";
 // src/components/file-explorer-header/FileExplorerHeader.ts
-var f, p, m, h, g, _, v, y, b, x, S, C, w, T, E, D, O, k, A, j, M, N;
-function P(e, t, n) {
-	F(e, t), t.set(e, n);
+var f, p, m, h, g, _, v, y, b, x, S, C, w, T, E, D, O, k, A, j, M, N, P;
+function F(e, t, n) {
+	I(e, t), t.set(e, n);
 }
-function F(e, t) {
+function I(e, t) {
 	if (t.has(e)) throw TypeError("Cannot initialize the same private elements twice on an object");
 }
-function I(e, t, n) {
-	return e.set(R(e, t), n), n;
+function L(e, t, n) {
+	return e.set(z(e, t), n), n;
 }
-function L(e, t) {
-	return e.get(R(e, t));
+function R(e, t) {
+	return e.get(z(e, t));
 }
-function R(e, t, n) {
+function z(e, t, n) {
 	if (typeof e == "function" ? e === t : e.has(t)) return arguments.length < 3 ? t : n;
 	throw TypeError("Private element is not present on this object");
 }
-function z(e, t, n) {
-	return (t = V(t)) in e ? Object.defineProperty(e, t, {
+function B(e, t, n) {
+	return (t = H(t)) in e ? Object.defineProperty(e, t, {
 		value: n,
 		enumerable: !0,
 		configurable: !0,
 		writable: !0
 	}) : e[t] = n, e;
 }
-function B(e, t, n, r, i, a) {
+function V(e, t, n, r, i, a) {
 	function o(e, t, n) {
 		return function(r, i) {
 			return n && n(r), e[t].call(r, i);
@@ -63,13 +63,13 @@ function B(e, t, n, r, i, a) {
 			n || Array.isArray(_) || (_ = [_]);
 			var b = {}, x = [], S = i === 3 ? "get" : i === 4 || p ? "set" : "value";
 			d ? (f || p ? b = {
-				get: U(function() {
+				get: W(function() {
 					return v(this);
 				}, r, "get"),
 				set: function(e) {
 					t[4](this, e);
 				}
-			} : b[S] = v, f || U(b[S], r, i === 2 ? "" : S)) : f || (b = Object.getOwnPropertyDescriptor(e, r));
+			} : b[S] = v, f || W(b[S], r, i === 2 ? "" : S)) : f || (b = Object.getOwnPropertyDescriptor(e, r));
 		}
 		for (var C = e, w = _.length - 1; w >= 0; w -= n ? 2 : 1) {
 			var T = _[w], E = n ? _[w - 1] : void 0, D = {}, O = {
@@ -129,7 +129,7 @@ function B(e, t, n, r, i, a) {
 	if (arguments.length >= 6) var d = a[Symbol.metadata || Symbol.for("Symbol.metadata")];
 	var f = Object.create(d ?? null), p = function(e, t, n, r) {
 		var i, a, o = [], c = function(t) {
-			return W(t) === e;
+			return G(t) === e;
 		}, u = /* @__PURE__ */ new Map();
 		function d(e) {
 			e && o.push(s.bind(null, e));
@@ -143,7 +143,7 @@ function B(e, t, n, r, i, a) {
 					if (!0 === x || x === 3 && m !== 4 || x === 4 && m !== 3) throw Error("Attempted to decorate a public method/accessor that has the same name as a previously decorated public method/accessor. This is not currently supported by the decorators plugin. Property name was: " + h);
 					u.set(b, !(m > 2) || m);
 				}
-				l(v ? e : e.prototype, p, _, g ? "#" + h : V(h), m, r, v ? a ||= [] : i ||= [], o, v, g, y, m === 1, v && g ? c : n);
+				l(v ? e : e.prototype, p, _, g ? "#" + h : H(h), m, r, v ? a ||= [] : i ||= [], o, v, g, y, m === 1, v && g ? c : n);
 			}
 		}
 		return d(i), d(a), o;
@@ -156,11 +156,11 @@ function B(e, t, n, r, i, a) {
 		}
 	};
 }
-function V(e) {
-	var t = H(e, "string");
+function H(e) {
+	var t = U(e, "string");
 	return typeof t == "symbol" ? t : t + "";
 }
-function H(e, t) {
+function U(e, t) {
 	if (typeof e != "object" || !e) return e;
 	var n;
 	if (typeof Symbol < "u" && (n = e[Symbol.toPrimitive]) !== void 0) {
@@ -170,8 +170,8 @@ function H(e, t) {
 	}
 	return (t === "string" ? String : Number)(e);
 }
-function U(e, t, n) {
-	typeof t == "symbol" && (t = (t = t.description) ? "[" + t + "]" : "");
+function W(e, t, n) {
+	typeof t == "symbol" && (t = (t = t.description) === void 0 ? "" : "[" + t + "]");
 	try {
 		Object.defineProperty(e, "name", {
 			configurable: !0,
@@ -180,27 +180,27 @@ function U(e, t, n) {
 	} catch {}
 	return e;
 }
-function W(e) {
+function G(e) {
 	if (Object(e) !== e) throw TypeError("right-hand side of 'in' should be an object, got " + (e === null ? "null" : typeof e));
 	return e;
 }
-function G(e) {
+function K(e) {
 	return e;
 }
-x = [e("solid-ui-file-explorer-header")];
-var K;
-new (M = (m = /*#__PURE__*/ new WeakMap(), h = /*#__PURE__*/ new WeakMap(), g = /*#__PURE__*/ new WeakMap(), _ = /*#__PURE__*/ new WeakMap(), v = /*#__PURE__*/ new WeakMap(), N = (S = l({
+S = [e("solid-ui-file-explorer-header")];
+var q;
+new (N = (h = /*#__PURE__*/ new WeakMap(), g = /*#__PURE__*/ new WeakMap(), _ = /*#__PURE__*/ new WeakMap(), v = /*#__PURE__*/ new WeakMap(), y = /*#__PURE__*/ new WeakMap(), P = (C = l({
 	context: a,
 	subscribe: !0
-}), w = s({ attribute: !1 }), E = s({ attribute: !1 }), O = s({ type: Boolean }), A = c(), "_loadedMetadataForUri"), p = class extends t {
+}), T = s({ attribute: !1 }), D = s({ attribute: !1 }), k = s({ type: Boolean }), j = c(), "_loadedMetadataForUri"), m = class extends (f = t) {
 	constructor(...e) {
-		super(...e), z(this, N, void y(this)), z(this, "_metadataGeneration", 0), P(this, m, C(this, i)), P(this, h, T(this, [])), P(this, g, D(this, void 0)), P(this, _, k(this, !0)), P(this, v, j(this, {
+		super(...e), B(this, P, void b(this)), B(this, "_metadataGeneration", 0), F(this, h, w(this, i)), F(this, g, E(this, [])), F(this, _, O(this, void 0)), F(this, v, A(this, !0)), F(this, y, M(this, {
 			modified: void 0,
 			isPublic: !1,
 			canEdit: !1,
 			canManageAccess: !1,
 			aclUri: void 0
-		})), z(this, "handleBack", () => {
+		})), B(this, "handleBack", () => {
 			this.dispatchEvent(new CustomEvent(o, {
 				bubbles: !0,
 				composed: !0,
@@ -209,34 +209,34 @@ new (M = (m = /*#__PURE__*/ new WeakMap(), h = /*#__PURE__*/ new WeakMap(), g = 
 		});
 	}
 	get fileExplorerContext() {
-		return L(m, this);
+		return R(h, this);
 	}
 	set fileExplorerContext(e) {
-		I(m, this, e);
+		L(h, this, e);
 	}
 	get menuItems() {
-		return L(h, this);
+		return R(g, this);
 	}
 	set menuItems(e) {
-		I(h, this, e);
+		L(g, this, e);
 	}
 	get paneIcon() {
-		return L(g, this);
+		return R(_, this);
 	}
 	set paneIcon(e) {
-		I(g, this, e);
+		L(_, this, e);
 	}
 	get showBack() {
-		return L(_, this);
+		return R(v, this);
 	}
 	set showBack(e) {
-		I(_, this, e);
+		L(v, this, e);
 	}
 	get responseMetadata() {
-		return L(v, this);
+		return R(y, this);
 	}
 	set responseMetadata(e) {
-		I(v, this, e);
+		L(y, this, e);
 	}
 	getDefaultResponseMetadata() {
 		return {
@@ -286,37 +286,37 @@ new (M = (m = /*#__PURE__*/ new WeakMap(), h = /*#__PURE__*/ new WeakMap(), g = 
       </header>
     `;
 	}
-}, {e: [C, T, D, k, j, y], c: [K, b]} = B(p, [
+}, {e: [w, E, O, A, M, b], c: [q, x]} = V(m, [
 	[
-		S,
+		C,
 		1,
 		"fileExplorerContext"
 	],
 	[
-		w,
+		T,
 		1,
 		"menuItems"
 	],
 	[
-		E,
+		D,
 		1,
 		"paneIcon"
 	],
 	[
-		O,
+		k,
 		1,
 		"showBack"
 	],
 	[
-		A,
+		j,
 		1,
 		"responseMetadata"
 	]
-], x, 0, void 0, t), p), f = class extends G {
+], S, 0, void 0, f), m), p = class extends K {
 	constructor() {
-		super(K), z(this, "styles", d), b();
+		super(q), B(this, "styles", d), x();
 	}
-}, z(f, M, void 0), f)();
-export { K as default };
+}, B(p, N, void 0), p)();
+export { q as default };
 
 //# sourceMappingURL=FileExplorerHeader.esm.js.map

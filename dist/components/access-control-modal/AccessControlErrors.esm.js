@@ -6,32 +6,32 @@ import { property as r } from "lit/decorators.js";
 import "../error-state/index.esm.js";
 import i from "./AccessControlErrors.styles.css.esm.js";
 // src/components/access-control-modal/AccessControlErrors.ts
-var a, o, s, c, l, u, d, f, p, m, h, g, _;
-function v(e, t, n) {
-	y(e, t), t.set(e, n);
+var a, o, s, c, l, u, d, f, p, m, h, g, _, v;
+function y(e, t, n) {
+	b(e, t), t.set(e, n);
 }
-function y(e, t) {
+function b(e, t) {
 	if (t.has(e)) throw TypeError("Cannot initialize the same private elements twice on an object");
 }
-function b(e, t, n) {
-	return e.set(S(e, t), n), n;
+function x(e, t, n) {
+	return e.set(C(e, t), n), n;
 }
-function x(e, t) {
-	return e.get(S(e, t));
+function S(e, t) {
+	return e.get(C(e, t));
 }
-function S(e, t, n) {
+function C(e, t, n) {
 	if (typeof e == "function" ? e === t : e.has(t)) return arguments.length < 3 ? t : n;
 	throw TypeError("Private element is not present on this object");
 }
-function C(e, t, n) {
-	return (t = T(t)) in e ? Object.defineProperty(e, t, {
+function w(e, t, n) {
+	return (t = E(t)) in e ? Object.defineProperty(e, t, {
 		value: n,
 		enumerable: !0,
 		configurable: !0,
 		writable: !0
 	}) : e[t] = n, e;
 }
-function w(e, t, n, r, i, a) {
+function T(e, t, n, r, i, a) {
 	function o(e, t, n) {
 		return function(r, i) {
 			return n && n(r), e[t].call(r, i);
@@ -54,16 +54,16 @@ function w(e, t, n, r, i, a) {
 			n || Array.isArray(_) || (_ = [_]);
 			var b = {}, x = [], S = i === 3 ? "get" : i === 4 || p ? "set" : "value";
 			d ? (f || p ? b = {
-				get: D(function() {
+				get: O(function() {
 					return v(this);
 				}, r, "get"),
 				set: function(e) {
 					t[4](this, e);
 				}
-			} : b[S] = v, f || D(b[S], r, i === 2 ? "" : S)) : f || (b = Object.getOwnPropertyDescriptor(e, r));
+			} : b[S] = v, f || O(b[S], r, i === 2 ? "" : S)) : f || (b = Object.getOwnPropertyDescriptor(e, r));
 		}
 		for (var C = e, w = _.length - 1; w >= 0; w -= n ? 2 : 1) {
-			var T = _[w], E = n ? _[w - 1] : void 0, O = {}, k = {
+			var T = _[w], E = n ? _[w - 1] : void 0, D = {}, k = {
 				kind: [
 					"field",
 					"accessor",
@@ -77,7 +77,7 @@ function w(e, t, n, r, i, a) {
 				addInitializer: function(e, t) {
 					if (e.v) throw Error("attempted to call addInitializer after decoration was finished");
 					c(t, "An initializer", "be", !0), s.push(t);
-				}.bind(null, O)
+				}.bind(null, D)
 			};
 			try {
 				if (y) (g = c(T.call(E, C, k), "class decorators", "return")) && (C = g);
@@ -102,7 +102,7 @@ function w(e, t, n, r, i, a) {
 					} else c(C, (f ? "field" : "method") + " decorators", "return") && (f ? x.push(C) : b[S] = C);
 				}
 			} finally {
-				O.v = !0;
+				D.v = !0;
 			}
 		}
 		return (f || p) && l.push(function(e, t) {
@@ -120,7 +120,7 @@ function w(e, t, n, r, i, a) {
 	if (arguments.length >= 6) var d = a[Symbol.metadata || Symbol.for("Symbol.metadata")];
 	var f = Object.create(d ?? null), p = function(e, t, n, r) {
 		var i, a, o = [], c = function(t) {
-			return O(t) === e;
+			return k(t) === e;
 		}, u = /* @__PURE__ */ new Map();
 		function d(e) {
 			e && o.push(s.bind(null, e));
@@ -134,7 +134,7 @@ function w(e, t, n, r, i, a) {
 					if (!0 === x || x === 3 && m !== 4 || x === 4 && m !== 3) throw Error("Attempted to decorate a public method/accessor that has the same name as a previously decorated public method/accessor. This is not currently supported by the decorators plugin. Property name was: " + h);
 					u.set(b, !(m > 2) || m);
 				}
-				l(v ? e : e.prototype, p, _, g ? "#" + h : T(h), m, r, v ? a ||= [] : i ||= [], o, v, g, y, m === 1, v && g ? c : n);
+				l(v ? e : e.prototype, p, _, g ? "#" + h : E(h), m, r, v ? a ||= [] : i ||= [], o, v, g, y, m === 1, v && g ? c : n);
 			}
 		}
 		return d(i), d(a), o;
@@ -147,11 +147,11 @@ function w(e, t, n, r, i, a) {
 		}
 	};
 }
-function T(e) {
-	var t = E(e, "string");
+function E(e) {
+	var t = D(e, "string");
 	return typeof t == "symbol" ? t : t + "";
 }
-function E(e, t) {
+function D(e, t) {
 	if (typeof e != "object" || !e) return e;
 	var n;
 	if (typeof Symbol < "u" && (n = e[Symbol.toPrimitive]) !== void 0) {
@@ -161,8 +161,8 @@ function E(e, t) {
 	}
 	return (t === "string" ? String : Number)(e);
 }
-function D(e, t, n) {
-	typeof t == "symbol" && (t = (t = t.description) ? "[" + t + "]" : "");
+function O(e, t, n) {
+	typeof t == "symbol" && (t = (t = t.description) === void 0 ? "" : "[" + t + "]");
 	try {
 		Object.defineProperty(e, "name", {
 			configurable: !0,
@@ -171,30 +171,30 @@ function D(e, t, n) {
 	} catch {}
 	return e;
 }
-function O(e) {
+function k(e) {
 	if (Object(e) !== e) throw TypeError("right-hand side of 'in' should be an object, got " + (e === null ? "null" : typeof e));
 	return e;
 }
-function k(e) {
+function A(e) {
 	return e;
 }
-d = [e("solid-ui-access-control-errors")];
-var A;
-new (g = (s = /*#__PURE__*/ new WeakMap(), c = /*#__PURE__*/ new WeakMap(), _ = (f = r({ attribute: !1 }), m = r({ attribute: !1 }), "errors"), o = class extends t {
+f = [e("solid-ui-access-control-errors")];
+var j;
+new (_ = (c = /*#__PURE__*/ new WeakMap(), l = /*#__PURE__*/ new WeakMap(), v = (p = r({ attribute: !1 }), h = r({ attribute: !1 }), "errors"), s = class extends (a = t) {
 	constructor(...e) {
-		super(...e), v(this, s, (l(this), p(this, []))), v(this, c, h(this, !0));
+		super(...e), y(this, c, (u(this), m(this, []))), y(this, l, g(this, !0));
 	}
-	get [_]() {
-		return x(s, this);
+	get [v]() {
+		return S(c, this);
 	}
 	set errors(e) {
-		b(s, this, e);
+		x(c, this, e);
 	}
 	get successfulChangesRefreshed() {
-		return x(c, this);
+		return S(l, this);
 	}
 	set successfulChangesRefreshed(e) {
-		b(c, this, e);
+		x(l, this, e);
 	}
 	onClose(e) {
 		e.stopPropagation(), this.dispatchEvent(new CustomEvent("close", {
@@ -226,19 +226,19 @@ new (g = (s = /*#__PURE__*/ new WeakMap(), c = /*#__PURE__*/ new WeakMap(), _ = 
       </solid-ui-error-state>
     ` : n``;
 	}
-}, {e: [p, h, l], c: [A, u]} = w(o, [[
-	f,
+}, {e: [m, g, u], c: [j, d]} = T(s, [[
+	p,
 	1,
 	"errors"
 ], [
-	m,
+	h,
 	1,
 	"successfulChangesRefreshed"
-]], d, 0, void 0, t), o), a = class extends k {
+]], f, 0, void 0, a), s), o = class extends A {
 	constructor() {
-		super(A), C(this, "styles", i), u();
+		super(j), w(this, "styles", i), d();
 	}
-}, C(a, g, void 0), a)();
-export { A as default };
+}, w(o, _, void 0), o)();
+export { j as default };
 
 //# sourceMappingURL=AccessControlErrors.esm.js.map

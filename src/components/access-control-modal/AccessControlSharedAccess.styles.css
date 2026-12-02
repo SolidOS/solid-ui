@@ -163,4 +163,72 @@
   .access-scope-select--compact {
     margin-top: 0;
   }
+
+  .access-scope-control {
+    display: contents;
+  }
+
+  @media (max-width: 768px) {
+    .access-grants-header,
+    .access-grants-list {
+      padding: 0 6px;
+    }
+
+    .access-grants-list {
+      ul {
+        height: 195px;
+        padding: 12px 10px;
+        gap: 12px;
+      }
+
+      li {
+        display: grid;
+        grid-template-columns: 34px minmax(0, 1fr);
+        grid-template-areas:
+          "image name"
+          "image role"
+          "image scope";
+        align-items: center;
+        column-gap: 8px;
+        row-gap: 2px;
+
+        .access-grants-image {
+          grid-area: image;
+          width: 34px;
+          height: 34px;
+          flex-basis: 34px;
+          align-self: start;
+        }
+
+        h3 {
+          grid-area: name;
+          align-self: end;
+        }
+
+        .access-scope-control {
+          grid-area: scope;
+          grid-column: 2;
+          display: flex;
+          align-items: center;
+          min-width: 0;
+        }
+
+        .access-scope-select--compact {
+          width: 100%;
+          min-width: 0;
+          flex: 0 1 auto;
+        }
+
+        .access-grants-role {
+          grid-area: role;
+          width: 100%;
+          min-width: 0;
+          flex: 1 1 auto;
+          margin-left: 0;
+          justify-self: start;
+        }
+
+      }
+    }
+  }
 }

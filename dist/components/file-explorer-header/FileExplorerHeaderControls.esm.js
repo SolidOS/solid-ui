@@ -15,32 +15,32 @@ import "../resource-actions-menu/ResourceActionsMenu.esm.js";
 import { DEFAULT_FILE_EXPLORER_CONTEXT as u, fileExplorerContext as d } from "../../lib/file-explorer/context.esm.js";
 import { isContainerSubject as f } from "../../utils/podUtils.esm.js";
 // src/components/file-explorer-header/FileExplorerHeaderControls.ts
-var p, m, h, g, _, v, y, b, x, S, C, w, T, E, D, O, k, A, j, M, N, P;
-function F(e, t, n) {
-	I(e, t), t.set(e, n);
+var p, m, h, g, _, v, y, b, x, S, C, w, T, E, D, O, k, A, j, M, N, P, F;
+function I(e, t, n) {
+	L(e, t), t.set(e, n);
 }
-function I(e, t) {
+function L(e, t) {
 	if (t.has(e)) throw TypeError("Cannot initialize the same private elements twice on an object");
 }
-function L(e, t, n) {
-	return e.set(z(e, t), n), n;
+function R(e, t, n) {
+	return e.set(B(e, t), n), n;
 }
-function R(e, t) {
-	return e.get(z(e, t));
+function z(e, t) {
+	return e.get(B(e, t));
 }
-function z(e, t, n) {
+function B(e, t, n) {
 	if (typeof e == "function" ? e === t : e.has(t)) return arguments.length < 3 ? t : n;
 	throw TypeError("Private element is not present on this object");
 }
-function B(e, t, n) {
-	return (t = H(t)) in e ? Object.defineProperty(e, t, {
+function V(e, t, n) {
+	return (t = U(t)) in e ? Object.defineProperty(e, t, {
 		value: n,
 		enumerable: !0,
 		configurable: !0,
 		writable: !0
 	}) : e[t] = n, e;
 }
-function V(e, t, n, r, i, a) {
+function H(e, t, n, r, i, a) {
 	function o(e, t, n) {
 		return function(r, i) {
 			return n && n(r), e[t].call(r, i);
@@ -63,13 +63,13 @@ function V(e, t, n, r, i, a) {
 			n || Array.isArray(_) || (_ = [_]);
 			var b = {}, x = [], S = i === 3 ? "get" : i === 4 || p ? "set" : "value";
 			d ? (f || p ? b = {
-				get: W(function() {
+				get: G(function() {
 					return v(this);
 				}, r, "get"),
 				set: function(e) {
 					t[4](this, e);
 				}
-			} : b[S] = v, f || W(b[S], r, i === 2 ? "" : S)) : f || (b = Object.getOwnPropertyDescriptor(e, r));
+			} : b[S] = v, f || G(b[S], r, i === 2 ? "" : S)) : f || (b = Object.getOwnPropertyDescriptor(e, r));
 		}
 		for (var C = e, w = _.length - 1; w >= 0; w -= n ? 2 : 1) {
 			var T = _[w], E = n ? _[w - 1] : void 0, D = {}, O = {
@@ -129,7 +129,7 @@ function V(e, t, n, r, i, a) {
 	if (arguments.length >= 6) var d = a[Symbol.metadata || Symbol.for("Symbol.metadata")];
 	var f = Object.create(d ?? null), p = function(e, t, n, r) {
 		var i, a, o = [], c = function(t) {
-			return G(t) === e;
+			return K(t) === e;
 		}, u = /* @__PURE__ */ new Map();
 		function d(e) {
 			e && o.push(s.bind(null, e));
@@ -143,7 +143,7 @@ function V(e, t, n, r, i, a) {
 					if (!0 === x || x === 3 && m !== 4 || x === 4 && m !== 3) throw Error("Attempted to decorate a public method/accessor that has the same name as a previously decorated public method/accessor. This is not currently supported by the decorators plugin. Property name was: " + h);
 					u.set(b, !(m > 2) || m);
 				}
-				l(v ? e : e.prototype, p, _, g ? "#" + h : H(h), m, r, v ? a ||= [] : i ||= [], o, v, g, y, m === 1, v && g ? c : n);
+				l(v ? e : e.prototype, p, _, g ? "#" + h : U(h), m, r, v ? a ||= [] : i ||= [], o, v, g, y, m === 1, v && g ? c : n);
 			}
 		}
 		return d(i), d(a), o;
@@ -156,11 +156,11 @@ function V(e, t, n, r, i, a) {
 		}
 	};
 }
-function H(e) {
-	var t = U(e, "string");
+function U(e) {
+	var t = W(e, "string");
 	return typeof t == "symbol" ? t : t + "";
 }
-function U(e, t) {
+function W(e, t) {
 	if (typeof e != "object" || !e) return e;
 	var n;
 	if (typeof Symbol < "u" && (n = e[Symbol.toPrimitive]) !== void 0) {
@@ -170,8 +170,8 @@ function U(e, t) {
 	}
 	return (t === "string" ? String : Number)(e);
 }
-function W(e, t, n) {
-	typeof t == "symbol" && (t = (t = t.description) ? "[" + t + "]" : "");
+function G(e, t, n) {
+	typeof t == "symbol" && (t = (t = t.description) === void 0 ? "" : "[" + t + "]");
 	try {
 		Object.defineProperty(e, "name", {
 			configurable: !0,
@@ -180,56 +180,56 @@ function W(e, t, n) {
 	} catch {}
 	return e;
 }
-function G(e) {
+function K(e) {
 	if (Object(e) !== e) throw TypeError("right-hand side of 'in' should be an object, got " + (e === null ? "null" : typeof e));
 	return e;
 }
-function K(e) {
+function q(e) {
 	return e;
 }
-S = [e("solid-ui-file-explorer-header-controls")];
-var q;
-new (N = (h = /*#__PURE__*/ new WeakMap(), g = /*#__PURE__*/ new WeakMap(), _ = /*#__PURE__*/ new WeakMap(), v = /*#__PURE__*/ new WeakMap(), y = /*#__PURE__*/ new WeakMap(), P = (C = a({
+C = [e("solid-ui-file-explorer-header-controls")];
+var J;
+new (P = (g = /*#__PURE__*/ new WeakMap(), _ = /*#__PURE__*/ new WeakMap(), v = /*#__PURE__*/ new WeakMap(), y = /*#__PURE__*/ new WeakMap(), b = /*#__PURE__*/ new WeakMap(), F = (w = a({
 	context: d,
 	subscribe: !0
-}), T = r({ attribute: !1 }), D = r({ type: Boolean }), k = r({ type: Boolean }), j = i(), "mobileMediaQuery"), m = class extends t {
+}), E = r({ attribute: !1 }), O = r({ type: Boolean }), A = r({ type: Boolean }), M = i(), "mobileMediaQuery"), h = class extends (p = t) {
 	constructor(...e) {
-		super(...e), B(this, P, void b(this)), B(this, "mobileQuery", "(max-width: 600px)"), B(this, "handleMobileMediaChange", (e) => {
+		super(...e), V(this, F, void x(this)), V(this, "mobileQuery", "(max-width: 600px)"), V(this, "handleMobileMediaChange", (e) => {
 			this.isMobile = e.matches;
-		}), F(this, h, w(this, u)), F(this, g, E(this, [])), F(this, _, O(this, !1)), F(this, v, A(this, !1)), F(this, y, M(this, typeof window < "u" && typeof window.matchMedia == "function" && window.matchMedia("(max-width: 600px)").matches)), B(this, "handleManageAccess", () => {
+		}), I(this, g, T(this, u)), I(this, _, D(this, [])), I(this, v, k(this, !1)), I(this, y, j(this, !1)), I(this, b, N(this, typeof window < "u" && typeof window.matchMedia == "function" && window.matchMedia("(max-width: 600px)").matches)), V(this, "handleManageAccess", () => {
 			let e = this.fileExplorerContext.subjectUri;
 			e && n(c, { props: { subjectUri: e } });
 		});
 	}
 	get fileExplorerContext() {
-		return R(h, this);
+		return z(g, this);
 	}
 	set fileExplorerContext(e) {
-		L(h, this, e);
+		R(g, this, e);
 	}
 	get menuItems() {
-		return R(g, this);
+		return z(_, this);
 	}
 	set menuItems(e) {
-		L(g, this, e);
+		R(_, this, e);
 	}
 	get canEdit() {
-		return R(_, this);
+		return z(v, this);
 	}
 	set canEdit(e) {
-		L(_, this, e);
+		R(v, this, e);
 	}
 	get canManageAccess() {
-		return R(v, this);
+		return z(y, this);
 	}
 	set canManageAccess(e) {
-		L(v, this, e);
+		R(y, this, e);
 	}
 	get isMobile() {
-		return R(y, this);
+		return z(b, this);
 	}
 	set isMobile(e) {
-		L(y, this, e);
+		R(b, this, e);
 	}
 	connectedCallback() {
 		super.connectedCallback(), typeof window < "u" && typeof window.matchMedia == "function" && (this.mobileMediaQuery = window.matchMedia(this.mobileQuery), this.isMobile = this.mobileMediaQuery.matches, this.mobileMediaQuery.addEventListener("change", this.handleMobileMediaChange));
@@ -285,37 +285,37 @@ new (N = (h = /*#__PURE__*/ new WeakMap(), g = /*#__PURE__*/ new WeakMap(), _ = 
       </div>
     `;
 	}
-}, {e: [w, E, O, A, M, b], c: [q, x]} = V(m, [
+}, {e: [T, D, k, j, N, x], c: [J, S]} = H(h, [
 	[
-		C,
+		w,
 		1,
 		"fileExplorerContext"
 	],
 	[
-		T,
+		E,
 		1,
 		"menuItems"
 	],
 	[
-		D,
+		O,
 		1,
 		"canEdit"
 	],
 	[
-		k,
+		A,
 		1,
 		"canManageAccess"
 	],
 	[
-		j,
+		M,
 		1,
 		"isMobile"
 	]
-], S, 0, void 0, t), m), p = class extends K {
+], C, 0, void 0, p), h), m = class extends q {
 	constructor() {
-		super(q), B(this, "styles", l), x();
+		super(J), V(this, "styles", l), S();
 	}
-}, B(p, N, void 0), p)();
-export { q as default };
+}, V(m, P, void 0), m)();
+export { J as default };
 
 //# sourceMappingURL=FileExplorerHeaderControls.esm.js.map

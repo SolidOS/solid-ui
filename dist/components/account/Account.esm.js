@@ -20,32 +20,32 @@ import "../../_virtual/~icons/lucide/user.esm.js";
 import "../../_virtual/~icons/svg-spinners/180-ring.esm.js";
 import c from "./Account.styles.css.esm.js";
 // src/components/account/Account.ts
-var l, u, d, f, p, m, h, g, _, v, y, b, x;
-function S(e, t, n) {
-	C(e, t), t.set(e, n);
+var l, u, d, f, p, m, h, g, _, v, y, b, x, S;
+function C(e, t, n) {
+	w(e, t), t.set(e, n);
 }
-function C(e, t) {
+function w(e, t) {
 	if (t.has(e)) throw TypeError("Cannot initialize the same private elements twice on an object");
 }
-function w(e, t, n) {
-	return e.set(E(e, t), n), n;
+function T(e, t, n) {
+	return e.set(D(e, t), n), n;
 }
-function T(e, t) {
-	return e.get(E(e, t));
+function E(e, t) {
+	return e.get(D(e, t));
 }
-function E(e, t, n) {
+function D(e, t, n) {
 	if (typeof e == "function" ? e === t : e.has(t)) return arguments.length < 3 ? t : n;
 	throw TypeError("Private element is not present on this object");
 }
-function D(e, t, n) {
-	return (t = k(t)) in e ? Object.defineProperty(e, t, {
+function O(e, t, n) {
+	return (t = A(t)) in e ? Object.defineProperty(e, t, {
 		value: n,
 		enumerable: !0,
 		configurable: !0,
 		writable: !0
 	}) : e[t] = n, e;
 }
-function O(e, t, n, r, i, a) {
+function k(e, t, n, r, i, a) {
 	function o(e, t, n) {
 		return function(r, i) {
 			return n && n(r), e[t].call(r, i);
@@ -68,13 +68,13 @@ function O(e, t, n, r, i, a) {
 			n || Array.isArray(_) || (_ = [_]);
 			var b = {}, x = [], S = i === 3 ? "get" : i === 4 || p ? "set" : "value";
 			d ? (f || p ? b = {
-				get: j(function() {
+				get: M(function() {
 					return v(this);
 				}, r, "get"),
 				set: function(e) {
 					t[4](this, e);
 				}
-			} : b[S] = v, f || j(b[S], r, i === 2 ? "" : S)) : f || (b = Object.getOwnPropertyDescriptor(e, r));
+			} : b[S] = v, f || M(b[S], r, i === 2 ? "" : S)) : f || (b = Object.getOwnPropertyDescriptor(e, r));
 		}
 		for (var C = e, w = _.length - 1; w >= 0; w -= n ? 2 : 1) {
 			var T = _[w], E = n ? _[w - 1] : void 0, D = {}, O = {
@@ -104,10 +104,10 @@ function O(e, t, n, r, i, a) {
 					}, (i < 2 || i === 4) && (A = function(e, t) {
 						e[r] = t;
 					}));
-					var M = O.access = { has: d ? m.bind() : function(e) {
+					var j = O.access = { has: d ? m.bind() : function(e) {
 						return r in e;
 					} };
-					if (k && (M.get = k), A && (M.set = A), C = T.call(E, p ? {
+					if (k && (j.get = k), A && (j.set = A), C = T.call(E, p ? {
 						get: b.get,
 						set: b.set
 					} : b[S], O), p) {
@@ -134,7 +134,7 @@ function O(e, t, n, r, i, a) {
 	if (arguments.length >= 6) var d = a[Symbol.metadata || Symbol.for("Symbol.metadata")];
 	var f = Object.create(d ?? null), p = function(e, t, n, r) {
 		var i, a, o = [], c = function(t) {
-			return M(t) === e;
+			return N(t) === e;
 		}, u = /* @__PURE__ */ new Map();
 		function d(e) {
 			e && o.push(s.bind(null, e));
@@ -148,7 +148,7 @@ function O(e, t, n, r, i, a) {
 					if (!0 === x || x === 3 && m !== 4 || x === 4 && m !== 3) throw Error("Attempted to decorate a public method/accessor that has the same name as a previously decorated public method/accessor. This is not currently supported by the decorators plugin. Property name was: " + h);
 					u.set(b, !(m > 2) || m);
 				}
-				l(v ? e : e.prototype, p, _, g ? "#" + h : k(h), m, r, v ? a ||= [] : i ||= [], o, v, g, y, m === 1, v && g ? c : n);
+				l(v ? e : e.prototype, p, _, g ? "#" + h : A(h), m, r, v ? a ||= [] : i ||= [], o, v, g, y, m === 1, v && g ? c : n);
 			}
 		}
 		return d(i), d(a), o;
@@ -161,11 +161,11 @@ function O(e, t, n, r, i, a) {
 		}
 	};
 }
-function k(e) {
-	var t = A(e, "string");
+function A(e) {
+	var t = j(e, "string");
 	return typeof t == "symbol" ? t : t + "";
 }
-function A(e, t) {
+function j(e, t) {
 	if (typeof e != "object" || !e) return e;
 	var n;
 	if (typeof Symbol < "u" && (n = e[Symbol.toPrimitive]) !== void 0) {
@@ -175,8 +175,8 @@ function A(e, t) {
 	}
 	return (t === "string" ? String : Number)(e);
 }
-function j(e, t, n) {
-	typeof t == "symbol" && (t = (t = t.description) ? "[" + t + "]" : "");
+function M(e, t, n) {
+	typeof t == "symbol" && (t = (t = t.description) === void 0 ? "" : "[" + t + "]");
 	try {
 		Object.defineProperty(e, "name", {
 			configurable: !0,
@@ -185,33 +185,33 @@ function j(e, t, n) {
 	} catch {}
 	return e;
 }
-function M(e) {
+function N(e) {
 	if (Object(e) !== e) throw TypeError("right-hand side of 'in' should be an object, got " + (e === null ? "null" : typeof e));
 	return e;
 }
-function N(e) {
+function P(e) {
 	return e;
 }
-h = [n("solid-ui-account")];
-var P;
-new (b = (d = /*#__PURE__*/ new WeakMap(), f = /*#__PURE__*/ new WeakMap(), x = (g = s({ type: Array }), v = i({
+g = [n("solid-ui-account")];
+var F;
+new (x = (f = /*#__PURE__*/ new WeakMap(), p = /*#__PURE__*/ new WeakMap(), S = (_ = s({ type: Array }), y = i({
 	context: t,
 	subscribe: !0
-}), "menuItems"), u = class extends r {
+}), "menuItems"), d = class extends (l = r) {
 	constructor(...t) {
-		super(...t), S(this, d, (p(this), _(this, []))), S(this, f, y(this, e)), D(this, "unsubscribeSessionUpdated", void 0);
+		super(...t), C(this, f, (m(this), v(this, []))), C(this, p, b(this, e)), O(this, "unsubscribeSessionUpdated", void 0);
 	}
-	get [x]() {
-		return T(d, this);
+	get [S]() {
+		return E(f, this);
 	}
 	set menuItems(e) {
-		w(d, this, e);
+		T(f, this, e);
 	}
 	get auth() {
-		return T(f, this);
+		return E(p, this);
 	}
 	set auth(e) {
-		w(f, this, e);
+		T(p, this, e);
 	}
 	connectedCallback() {
 		super.connectedCallback(), this.unsubscribeSessionUpdated = this.auth.onSessionUpdated(() => this.requestUpdate());
@@ -256,22 +256,22 @@ new (b = (d = /*#__PURE__*/ new WeakMap(), f = /*#__PURE__*/ new WeakMap(), x = 
         <icon-svg-spinners-180-ring></icon-svg-spinners-180-ring>
       `;
 	}
-}, {e: [_, y, p], c: [P, m]} = O(u, [[
-	g,
+}, {e: [v, b, m], c: [F, h]} = k(d, [[
+	_,
 	1,
 	"menuItems"
 ], [
-	v,
+	y,
 	1,
 	"auth"
-]], h, 0, void 0, r), u), l = class extends N {
+]], g, 0, void 0, l), d), u = class extends P {
 	constructor() {
-		super(P), D(this, "styles", c), D(this, "states", {
+		super(F), O(this, "styles", c), O(this, "states", {
 			initializing: (e) => !e.auth.initialized,
 			loggedIn: (e) => !!e.auth.account
-		}), m();
+		}), h();
 	}
-}, D(l, b, void 0), l)();
-export { P as default };
+}, O(u, x, void 0), u)();
+export { F as default };
 
 //# sourceMappingURL=Account.esm.js.map

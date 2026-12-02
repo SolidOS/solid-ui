@@ -14,24 +14,24 @@ import "../../_virtual/~icons/lucide/square-arrow-out-up-right.esm.js";
 import a from "./ResourceActionsMenu.styles.css.esm.js";
 import { isContainerSubject as o } from "../../utils/podUtils.esm.js";
 // src/components/resource-actions-menu/ResourceActionsMenu.ts
-var s, c, l, u, d, f, p, m, h, g, _, v, y, b, x, S, C, w, T, E, D, O, k, A, j, M, N, P, F, I, L, R, z, B, V, H, U;
-function W(e, t, n) {
-	G(e, t), t.set(e, n);
+var s, c, l, u, d, f, p, m, h, g, _, v, y, b, x, S, C, w, T, E, D, O, k, A, j, M, N, P, F, I, L, R, z, B, V, H, U, W;
+function G(e, t, n) {
+	K(e, t), t.set(e, n);
 }
-function G(e, t) {
+function K(e, t) {
 	if (t.has(e)) throw TypeError("Cannot initialize the same private elements twice on an object");
 }
-function K(e, t, n) {
-	return e.set(J(e, t), n), n;
+function q(e, t, n) {
+	return e.set(Y(e, t), n), n;
 }
-function q(e, t) {
-	return e.get(J(e, t));
+function J(e, t) {
+	return e.get(Y(e, t));
 }
-function J(e, t, n) {
+function Y(e, t, n) {
 	if (typeof e == "function" ? e === t : e.has(t)) return arguments.length < 3 ? t : n;
 	throw TypeError("Private element is not present on this object");
 }
-function Y(e, t, n) {
+function X(e, t, n) {
 	return (t = Z(t)) in e ? Object.defineProperty(e, t, {
 		value: n,
 		enumerable: !0,
@@ -39,7 +39,7 @@ function Y(e, t, n) {
 		writable: !0
 	}) : e[t] = n, e;
 }
-function X(e, t, n, r, i, a) {
+function ee(e, t, n, r, i, a) {
 	function o(e, t, n) {
 		return function(r, i) {
 			return n && n(r), e[t].call(r, i);
@@ -128,7 +128,7 @@ function X(e, t, n, r, i, a) {
 	if (arguments.length >= 6) var d = a[Symbol.metadata || Symbol.for("Symbol.metadata")];
 	var f = Object.create(d ?? null), p = function(e, t, n, r) {
 		var i, a, o = [], c = function(t) {
-			return te(t) === e;
+			return ne(t) === e;
 		}, u = /* @__PURE__ */ new Map();
 		function d(e) {
 			e && o.push(s.bind(null, e));
@@ -156,10 +156,10 @@ function X(e, t, n, r, i, a) {
 	};
 }
 function Z(e) {
-	var t = ee(e, "string");
+	var t = te(e, "string");
 	return typeof t == "symbol" ? t : t + "";
 }
-function ee(e, t) {
+function te(e, t) {
 	if (typeof e != "object" || !e) return e;
 	var n;
 	if (typeof Symbol < "u" && (n = e[Symbol.toPrimitive]) !== void 0) {
@@ -170,7 +170,7 @@ function ee(e, t) {
 	return (t === "string" ? String : Number)(e);
 }
 function Q(e, t, n) {
-	typeof t == "symbol" && (t = (t = t.description) ? "[" + t + "]" : "");
+	typeof t == "symbol" && (t = (t = t.description) === void 0 ? "" : "[" + t + "]");
 	try {
 		Object.defineProperty(e, "name", {
 			configurable: !0,
@@ -179,83 +179,83 @@ function Q(e, t, n) {
 	} catch {}
 	return e;
 }
-function te(e) {
+function ne(e) {
 	if (Object(e) !== e) throw TypeError("right-hand side of 'in' should be an object, got " + (e === null ? "null" : typeof e));
 	return e;
 }
-function ne(e) {
+function re(e) {
 	return e;
 }
-x = [e("solid-ui-resource-actions-menu")];
+S = [e("solid-ui-resource-actions-menu")];
 var $;
-new (H = (l = /*#__PURE__*/ new WeakMap(), u = /*#__PURE__*/ new WeakMap(), d = /*#__PURE__*/ new WeakMap(), f = /*#__PURE__*/ new WeakMap(), p = /*#__PURE__*/ new WeakMap(), m = /*#__PURE__*/ new WeakMap(), h = /*#__PURE__*/ new WeakMap(), g = /*#__PURE__*/ new WeakMap(), _ = /*#__PURE__*/ new WeakMap(), v = /*#__PURE__*/ new WeakMap(), U = (S = n({ attribute: !1 }), w = n({ type: String }), E = n({ attribute: !1 }), O = n({ attribute: !1 }), A = n({ type: Boolean }), M = n({ type: Boolean }), P = n({ type: Boolean }), I = n({ type: Boolean }), R = n({
+new (U = (u = /*#__PURE__*/ new WeakMap(), d = /*#__PURE__*/ new WeakMap(), f = /*#__PURE__*/ new WeakMap(), p = /*#__PURE__*/ new WeakMap(), m = /*#__PURE__*/ new WeakMap(), h = /*#__PURE__*/ new WeakMap(), g = /*#__PURE__*/ new WeakMap(), _ = /*#__PURE__*/ new WeakMap(), v = /*#__PURE__*/ new WeakMap(), y = /*#__PURE__*/ new WeakMap(), W = (C = n({ attribute: !1 }), T = n({ type: String }), D = n({ attribute: !1 }), k = n({ attribute: !1 }), j = n({ type: Boolean }), N = n({ type: Boolean }), F = n({ type: Boolean }), L = n({ type: Boolean }), z = n({
 	type: Boolean,
 	attribute: "show-access-in-menu"
-}), B = n({ attribute: !1 }), "store"), c = class extends t {
+}), V = n({ attribute: !1 }), "store"), l = class extends (s = t) {
 	constructor(...e) {
-		super(...e), W(this, l, (y(this), C(this))), W(this, u, T(this)), W(this, d, D(this, void 0)), W(this, f, k(this, void 0)), W(this, p, j(this, !1)), W(this, m, N(this, !1)), W(this, h, F(this, !1)), W(this, g, L(this, !1)), W(this, _, z(this, !1)), W(this, v, V(this, [])), Y(this, "handleOpenInNewTab", () => {
+		super(...e), G(this, u, (b(this), w(this))), G(this, d, E(this)), G(this, f, O(this, void 0)), G(this, p, A(this, void 0)), G(this, m, M(this, !1)), G(this, h, P(this, !1)), G(this, g, I(this, !1)), G(this, _, R(this, !1)), G(this, v, B(this, !1)), G(this, y, H(this, [])), X(this, "handleOpenInNewTab", () => {
 			this.subjectUri && window.open(this.subjectUri, "_blank", "noopener,noreferrer");
 		});
 	}
-	get [U]() {
-		return q(l, this);
+	get [W]() {
+		return J(u, this);
 	}
 	set store(e) {
-		K(l, this, e);
+		q(u, this, e);
 	}
 	get subjectUri() {
-		return q(u, this);
+		return J(d, this);
 	}
 	set subjectUri(e) {
-		K(u, this, e);
+		q(d, this, e);
 	}
 	get handleAccessClick() {
-		return q(d, this);
+		return J(f, this);
 	}
 	set handleAccessClick(e) {
-		K(d, this, e);
+		q(f, this, e);
 	}
 	get handleEditingClick() {
-		return q(f, this);
+		return J(p, this);
 	}
 	set handleEditingClick(e) {
-		K(f, this, e);
+		q(p, this, e);
 	}
 	get paneSupportsEditing() {
-		return q(p, this);
+		return J(m, this);
 	}
 	set paneSupportsEditing(e) {
-		K(p, this, e);
+		q(m, this, e);
 	}
 	get canEdit() {
-		return q(m, this);
+		return J(h, this);
 	}
 	set canEdit(e) {
-		K(m, this, e);
+		q(h, this, e);
 	}
 	get canManageAccess() {
-		return q(h, this);
+		return J(g, this);
 	}
 	set canManageAccess(e) {
-		K(h, this, e);
+		q(g, this, e);
 	}
 	get isMobile() {
-		return q(g, this);
+		return J(_, this);
 	}
 	set isMobile(e) {
-		K(g, this, e);
+		q(_, this, e);
 	}
 	get showAccessInMenu() {
-		return q(_, this);
+		return J(v, this);
 	}
 	set showAccessInMenu(e) {
-		K(_, this, e);
+		q(v, this, e);
 	}
 	get menuItems() {
-		return q(v, this);
+		return J(y, this);
 	}
 	set menuItems(e) {
-		K(v, this, e);
+		q(y, this, e);
 	}
 	render() {
 		let e = !o(this.store, this.subjectUri) && this.isMobile && this.paneSupportsEditing && this.canEdit && !!this.handleEditingClick, t = this.canManageAccess && !!this.handleAccessClick && (this.showAccessInMenu || this.isMobile), n = this.menuItems.filter((e) => typeof e.action == "function");
@@ -298,62 +298,62 @@ new (H = (l = /*#__PURE__*/ new WeakMap(), u = /*#__PURE__*/ new WeakMap(), d = 
       </solid-ui-menu>
     `;
 	}
-}, {e: [C, T, D, k, j, N, F, L, z, V, y], c: [$, b]} = X(c, [
+}, {e: [w, E, O, A, M, P, I, R, B, H, b], c: [$, x]} = ee(l, [
 	[
-		S,
+		C,
 		1,
 		"store"
 	],
 	[
-		w,
+		T,
 		1,
 		"subjectUri"
 	],
 	[
-		E,
+		D,
 		1,
 		"handleAccessClick"
 	],
 	[
-		O,
+		k,
 		1,
 		"handleEditingClick"
 	],
 	[
-		A,
+		j,
 		1,
 		"paneSupportsEditing"
 	],
 	[
-		M,
+		N,
 		1,
 		"canEdit"
 	],
 	[
-		P,
+		F,
 		1,
 		"canManageAccess"
 	],
 	[
-		I,
+		L,
 		1,
 		"isMobile"
 	],
 	[
-		R,
+		z,
 		1,
 		"showAccessInMenu"
 	],
 	[
-		B,
+		V,
 		1,
 		"menuItems"
 	]
-], x, 0, void 0, t), c), s = class extends ne {
+], S, 0, void 0, s), l), c = class extends re {
 	constructor() {
-		super($), Y(this, "styles", a), b();
+		super($), X(this, "styles", a), x();
 	}
-}, Y(s, H, void 0), s)();
+}, X(c, U, void 0), c)();
 export { $ as default };
 
 //# sourceMappingURL=ResourceActionsMenu.esm.js.map

@@ -10,24 +10,24 @@ import { sym as u } from "rdflib";
 import "../rdf-input/index.esm.js";
 import { DEFAULT_STORE as d, storeContext as f } from "../../lib/forms/store/StoreContext.esm.js";
 // src/components/rdf-form/RDFForm.ts
-var p, m, h, g, _, v, y, b, x, S, C, w, T, E, D, O, k, A, j;
-function M(e, t, n) {
-	N(e, t), t.set(e, n);
+var p, m, h, g, _, v, y, b, x, S, C, w, T, E, D, O, k, A, j, M;
+function N(e, t, n) {
+	P(e, t), t.set(e, n);
 }
-function N(e, t) {
+function P(e, t) {
 	if (t.has(e)) throw TypeError("Cannot initialize the same private elements twice on an object");
 }
-function P(e, t, n) {
-	return e.set(I(e, t), n), n;
+function F(e, t, n) {
+	return e.set(L(e, t), n), n;
 }
-function F(e, t) {
-	return e.get(I(e, t));
+function I(e, t) {
+	return e.get(L(e, t));
 }
-function I(e, t, n) {
+function L(e, t, n) {
 	if (typeof e == "function" ? e === t : e.has(t)) return arguments.length < 3 ? t : n;
 	throw TypeError("Private element is not present on this object");
 }
-function L(e, t, n, r, i, a) {
+function R(e, t, n, r, i, a) {
 	function o(e, t, n) {
 		return function(r, i) {
 			return n && n(r), e[t].call(r, i);
@@ -50,13 +50,13 @@ function L(e, t, n, r, i, a) {
 			n || Array.isArray(_) || (_ = [_]);
 			var b = {}, x = [], S = i === 3 ? "get" : i === 4 || p ? "set" : "value";
 			d ? (f || p ? b = {
-				get: B(function() {
+				get: V(function() {
 					return v(this);
 				}, r, "get"),
 				set: function(e) {
 					t[4](this, e);
 				}
-			} : b[S] = v, f || B(b[S], r, i === 2 ? "" : S)) : f || (b = Object.getOwnPropertyDescriptor(e, r));
+			} : b[S] = v, f || V(b[S], r, i === 2 ? "" : S)) : f || (b = Object.getOwnPropertyDescriptor(e, r));
 		}
 		for (var C = e, w = _.length - 1; w >= 0; w -= n ? 2 : 1) {
 			var T = _[w], E = n ? _[w - 1] : void 0, D = {}, O = {
@@ -116,7 +116,7 @@ function L(e, t, n, r, i, a) {
 	if (arguments.length >= 6) var d = a[Symbol.metadata || Symbol.for("Symbol.metadata")];
 	var f = Object.create(d ?? null), p = function(e, t, n, r) {
 		var i, a, o = [], c = function(t) {
-			return V(t) === e;
+			return H(t) === e;
 		}, u = /* @__PURE__ */ new Map();
 		function d(e) {
 			e && o.push(s.bind(null, e));
@@ -130,7 +130,7 @@ function L(e, t, n, r, i, a) {
 					if (!0 === x || x === 3 && m !== 4 || x === 4 && m !== 3) throw Error("Attempted to decorate a public method/accessor that has the same name as a previously decorated public method/accessor. This is not currently supported by the decorators plugin. Property name was: " + h);
 					u.set(b, !(m > 2) || m);
 				}
-				l(v ? e : e.prototype, p, _, g ? "#" + h : R(h), m, r, v ? a ||= [] : i ||= [], o, v, g, y, m === 1, v && g ? c : n);
+				l(v ? e : e.prototype, p, _, g ? "#" + h : z(h), m, r, v ? a ||= [] : i ||= [], o, v, g, y, m === 1, v && g ? c : n);
 			}
 		}
 		return d(i), d(a), o;
@@ -143,11 +143,11 @@ function L(e, t, n, r, i, a) {
 		}
 	};
 }
-function R(e) {
-	var t = z(e, "string");
+function z(e) {
+	var t = B(e, "string");
 	return typeof t == "symbol" ? t : t + "";
 }
-function z(e, t) {
+function B(e, t) {
 	if (typeof e != "object" || !e) return e;
 	var n;
 	if (typeof Symbol < "u" && (n = e[Symbol.toPrimitive]) !== void 0) {
@@ -157,8 +157,8 @@ function z(e, t) {
 	}
 	return (t === "string" ? String : Number)(e);
 }
-function B(e, t, n) {
-	typeof t == "symbol" && (t = (t = t.description) ? "[" + t + "]" : "");
+function V(e, t, n) {
+	typeof t == "symbol" && (t = (t = t.description) === void 0 ? "" : "[" + t + "]");
 	try {
 		Object.defineProperty(e, "name", {
 			configurable: !0,
@@ -167,11 +167,11 @@ function B(e, t, n) {
 	} catch {}
 	return e;
 }
-function V(e) {
+function H(e) {
 	if (Object(e) !== e) throw TypeError("right-hand side of 'in' should be an object, got " + (e === null ? "null" : typeof e));
 	return e;
 }
-var H = {
+var U = {
 	fromAttribute(e) {
 		if (!e) return null;
 		try {
@@ -183,68 +183,68 @@ var H = {
 	toAttribute(e) {
 		return e || null;
 	}
-}, U = (e) => e?.href ?? "";
-g = [i("solid-ui-rdf-form")];
-var W, G = /*#__PURE__*/ new WeakMap(), K = /*#__PURE__*/ new WeakMap(), q = /*#__PURE__*/ new WeakMap(), J = /*#__PURE__*/ new WeakMap(), Y = /*#__PURE__*/ new WeakMap(), X = /*#__PURE__*/ new WeakMap(), Z = /*#__PURE__*/ new WeakMap();
-j = (_ = r({
+}, W = (e) => e?.href ?? "";
+_ = [i("solid-ui-rdf-form")];
+var G, K = /*#__PURE__*/ new WeakMap(), q = /*#__PURE__*/ new WeakMap(), J = /*#__PURE__*/ new WeakMap(), Y = /*#__PURE__*/ new WeakMap(), X = /*#__PURE__*/ new WeakMap(), Z = /*#__PURE__*/ new WeakMap(), Q = /*#__PURE__*/ new WeakMap();
+M = (v = r({
 	context: f,
 	subscribe: !0
-}), y = e({ attribute: !1 }), x = t(), C = t(), T = t(), D = e({ converter: H }), k = e({ converter: H }), "storeContext"), p = class extends a {
+}), b = e({ attribute: !1 }), S = t(), w = t(), E = t(), O = e({ converter: U }), A = e({ converter: U }), "storeContext"), m = class extends (p = a) {
 	constructor(...e) {
-		super(...e), M(this, G, (m(this), v(this, d))), M(this, K, b(this, null)), M(this, q, S(this, !0)), M(this, J, w(this, 0)), M(this, Y, E(this, !1)), M(this, X, O(this, null)), M(this, Z, A(this, null));
+		super(...e), N(this, K, (h(this), y(this, d))), N(this, q, x(this, null)), N(this, J, C(this, !0)), N(this, Y, T(this, 0)), N(this, X, D(this, !1)), N(this, Z, k(this, null)), N(this, Q, j(this, null));
 	}
-	get [j]() {
-		return F(G, this);
+	get [M]() {
+		return I(K, this);
 	}
 	set storeContext(e) {
-		P(G, this, e);
+		F(K, this, e);
 	}
 	get passedInStore() {
-		return F(K, this);
+		return I(q, this);
 	}
 	set passedInStore(e) {
-		P(K, this, e);
+		F(q, this, e);
 	}
 	get currentStore() {
 		return this.passedInStore ?? this.storeContext.store;
 	}
 	get entireDataIsReadonly() {
-		return F(q, this);
+		return I(J, this);
 	}
 	set entireDataIsReadonly(e) {
-		P(q, this, e);
+		F(J, this, e);
 	}
 	get _loadVersion() {
-		return F(J, this);
+		return I(Y, this);
 	}
 	set _loadVersion(e) {
-		P(J, this, e);
+		F(Y, this, e);
 	}
 	get _documentsLoaded() {
-		return F(Y, this);
+		return I(X, this);
 	}
 	set _documentsLoaded(e) {
-		P(Y, this, e);
+		F(X, this, e);
 	}
 	get formUrl() {
-		return F(X, this);
+		return I(Z, this);
 	}
 	set formUrl(e) {
-		P(X, this, e);
+		F(Z, this, e);
 	}
 	get subjectUrl() {
-		return F(Z, this);
+		return I(Q, this);
 	}
 	set subjectUrl(e) {
-		P(Z, this, e);
+		F(Q, this, e);
 	}
 	render() {
 		if (!this._documentsLoaded) return n``;
-		let e = this.currentStore, t = U(this.subjectUrl);
+		let e = this.currentStore, t = W(this.subjectUrl);
 		t && e.updater?.editable(t) !== void 0 && e.updater?.editable(t) !== !1 && (this.entireDataIsReadonly = !1);
-		let r = c(this.currentStore, U(this.formUrl));
-		if (!r) throw Error("No ui:Form found in " + U(this.formUrl));
-		let i = u(U(this.formUrl)), a = e.each(r, o.ui("parts"), null, i), s = (l(e, a) || []).flatMap((e) => e && typeof e == "object" && "elements" in e && Array.isArray(e.elements) ? e.elements : [e]).map((t) => {
+		let r = c(this.currentStore, W(this.formUrl));
+		if (!r) throw Error("No ui:Form found in " + W(this.formUrl));
+		let i = u(W(this.formUrl)), a = e.each(r, o.ui("parts"), null, i), s = (l(e, a) || []).flatMap((e) => e && typeof e == "object" && "elements" in e && Array.isArray(e.elements) ? e.elements : [e]).map((t) => {
 			let n = e.each(t, o.rdf("type"), null, i)[0], r = n ? n.value || String(n) : t.value || String(t), a = r.lastIndexOf("#");
 			return {
 				value: t,
@@ -294,50 +294,50 @@ j = (_ = r({
 		super.willUpdate(e), (e.has("formUrl") || e.has("subjectUrl") || e.has("passedInStore")) && this.loadDocumentsIfNeeded();
 	}
 	async loadDocumentsIfNeeded() {
-		let e = this.currentStore, t = U(this.formUrl), n = U(this.subjectUrl);
+		let e = this.currentStore, t = W(this.formUrl), n = W(this.subjectUrl);
 		if (t && n) try {
 			await s(e, t), await s(e, n), this._loadVersion += 1, this._documentsLoaded = !0;
 		} catch (e) {
 			console.error("Failed to load RDF documents", e);
 		}
 	}
-}, {e: [v, b, S, w, E, O, A, m], c: [W, h]} = L(p, [
+}, {e: [y, x, C, T, D, k, j, h], c: [G, g]} = R(m, [
 	[
-		_,
+		v,
 		1,
 		"storeContext"
 	],
 	[
-		y,
+		b,
 		1,
 		"passedInStore"
 	],
 	[
-		x,
+		S,
 		1,
 		"entireDataIsReadonly"
 	],
 	[
-		C,
+		w,
 		1,
 		"_loadVersion"
 	],
 	[
-		T,
+		E,
 		1,
 		"_documentsLoaded"
 	],
 	[
-		D,
+		O,
 		1,
 		"formUrl"
 	],
 	[
-		k,
+		A,
 		1,
 		"subjectUrl"
 	]
-], g, 0, void 0, a), h();
-export { W as default };
+], _, 0, void 0, p), g();
+export { G as default };
 
 //# sourceMappingURL=RDFForm.esm.js.map

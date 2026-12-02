@@ -54,6 +54,7 @@ function _(t, n) {
 	return {
 		label: n,
 		value: t.uri,
+		subjectType: t.subjectType,
 		icon: e(t)
 	};
 }
@@ -122,17 +123,10 @@ var x = t(async (e) => {
 	} catch (e) {
 		if (!n.length && !i.length) throw e;
 	}
-	let o = (await Promise.all(a.map(async (e) => {
-		try {
-			let t = await h(e.uri, e.label);
-			return t ? {
-				entry: e,
-				label: t.label
-			} : void 0;
-		} catch {
-			return;
-		}
-	}))).filter((e) => e !== void 0).map(({ entry: e, label: t }) => _(e, t));
+	let o = a.map((e) => ({
+		entry: e,
+		label: e.label
+	})).filter((e) => e !== void 0).map(({ entry: e, label: t }) => _(e, t));
 	return s([
 		...n,
 		...i,

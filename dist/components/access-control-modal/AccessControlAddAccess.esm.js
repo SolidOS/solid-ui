@@ -14,32 +14,32 @@ import "../combobox/index.esm.js";
 import "../combobox-option/index.esm.js";
 import s from "./AccessControlAddAccess.styles.css.esm.js";
 // src/components/access-control-modal/AccessControlAddAccess.ts
-var c, l, u, d, f, p, m, h, g, _, v, y, b, x, S, C, w, T, E, D, O, k, A, j, M, N, P, F, I, L, R, z, B, V;
-function H(e, t, n) {
-	U(e, t), t.set(e, n);
+var c, l, u, d, f, p, m, h, g, _, v, y, b, x, S, C, w, T, E, D, O, k, A, j, M, N, P, F, I, L, R, z, B, V, H;
+function U(e, t, n) {
+	W(e, t), t.set(e, n);
 }
-function U(e, t) {
+function W(e, t) {
 	if (t.has(e)) throw TypeError("Cannot initialize the same private elements twice on an object");
 }
-function W(e, t, n) {
-	return e.set(K(e, t), n), n;
+function G(e, t, n) {
+	return e.set(q(e, t), n), n;
 }
-function G(e, t) {
-	return e.get(K(e, t));
+function K(e, t) {
+	return e.get(q(e, t));
 }
-function K(e, t, n) {
+function q(e, t, n) {
 	if (typeof e == "function" ? e === t : e.has(t)) return arguments.length < 3 ? t : n;
 	throw TypeError("Private element is not present on this object");
 }
-function q(e, t, n) {
-	return (t = Y(t)) in e ? Object.defineProperty(e, t, {
+function J(e, t, n) {
+	return (t = X(t)) in e ? Object.defineProperty(e, t, {
 		value: n,
 		enumerable: !0,
 		configurable: !0,
 		writable: !0
 	}) : e[t] = n, e;
 }
-function J(e, t, n, r, i, a) {
+function Y(e, t, n, r, i, a) {
 	function o(e, t, n) {
 		return function(r, i) {
 			return n && n(r), e[t].call(r, i);
@@ -62,13 +62,13 @@ function J(e, t, n, r, i, a) {
 			n || Array.isArray(_) || (_ = [_]);
 			var b = {}, x = [], S = i === 3 ? "get" : i === 4 || p ? "set" : "value";
 			d ? (f || p ? b = {
-				get: Z(function() {
+				get: Q(function() {
 					return v(this);
 				}, r, "get"),
 				set: function(e) {
 					t[4](this, e);
 				}
-			} : b[S] = v, f || Z(b[S], r, i === 2 ? "" : S)) : f || (b = Object.getOwnPropertyDescriptor(e, r));
+			} : b[S] = v, f || Q(b[S], r, i === 2 ? "" : S)) : f || (b = Object.getOwnPropertyDescriptor(e, r));
 		}
 		for (var C = e, w = _.length - 1; w >= 0; w -= n ? 2 : 1) {
 			var T = _[w], E = n ? _[w - 1] : void 0, D = {}, O = {
@@ -128,7 +128,7 @@ function J(e, t, n, r, i, a) {
 	if (arguments.length >= 6) var d = a[Symbol.metadata || Symbol.for("Symbol.metadata")];
 	var f = Object.create(d ?? null), p = function(e, t, n, r) {
 		var i, a, o = [], c = function(t) {
-			return Q(t) === e;
+			return ee(t) === e;
 		}, u = /* @__PURE__ */ new Map();
 		function d(e) {
 			e && o.push(s.bind(null, e));
@@ -142,7 +142,7 @@ function J(e, t, n, r, i, a) {
 					if (!0 === x || x === 3 && m !== 4 || x === 4 && m !== 3) throw Error("Attempted to decorate a public method/accessor that has the same name as a previously decorated public method/accessor. This is not currently supported by the decorators plugin. Property name was: " + h);
 					u.set(b, !(m > 2) || m);
 				}
-				l(v ? e : e.prototype, p, _, g ? "#" + h : Y(h), m, r, v ? a ||= [] : i ||= [], o, v, g, y, m === 1, v && g ? c : n);
+				l(v ? e : e.prototype, p, _, g ? "#" + h : X(h), m, r, v ? a ||= [] : i ||= [], o, v, g, y, m === 1, v && g ? c : n);
 			}
 		}
 		return d(i), d(a), o;
@@ -155,11 +155,11 @@ function J(e, t, n, r, i, a) {
 		}
 	};
 }
-function Y(e) {
-	var t = X(e, "string");
+function X(e) {
+	var t = Z(e, "string");
 	return typeof t == "symbol" ? t : t + "";
 }
-function X(e, t) {
+function Z(e, t) {
 	if (typeof e != "object" || !e) return e;
 	var n;
 	if (typeof Symbol < "u" && (n = e[Symbol.toPrimitive]) !== void 0) {
@@ -169,8 +169,8 @@ function X(e, t) {
 	}
 	return (t === "string" ? String : Number)(e);
 }
-function Z(e, t, n) {
-	typeof t == "symbol" && (t = (t = t.description) ? "[" + t + "]" : "");
+function Q(e, t, n) {
+	typeof t == "symbol" && (t = (t = t.description) === void 0 ? "" : "[" + t + "]");
 	try {
 		Object.defineProperty(e, "name", {
 			configurable: !0,
@@ -179,77 +179,77 @@ function Z(e, t, n) {
 	} catch {}
 	return e;
 }
-function Q(e) {
+function ee(e) {
 	if (Object(e) !== e) throw TypeError("right-hand side of 'in' should be an object, got " + (e === null ? "null" : typeof e));
 	return e;
 }
-function ee(e) {
+function te(e) {
 	return e;
 }
-function te(e) {
+function ne(e) {
 	if (e.sources.includes("contacts") || e.sources.includes("groups")) return n`<icon-lucide-book-user></icon-lucide-book-user>`;
 	if (e.sources.includes("friends")) return n`<icon-lucide-users></icon-lucide-users>`;
 	if (e.sources.includes("catalog")) return n`<icon-lucide-user-round></icon-lucide-user-round>`;
 }
-x = [e("solid-ui-access-control-add-access")];
+S = [e("solid-ui-access-control-add-access")];
 var $;
-new (B = (u = /*#__PURE__*/ new WeakMap(), d = /*#__PURE__*/ new WeakMap(), f = /*#__PURE__*/ new WeakMap(), p = /*#__PURE__*/ new WeakMap(), m = /*#__PURE__*/ new WeakMap(), h = /*#__PURE__*/ new WeakMap(), g = /*#__PURE__*/ new WeakMap(), _ = /*#__PURE__*/ new WeakMap(), v = /*#__PURE__*/ new WeakMap(), V = (S = i({ attribute: !1 }), w = i({ attribute: !1 }), E = i({ attribute: !1 }), O = i({ attribute: !1 }), A = i({ type: Boolean }), M = i({ attribute: !1 }), P = i({ type: Boolean }), I = i({ type: Boolean }), R = a(".access-role-select--top"), "principalInputValue"), l = class extends t {
+new (V = (d = /*#__PURE__*/ new WeakMap(), f = /*#__PURE__*/ new WeakMap(), p = /*#__PURE__*/ new WeakMap(), m = /*#__PURE__*/ new WeakMap(), h = /*#__PURE__*/ new WeakMap(), g = /*#__PURE__*/ new WeakMap(), _ = /*#__PURE__*/ new WeakMap(), v = /*#__PURE__*/ new WeakMap(), y = /*#__PURE__*/ new WeakMap(), H = (C = i({ attribute: !1 }), T = i({ attribute: !1 }), D = i({ attribute: !1 }), k = i({ attribute: !1 }), j = i({ type: Boolean }), N = i({ attribute: !1 }), F = i({ type: Boolean }), L = i({ type: Boolean }), z = a(".access-role-select--top"), "principalInputValue"), u = class extends (c = t) {
 	constructor(...e) {
-		super(...e), H(this, u, (y(this), C(this, ""))), H(this, d, T(this, "No Access")), H(this, f, D(this, [])), H(this, p, k(this, "")), H(this, m, j(this, !1)), H(this, h, N(this, null)), H(this, g, F(this, !1)), H(this, _, L(this, !1)), H(this, v, z(this, null));
+		super(...e), U(this, d, (b(this), w(this, ""))), U(this, f, E(this, "No Access")), U(this, p, O(this, [])), U(this, m, A(this, "")), U(this, h, M(this, !1)), U(this, g, P(this, null)), U(this, _, I(this, !1)), U(this, v, R(this, !1)), U(this, y, B(this, null));
 	}
-	get [V]() {
-		return G(u, this);
+	get [H]() {
+		return K(d, this);
 	}
 	set principalInputValue(e) {
-		W(u, this, e);
+		G(d, this, e);
 	}
 	get addAccessRoleValue() {
-		return G(d, this);
+		return K(f, this);
 	}
 	set addAccessRoleValue(e) {
-		W(d, this, e);
+		G(f, this, e);
 	}
 	get pendingAccessGrants() {
-		return G(f, this);
+		return K(p, this);
 	}
 	set pendingAccessGrants(e) {
-		W(f, this, e);
+		G(p, this, e);
 	}
 	get inputError() {
-		return G(p, this);
+		return K(m, this);
 	}
 	set inputError(e) {
-		W(p, this, e);
+		G(m, this, e);
 	}
 	get disabled() {
-		return G(m, this);
+		return K(h, this);
 	}
 	set disabled(e) {
-		W(m, this, e);
+		G(h, this, e);
 	}
 	get asyncOptionsProvider() {
-		return G(h, this);
+		return K(g, this);
 	}
 	set asyncOptionsProvider(e) {
-		W(h, this, e);
+		G(g, this, e);
 	}
 	get showAdvancedToggle() {
-		return G(g, this);
+		return K(_, this);
 	}
 	set showAdvancedToggle(e) {
-		W(g, this, e);
+		G(_, this, e);
 	}
 	get advancedSharingOpen() {
-		return G(_, this);
+		return K(v, this);
 	}
 	set advancedSharingOpen(e) {
-		W(_, this, e);
+		G(v, this, e);
 	}
 	get roleCombobox() {
-		return G(v, this);
+		return K(y, this);
 	}
 	set roleCombobox(e) {
-		W(v, this, e);
+		G(y, this, e);
 	}
 	updated(e) {
 		super.updated(e);
@@ -277,6 +277,7 @@ new (B = (u = /*#__PURE__*/ new WeakMap(), d = /*#__PURE__*/ new WeakMap(), f = 
 			detail: {
 				value: t.value,
 				label: t.label,
+				subjectType: t.subjectType,
 				targetKind: t.targetKind
 			},
 			bubbles: !0,
@@ -382,57 +383,57 @@ new (B = (u = /*#__PURE__*/ new WeakMap(), d = /*#__PURE__*/ new WeakMap(), f = 
       </div>
     ` : r;
 	}
-}, {e: [C, T, D, k, j, N, F, L, z, y], c: [$, b]} = J(l, [
+}, {e: [w, E, O, A, M, P, I, R, B, b], c: [$, x]} = Y(u, [
 	[
-		S,
+		C,
 		1,
 		"principalInputValue"
 	],
 	[
-		w,
+		T,
 		1,
 		"addAccessRoleValue"
 	],
 	[
-		E,
+		D,
 		1,
 		"pendingAccessGrants"
 	],
 	[
-		O,
+		k,
 		1,
 		"inputError"
 	],
 	[
-		A,
+		j,
 		1,
 		"disabled"
 	],
 	[
-		M,
+		N,
 		1,
 		"asyncOptionsProvider"
 	],
 	[
-		P,
+		F,
 		1,
 		"showAdvancedToggle"
 	],
 	[
-		I,
+		L,
 		1,
 		"advancedSharingOpen"
 	],
 	[
-		R,
+		z,
 		1,
 		"roleCombobox"
 	]
-], x, 0, void 0, t), l), c = class extends ee {
+], S, 0, void 0, c), u), l = class extends te {
 	constructor() {
-		super($), q(this, "styles", s), b();
+		super($), J(this, "styles", s), x();
 	}
-}, q(c, B, void 0), c)();
-export { $ as default, te as directoryEntryOptionIcon };
+}, J(l, V, void 0), l)();
+export { $ as default, ne as directoryEntryOptionIcon };
 
 //# sourceMappingURL=AccessControlAddAccess.esm.js.map

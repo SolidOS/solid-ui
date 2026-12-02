@@ -11,32 +11,32 @@ import "../dialog-header/index.esm.js";
 import "../button/index.esm.js";
 import u from "./Dialog.styles.css.esm.js";
 // src/components/dialog/Dialog.ts
-var d, f, p, m, h, g, _, v, y, b, x, S, C, w, T, E;
-function D(e, t, n) {
-	O(e, t), t.set(e, n);
+var d, f, p, m, h, g, _, v, y, b, x, S, C, w, T, E, D;
+function O(e, t, n) {
+	k(e, t), t.set(e, n);
 }
-function O(e, t) {
+function k(e, t) {
 	if (t.has(e)) throw TypeError("Cannot initialize the same private elements twice on an object");
 }
-function k(e, t, n) {
-	return e.set(j(e, t), n), n;
+function A(e, t, n) {
+	return e.set(M(e, t), n), n;
 }
-function A(e, t) {
-	return e.get(j(e, t));
+function j(e, t) {
+	return e.get(M(e, t));
 }
-function j(e, t, n) {
+function M(e, t, n) {
 	if (typeof e == "function" ? e === t : e.has(t)) return arguments.length < 3 ? t : n;
 	throw TypeError("Private element is not present on this object");
 }
-function M(e, t, n) {
-	return (t = P(t)) in e ? Object.defineProperty(e, t, {
+function N(e, t, n) {
+	return (t = F(t)) in e ? Object.defineProperty(e, t, {
 		value: n,
 		enumerable: !0,
 		configurable: !0,
 		writable: !0
 	}) : e[t] = n, e;
 }
-function N(e, t, n, r, i, a) {
+function P(e, t, n, r, i, a) {
 	function o(e, t, n) {
 		return function(r, i) {
 			return n && n(r), e[t].call(r, i);
@@ -59,13 +59,13 @@ function N(e, t, n, r, i, a) {
 			n || Array.isArray(_) || (_ = [_]);
 			var b = {}, x = [], S = i === 3 ? "get" : i === 4 || p ? "set" : "value";
 			d ? (f || p ? b = {
-				get: I(function() {
+				get: L(function() {
 					return v(this);
 				}, r, "get"),
 				set: function(e) {
 					t[4](this, e);
 				}
-			} : b[S] = v, f || I(b[S], r, i === 2 ? "" : S)) : f || (b = Object.getOwnPropertyDescriptor(e, r));
+			} : b[S] = v, f || L(b[S], r, i === 2 ? "" : S)) : f || (b = Object.getOwnPropertyDescriptor(e, r));
 		}
 		for (var C = e, w = _.length - 1; w >= 0; w -= n ? 2 : 1) {
 			var T = _[w], E = n ? _[w - 1] : void 0, D = {}, O = {
@@ -125,7 +125,7 @@ function N(e, t, n, r, i, a) {
 	if (arguments.length >= 6) var d = a[Symbol.metadata || Symbol.for("Symbol.metadata")];
 	var f = Object.create(d ?? null), p = function(e, t, n, r) {
 		var i, a, o = [], c = function(t) {
-			return L(t) === e;
+			return R(t) === e;
 		}, u = /* @__PURE__ */ new Map();
 		function d(e) {
 			e && o.push(s.bind(null, e));
@@ -139,7 +139,7 @@ function N(e, t, n, r, i, a) {
 					if (!0 === x || x === 3 && m !== 4 || x === 4 && m !== 3) throw Error("Attempted to decorate a public method/accessor that has the same name as a previously decorated public method/accessor. This is not currently supported by the decorators plugin. Property name was: " + h);
 					u.set(b, !(m > 2) || m);
 				}
-				l(v ? e : e.prototype, p, _, g ? "#" + h : P(h), m, r, v ? a ||= [] : i ||= [], o, v, g, y, m === 1, v && g ? c : n);
+				l(v ? e : e.prototype, p, _, g ? "#" + h : F(h), m, r, v ? a ||= [] : i ||= [], o, v, g, y, m === 1, v && g ? c : n);
 			}
 		}
 		return d(i), d(a), o;
@@ -152,11 +152,11 @@ function N(e, t, n, r, i, a) {
 		}
 	};
 }
-function P(e) {
-	var t = F(e, "string");
+function F(e) {
+	var t = I(e, "string");
 	return typeof t == "symbol" ? t : t + "";
 }
-function F(e, t) {
+function I(e, t) {
 	if (typeof e != "object" || !e) return e;
 	var n;
 	if (typeof Symbol < "u" && (n = e[Symbol.toPrimitive]) !== void 0) {
@@ -166,8 +166,8 @@ function F(e, t) {
 	}
 	return (t === "string" ? String : Number)(e);
 }
-function I(e, t, n) {
-	typeof t == "symbol" && (t = (t = t.description) ? "[" + t + "]" : "");
+function L(e, t, n) {
+	typeof t == "symbol" && (t = (t = t.description) === void 0 ? "" : "[" + t + "]");
 	try {
 		Object.defineProperty(e, "name", {
 			configurable: !0,
@@ -176,42 +176,42 @@ function I(e, t, n) {
 	} catch {}
 	return e;
 }
-function L(e) {
+function R(e) {
 	if (Object(e) !== e) throw TypeError("right-hand side of 'in' should be an object, got " + (e === null ? "null" : typeof e));
 	return e;
 }
-function R(e) {
+function z(e) {
 	return e;
 }
-v = [e("solid-ui-dialog")];
-var z;
-new (T = (p = /*#__PURE__*/ new WeakMap(), m = /*#__PURE__*/ new WeakMap(), h = /*#__PURE__*/ new WeakMap(), E = (y = i({
+y = [e("solid-ui-dialog")];
+var B;
+new (E = (m = /*#__PURE__*/ new WeakMap(), h = /*#__PURE__*/ new WeakMap(), g = /*#__PURE__*/ new WeakMap(), D = (b = i({
 	type: String,
 	reflect: !0
-}), x = a("dialog"), C = t({
+}), S = a("dialog"), w = t({
 	context: s,
 	subscribe: !0
-}), "title"), f = class extends c {
-	get [E]() {
-		return A(p, this);
+}), "title"), p = class extends (d = c) {
+	get [D]() {
+		return j(m, this);
 	}
 	set title(e) {
-		k(p, this, e);
+		A(m, this, e);
 	}
 	get nativeDialog() {
-		return A(m, this);
+		return j(h, this);
 	}
 	set nativeDialog(e) {
-		k(m, this, e);
+		A(h, this, e);
 	}
 	get context() {
-		return A(h, this);
+		return j(g, this);
 	}
 	set context(e) {
-		k(h, this, e);
+		A(g, this, e);
 	}
 	constructor() {
-		super(), D(this, p, (g(this), b(this, ""))), D(this, m, S(this, null)), D(this, h, w(this, o)), M(this, "dialogTrait", void 0), this.dialogTrait = this.addTrait(new l(this, { getContext: () => this.context }));
+		super(), O(this, m, (_(this), x(this, ""))), O(this, h, C(this, null)), O(this, g, T(this, o)), N(this, "dialogTrait", void 0), this.dialogTrait = this.addTrait(new l(this, { getContext: () => this.context }));
 	}
 	close(e) {
 		this.dialogTrait.close(e);
@@ -238,27 +238,27 @@ new (T = (p = /*#__PURE__*/ new WeakMap(), m = /*#__PURE__*/ new WeakMap(), h = 
         </dialog>
     `;
 	}
-}, {e: [b, S, w, g], c: [z, _]} = N(f, [
+}, {e: [x, C, T, _], c: [B, v]} = P(p, [
 	[
-		y,
+		b,
 		1,
 		"title"
 	],
 	[
-		x,
+		S,
 		1,
 		"nativeDialog"
 	],
 	[
-		C,
+		w,
 		1,
 		"context"
 	]
-], v, 0, void 0, c), f), d = class extends R {
+], y, 0, void 0, d), p), f = class extends z {
 	constructor() {
-		super(z), M(this, "styles", u), _();
+		super(B), N(this, "styles", u), v();
 	}
-}, M(d, T, void 0), d)();
-export { z as default };
+}, N(f, E, void 0), f)();
+export { B as default };
 
 //# sourceMappingURL=Dialog.esm.js.map

@@ -6,32 +6,32 @@ import "../../lib/components/index.esm.js";
 import { property as i, state as a } from "lit/decorators.js";
 import { fileExplorerContext as o } from "../../lib/file-explorer/context.esm.js";
 // src/components/file-explorer-provider/FileExplorerProvider.ts
-var s, c, l, u, d, f, p, m, h, g, _, v, y, b, x, S, C, w, T, E, D;
-function O(e, t, n) {
-	return (t = F(t)) in e ? Object.defineProperty(e, t, {
+var s, c, l, u, d, f, p, m, h, g, _, v, y, b, x, S, C, w, T, E, D, O;
+function k(e, t, n) {
+	return (t = I(t)) in e ? Object.defineProperty(e, t, {
 		value: n,
 		enumerable: !0,
 		configurable: !0,
 		writable: !0
 	}) : e[t] = n, e;
 }
-function k(e, t, n) {
-	A(e, t), t.set(e, n);
+function A(e, t, n) {
+	j(e, t), t.set(e, n);
 }
-function A(e, t) {
+function j(e, t) {
 	if (t.has(e)) throw TypeError("Cannot initialize the same private elements twice on an object");
 }
-function j(e, t, n) {
-	return e.set(N(e, t), n), n;
+function M(e, t, n) {
+	return e.set(P(e, t), n), n;
 }
-function M(e, t) {
-	return e.get(N(e, t));
+function N(e, t) {
+	return e.get(P(e, t));
 }
-function N(e, t, n) {
+function P(e, t, n) {
 	if (typeof e == "function" ? e === t : e.has(t)) return arguments.length < 3 ? t : n;
 	throw TypeError("Private element is not present on this object");
 }
-function P(e, t, n, r, i, a) {
+function F(e, t, n, r, i, a) {
 	function o(e, t, n) {
 		return function(r, i) {
 			return n && n(r), e[t].call(r, i);
@@ -54,13 +54,13 @@ function P(e, t, n, r, i, a) {
 			n || Array.isArray(_) || (_ = [_]);
 			var b = {}, x = [], S = i === 3 ? "get" : i === 4 || p ? "set" : "value";
 			d ? (f || p ? b = {
-				get: L(function() {
+				get: R(function() {
 					return v(this);
 				}, r, "get"),
 				set: function(e) {
 					t[4](this, e);
 				}
-			} : b[S] = v, f || L(b[S], r, i === 2 ? "" : S)) : f || (b = Object.getOwnPropertyDescriptor(e, r));
+			} : b[S] = v, f || R(b[S], r, i === 2 ? "" : S)) : f || (b = Object.getOwnPropertyDescriptor(e, r));
 		}
 		for (var C = e, w = _.length - 1; w >= 0; w -= n ? 2 : 1) {
 			var T = _[w], E = n ? _[w - 1] : void 0, D = {}, O = {
@@ -120,7 +120,7 @@ function P(e, t, n, r, i, a) {
 	if (arguments.length >= 6) var d = a[Symbol.metadata || Symbol.for("Symbol.metadata")];
 	var f = Object.create(d ?? null), p = function(e, t, n, r) {
 		var i, a, o = [], c = function(t) {
-			return R(t) === e;
+			return z(t) === e;
 		}, u = /* @__PURE__ */ new Map();
 		function d(e) {
 			e && o.push(s.bind(null, e));
@@ -134,7 +134,7 @@ function P(e, t, n, r, i, a) {
 					if (!0 === x || x === 3 && m !== 4 || x === 4 && m !== 3) throw Error("Attempted to decorate a public method/accessor that has the same name as a previously decorated public method/accessor. This is not currently supported by the decorators plugin. Property name was: " + h);
 					u.set(b, !(m > 2) || m);
 				}
-				l(v ? e : e.prototype, p, _, g ? "#" + h : F(h), m, r, v ? a ||= [] : i ||= [], o, v, g, y, m === 1, v && g ? c : n);
+				l(v ? e : e.prototype, p, _, g ? "#" + h : I(h), m, r, v ? a ||= [] : i ||= [], o, v, g, y, m === 1, v && g ? c : n);
 			}
 		}
 		return d(i), d(a), o;
@@ -147,11 +147,11 @@ function P(e, t, n, r, i, a) {
 		}
 	};
 }
-function F(e) {
-	var t = I(e, "string");
+function I(e) {
+	var t = L(e, "string");
 	return typeof t == "symbol" ? t : t + "";
 }
-function I(e, t) {
+function L(e, t) {
 	if (typeof e != "object" || !e) return e;
 	var n;
 	if (typeof Symbol < "u" && (n = e[Symbol.toPrimitive]) !== void 0) {
@@ -161,8 +161,8 @@ function I(e, t) {
 	}
 	return (t === "string" ? String : Number)(e);
 }
-function L(e, t, n) {
-	typeof t == "symbol" && (t = (t = t.description) ? "[" + t + "]" : "");
+function R(e, t, n) {
+	typeof t == "symbol" && (t = (t = t.description) === void 0 ? "" : "[" + t + "]");
 	try {
 		Object.defineProperty(e, "name", {
 			configurable: !0,
@@ -171,65 +171,65 @@ function L(e, t, n) {
 	} catch {}
 	return e;
 }
-function R(e) {
+function z(e) {
 	if (Object(e) !== e) throw TypeError("right-hand side of 'in' should be an object, got " + (e === null ? "null" : typeof e));
 	return e;
 }
-u = [e("solid-ui-file-explorer-provider")];
-var z, B = /*#__PURE__*/ new WeakMap(), V = /*#__PURE__*/ new WeakMap(), H = /*#__PURE__*/ new WeakMap(), U = /*#__PURE__*/ new WeakMap(), W = /*#__PURE__*/ new WeakMap(), G = /*#__PURE__*/ new WeakMap(), K = /*#__PURE__*/ new WeakMap(), q = /*#__PURE__*/ new WeakMap();
-D = (d = i({ attribute: !1 }), p = i({ attribute: !1 }), h = i({ attribute: !1 }), _ = i({ attribute: !1 }), y = i({ attribute: !1 }), x = a(), C = a(), T = r({ context: o }), "context"), s = class extends t {
+d = [e("solid-ui-file-explorer-provider")];
+var B, V = /*#__PURE__*/ new WeakMap(), H = /*#__PURE__*/ new WeakMap(), U = /*#__PURE__*/ new WeakMap(), W = /*#__PURE__*/ new WeakMap(), G = /*#__PURE__*/ new WeakMap(), K = /*#__PURE__*/ new WeakMap(), q = /*#__PURE__*/ new WeakMap(), J = /*#__PURE__*/ new WeakMap();
+O = (f = i({ attribute: !1 }), m = i({ attribute: !1 }), g = i({ attribute: !1 }), v = i({ attribute: !1 }), b = i({ attribute: !1 }), S = a(), w = a(), E = r({ context: o }), "context"), c = class extends (s = t) {
 	constructor(...e) {
-		super(...e), k(this, B, (c(this), f(this))), k(this, V, m(this)), k(this, H, g(this)), k(this, U, v(this, [])), k(this, W, b(this)), k(this, G, S(this)), k(this, K, w(this, !1)), k(this, q, E(this)), O(this, "registerEditor", (e) => (this.editor = e, () => {
+		super(...e), A(this, V, (l(this), p(this))), A(this, H, h(this)), A(this, U, _(this)), A(this, W, y(this, [])), A(this, G, x(this)), A(this, K, C(this)), A(this, q, T(this, !1)), A(this, J, D(this)), k(this, "registerEditor", (e) => (this.editor = e, () => {
 			this.editor === e && (this.editor = void 0);
 		}));
 	}
-	get [D]() {
-		return M(B, this);
+	get [O]() {
+		return N(V, this);
 	}
 	set context(e) {
-		j(B, this, e);
+		M(V, this, e);
 	}
 	get subjectUri() {
-		return M(V, this);
+		return N(H, this);
 	}
 	set subjectUri(e) {
-		j(V, this, e);
+		M(H, this, e);
 	}
 	get pane() {
-		return M(H, this);
+		return N(U, this);
 	}
 	set pane(e) {
-		j(H, this, e);
+		M(U, this, e);
 	}
 	get relevantPanes() {
-		return M(U, this);
+		return N(W, this);
 	}
 	set relevantPanes(e) {
-		j(U, this, e);
+		M(W, this, e);
 	}
 	get soloPane() {
-		return M(W, this);
+		return N(G, this);
 	}
 	set soloPane(e) {
-		j(W, this, e);
+		M(G, this, e);
 	}
 	get editor() {
-		return M(G, this);
+		return N(K, this);
 	}
 	set editor(e) {
-		j(G, this, e);
+		M(K, this, e);
 	}
 	get isDirty() {
-		return M(K, this);
+		return N(q, this);
 	}
 	set isDirty(e) {
-		j(K, this, e);
+		M(q, this, e);
 	}
 	get value() {
-		return M(q, this);
+		return N(J, this);
 	}
 	set value(e) {
-		j(q, this, e);
+		M(J, this, e);
 	}
 	willUpdate() {
 		this.value = {
@@ -250,48 +250,48 @@ D = (d = i({ attribute: !1 }), p = i({ attribute: !1 }), h = i({ attribute: !1 }
 	render() {
 		return n`<slot></slot>`;
 	}
-}, {e: [f, m, g, v, b, S, w, E, c], c: [z, l]} = P(s, [
+}, {e: [p, h, _, y, x, C, T, D, l], c: [B, u]} = F(c, [
 	[
-		d,
+		f,
 		1,
 		"context"
 	],
 	[
-		p,
+		m,
 		1,
 		"subjectUri"
 	],
 	[
-		h,
+		g,
 		1,
 		"pane"
 	],
 	[
-		_,
+		v,
 		1,
 		"relevantPanes"
 	],
 	[
-		y,
+		b,
 		1,
 		"soloPane"
 	],
 	[
-		x,
+		S,
 		1,
 		"editor"
 	],
 	[
-		C,
+		w,
 		1,
 		"isDirty"
 	],
 	[
-		T,
+		E,
 		1,
 		"value"
 	]
-], u, 0, void 0, t), l();
-export { z as default };
+], d, 0, void 0, s), u();
+export { B as default };
 
 //# sourceMappingURL=FileExplorerProvider.esm.js.map

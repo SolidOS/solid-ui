@@ -7,9 +7,9 @@ import { showDialog as i } from "../../lib/dialogs/helpers.esm.js";
 import "../../lib/dialogs/index.esm.js";
 import a from "../photo-capture-modal/index.esm.js";
 // src/components/photo-capture/PhotoCapture.ts
-var o, s, c, l, u, d, f, p, m, h, g, _, v, y, b, x, S, C, w, T, E, D, O, k, A, j, M, N, P, F, I;
-function ee(e, t, n) {
-	return (t = re(t)) in e ? Object.defineProperty(e, t, {
+var o, s, c, l, u, d, f, p, m, h, g, _, v, y, b, x, S, C, w, T, E, D, O, k, A, j, M, N, P, ee, F, I;
+function te(e, t, n) {
+	return (t = ie(t)) in e ? Object.defineProperty(e, t, {
 		value: n,
 		enumerable: !0,
 		configurable: !0,
@@ -17,9 +17,9 @@ function ee(e, t, n) {
 	}) : e[t] = n, e;
 }
 function L(e, t, n) {
-	te(e, t), t.set(e, n);
+	ne(e, t), t.set(e, n);
 }
-function te(e, t) {
+function ne(e, t) {
 	if (t.has(e)) throw TypeError("Cannot initialize the same private elements twice on an object");
 }
 function R(e, t, n) {
@@ -32,7 +32,7 @@ function B(e, t, n) {
 	if (typeof e == "function" ? e === t : e.has(t)) return arguments.length < 3 ? t : n;
 	throw TypeError("Private element is not present on this object");
 }
-function ne(e, t, n, r, i, a) {
+function re(e, t, n, r, i, a) {
 	function o(e, t, n) {
 		return function(r, i) {
 			return n && n(r), e[t].call(r, i);
@@ -55,13 +55,13 @@ function ne(e, t, n, r, i, a) {
 			n || Array.isArray(_) || (_ = [_]);
 			var b = {}, x = [], S = i === 3 ? "get" : i === 4 || p ? "set" : "value";
 			d ? (f || p ? b = {
-				get: ae(function() {
+				get: oe(function() {
 					return v(this);
 				}, r, "get"),
 				set: function(e) {
 					t[4](this, e);
 				}
-			} : b[S] = v, f || ae(b[S], r, i === 2 ? "" : S)) : f || (b = Object.getOwnPropertyDescriptor(e, r));
+			} : b[S] = v, f || oe(b[S], r, i === 2 ? "" : S)) : f || (b = Object.getOwnPropertyDescriptor(e, r));
 		}
 		for (var C = e, w = _.length - 1; w >= 0; w -= n ? 2 : 1) {
 			var T = _[w], E = n ? _[w - 1] : void 0, D = {}, O = {
@@ -121,7 +121,7 @@ function ne(e, t, n, r, i, a) {
 	if (arguments.length >= 6) var d = a[Symbol.metadata || Symbol.for("Symbol.metadata")];
 	var f = Object.create(d ?? null), p = function(e, t, n, r) {
 		var i, a, o = [], c = function(t) {
-			return oe(t) === e;
+			return se(t) === e;
 		}, u = /* @__PURE__ */ new Map();
 		function d(e) {
 			e && o.push(s.bind(null, e));
@@ -135,7 +135,7 @@ function ne(e, t, n, r, i, a) {
 					if (!0 === x || x === 3 && m !== 4 || x === 4 && m !== 3) throw Error("Attempted to decorate a public method/accessor that has the same name as a previously decorated public method/accessor. This is not currently supported by the decorators plugin. Property name was: " + h);
 					u.set(b, !(m > 2) || m);
 				}
-				l(v ? e : e.prototype, p, _, g ? "#" + h : re(h), m, r, v ? a ||= [] : i ||= [], o, v, g, y, m === 1, v && g ? c : n);
+				l(v ? e : e.prototype, p, _, g ? "#" + h : ie(h), m, r, v ? a ||= [] : i ||= [], o, v, g, y, m === 1, v && g ? c : n);
 			}
 		}
 		return d(i), d(a), o;
@@ -148,11 +148,11 @@ function ne(e, t, n, r, i, a) {
 		}
 	};
 }
-function re(e) {
-	var t = ie(e, "string");
+function ie(e) {
+	var t = ae(e, "string");
 	return typeof t == "symbol" ? t : t + "";
 }
-function ie(e, t) {
+function ae(e, t) {
 	if (typeof e != "object" || !e) return e;
 	var n;
 	if (typeof Symbol < "u" && (n = e[Symbol.toPrimitive]) !== void 0) {
@@ -162,8 +162,8 @@ function ie(e, t) {
 	}
 	return (t === "string" ? String : Number)(e);
 }
-function ae(e, t, n) {
-	typeof t == "symbol" && (t = (t = t.description) ? "[" + t + "]" : "");
+function oe(e, t, n) {
+	typeof t == "symbol" && (t = (t = t.description) === void 0 ? "" : "[" + t + "]");
 	try {
 		Object.defineProperty(e, "name", {
 			configurable: !0,
@@ -172,59 +172,59 @@ function ae(e, t, n) {
 	} catch {}
 	return e;
 }
-function oe(e) {
+function se(e) {
 	if (Object(e) !== e) throw TypeError("right-hand side of 'in' should be an object, got " + (e === null ? "null" : typeof e));
 	return e;
 }
-l = [e("solid-ui-photo-capture")];
-var se, V = /*#__PURE__*/ new WeakMap(), H = /*#__PURE__*/ new WeakMap(), U = /*#__PURE__*/ new WeakMap(), W = /*#__PURE__*/ new WeakMap(), G = /*#__PURE__*/ new WeakMap(), K = /*#__PURE__*/ new WeakMap(), q = /*#__PURE__*/ new WeakMap(), J = /*#__PURE__*/ new WeakMap(), Y = /*#__PURE__*/ new WeakMap(), X = /*#__PURE__*/ new WeakMap(), Z = /*#__PURE__*/ new WeakMap(), Q = /*#__PURE__*/ new WeakMap(), $ = /*#__PURE__*/ new WeakMap();
-I = (u = r({
+u = [e("solid-ui-photo-capture")];
+var ce, V = /*#__PURE__*/ new WeakMap(), H = /*#__PURE__*/ new WeakMap(), U = /*#__PURE__*/ new WeakMap(), W = /*#__PURE__*/ new WeakMap(), G = /*#__PURE__*/ new WeakMap(), K = /*#__PURE__*/ new WeakMap(), q = /*#__PURE__*/ new WeakMap(), J = /*#__PURE__*/ new WeakMap(), Y = /*#__PURE__*/ new WeakMap(), X = /*#__PURE__*/ new WeakMap(), Z = /*#__PURE__*/ new WeakMap(), Q = /*#__PURE__*/ new WeakMap(), $ = /*#__PURE__*/ new WeakMap();
+I = (d = r({
 	type: String,
 	reflect: !0
-}), f = r({
+}), p = r({
 	type: String,
 	reflect: !0
-}), m = r({
+}), h = r({
 	type: String,
 	attribute: "capture-label",
 	reflect: !0
-}), g = r({
+}), _ = r({
 	type: String,
 	attribute: "confirm-label",
 	reflect: !0
-}), v = r({
+}), y = r({
 	type: String,
 	attribute: "retake-label",
 	reflect: !0
-}), b = r({
+}), x = r({
 	type: String,
 	attribute: "cancel-label",
 	reflect: !0
-}), S = r({
+}), C = r({
 	type: String,
 	attribute: "facing-mode",
 	reflect: !0
-}), w = r({
+}), T = r({
 	type: String,
 	reflect: !0
-}), E = r({
+}), D = r({
 	type: String,
 	attribute: "capture-format",
 	reflect: !0
-}), O = r({
+}), k = r({
 	type: Number,
 	attribute: "capture-quality"
-}), A = r({
+}), j = r({
 	type: Boolean,
 	attribute: "show-cancel-button",
 	reflect: !0
-}), M = r({
+}), N = r({
 	type: String,
 	attribute: "file-name-prefix",
 	reflect: !0
-}), P = r({ attribute: !1 }), "label"), o = class extends t {
+}), ee = r({ attribute: !1 }), "label"), s = class extends (o = t) {
 	constructor(...e) {
-		super(...e), L(this, V, (s(this), d(this, "Take Photo"))), L(this, H, p(this, "Take a photo")), L(this, U, h(this, "Take Photo")), L(this, W, _(this, "Use Photo")), L(this, G, y(this, "Retake")), L(this, K, x(this, "Cancel")), L(this, q, C(this, "user")), L(this, J, T(this, "")), L(this, Y, D(this, "image/png")), L(this, X, k(this, void 0)), L(this, Z, j(this, !0)), L(this, Q, N(this, "")), L(this, $, F(this, void 0)), ee(this, "controlElement", null);
+		super(...e), L(this, V, (c(this), f(this, "Take Photo"))), L(this, H, m(this, "Take a photo")), L(this, U, g(this, "Take Photo")), L(this, W, v(this, "Use Photo")), L(this, G, b(this, "Retake")), L(this, K, S(this, "Cancel")), L(this, q, w(this, "user")), L(this, J, E(this, "")), L(this, Y, O(this, "image/png")), L(this, X, A(this, void 0)), L(this, Z, M(this, !0)), L(this, Q, P(this, "")), L(this, $, F(this, void 0)), te(this, "controlElement", null);
 	}
 	get [I]() {
 		return z(V, this);
@@ -331,73 +331,73 @@ I = (u = r({
 			onClose: (e) => this.controlTrait.setValue(e ?? null)
 		});
 	}
-}, {e: [d, p, h, _, y, x, C, T, D, k, j, N, F, s], c: [se, c]} = ne(o, [
+}, {e: [f, m, g, v, b, S, w, E, O, A, M, P, F, c], c: [ce, l]} = re(s, [
 	[
-		u,
+		d,
 		1,
 		"label"
 	],
 	[
-		f,
+		p,
 		1,
 		"heading"
 	],
 	[
-		m,
+		h,
 		1,
 		"captureLabel"
 	],
 	[
-		g,
+		_,
 		1,
 		"confirmLabel"
 	],
 	[
-		v,
+		y,
 		1,
 		"retakeLabel"
 	],
 	[
-		b,
+		x,
 		1,
 		"cancelLabel"
 	],
 	[
-		S,
+		C,
 		1,
 		"facingMode"
 	],
 	[
-		w,
+		T,
 		1,
 		"constraints"
 	],
 	[
-		E,
+		D,
 		1,
 		"captureFormat"
 	],
 	[
-		O,
+		k,
 		1,
 		"captureQuality"
 	],
 	[
-		A,
+		j,
 		1,
 		"showCancelButton"
 	],
 	[
-		M,
+		N,
 		1,
 		"fileNamePrefix"
 	],
 	[
-		P,
+		ee,
 		1,
 		"mediaConstraints"
 	]
-], l, 0, void 0, t), c();
-export { se as default };
+], u, 0, void 0, o), l();
+export { ce as default };
 
 //# sourceMappingURL=PhotoCapture.esm.js.map

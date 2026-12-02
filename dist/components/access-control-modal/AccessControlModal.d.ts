@@ -19,10 +19,14 @@ export default class AccessControlModal extends DialogComponent<void> {
     private accessor accessContextError;
     private accessor containerScope;
     private accessor advancedSharingOpen;
+    private accessor confirmingAdvancedExit;
     private accessor protectedTarget;
     private accessGrantLabelRequestVersion;
     private accessContextRequestVersion;
     private accessContextSubjectUri;
+    private stagedGrantSequence;
+    private pendingPrincipalVersion;
+    protected close(): void;
     disconnectedCallback(): void;
     private get inputError();
     private get saveErrors();
@@ -52,6 +56,8 @@ export default class AccessControlModal extends DialogComponent<void> {
     private onCancelClick;
     private onResetToDefault;
     private onAdvancedSharingChanged;
+    private onAdvancedExitCancel;
+    private finishAdvancedExit;
     private onAccessGrantScopeInput;
     private saveAccessChanges;
     private onPrincipalInput;
@@ -67,6 +73,5 @@ export default class AccessControlModal extends DialogComponent<void> {
     private commitPrincipalFromInputSafely;
     private queuePendingPrincipal;
     private createPendingAccessGrant;
-    private dedupePendingAccessGrants;
 }
 //# sourceMappingURL=AccessControlModal.d.ts.map

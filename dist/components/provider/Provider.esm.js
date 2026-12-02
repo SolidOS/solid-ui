@@ -9,24 +9,24 @@ import { property as o } from "lit/decorators.js";
 import "../../lib/auth/index.esm.js";
 import "../dialogs-root/index.esm.js";
 // src/components/provider/Provider.ts
-var s, c, l, u, d, f, p, m, h;
-function g(e, t, n) {
-	_(e, t), t.set(e, n);
+var s, c, l, u, d, f, p, m, h, g;
+function _(e, t, n) {
+	v(e, t), t.set(e, n);
 }
-function _(e, t) {
+function v(e, t) {
 	if (t.has(e)) throw TypeError("Cannot initialize the same private elements twice on an object");
 }
-function v(e, t, n) {
-	return e.set(b(e, t), n), n;
+function y(e, t, n) {
+	return e.set(x(e, t), n), n;
 }
-function y(e, t) {
-	return e.get(b(e, t));
+function b(e, t) {
+	return e.get(x(e, t));
 }
-function b(e, t, n) {
+function x(e, t, n) {
 	if (typeof e == "function" ? e === t : e.has(t)) return arguments.length < 3 ? t : n;
 	throw TypeError("Private element is not present on this object");
 }
-function x(e, t, n, r, i, a) {
+function S(e, t, n, r, i, a) {
 	function o(e, t, n) {
 		return function(r, i) {
 			return n && n(r), e[t].call(r, i);
@@ -49,16 +49,16 @@ function x(e, t, n, r, i, a) {
 			n || Array.isArray(_) || (_ = [_]);
 			var b = {}, x = [], S = i === 3 ? "get" : i === 4 || p ? "set" : "value";
 			d ? (f || p ? b = {
-				get: w(function() {
+				get: T(function() {
 					return v(this);
 				}, r, "get"),
 				set: function(e) {
 					t[4](this, e);
 				}
-			} : b[S] = v, f || w(b[S], r, i === 2 ? "" : S)) : f || (b = Object.getOwnPropertyDescriptor(e, r));
+			} : b[S] = v, f || T(b[S], r, i === 2 ? "" : S)) : f || (b = Object.getOwnPropertyDescriptor(e, r));
 		}
-		for (var C = e, T = _.length - 1; T >= 0; T -= n ? 2 : 1) {
-			var E = _[T], D = n ? _[T - 1] : void 0, O = {}, k = {
+		for (var C = e, w = _.length - 1; w >= 0; w -= n ? 2 : 1) {
+			var E = _[w], D = n ? _[w - 1] : void 0, O = {}, k = {
 				kind: [
 					"field",
 					"accessor",
@@ -115,7 +115,7 @@ function x(e, t, n, r, i, a) {
 	if (arguments.length >= 6) var d = a[Symbol.metadata || Symbol.for("Symbol.metadata")];
 	var f = Object.create(d ?? null), p = function(e, t, n, r) {
 		var i, a, o = [], c = function(t) {
-			return T(t) === e;
+			return E(t) === e;
 		}, u = /* @__PURE__ */ new Map();
 		function d(e) {
 			e && o.push(s.bind(null, e));
@@ -129,7 +129,7 @@ function x(e, t, n, r, i, a) {
 					if (!0 === x || x === 3 && m !== 4 || x === 4 && m !== 3) throw Error("Attempted to decorate a public method/accessor that has the same name as a previously decorated public method/accessor. This is not currently supported by the decorators plugin. Property name was: " + h);
 					u.set(b, !(m > 2) || m);
 				}
-				l(v ? e : e.prototype, p, _, g ? "#" + h : S(h), m, r, v ? a ||= [] : i ||= [], o, v, g, y, m === 1, v && g ? c : n);
+				l(v ? e : e.prototype, p, _, g ? "#" + h : C(h), m, r, v ? a ||= [] : i ||= [], o, v, g, y, m === 1, v && g ? c : n);
 			}
 		}
 		return d(i), d(a), o;
@@ -142,11 +142,11 @@ function x(e, t, n, r, i, a) {
 		}
 	};
 }
-function S(e) {
-	var t = C(e, "string");
+function C(e) {
+	var t = w(e, "string");
 	return typeof t == "symbol" ? t : t + "";
 }
-function C(e, t) {
+function w(e, t) {
 	if (typeof e != "object" || !e) return e;
 	var n;
 	if (typeof Symbol < "u" && (n = e[Symbol.toPrimitive]) !== void 0) {
@@ -156,8 +156,8 @@ function C(e, t) {
 	}
 	return (t === "string" ? String : Number)(e);
 }
-function w(e, t, n) {
-	typeof t == "symbol" && (t = (t = t.description) ? "[" + t + "]" : "");
+function T(e, t, n) {
+	typeof t == "symbol" && (t = (t = t.description) === void 0 ? "" : "[" + t + "]");
 	try {
 		Object.defineProperty(e, "name", {
 			configurable: !0,
@@ -166,30 +166,30 @@ function w(e, t, n) {
 	} catch {}
 	return e;
 }
-function T(e) {
+function E(e) {
 	if (Object(e) !== e) throw TypeError("right-hand side of 'in' should be an object, got " + (e === null ? "null" : typeof e));
 	return e;
 }
-u = [t("solid-ui-provider")];
-var E, D = /*#__PURE__*/ new WeakMap(), O = /*#__PURE__*/ new WeakMap();
-h = (d = o({
+d = [t("solid-ui-provider")];
+var D, O = /*#__PURE__*/ new WeakMap(), k = /*#__PURE__*/ new WeakMap();
+g = (f = o({
 	type: String,
 	reflect: !0
-}), p = i({ context: e }), "signupUrl"), s = class extends n {
+}), m = i({ context: e }), "signupUrl"), c = class extends (s = n) {
 	constructor(...e) {
-		super(...e), g(this, D, (c(this), f(this))), g(this, O, m(this, new r()));
+		super(...e), _(this, O, (l(this), p(this))), _(this, k, h(this, new r()));
 	}
-	get [h]() {
-		return y(D, this);
+	get [g]() {
+		return b(O, this);
 	}
 	set signupUrl(e) {
-		v(D, this, e);
+		y(O, this, e);
 	}
 	get auth() {
-		return y(O, this);
+		return b(k, this);
 	}
 	set auth(e) {
-		v(O, this, e);
+		y(k, this, e);
 	}
 	async connectedCallback() {
 		super.connectedCallback(), await this.auth.initialize();
@@ -203,15 +203,15 @@ h = (d = o({
         <solid-ui-dialogs-root></solid-ui-dialogs-root>
     `;
 	}
-}, {e: [f, m, c], c: [E, l]} = x(s, [[
-	d,
+}, {e: [p, h, l], c: [D, u]} = S(c, [[
+	f,
 	1,
 	"signupUrl"
 ], [
-	p,
+	m,
 	1,
 	"auth"
-]], u, 0, void 0, n), l();
-export { E as default };
+]], d, 0, void 0, s), u();
+export { D as default };
 
 //# sourceMappingURL=Provider.esm.js.map

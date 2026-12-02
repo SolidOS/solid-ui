@@ -5,16 +5,16 @@ import { html as n } from "lit";
 import "../../_virtual/~icons/app/solid-emblem.esm.js";
 import r from "./SolidEmblem.styles.css.esm.js";
 // src/components/solid-emblem/SolidEmblem.ts
-var i, a, o, s, c;
-function l(e, t, n) {
-	return (t = d(t)) in e ? Object.defineProperty(e, t, {
+var i, a, o, s, c, l;
+function u(e, t, n) {
+	return (t = f(t)) in e ? Object.defineProperty(e, t, {
 		value: n,
 		enumerable: !0,
 		configurable: !0,
 		writable: !0
 	}) : e[t] = n, e;
 }
-function u(e, t, n, r, i, a) {
+function d(e, t, n, r, i, a) {
 	function o(e, t, n) {
 		return function(r, i) {
 			return n && n(r), e[t].call(r, i);
@@ -28,22 +28,22 @@ function u(e, t, n, r, i, a) {
 		if (typeof e != "function" && (r || e !== void 0)) throw TypeError(t + " must " + (n || "be") + " a function" + (r ? "" : " or undefined"));
 		return e;
 	}
-	function l(e, t, n, r, i, a, s, l, u, d, f, m, h) {
+	function l(e, t, n, r, i, a, s, l, u, d, f, p, h) {
 		function g(e) {
 			if (!h(e)) throw TypeError("Attempted to access private element on non-instance");
 		}
 		var _, v = t[0], y = t[3], b = !l;
 		if (!b) {
 			n || Array.isArray(v) || (v = [v]);
-			var x = {}, S = [], C = i === 3 ? "get" : i === 4 || m ? "set" : "value";
-			d ? (f || m ? x = {
-				get: p(function() {
+			var x = {}, S = [], C = i === 3 ? "get" : i === 4 || p ? "set" : "value";
+			d ? (f || p ? x = {
+				get: m(function() {
 					return y(this);
 				}, r, "get"),
 				set: function(e) {
 					t[4](this, e);
 				}
-			} : x[C] = y, f || p(x[C], r, i === 2 ? "" : C)) : f || (x = Object.getOwnPropertyDescriptor(e, r));
+			} : x[C] = y, f || m(x[C], r, i === 2 ? "" : C)) : f || (x = Object.getOwnPropertyDescriptor(e, r));
 		}
 		for (var w = e, T = v.length - 1; T >= 0; T -= n ? 2 : 1) {
 			var E = v[T], D = n ? v[T - 1] : void 0, O = {}, k = {
@@ -76,10 +76,10 @@ function u(e, t, n, r, i, a) {
 					var M = k.access = { has: d ? h.bind() : function(e) {
 						return r in e;
 					} };
-					if (A && (M.get = A), j && (M.set = j), w = E.call(D, m ? {
+					if (A && (M.get = A), j && (M.set = j), w = E.call(D, p ? {
 						get: x.get,
 						set: x.set
-					} : x[C], k), m) {
+					} : x[C], k), p) {
 						if (typeof w == "object" && w) (_ = c(w.get, "accessor.get")) && (x.get = _), (_ = c(w.set, "accessor.set")) && (x.set = _), (_ = c(w.init, "accessor.init")) && S.push(_);
 						else if (w !== void 0) throw TypeError("accessor decorators must return an object with get, set, or init properties or void 0");
 					} else c(w, (f ? "field" : "method") + " decorators", "return") && (f ? S.push(w) : x[C] = w);
@@ -88,10 +88,10 @@ function u(e, t, n, r, i, a) {
 				O.v = !0;
 			}
 		}
-		return (f || m) && l.push(function(e, t) {
+		return (f || p) && l.push(function(e, t) {
 			for (var n = S.length - 1; n >= 0; n--) t = S[n].call(e, t);
 			return t;
-		}), f || b || (d ? m ? l.push(o(x, "get"), o(x, "set")) : l.push(i === 2 ? x[C] : o.call.bind(x[C])) : Object.defineProperty(e, r, x)), w;
+		}), f || b || (d ? p ? l.push(o(x, "get"), o(x, "set")) : l.push(i === 2 ? x[C] : o.call.bind(x[C])) : Object.defineProperty(e, r, x)), w;
 	}
 	function u(e, t) {
 		return Object.defineProperty(e, Symbol.metadata || Symbol.for("Symbol.metadata"), {
@@ -100,41 +100,41 @@ function u(e, t, n, r, i, a) {
 			value: t
 		});
 	}
-	if (arguments.length >= 6) var f = a[Symbol.metadata || Symbol.for("Symbol.metadata")];
-	var h = Object.create(f ?? null), g = function(e, t, n, r) {
+	if (arguments.length >= 6) var d = a[Symbol.metadata || Symbol.for("Symbol.metadata")];
+	var p = Object.create(d ?? null), g = function(e, t, n, r) {
 		var i, a, o = [], c = function(t) {
-			return m(t) === e;
+			return h(t) === e;
 		}, u = /* @__PURE__ */ new Map();
-		function f(e) {
+		function d(e) {
 			e && o.push(s.bind(null, e));
 		}
 		for (var p = 0; p < t.length; p++) {
-			var h = t[p];
-			if (Array.isArray(h)) {
-				var g = h[1], _ = h[2], v = h.length > 3, y = 16 & g, b = !!(8 & g), x = (g &= 7) == 0, S = _ + "/" + b;
+			var m = t[p];
+			if (Array.isArray(m)) {
+				var g = m[1], _ = m[2], v = m.length > 3, y = 16 & g, b = !!(8 & g), x = (g &= 7) == 0, S = _ + "/" + b;
 				if (!x && !v) {
 					var C = u.get(S);
 					if (!0 === C || C === 3 && g !== 4 || C === 4 && g !== 3) throw Error("Attempted to decorate a public method/accessor that has the same name as a previously decorated public method/accessor. This is not currently supported by the decorators plugin. Property name was: " + _);
 					u.set(S, !(g > 2) || g);
 				}
-				l(b ? e : e.prototype, h, y, v ? "#" + _ : d(_), g, r, b ? a ||= [] : i ||= [], o, b, v, x, g === 1, b && v ? c : n);
+				l(b ? e : e.prototype, m, y, v ? "#" + _ : f(_), g, r, b ? a ||= [] : i ||= [], o, b, v, x, g === 1, b && v ? c : n);
 			}
 		}
-		return f(i), f(a), o;
-	}(e, t, i, h);
-	return n.length || u(e, h), {
+		return d(i), d(a), o;
+	}(e, t, i, p);
+	return n.length || u(e, p), {
 		e: g,
 		get c() {
 			var t = [];
-			return n.length && [u(l(e, [n], r, e.name, 5, h, t), h), s.bind(null, t, e)];
+			return n.length && [u(l(e, [n], r, e.name, 5, p, t), p), s.bind(null, t, e)];
 		}
 	};
 }
-function d(e) {
-	var t = f(e, "string");
+function f(e) {
+	var t = p(e, "string");
 	return typeof t == "symbol" ? t : t + "";
 }
-function f(e, t) {
+function p(e, t) {
 	if (typeof e != "object" || !e) return e;
 	var n;
 	if (typeof Symbol < "u" && (n = e[Symbol.toPrimitive]) !== void 0) {
@@ -144,8 +144,8 @@ function f(e, t) {
 	}
 	return (t === "string" ? String : Number)(e);
 }
-function p(e, t, n) {
-	typeof t == "symbol" && (t = (t = t.description) ? "[" + t + "]" : "");
+function m(e, t, n) {
+	typeof t == "symbol" && (t = (t = t.description) === void 0 ? "" : "[" + t + "]");
 	try {
 		Object.defineProperty(e, "name", {
 			configurable: !0,
@@ -154,24 +154,24 @@ function p(e, t, n) {
 	} catch {}
 	return e;
 }
-function m(e) {
+function h(e) {
 	if (Object(e) !== e) throw TypeError("right-hand side of 'in' should be an object, got " + (e === null ? "null" : typeof e));
 	return e;
 }
-function h(e) {
+function g(e) {
 	return e;
 }
-s = [e("solid-ui-solid-emblem")];
-var g;
-new (c = (a = class extends t {
+c = [e("solid-ui-solid-emblem")];
+var _;
+new (l = (o = class extends (i = t) {
 	render() {
 		return n`<icon-app-solid-emblem></icon-app-solid-emblem>`;
 	}
-}, [g, o] = u(a, [], s, 0, void 0, t).c, a), i = class extends h {
+}, [_, s] = d(o, [], c, 0, void 0, i).c, o), a = class extends g {
 	constructor() {
-		super(g), l(this, "styles", r), o();
+		super(_), u(this, "styles", r), s();
 	}
-}, l(i, c, void 0), i)();
-export { g as default };
+}, u(a, l, void 0), a)();
+export { _ as default };
 
 //# sourceMappingURL=SolidEmblem.esm.js.map

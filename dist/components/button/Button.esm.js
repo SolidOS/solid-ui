@@ -6,32 +6,32 @@ import { property as i } from "lit/decorators.js";
 import "../../_virtual/~icons/svg-spinners/180-ring.esm.js";
 import a from "./Button.styles.css.esm.js";
 // src/components/button/Button.ts
-var o, s, c, l, u, d, f, p, m, h, g, _, v, y, b, x, S, C, w, T, E, D;
-function O(e, t, n) {
-	k(e, t), t.set(e, n);
+var o, s, c, l, u, d, f, p, m, h, g, _, v, y, b, x, S, C, w, T, E, D, O;
+function k(e, t, n) {
+	A(e, t), t.set(e, n);
 }
-function k(e, t) {
+function A(e, t) {
 	if (t.has(e)) throw TypeError("Cannot initialize the same private elements twice on an object");
 }
-function A(e, t, n) {
-	return e.set(M(e, t), n), n;
+function j(e, t, n) {
+	return e.set(N(e, t), n), n;
 }
-function j(e, t) {
-	return e.get(M(e, t));
+function M(e, t) {
+	return e.get(N(e, t));
 }
-function M(e, t, n) {
+function N(e, t, n) {
 	if (typeof e == "function" ? e === t : e.has(t)) return arguments.length < 3 ? t : n;
 	throw TypeError("Private element is not present on this object");
 }
-function N(e, t, n) {
-	return (t = F(t)) in e ? Object.defineProperty(e, t, {
+function P(e, t, n) {
+	return (t = I(t)) in e ? Object.defineProperty(e, t, {
 		value: n,
 		enumerable: !0,
 		configurable: !0,
 		writable: !0
 	}) : e[t] = n, e;
 }
-function P(e, t, n, r, i, a) {
+function F(e, t, n, r, i, a) {
 	function o(e, t, n) {
 		return function(r, i) {
 			return n && n(r), e[t].call(r, i);
@@ -54,13 +54,13 @@ function P(e, t, n, r, i, a) {
 			n || Array.isArray(_) || (_ = [_]);
 			var b = {}, x = [], S = i === 3 ? "get" : i === 4 || p ? "set" : "value";
 			d ? (f || p ? b = {
-				get: L(function() {
+				get: R(function() {
 					return v(this);
 				}, r, "get"),
 				set: function(e) {
 					t[4](this, e);
 				}
-			} : b[S] = v, f || L(b[S], r, i === 2 ? "" : S)) : f || (b = Object.getOwnPropertyDescriptor(e, r));
+			} : b[S] = v, f || R(b[S], r, i === 2 ? "" : S)) : f || (b = Object.getOwnPropertyDescriptor(e, r));
 		}
 		for (var C = e, w = _.length - 1; w >= 0; w -= n ? 2 : 1) {
 			var T = _[w], E = n ? _[w - 1] : void 0, D = {}, O = {
@@ -120,7 +120,7 @@ function P(e, t, n, r, i, a) {
 	if (arguments.length >= 6) var d = a[Symbol.metadata || Symbol.for("Symbol.metadata")];
 	var f = Object.create(d ?? null), p = function(e, t, n, r) {
 		var i, a, o = [], c = function(t) {
-			return R(t) === e;
+			return z(t) === e;
 		}, u = /* @__PURE__ */ new Map();
 		function d(e) {
 			e && o.push(s.bind(null, e));
@@ -134,7 +134,7 @@ function P(e, t, n, r, i, a) {
 					if (!0 === x || x === 3 && m !== 4 || x === 4 && m !== 3) throw Error("Attempted to decorate a public method/accessor that has the same name as a previously decorated public method/accessor. This is not currently supported by the decorators plugin. Property name was: " + h);
 					u.set(b, !(m > 2) || m);
 				}
-				l(v ? e : e.prototype, p, _, g ? "#" + h : F(h), m, r, v ? a ||= [] : i ||= [], o, v, g, y, m === 1, v && g ? c : n);
+				l(v ? e : e.prototype, p, _, g ? "#" + h : I(h), m, r, v ? a ||= [] : i ||= [], o, v, g, y, m === 1, v && g ? c : n);
 			}
 		}
 		return d(i), d(a), o;
@@ -147,11 +147,11 @@ function P(e, t, n, r, i, a) {
 		}
 	};
 }
-function F(e) {
-	var t = I(e, "string");
+function I(e) {
+	var t = L(e, "string");
 	return typeof t == "symbol" ? t : t + "";
 }
-function I(e, t) {
+function L(e, t) {
 	if (typeof e != "object" || !e) return e;
 	var n;
 	if (typeof Symbol < "u" && (n = e[Symbol.toPrimitive]) !== void 0) {
@@ -161,8 +161,8 @@ function I(e, t) {
 	}
 	return (t === "string" ? String : Number)(e);
 }
-function L(e, t, n) {
-	typeof t == "symbol" && (t = (t = t.description) ? "[" + t + "]" : "");
+function R(e, t, n) {
+	typeof t == "symbol" && (t = (t = t.description) === void 0 ? "" : "[" + t + "]");
 	try {
 		Object.defineProperty(e, "name", {
 			configurable: !0,
@@ -171,61 +171,61 @@ function L(e, t, n) {
 	} catch {}
 	return e;
 }
-function R(e) {
+function z(e) {
 	if (Object(e) !== e) throw TypeError("right-hand side of 'in' should be an object, got " + (e === null ? "null" : typeof e));
 	return e;
 }
-function z(e) {
+function B(e) {
 	return e;
 }
-var B = [
+var V = [
 	"primary",
 	"secondary",
 	"tertiary",
 	"outline",
 	"ghost"
 ];
-h = [e("solid-ui-button")];
-var V;
-new (E = (c = /*#__PURE__*/ new WeakMap(), l = /*#__PURE__*/ new WeakMap(), u = /*#__PURE__*/ new WeakMap(), d = /*#__PURE__*/ new WeakMap(), f = /*#__PURE__*/ new WeakMap(), D = (g = i({
+g = [e("solid-ui-button")];
+var H;
+new (D = (l = /*#__PURE__*/ new WeakMap(), u = /*#__PURE__*/ new WeakMap(), d = /*#__PURE__*/ new WeakMap(), f = /*#__PURE__*/ new WeakMap(), p = /*#__PURE__*/ new WeakMap(), O = (_ = i({
 	type: String,
 	reflect: !0
-}), v = i({
+}), y = i({
 	type: String,
 	reflect: !0
-}), b = i({ type: Boolean }), S = i({ type: Boolean }), w = i({ attribute: "aria-label" }), "variant"), s = class extends t {
+}), x = i({ type: Boolean }), C = i({ type: Boolean }), T = i({ attribute: "aria-label" }), "variant"), c = class extends (o = t) {
 	constructor(...e) {
-		super(...e), O(this, c, (p(this), _(this, "primary"))), O(this, l, y(this, "button")), O(this, u, x(this, void 0)), O(this, d, C(this, !1)), O(this, f, T(this, ""));
+		super(...e), k(this, l, (m(this), v(this, "primary"))), k(this, u, b(this, "button")), k(this, d, S(this, void 0)), k(this, f, w(this, !1)), k(this, p, E(this, ""));
 	}
-	get [D]() {
-		return j(c, this);
+	get [O]() {
+		return M(l, this);
 	}
 	set variant(e) {
-		A(c, this, e);
+		j(l, this, e);
 	}
 	get type() {
-		return j(l, this);
+		return M(u, this);
 	}
 	set type(e) {
-		A(l, this, e);
+		j(u, this, e);
 	}
 	get disabled() {
-		return j(u, this);
+		return M(d, this);
 	}
 	set disabled(e) {
-		A(u, this, e);
+		j(d, this, e);
 	}
 	get loading() {
-		return j(d, this);
+		return M(f, this);
 	}
 	set loading(e) {
-		A(d, this, e);
+		j(f, this, e);
 	}
 	get ariaLabel() {
-		return j(f, this);
+		return M(p, this);
 	}
 	set ariaLabel(e) {
-		A(f, this, e);
+		j(p, this, e);
 	}
 	render() {
 		let e = this.disabled ?? this.loading;
@@ -256,37 +256,37 @@ new (E = (c = /*#__PURE__*/ new WeakMap(), l = /*#__PURE__*/ new WeakMap(), u = 
 			case "reset": this.getInternals().form?.reset();
 		}
 	}
-}, {e: [_, y, x, C, T, p], c: [V, m]} = P(s, [
+}, {e: [v, b, S, w, E, m], c: [H, h]} = F(c, [
 	[
-		g,
+		_,
 		1,
 		"variant"
 	],
 	[
-		v,
+		y,
 		1,
 		"type"
 	],
 	[
-		b,
+		x,
 		1,
 		"disabled"
 	],
 	[
-		S,
+		C,
 		1,
 		"loading"
 	],
 	[
-		w,
+		T,
 		1,
 		"ariaLabel"
 	]
-], h, 0, void 0, t), s), o = class extends z {
+], g, 0, void 0, o), c), s = class extends B {
 	constructor() {
-		super(V), N(this, "styles", a), N(this, "formAssociated", !0), m();
+		super(H), P(this, "styles", a), P(this, "formAssociated", !0), h();
 	}
-}, N(o, E, void 0), o)();
-export { B as BUTTON_VARIANTS, V as default };
+}, P(s, D, void 0), s)();
+export { V as BUTTON_VARIANTS, H as default };
 
 //# sourceMappingURL=Button.esm.js.map

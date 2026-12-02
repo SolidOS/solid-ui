@@ -12,32 +12,32 @@ import "../combobox/index.esm.js";
 import "../combobox-option/index.esm.js";
 import s from "./AccessControlGeneralAccess.styles.css.esm.js";
 // src/components/access-control-modal/AccessControlGeneralAccess.ts
-var c, l, u, d, f, p, m, h, g, _, v, y, b, x, S, C, w, T, E;
-function D(e, t, n) {
-	O(e, t), t.set(e, n);
+var c, l, u, d, f, p, m, h, g, _, v, y, b, x, S, C, w, T, E, D;
+function O(e, t, n) {
+	k(e, t), t.set(e, n);
 }
-function O(e, t) {
+function k(e, t) {
 	if (t.has(e)) throw TypeError("Cannot initialize the same private elements twice on an object");
 }
-function k(e, t, n) {
-	return e.set(j(e, t), n), n;
+function A(e, t, n) {
+	return e.set(M(e, t), n), n;
 }
-function A(e, t) {
-	return e.get(j(e, t));
+function j(e, t) {
+	return e.get(M(e, t));
 }
-function j(e, t, n) {
+function M(e, t, n) {
 	if (typeof e == "function" ? e === t : e.has(t)) return arguments.length < 3 ? t : n;
 	throw TypeError("Private element is not present on this object");
 }
-function M(e, t, n) {
-	return (t = P(t)) in e ? Object.defineProperty(e, t, {
+function N(e, t, n) {
+	return (t = F(t)) in e ? Object.defineProperty(e, t, {
 		value: n,
 		enumerable: !0,
 		configurable: !0,
 		writable: !0
 	}) : e[t] = n, e;
 }
-function N(e, t, n, r, i, a) {
+function P(e, t, n, r, i, a) {
 	function o(e, t, n) {
 		return function(r, i) {
 			return n && n(r), e[t].call(r, i);
@@ -60,13 +60,13 @@ function N(e, t, n, r, i, a) {
 			n || Array.isArray(_) || (_ = [_]);
 			var b = {}, x = [], S = i === 3 ? "get" : i === 4 || p ? "set" : "value";
 			d ? (f || p ? b = {
-				get: I(function() {
+				get: L(function() {
 					return v(this);
 				}, r, "get"),
 				set: function(e) {
 					t[4](this, e);
 				}
-			} : b[S] = v, f || I(b[S], r, i === 2 ? "" : S)) : f || (b = Object.getOwnPropertyDescriptor(e, r));
+			} : b[S] = v, f || L(b[S], r, i === 2 ? "" : S)) : f || (b = Object.getOwnPropertyDescriptor(e, r));
 		}
 		for (var C = e, w = _.length - 1; w >= 0; w -= n ? 2 : 1) {
 			var T = _[w], E = n ? _[w - 1] : void 0, D = {}, O = {
@@ -126,7 +126,7 @@ function N(e, t, n, r, i, a) {
 	if (arguments.length >= 6) var d = a[Symbol.metadata || Symbol.for("Symbol.metadata")];
 	var f = Object.create(d ?? null), p = function(e, t, n, r) {
 		var i, a, o = [], c = function(t) {
-			return L(t) === e;
+			return R(t) === e;
 		}, u = /* @__PURE__ */ new Map();
 		function d(e) {
 			e && o.push(s.bind(null, e));
@@ -140,7 +140,7 @@ function N(e, t, n, r, i, a) {
 					if (!0 === x || x === 3 && m !== 4 || x === 4 && m !== 3) throw Error("Attempted to decorate a public method/accessor that has the same name as a previously decorated public method/accessor. This is not currently supported by the decorators plugin. Property name was: " + h);
 					u.set(b, !(m > 2) || m);
 				}
-				l(v ? e : e.prototype, p, _, g ? "#" + h : P(h), m, r, v ? a ||= [] : i ||= [], o, v, g, y, m === 1, v && g ? c : n);
+				l(v ? e : e.prototype, p, _, g ? "#" + h : F(h), m, r, v ? a ||= [] : i ||= [], o, v, g, y, m === 1, v && g ? c : n);
 			}
 		}
 		return d(i), d(a), o;
@@ -153,11 +153,11 @@ function N(e, t, n, r, i, a) {
 		}
 	};
 }
-function P(e) {
-	var t = F(e, "string");
+function F(e) {
+	var t = I(e, "string");
 	return typeof t == "symbol" ? t : t + "";
 }
-function F(e, t) {
+function I(e, t) {
 	if (typeof e != "object" || !e) return e;
 	var n;
 	if (typeof Symbol < "u" && (n = e[Symbol.toPrimitive]) !== void 0) {
@@ -167,8 +167,8 @@ function F(e, t) {
 	}
 	return (t === "string" ? String : Number)(e);
 }
-function I(e, t, n) {
-	typeof t == "symbol" && (t = (t = t.description) ? "[" + t + "]" : "");
+function L(e, t, n) {
+	typeof t == "symbol" && (t = (t = t.description) === void 0 ? "" : "[" + t + "]");
 	try {
 		Object.defineProperty(e, "name", {
 			configurable: !0,
@@ -177,42 +177,42 @@ function I(e, t, n) {
 	} catch {}
 	return e;
 }
-function L(e) {
+function R(e) {
 	if (Object(e) !== e) throw TypeError("right-hand side of 'in' should be an object, got " + (e === null ? "null" : typeof e));
 	return e;
 }
-function R(e) {
+function z(e) {
 	return e;
 }
-g = [e("solid-ui-access-control-general-access")];
-var z;
-new (T = (u = /*#__PURE__*/ new WeakMap(), d = /*#__PURE__*/ new WeakMap(), f = /*#__PURE__*/ new WeakMap(), p = /*#__PURE__*/ new WeakMap(), E = (_ = r({ attribute: !1 }), y = r({ attribute: !1 }), x = r({ attribute: !1 }), C = r({ type: Boolean }), "subjectUri"), l = class extends t {
+_ = [e("solid-ui-access-control-general-access")];
+var B;
+new (E = (d = /*#__PURE__*/ new WeakMap(), f = /*#__PURE__*/ new WeakMap(), p = /*#__PURE__*/ new WeakMap(), m = /*#__PURE__*/ new WeakMap(), D = (v = r({ attribute: !1 }), b = r({ attribute: !1 }), S = r({ attribute: !1 }), w = r({ type: Boolean }), "subjectUri"), u = class extends (c = t) {
 	constructor(...e) {
-		super(...e), D(this, u, (m(this), v(this, void 0))), D(this, d, b(this, "No Access")), D(this, f, S(this, "No Access")), D(this, p, w(this, !1));
+		super(...e), O(this, d, (h(this), y(this, void 0))), O(this, f, x(this, "No Access")), O(this, p, C(this, "No Access")), O(this, m, T(this, !1));
 	}
-	get [E]() {
-		return A(u, this);
+	get [D]() {
+		return j(d, this);
 	}
 	set subjectUri(e) {
-		k(u, this, e);
+		A(d, this, e);
 	}
 	get authenticatedAccessRoleValue() {
-		return A(d, this);
+		return j(f, this);
 	}
 	set authenticatedAccessRoleValue(e) {
-		k(d, this, e);
+		A(f, this, e);
 	}
 	get publicAccessRoleValue() {
-		return A(f, this);
+		return j(p, this);
 	}
 	set publicAccessRoleValue(e) {
-		k(f, this, e);
+		A(p, this, e);
 	}
 	get disabled() {
-		return A(p, this);
+		return j(m, this);
 	}
 	set disabled(e) {
-		k(p, this, e);
+		A(m, this, e);
 	}
 	onAuthenticatedRoleChange(e) {
 		this.dispatchRoleChange("authenticated-role-changed", e, i);
@@ -319,38 +319,38 @@ new (T = (u = /*#__PURE__*/ new WeakMap(), d = /*#__PURE__*/ new WeakMap(), f = 
 		})}
         ${this.renderGeneralShareRow({
 			title: "Anyone with the Link",
-			description: "Anyone on the internet with the link can view.",
+			description: "The selected role applies to anyone on the internet with the link.",
 			variant: "public"
 		})}
       </section>
     `;
 	}
-}, {e: [v, b, S, w, m], c: [z, h]} = N(l, [
+}, {e: [y, x, C, T, h], c: [B, g]} = P(u, [
 	[
-		_,
+		v,
 		1,
 		"subjectUri"
 	],
 	[
-		y,
+		b,
 		1,
 		"authenticatedAccessRoleValue"
 	],
 	[
-		x,
+		S,
 		1,
 		"publicAccessRoleValue"
 	],
 	[
-		C,
+		w,
 		1,
 		"disabled"
 	]
-], g, 0, void 0, t), l), c = class extends R {
+], _, 0, void 0, c), u), l = class extends z {
 	constructor() {
-		super(z), M(this, "styles", s), h();
+		super(B), N(this, "styles", s), g();
 	}
-}, M(c, T, void 0), c)();
-export { z as default };
+}, N(l, E, void 0), l)();
+export { B as default };
 
 //# sourceMappingURL=AccessControlGeneralAccess.esm.js.map

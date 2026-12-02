@@ -6,32 +6,32 @@ import { consume as i } from "@lit/context";
 import { html as a } from "lit";
 import "../../lib/auth/index.esm.js";
 // src/components/guard/Guard.ts
-var o, s, c, l, u, d, f, p, m, h;
-function g(e, t, n) {
-	_(e, t), t.set(e, n);
+var o, s, c, l, u, d, f, p, m, h, g;
+function _(e, t, n) {
+	v(e, t), t.set(e, n);
 }
-function _(e, t) {
+function v(e, t) {
 	if (t.has(e)) throw TypeError("Cannot initialize the same private elements twice on an object");
 }
-function v(e, t, n) {
-	return e.set(b(e, t), n), n;
+function y(e, t, n) {
+	return e.set(x(e, t), n), n;
 }
-function y(e, t) {
-	return e.get(b(e, t));
+function b(e, t) {
+	return e.get(x(e, t));
 }
-function b(e, t, n) {
+function x(e, t, n) {
 	if (typeof e == "function" ? e === t : e.has(t)) return arguments.length < 3 ? t : n;
 	throw TypeError("Private element is not present on this object");
 }
-function x(e, t, n) {
-	return (t = C(t)) in e ? Object.defineProperty(e, t, {
+function S(e, t, n) {
+	return (t = w(t)) in e ? Object.defineProperty(e, t, {
 		value: n,
 		enumerable: !0,
 		configurable: !0,
 		writable: !0
 	}) : e[t] = n, e;
 }
-function S(e, t, n, r, i, a) {
+function C(e, t, n, r, i, a) {
 	function o(e, t, n) {
 		return function(r, i) {
 			return n && n(r), e[t].call(r, i);
@@ -54,16 +54,16 @@ function S(e, t, n, r, i, a) {
 			n || Array.isArray(_) || (_ = [_]);
 			var b = {}, x = [], S = i === 3 ? "get" : i === 4 || p ? "set" : "value";
 			d ? (f || p ? b = {
-				get: T(function() {
+				get: E(function() {
 					return v(this);
 				}, r, "get"),
 				set: function(e) {
 					t[4](this, e);
 				}
-			} : b[S] = v, f || T(b[S], r, i === 2 ? "" : S)) : f || (b = Object.getOwnPropertyDescriptor(e, r));
+			} : b[S] = v, f || E(b[S], r, i === 2 ? "" : S)) : f || (b = Object.getOwnPropertyDescriptor(e, r));
 		}
 		for (var C = e, w = _.length - 1; w >= 0; w -= n ? 2 : 1) {
-			var E = _[w], D = n ? _[w - 1] : void 0, O = {}, k = {
+			var T = _[w], D = n ? _[w - 1] : void 0, O = {}, k = {
 				kind: [
 					"field",
 					"accessor",
@@ -80,7 +80,7 @@ function S(e, t, n, r, i, a) {
 				}.bind(null, O)
 			};
 			try {
-				if (y) (g = c(E.call(D, C, k), "class decorators", "return")) && (C = g);
+				if (y) (g = c(T.call(D, C, k), "class decorators", "return")) && (C = g);
 				else {
 					var A, j;
 					k.static = u, k.private = d, d ? i === 2 ? A = function(e) {
@@ -93,7 +93,7 @@ function S(e, t, n, r, i, a) {
 					var M = k.access = { has: d ? m.bind() : function(e) {
 						return r in e;
 					} };
-					if (A && (M.get = A), j && (M.set = j), C = E.call(D, p ? {
+					if (A && (M.get = A), j && (M.set = j), C = T.call(D, p ? {
 						get: b.get,
 						set: b.set
 					} : b[S], k), p) {
@@ -120,7 +120,7 @@ function S(e, t, n, r, i, a) {
 	if (arguments.length >= 6) var d = a[Symbol.metadata || Symbol.for("Symbol.metadata")];
 	var f = Object.create(d ?? null), p = function(e, t, n, r) {
 		var i, a, o = [], c = function(t) {
-			return E(t) === e;
+			return D(t) === e;
 		}, u = /* @__PURE__ */ new Map();
 		function d(e) {
 			e && o.push(s.bind(null, e));
@@ -134,7 +134,7 @@ function S(e, t, n, r, i, a) {
 					if (!0 === x || x === 3 && m !== 4 || x === 4 && m !== 3) throw Error("Attempted to decorate a public method/accessor that has the same name as a previously decorated public method/accessor. This is not currently supported by the decorators plugin. Property name was: " + h);
 					u.set(b, !(m > 2) || m);
 				}
-				l(v ? e : e.prototype, p, _, g ? "#" + h : C(h), m, r, v ? a ||= [] : i ||= [], o, v, g, y, m === 1, v && g ? c : n);
+				l(v ? e : e.prototype, p, _, g ? "#" + h : w(h), m, r, v ? a ||= [] : i ||= [], o, v, g, y, m === 1, v && g ? c : n);
 			}
 		}
 		return d(i), d(a), o;
@@ -147,11 +147,11 @@ function S(e, t, n, r, i, a) {
 		}
 	};
 }
-function C(e) {
-	var t = w(e, "string");
+function w(e) {
+	var t = T(e, "string");
 	return typeof t == "symbol" ? t : t + "";
 }
-function w(e, t) {
+function T(e, t) {
 	if (typeof e != "object" || !e) return e;
 	var n;
 	if (typeof Symbol < "u" && (n = e[Symbol.toPrimitive]) !== void 0) {
@@ -161,8 +161,8 @@ function w(e, t) {
 	}
 	return (t === "string" ? String : Number)(e);
 }
-function T(e, t, n) {
-	typeof t == "symbol" && (t = (t = t.description) ? "[" + t + "]" : "");
+function E(e, t, n) {
+	typeof t == "symbol" && (t = (t = t.description) === void 0 ? "" : "[" + t + "]");
 	try {
 		Object.defineProperty(e, "name", {
 			configurable: !0,
@@ -171,27 +171,27 @@ function T(e, t, n) {
 	} catch {}
 	return e;
 }
-function E(e) {
+function D(e) {
 	if (Object(e) !== e) throw TypeError("right-hand side of 'in' should be an object, got " + (e === null ? "null" : typeof e));
 	return e;
 }
-function D(e) {
+function O(e) {
 	return e;
 }
-d = [n("solid-ui-guard")];
-var O;
-new (m = (c = /*#__PURE__*/ new WeakMap(), h = (f = i({
+f = [n("solid-ui-guard")];
+var k;
+new (h = (l = /*#__PURE__*/ new WeakMap(), g = (p = i({
 	context: t,
 	subscribe: !0
-}), "auth"), s = class extends r {
+}), "auth"), c = class extends (o = r) {
 	constructor(...t) {
-		super(...t), g(this, c, (l(this), p(this, e))), x(this, "unsubscribeSessionUpdated", void 0);
+		super(...t), _(this, l, (u(this), m(this, e))), S(this, "unsubscribeSessionUpdated", void 0);
 	}
-	get [h]() {
-		return y(c, this);
+	get [g]() {
+		return b(l, this);
 	}
 	set auth(e) {
-		v(c, this, e);
+		y(l, this, e);
 	}
 	connectedCallback() {
 		super.connectedCallback(), this.unsubscribeSessionUpdated = this.auth.onSessionUpdated(() => this.requestUpdate());
@@ -208,18 +208,18 @@ new (m = (c = /*#__PURE__*/ new WeakMap(), h = (f = i({
         <slot name="initializing"></slot>
       `;
 	}
-}, {e: [p, l], c: [O, u]} = S(s, [[
-	f,
+}, {e: [m, u], c: [k, d]} = C(c, [[
+	p,
 	1,
 	"auth"
-]], d, 0, void 0, r), s), o = class extends D {
+]], f, 0, void 0, o), c), s = class extends O {
 	constructor() {
-		super(O), x(this, "states", {
+		super(k), S(this, "states", {
 			initializing: (e) => !e.auth.initialized,
 			loggedIn: (e) => !!e.auth.account
-		}), u();
+		}), d();
 	}
-}, x(o, m, void 0), o)();
-export { O as default };
+}, S(s, h, void 0), s)();
+export { k as default };
 
 //# sourceMappingURL=Guard.esm.js.map

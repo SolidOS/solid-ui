@@ -16,32 +16,32 @@ import "../combobox/index.esm.js";
 import "../combobox-option/index.esm.js";
 import d from "./LoginModal.styles.css.esm.js";
 // src/components/login-modal/LoginModal.ts
-var f, p, m, h, g, _, v, y, b, x, S, C, w, T, E, D, O, k, A, j, M, N, P, F, I;
-function L(e, t, n) {
-	R(e, t), t.set(e, n);
+var f, p, m, h, g, _, v, y, b, x, S, C, w, T, E, D, O, k, A, j, M, N, P, F, I, L;
+function R(e, t, n) {
+	z(e, t), t.set(e, n);
 }
-function R(e, t) {
+function z(e, t) {
 	if (t.has(e)) throw TypeError("Cannot initialize the same private elements twice on an object");
 }
-function z(e, t, n) {
-	return e.set(V(e, t), n), n;
+function B(e, t, n) {
+	return e.set(H(e, t), n), n;
 }
-function B(e, t) {
-	return e.get(V(e, t));
+function V(e, t) {
+	return e.get(H(e, t));
 }
-function V(e, t, n) {
+function H(e, t, n) {
 	if (typeof e == "function" ? e === t : e.has(t)) return arguments.length < 3 ? t : n;
 	throw TypeError("Private element is not present on this object");
 }
-function H(e, t, n) {
-	return (t = W(t)) in e ? Object.defineProperty(e, t, {
+function U(e, t, n) {
+	return (t = G(t)) in e ? Object.defineProperty(e, t, {
 		value: n,
 		enumerable: !0,
 		configurable: !0,
 		writable: !0
 	}) : e[t] = n, e;
 }
-function U(e, t, n, r, i, a) {
+function W(e, t, n, r, i, a) {
 	function o(e, t, n) {
 		return function(r, i) {
 			return n && n(r), e[t].call(r, i);
@@ -64,13 +64,13 @@ function U(e, t, n, r, i, a) {
 			n || Array.isArray(_) || (_ = [_]);
 			var b = {}, x = [], S = i === 3 ? "get" : i === 4 || p ? "set" : "value";
 			d ? (f || p ? b = {
-				get: K(function() {
+				get: q(function() {
 					return v(this);
 				}, r, "get"),
 				set: function(e) {
 					t[4](this, e);
 				}
-			} : b[S] = v, f || K(b[S], r, i === 2 ? "" : S)) : f || (b = Object.getOwnPropertyDescriptor(e, r));
+			} : b[S] = v, f || q(b[S], r, i === 2 ? "" : S)) : f || (b = Object.getOwnPropertyDescriptor(e, r));
 		}
 		for (var C = e, w = _.length - 1; w >= 0; w -= n ? 2 : 1) {
 			var T = _[w], E = n ? _[w - 1] : void 0, D = {}, O = {
@@ -130,7 +130,7 @@ function U(e, t, n, r, i, a) {
 	if (arguments.length >= 6) var d = a[Symbol.metadata || Symbol.for("Symbol.metadata")];
 	var f = Object.create(d ?? null), p = function(e, t, n, r) {
 		var i, a, o = [], c = function(t) {
-			return q(t) === e;
+			return J(t) === e;
 		}, u = /* @__PURE__ */ new Map();
 		function d(e) {
 			e && o.push(s.bind(null, e));
@@ -144,7 +144,7 @@ function U(e, t, n, r, i, a) {
 					if (!0 === x || x === 3 && m !== 4 || x === 4 && m !== 3) throw Error("Attempted to decorate a public method/accessor that has the same name as a previously decorated public method/accessor. This is not currently supported by the decorators plugin. Property name was: " + h);
 					u.set(b, !(m > 2) || m);
 				}
-				l(v ? e : e.prototype, p, _, g ? "#" + h : W(h), m, r, v ? a ||= [] : i ||= [], o, v, g, y, m === 1, v && g ? c : n);
+				l(v ? e : e.prototype, p, _, g ? "#" + h : G(h), m, r, v ? a ||= [] : i ||= [], o, v, g, y, m === 1, v && g ? c : n);
 			}
 		}
 		return d(i), d(a), o;
@@ -157,11 +157,11 @@ function U(e, t, n, r, i, a) {
 		}
 	};
 }
-function W(e) {
-	var t = G(e, "string");
+function G(e) {
+	var t = K(e, "string");
 	return typeof t == "symbol" ? t : t + "";
 }
-function G(e, t) {
+function K(e, t) {
 	if (typeof e != "object" || !e) return e;
 	var n;
 	if (typeof Symbol < "u" && (n = e[Symbol.toPrimitive]) !== void 0) {
@@ -171,8 +171,8 @@ function G(e, t) {
 	}
 	return (t === "string" ? String : Number)(e);
 }
-function K(e, t, n) {
-	typeof t == "symbol" && (t = (t = t.description) ? "[" + t + "]" : "");
+function q(e, t, n) {
+	typeof t == "symbol" && (t = (t = t.description) === void 0 ? "" : "[" + t + "]");
 	try {
 		Object.defineProperty(e, "name", {
 			configurable: !0,
@@ -181,60 +181,60 @@ function K(e, t, n) {
 	} catch {}
 	return e;
 }
-function q(e) {
+function J(e) {
 	if (Object(e) !== e) throw TypeError("right-hand side of 'in' should be an object, got " + (e === null ? "null" : typeof e));
 	return e;
 }
-function J(e) {
+function Y(e) {
 	return e;
 }
-S = [n("solid-ui-login-modal")];
-var Y;
-new (F = (m = /*#__PURE__*/ new WeakMap(), h = /*#__PURE__*/ new WeakMap(), g = /*#__PURE__*/ new WeakMap(), _ = /*#__PURE__*/ new WeakMap(), v = /*#__PURE__*/ new WeakMap(), y = /*#__PURE__*/ new WeakMap(), I = (C = s({
+C = [n("solid-ui-login-modal")];
+var X;
+new (I = (h = /*#__PURE__*/ new WeakMap(), g = /*#__PURE__*/ new WeakMap(), _ = /*#__PURE__*/ new WeakMap(), v = /*#__PURE__*/ new WeakMap(), y = /*#__PURE__*/ new WeakMap(), b = /*#__PURE__*/ new WeakMap(), L = (w = s({
 	type: String,
 	reflect: !0
-}), T = l(), D = l(), k = l(), j = o({
+}), E = l(), O = l(), A = l(), M = o({
 	context: t,
 	subscribe: !0
-}), N = c("solid-ui-dialog"), "issuerUrl"), p = class extends r {
+}), P = c("solid-ui-dialog"), "issuerUrl"), m = class extends (f = r) {
 	constructor(...t) {
-		super(...t), L(this, m, (b(this), w(this, ""))), L(this, h, E(this, "")), L(this, g, O(this, !1)), L(this, _, A(this, !1)), L(this, v, M(this, e)), L(this, y, P(this, null));
+		super(...t), R(this, h, (x(this), T(this, ""))), R(this, g, D(this, "")), R(this, _, k(this, !1)), R(this, v, j(this, !1)), R(this, y, N(this, e)), R(this, b, F(this, null));
 	}
-	get [I]() {
-		return B(m, this);
+	get [L]() {
+		return V(h, this);
 	}
 	set issuerUrl(e) {
-		z(m, this, e);
+		B(h, this, e);
 	}
 	get issuerInputValue() {
-		return B(h, this);
+		return V(g, this);
 	}
 	set issuerInputValue(e) {
-		z(h, this, e);
+		B(g, this, e);
 	}
 	get failed() {
-		return B(g, this);
+		return V(_, this);
 	}
 	set failed(e) {
-		z(g, this, e);
+		B(_, this, e);
 	}
 	get submitting() {
-		return B(_, this);
+		return V(v, this);
 	}
 	set submitting(e) {
-		z(_, this, e);
+		B(v, this, e);
 	}
 	get auth() {
-		return B(v, this);
+		return V(y, this);
 	}
 	set auth(e) {
-		z(v, this, e);
+		B(y, this, e);
 	}
 	get dialog() {
-		return B(y, this);
+		return V(b, this);
 	}
 	set dialog(e) {
-		z(y, this, e);
+		B(b, this, e);
 	}
 	connectedCallback() {
 		super.connectedCallback(), this.issuerInputValue = typeof localStorage < "u" && localStorage.getItem("loginIssuer") || this.issuerUrl || u()[0]?.uri || "";
@@ -286,42 +286,42 @@ new (F = (m = /*#__PURE__*/ new WeakMap(), h = /*#__PURE__*/ new WeakMap(), g = 
 			}
 		}
 	}
-}, {e: [w, E, O, A, M, P, b], c: [Y, x]} = U(p, [
+}, {e: [T, D, k, j, N, F, x], c: [X, S]} = W(m, [
 	[
-		C,
+		w,
 		1,
 		"issuerUrl"
 	],
 	[
-		T,
+		E,
 		1,
 		"issuerInputValue"
 	],
 	[
-		D,
+		O,
 		1,
 		"failed"
 	],
 	[
-		k,
+		A,
 		1,
 		"submitting"
 	],
 	[
-		j,
+		M,
 		1,
 		"auth"
 	],
 	[
-		N,
+		P,
 		1,
 		"dialog"
 	]
-], S, 0, void 0, r), p), f = class extends J {
+], C, 0, void 0, f), m), p = class extends Y {
 	constructor() {
-		super(Y), H(this, "styles", d), x();
+		super(X), U(this, "styles", d), S();
 	}
-}, H(f, F, void 0), f)();
-export { Y as default };
+}, U(p, I, void 0), p)();
+export { X as default };
 
 //# sourceMappingURL=LoginModal.esm.js.map

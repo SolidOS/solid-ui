@@ -3,32 +3,32 @@ import "../web-component/index.esm.js";
 import { property as t } from "lit/decorators.js";
 import n from "../traits/FormControlTrait.esm.js";
 // src/lib/components/form-control-component/FormControlComponent.ts
-var r, i, a, o, s, c, l, u, d, f, p, m, h, g, _, v, y;
-function b(e, t, n) {
-	x(e, t), t.set(e, n);
+var r, i, a, o, s, c, l, u, d, f, p, m, h, g, _, v, y, b;
+function x(e, t, n) {
+	S(e, t), t.set(e, n);
 }
-function x(e, t) {
+function S(e, t) {
 	if (t.has(e)) throw TypeError("Cannot initialize the same private elements twice on an object");
 }
-function S(e, t, n) {
-	return (t = D(t)) in e ? Object.defineProperty(e, t, {
+function C(e, t, n) {
+	return (t = O(t)) in e ? Object.defineProperty(e, t, {
 		value: n,
 		enumerable: !0,
 		configurable: !0,
 		writable: !0
 	}) : e[t] = n, e;
 }
-function C(e, t, n) {
-	return e.set(T(e, t), n), n;
+function w(e, t, n) {
+	return e.set(E(e, t), n), n;
 }
-function w(e, t) {
-	return e.get(T(e, t));
+function T(e, t) {
+	return e.get(E(e, t));
 }
-function T(e, t, n) {
+function E(e, t, n) {
 	if (typeof e == "function" ? e === t : e.has(t)) return arguments.length < 3 ? t : n;
 	throw TypeError("Private element is not present on this object");
 }
-function E(e, t, n, r, i, a) {
+function D(e, t, n, r, i, a) {
 	function o(e, t, n) {
 		return function(r, i) {
 			return n && n(r), e[t].call(r, i);
@@ -51,13 +51,13 @@ function E(e, t, n, r, i, a) {
 			n || Array.isArray(_) || (_ = [_]);
 			var b = {}, x = [], S = i === 3 ? "get" : i === 4 || p ? "set" : "value";
 			d ? (f || p ? b = {
-				get: k(function() {
+				get: A(function() {
 					return v(this);
 				}, r, "get"),
 				set: function(e) {
 					t[4](this, e);
 				}
-			} : b[S] = v, f || k(b[S], r, i === 2 ? "" : S)) : f || (b = Object.getOwnPropertyDescriptor(e, r));
+			} : b[S] = v, f || A(b[S], r, i === 2 ? "" : S)) : f || (b = Object.getOwnPropertyDescriptor(e, r));
 		}
 		for (var C = e, w = _.length - 1; w >= 0; w -= n ? 2 : 1) {
 			var T = _[w], E = n ? _[w - 1] : void 0, D = {}, O = {
@@ -79,10 +79,10 @@ function E(e, t, n, r, i, a) {
 			try {
 				if (y) (g = c(T.call(E, C, O), "class decorators", "return")) && (C = g);
 				else {
-					var A, j;
-					O.static = u, O.private = d, d ? i === 2 ? A = function(e) {
+					var k, j;
+					O.static = u, O.private = d, d ? i === 2 ? k = function(e) {
 						return h(e), b.value;
-					} : (i < 4 && (A = o(b, "get", h)), i !== 3 && (j = o(b, "set", h))) : (A = function(e) {
+					} : (i < 4 && (k = o(b, "get", h)), i !== 3 && (j = o(b, "set", h))) : (k = function(e) {
 						return e[r];
 					}, (i < 2 || i === 4) && (j = function(e, t) {
 						e[r] = t;
@@ -90,7 +90,7 @@ function E(e, t, n, r, i, a) {
 					var M = O.access = { has: d ? m.bind() : function(e) {
 						return r in e;
 					} };
-					if (A && (M.get = A), j && (M.set = j), C = T.call(E, p ? {
+					if (k && (M.get = k), j && (M.set = j), C = T.call(E, p ? {
 						get: b.get,
 						set: b.set
 					} : b[S], O), p) {
@@ -117,7 +117,7 @@ function E(e, t, n, r, i, a) {
 	if (arguments.length >= 6) var d = a[Symbol.metadata || Symbol.for("Symbol.metadata")];
 	var f = Object.create(d ?? null), p = function(e, t, n, r) {
 		var i, a, o = [], c = function(t) {
-			return A(t) === e;
+			return j(t) === e;
 		}, u = /* @__PURE__ */ new Map();
 		function d(e) {
 			e && o.push(s.bind(null, e));
@@ -131,7 +131,7 @@ function E(e, t, n, r, i, a) {
 					if (!0 === x || x === 3 && m !== 4 || x === 4 && m !== 3) throw Error("Attempted to decorate a public method/accessor that has the same name as a previously decorated public method/accessor. This is not currently supported by the decorators plugin. Property name was: " + h);
 					u.set(b, !(m > 2) || m);
 				}
-				l(v ? e : e.prototype, p, _, g ? "#" + h : D(h), m, r, v ? a ||= [] : i ||= [], o, v, g, y, m === 1, v && g ? c : n);
+				l(v ? e : e.prototype, p, _, g ? "#" + h : O(h), m, r, v ? a ||= [] : i ||= [], o, v, g, y, m === 1, v && g ? c : n);
 			}
 		}
 		return d(i), d(a), o;
@@ -144,11 +144,11 @@ function E(e, t, n, r, i, a) {
 		}
 	};
 }
-function D(e) {
-	var t = O(e, "string");
+function O(e) {
+	var t = k(e, "string");
 	return typeof t == "symbol" ? t : t + "";
 }
-function O(e, t) {
+function k(e, t) {
 	if (typeof e != "object" || !e) return e;
 	var n;
 	if (typeof Symbol < "u" && (n = e[Symbol.toPrimitive]) !== void 0) {
@@ -158,8 +158,8 @@ function O(e, t) {
 	}
 	return (t === "string" ? String : Number)(e);
 }
-function k(e, t, n) {
-	typeof t == "symbol" && (t = (t = t.description) ? "[" + t + "]" : "");
+function A(e, t, n) {
+	typeof t == "symbol" && (t = (t = t.description) === void 0 ? "" : "[" + t + "]");
 	try {
 		Object.defineProperty(e, "name", {
 			configurable: !0,
@@ -168,118 +168,118 @@ function k(e, t, n) {
 	} catch {}
 	return e;
 }
-function A(e) {
+function j(e) {
 	if (Object(e) !== e) throw TypeError("right-hand side of 'in' should be an object, got " + (e === null ? "null" : typeof e));
 	return e;
 }
-var j = /*#__PURE__*/ new WeakMap(), M = /*#__PURE__*/ new WeakMap(), N = /*#__PURE__*/ new WeakMap(), P = /*#__PURE__*/ new WeakMap(), F = /*#__PURE__*/ new WeakMap(), I = /*#__PURE__*/ new WeakMap(), L = /*#__PURE__*/ new WeakMap();
-y = (a = t({
+var M = /*#__PURE__*/ new WeakMap(), N = /*#__PURE__*/ new WeakMap(), P = /*#__PURE__*/ new WeakMap(), F = /*#__PURE__*/ new WeakMap(), I = /*#__PURE__*/ new WeakMap(), L = /*#__PURE__*/ new WeakMap(), R = /*#__PURE__*/ new WeakMap();
+b = (o = t({
 	type: String,
 	reflect: !0
-}), s = t({
+}), c = t({
 	type: Boolean,
 	reflect: !0,
 	attribute: "sr-only-label"
-}), l = t({
+}), u = t({
 	type: String,
 	reflect: !0
-}), d = t(), p = t({
+}), f = t(), m = t({
 	type: String,
 	reflect: !0
-}), h = t({
+}), g = t({
 	type: Boolean,
 	reflect: !0
-}), _ = t({
+}), v = t({
 	type: Boolean,
 	reflect: !0
 }), "formAssociated");
-var R = class extends e {
+var z = class extends (r = e) {
 	get label() {
-		return w(j, this);
+		return T(M, this);
 	}
 	set label(e) {
-		C(j, this, e);
+		w(M, this, e);
 	}
 	get srOnlyLabel() {
-		return w(M, this);
+		return T(N, this);
 	}
 	set srOnlyLabel(e) {
-		C(M, this, e);
+		w(N, this, e);
 	}
 	get name() {
-		return w(N, this);
+		return T(P, this);
 	}
 	set name(e) {
-		C(N, this, e);
+		w(P, this, e);
 	}
 	get value() {
-		return w(P, this);
+		return T(F, this);
 	}
 	set value(e) {
-		C(P, this, e);
+		w(F, this, e);
 	}
 	get placeholder() {
-		return w(F, this);
+		return T(I, this);
 	}
 	set placeholder(e) {
-		C(F, this, e);
+		w(I, this, e);
 	}
 	get required() {
-		return w(I, this);
+		return T(L, this);
 	}
 	set required(e) {
-		C(I, this, e);
+		w(L, this, e);
 	}
 	get disabled() {
-		return w(L, this);
+		return T(R, this);
 	}
 	set disabled(e) {
-		C(L, this, e);
+		w(R, this, e);
 	}
 	constructor() {
-		super(), b(this, j, (i(this), o(this, ""))), b(this, M, c(this, !1)), b(this, N, u(this, "")), b(this, P, f(this, null)), b(this, F, m(this, "")), b(this, I, g(this, !1)), b(this, L, v(this, !1)), S(this, "controlTrait", void 0), this.controlTrait = this.addTrait(new n(this, {
+		super(), x(this, M, (a(this), s(this, ""))), x(this, N, l(this, !1)), x(this, P, d(this, "")), x(this, F, p(this, null)), x(this, I, h(this, "")), x(this, L, _(this, !1)), x(this, R, y(this, !1)), C(this, "controlTrait", void 0), this.controlTrait = this.addTrait(new n(this, {
 			getControlElement: () => this.controlElement,
 			getInternals: () => this.getInternals()
 		}));
 	}
 };
-r = R, [o, c, u, f, m, g, v, i] = E(r, [
+i = z, [s, l, d, p, h, _, y, a] = D(i, [
 	[
-		a,
+		o,
 		1,
 		"label"
 	],
 	[
-		s,
+		c,
 		1,
 		"srOnlyLabel"
 	],
 	[
-		l,
+		u,
 		1,
 		"name"
 	],
 	[
-		d,
+		f,
 		1,
 		"value"
 	],
 	[
-		p,
+		m,
 		1,
 		"placeholder"
 	],
 	[
-		h,
+		g,
 		1,
 		"required"
 	],
 	[
-		_,
+		v,
 		1,
 		"disabled"
 	]
-], [], 0, void 0, e).e, S(R, y, !0);
-export { R as default };
+], [], 0, void 0, r).e, C(z, b, !0);
+export { z as default };
 
 //# sourceMappingURL=FormControlComponent.esm.js.map

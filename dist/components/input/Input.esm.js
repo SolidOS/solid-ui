@@ -5,32 +5,32 @@ import { html as n } from "lit";
 import { property as r, query as i } from "lit/decorators.js";
 import a from "./Input.styles.css.esm.js";
 // src/components/input/Input.ts
-var o, s, c, l, u, d, f, p, m, h, g, _, v, y, b, x, S, C, w, T, E, D;
-function O(e, t, n) {
-	k(e, t), t.set(e, n);
+var o, s, c, l, u, d, f, p, m, h, g, _, v, y, b, x, S, C, w, T, E, D, O;
+function k(e, t, n) {
+	A(e, t), t.set(e, n);
 }
-function k(e, t) {
+function A(e, t) {
 	if (t.has(e)) throw TypeError("Cannot initialize the same private elements twice on an object");
 }
-function A(e, t, n) {
-	return e.set(M(e, t), n), n;
+function j(e, t, n) {
+	return e.set(N(e, t), n), n;
 }
-function j(e, t) {
-	return e.get(M(e, t));
+function M(e, t) {
+	return e.get(N(e, t));
 }
-function M(e, t, n) {
+function N(e, t, n) {
 	if (typeof e == "function" ? e === t : e.has(t)) return arguments.length < 3 ? t : n;
 	throw TypeError("Private element is not present on this object");
 }
-function N(e, t, n) {
-	return (t = F(t)) in e ? Object.defineProperty(e, t, {
+function P(e, t, n) {
+	return (t = I(t)) in e ? Object.defineProperty(e, t, {
 		value: n,
 		enumerable: !0,
 		configurable: !0,
 		writable: !0
 	}) : e[t] = n, e;
 }
-function P(e, t, n, r, i, a) {
+function F(e, t, n, r, i, a) {
 	function o(e, t, n) {
 		return function(r, i) {
 			return n && n(r), e[t].call(r, i);
@@ -53,13 +53,13 @@ function P(e, t, n, r, i, a) {
 			n || Array.isArray(_) || (_ = [_]);
 			var b = {}, x = [], S = i === 3 ? "get" : i === 4 || p ? "set" : "value";
 			d ? (f || p ? b = {
-				get: L(function() {
+				get: R(function() {
 					return v(this);
 				}, r, "get"),
 				set: function(e) {
 					t[4](this, e);
 				}
-			} : b[S] = v, f || L(b[S], r, i === 2 ? "" : S)) : f || (b = Object.getOwnPropertyDescriptor(e, r));
+			} : b[S] = v, f || R(b[S], r, i === 2 ? "" : S)) : f || (b = Object.getOwnPropertyDescriptor(e, r));
 		}
 		for (var C = e, w = _.length - 1; w >= 0; w -= n ? 2 : 1) {
 			var T = _[w], E = n ? _[w - 1] : void 0, D = {}, O = {
@@ -119,7 +119,7 @@ function P(e, t, n, r, i, a) {
 	if (arguments.length >= 6) var d = a[Symbol.metadata || Symbol.for("Symbol.metadata")];
 	var f = Object.create(d ?? null), p = function(e, t, n, r) {
 		var i, a, o = [], c = function(t) {
-			return R(t) === e;
+			return z(t) === e;
 		}, u = /* @__PURE__ */ new Map();
 		function d(e) {
 			e && o.push(s.bind(null, e));
@@ -133,7 +133,7 @@ function P(e, t, n, r, i, a) {
 					if (!0 === x || x === 3 && m !== 4 || x === 4 && m !== 3) throw Error("Attempted to decorate a public method/accessor that has the same name as a previously decorated public method/accessor. This is not currently supported by the decorators plugin. Property name was: " + h);
 					u.set(b, !(m > 2) || m);
 				}
-				l(v ? e : e.prototype, p, _, g ? "#" + h : F(h), m, r, v ? a ||= [] : i ||= [], o, v, g, y, m === 1, v && g ? c : n);
+				l(v ? e : e.prototype, p, _, g ? "#" + h : I(h), m, r, v ? a ||= [] : i ||= [], o, v, g, y, m === 1, v && g ? c : n);
 			}
 		}
 		return d(i), d(a), o;
@@ -146,11 +146,11 @@ function P(e, t, n, r, i, a) {
 		}
 	};
 }
-function F(e) {
-	var t = I(e, "string");
+function I(e) {
+	var t = L(e, "string");
 	return typeof t == "symbol" ? t : t + "";
 }
-function I(e, t) {
+function L(e, t) {
 	if (typeof e != "object" || !e) return e;
 	var n;
 	if (typeof Symbol < "u" && (n = e[Symbol.toPrimitive]) !== void 0) {
@@ -160,8 +160,8 @@ function I(e, t) {
 	}
 	return (t === "string" ? String : Number)(e);
 }
-function L(e, t, n) {
-	typeof t == "symbol" && (t = (t = t.description) ? "[" + t + "]" : "");
+function R(e, t, n) {
+	typeof t == "symbol" && (t = (t = t.description) === void 0 ? "" : "[" + t + "]");
 	try {
 		Object.defineProperty(e, "name", {
 			configurable: !0,
@@ -170,60 +170,60 @@ function L(e, t, n) {
 	} catch {}
 	return e;
 }
-function R(e) {
+function z(e) {
 	if (Object(e) !== e) throw TypeError("right-hand side of 'in' should be an object, got " + (e === null ? "null" : typeof e));
 	return e;
 }
-function z(e) {
+function B(e) {
 	return e;
 }
-h = [e("solid-ui-input")];
-var B;
-new (E = (c = /*#__PURE__*/ new WeakMap(), l = /*#__PURE__*/ new WeakMap(), u = /*#__PURE__*/ new WeakMap(), d = /*#__PURE__*/ new WeakMap(), f = /*#__PURE__*/ new WeakMap(), D = (g = r({
+g = [e("solid-ui-input")];
+var V;
+new (D = (l = /*#__PURE__*/ new WeakMap(), u = /*#__PURE__*/ new WeakMap(), d = /*#__PURE__*/ new WeakMap(), f = /*#__PURE__*/ new WeakMap(), p = /*#__PURE__*/ new WeakMap(), O = (_ = r({
 	type: String,
 	reflect: !0
-}), v = r({
+}), y = r({
 	type: String,
 	reflect: !0
-}), b = r({
+}), x = r({
 	type: Boolean,
 	reflect: !0
-}), S = r({
+}), C = r({
 	type: Boolean,
 	reflect: !0
-}), w = i("input"), "type"), s = class extends t {
+}), T = i("input"), "type"), c = class extends (o = t) {
 	constructor(...e) {
-		super(...e), O(this, c, (p(this), _(this, "text"))), O(this, l, y(this, "")), O(this, u, x(this, !1)), O(this, d, C(this, !1)), O(this, f, T(this, null));
+		super(...e), k(this, l, (m(this), v(this, "text"))), k(this, u, b(this, "")), k(this, d, S(this, !1)), k(this, f, w(this, !1)), k(this, p, E(this, null));
 	}
-	get [D]() {
-		return j(c, this);
+	get [O]() {
+		return M(l, this);
 	}
 	set type(e) {
-		A(c, this, e);
+		j(l, this, e);
 	}
 	get placeholder() {
-		return j(l, this);
+		return M(u, this);
 	}
 	set placeholder(e) {
-		A(l, this, e);
+		j(u, this, e);
 	}
 	get required() {
-		return j(u, this);
+		return M(d, this);
 	}
 	set required(e) {
-		A(u, this, e);
+		j(d, this, e);
 	}
 	get readonly() {
-		return j(d, this);
+		return M(f, this);
 	}
 	set readonly(e) {
-		A(d, this, e);
+		j(f, this, e);
 	}
 	get controlElement() {
-		return j(f, this);
+		return M(p, this);
 	}
 	set controlElement(e) {
-		A(f, this, e);
+		j(p, this, e);
 	}
 	render() {
 		return n`
@@ -252,37 +252,37 @@ new (E = (c = /*#__PURE__*/ new WeakMap(), l = /*#__PURE__*/ new WeakMap(), u = 
 	onKeyDown(e) {
 		e.key === "Enter" && (e.preventDefault(), this.controlTrait.onSubmit());
 	}
-}, {e: [_, y, x, C, T, p], c: [B, m]} = P(s, [
+}, {e: [v, b, S, w, E, m], c: [V, h]} = F(c, [
 	[
-		g,
+		_,
 		1,
 		"type"
 	],
 	[
-		v,
+		y,
 		1,
 		"placeholder"
 	],
 	[
-		b,
+		x,
 		1,
 		"required"
 	],
 	[
-		S,
+		C,
 		1,
 		"readonly"
 	],
 	[
-		w,
+		T,
 		1,
 		"controlElement"
 	]
-], h, 0, void 0, t), s), o = class extends z {
+], g, 0, void 0, o), c), s = class extends B {
 	constructor() {
-		super(B), N(this, "styles", a), m();
+		super(V), P(this, "styles", a), h();
 	}
-}, N(o, E, void 0), o)();
-export { B as default };
+}, P(s, D, void 0), s)();
+export { V as default };
 
 //# sourceMappingURL=Input.esm.js.map

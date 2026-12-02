@@ -7,10 +7,94 @@ import {
   getChangedAccessGrants,
   getSharedAuthorization,
   getAuthenticatedAccessRole,
-  getPublicAccessRole
+  getPublicAccessRole,
+  createAccessGrantDrafts,
+  stagePendingAccessGrant,
+  validateAccessGrantScopes
 } from '../../../src/components/access-control-modal/accessGrantDrafts'
 
 describe('access-control grant drafts', () => {
+  it('groups matching recipients without exposing their distinct conditions or unioning modes', () => {
+    const source = (id: string, mode: AccessMode[], agents: string[]) => ({
+      id,
+      mode,
+      agent: agents,
+      agentClass: [],
+      agentGroup: [],
+      origin: [],
+      condition: [{ id: `${id}-condition`, blankNode: false, properties: {} }]
+    })
+    const alice = 'https://alice.example/profile#me'
+    const bob = 'https://bob.example/profile#me'
+    const rules = [source('first', ['Read'], [alice, bob]), source('second', ['Read', 'Write'], [alice])]
+    const drafts = createAccessGrantDrafts(rules)
+    expect(drafts).toHaveLength(2)
+    expect(drafts.find(draft => draft.subjects.some(subject => subject.iri === alice))?.role).toBe('Mixed permissions')
+    expect(drafts.find(draft => draft.subjects.some(subject => subject.iri === bob))?.role).toBe('Viewer')
+    expect(getChangedAccessGrants(drafts)).toEqual([])
+    expect(rules[0].agent).toEqual([alice, bob])
+  })
+
+  it('keeps independently governed folder and contents roles separate without duplicate condition rows', () => {
+    const folder = 'https://example.com/folder/'
+    const alice = 'https://alice.example/profile#me'
+    const source = (id: string, modes: AccessMode[], contents: boolean): AccessAuthorization => ({
+      id,
+      agent: [alice],
+      agentClass: [],
+      agentGroup: [],
+      origin: [],
+      mode: modes,
+      accessTo: [folder],
+      default: contents ? [folder] : []
+    })
+    const drafts = createAccessGrantDrafts([
+      source('both', ['Read'], true), source('folder-extra', ['Read', 'Write'], false)
+    ], { resource: folder })
+    expect(drafts.map(draft => [draft.scope, draft.role])).toEqual([
+      ['folder', 'Mixed permissions'], ['contents', 'Viewer']
+    ])
+    expect(validateAccessGrantScopes(drafts.map(draft => ({ ...draft, role: 'Appender' })))).toBeUndefined()
+    expect(getChangedAccessGrants(drafts)).toEqual([])
+  })
+
+  it('stages complementary scopes without mutating grouped subjects and rejects a third row', () => {
+    const alice = 'https://alice.example/profile#me'
+    const bob = 'https://bob.example/profile#me'
+    const drafts = createAccessGrantDrafts([{
+      agent: [alice, bob],
+      agentClass: [],
+      agentGroup: [],
+      origin: [],
+      mode: ['Read'],
+      accessTo: ['https://example.com/folder/'],
+      default: ['https://example.com/folder/']
+    }], { resource: 'https://example.com/folder/' })
+    const addition = { subjectType: 'agent' as const, subjectValue: alice, label: 'Alice', role: 'Viewer' as const }
+    const result = stagePendingAccessGrant(drafts, [], addition, true, 'split')
+    if ('error' in result) throw new Error(result.error.message)
+    expect(drafts[0].subjects).toHaveLength(2)
+    expect(result.drafts.map(draft => [draft.subjects.map(subject => subject.iri), draft.scope])).toEqual([
+      [[bob], 'folder+contents'], [[alice], 'folder']
+    ])
+    expect(result.pending[0].scope).toBe('contents')
+    expect(stagePendingAccessGrant(result.drafts, result.pending, addition, true, 'third')).toMatchObject({
+      error: { message: 'Alice already has access.' }
+    })
+  })
+
+  it('preserves complementary pending grants when adding or replacing a basic-mode recipient', () => {
+    const alice = { subjectType: 'agent' as const, subjectValue: 'https://alice.example/profile#me', label: 'Alice', role: 'Viewer' as const }
+    const bob = { ...alice, subjectValue: 'https://bob.example/profile#me', label: 'Bob' }
+    const pending = [{ ...alice, scope: 'folder' as const }, { ...alice, scope: 'contents' as const }]
+    const result = stagePendingAccessGrant([], pending, bob, false, 'unused')
+    if ('error' in result) throw new Error(result.error.message)
+    expect(result.pending).toEqual([...pending, bob])
+    const replacement = stagePendingAccessGrant([], result.pending, { ...alice, role: 'Editor', scope: 'folder' }, false, 'unused')
+    if ('error' in replacement) throw new Error(replacement.error.message)
+    expect(replacement.pending).toEqual([{ ...pending[0], role: 'Editor' }, pending[1], bob])
+  })
+
   it('removes general access classes without mutating the authorization', () => {
     const authorization: AccessAuthorization = {
       agent: ['https://alice.example/profile#me'],
