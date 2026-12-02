@@ -765,7 +765,14 @@ export default class AccessControlModal extends DialogComponent<void> {
 
   private onPrincipalSelect (event: TargetSelectedEvent) {
     if (!this.canMutate()) return
-    this.queuePendingPrincipal(event.detail.value, this.addAccessRoleValue, event.detail.label, undefined, event.detail.targetKind)
+    this.queuePendingPrincipal(
+      event.detail.value,
+      this.addAccessRoleValue,
+      event.detail.label,
+      undefined,
+      event.detail.targetKind,
+      event.detail.subjectType
+    )
   }
 
   private getGeneralAccessChanges (): AccessChange[] {
@@ -931,12 +938,13 @@ export default class AccessControlModal extends DialogComponent<void> {
     role: AccessRole = this.addAccessRoleValue,
     preferredLabel?: string,
     inputSnapshot?: string,
-    targetKind?: 'origin' | 'trustedApp'
+    targetKind?: 'origin' | 'trustedApp',
+    subjectType?: PendingAccessGrant['subjectType']
   ): Promise<boolean> {
     const requestVersion = this.pendingPrincipalVersion
     const subjectUri = this.subjectUri
     const snapshot = inputSnapshot ?? this.principalInputValue.trim()
-    const result = await this.createPendingAccessGrant(principal, role, preferredLabel, targetKind)
+    const result = await this.createPendingAccessGrant(principal, role, preferredLabel, targetKind, subjectType)
 
     if (requestVersion !== this.pendingPrincipalVersion || subjectUri !== this.subjectUri) return false
     if ('error' in result) {
@@ -971,11 +979,19 @@ export default class AccessControlModal extends DialogComponent<void> {
     principal: string,
     role: AccessRole = this.addAccessRoleValue,
     preferredLabel?: string,
-    targetKind?: 'origin' | 'trustedApp'
+    targetKind?: 'origin' | 'trustedApp',
+    subjectType?: PendingAccessGrant['subjectType']
   ): Promise<PendingAccessGrantCreationResult> {
     try {
       const normalizedPrincipal = principal.trim()
-      const resolvedTarget = await resolveAccessTarget(normalizedPrincipal, preferredLabel)
+      const resolvedTarget = subjectType
+        ? {
+            subjectType,
+            subjectValue: normalizedPrincipal,
+            label: preferredLabel?.trim() || normalizedPrincipal,
+            targetKind: undefined
+          }
+        : await resolveAccessTarget(normalizedPrincipal, preferredLabel)
       if (!resolvedTarget) {
         return {
           error: {

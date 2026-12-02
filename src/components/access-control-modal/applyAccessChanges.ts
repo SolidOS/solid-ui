@@ -23,38 +23,74 @@ export async function applyAccessChanges (
     'folder+contents': acl.planRevoke
   }
 
-  for (const { subject, label, role, scope: changeScope, previousScope } of accessChanges) {
+  const orderedChanges = [...accessChanges].sort((left, right) =>
+    Number(isControlGrant(right.role)) - Number(isControlGrant(left.role)))
+  let controlGrantFailed = false
+  const handled = new Set<AccessChange>()
+
+  for (const change of orderedChanges) {
+    if (handled.has(change)) continue
+    const { subject, role, scope: changeScope, previousScope } = change
     const selectedScope = isContainer ? (changeScope ?? scope) : 'file'
     const saveScope = toAccessSaveScope(selectedScope)
+    const partner = isContainer ? findSwapPartner(change, orderedChanges, handled) : undefined
+    if (partner) handled.add(partner)
     try {
+      if (controlGrantFailed && !isControlGrant(role)) {
+        throw new Error('Access change was not applied because a replacement Control grant failed.')
+      }
       const modes = role === 'No Access' || role === 'Mixed permissions' ? undefined : getModes(subject, role)
-      const plan = isContainer && previousScope
-        ? await acl.planChangeContainerAccess(subjectUri, subject, {
-          previousScope,
-          scope: saveScope === 'container' ? 'folder' : saveScope === 'file' ? previousScope : saveScope,
-          modes,
-          revoke: role === 'No Access'
-        })
-        : role === 'No Access'
-          ? await revokePlanners[saveScope](subjectUri, subject)
-          : await grantPlanners[saveScope](subjectUri, subject, requireModes(modes))
+      const plan = partner && previousScope && changeScope && partner.previousScope && partner.scope
+        ? await acl.planSwapContainerAccess(subjectUri, subject, [
+          { previousScope, scope: changeScope, modes: requireModes(modes) },
+          { previousScope: partner.previousScope, scope: partner.scope, modes: requireModes(getModes(subject, partner.role)) }
+        ])
+        : isContainer && previousScope
+          ? await acl.planChangeContainerAccess(subjectUri, subject, {
+            previousScope,
+            scope: saveScope === 'container' ? 'folder' : saveScope === 'file' ? previousScope : saveScope,
+            modes,
+            revoke: role === 'No Access'
+          })
+          : role === 'No Access'
+            ? await revokePlanners[saveScope](subjectUri, subject)
+            : await grantPlanners[saveScope](subjectUri, subject, requireModes(modes))
 
       await acl.applyPlan(plan)
     } catch (error) {
-      errors.push({
-        action: role === 'No Access' ? 'revoke' : 'grant',
-        targetUri: subject.iri,
-        label,
-        role,
-        scope: saveScope,
-        message: error instanceof Error
-          ? error.message
-          : 'Unable to apply access change.'
-      })
+      if (isControlGrant(role) || (partner && isControlGrant(partner.role))) controlGrantFailed = true
+      for (const failed of partner ? [change, partner] : [change]) {
+        errors.push({
+          action: failed.role === 'No Access' ? 'revoke' : 'grant',
+          targetUri: failed.subject.iri,
+          label: failed.label,
+          role: failed.role,
+          scope: toAccessSaveScope(isContainer ? (failed.scope ?? scope) : 'file'),
+          message: error instanceof Error
+            ? error.message
+            : 'Unable to apply access change.'
+        })
+      }
     }
   }
 
+  function findSwapPartner (change: AccessChange, changes: AccessChange[], handled: Set<AccessChange>): AccessChange | undefined {
+    if (change.role === 'No Access' || change.role === 'Mixed permissions' ||
+        !((change.previousScope === 'folder' && change.scope === 'contents') ||
+          (change.previousScope === 'contents' && change.scope === 'folder'))) return undefined
+
+    return changes.find(candidate =>
+      candidate !== change && !handled.has(candidate) &&
+      candidate.subject.type === change.subject.type && candidate.subject.iri === change.subject.iri &&
+      candidate.role !== 'No Access' && candidate.role !== 'Mixed permissions' &&
+      candidate.previousScope === change.scope && candidate.scope === change.previousScope)
+  }
+
   return errors
+}
+
+function isControlGrant (role: AccessChange['role']): boolean {
+  return role === 'Owner' || role === 'Owner (write locked)' || role === 'Admin'
 }
 
 function toAccessSaveScope (scope: ContainerAccessScope | AccessSaveScope): AccessSaveScope {

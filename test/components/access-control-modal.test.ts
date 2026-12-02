@@ -14,6 +14,7 @@ const planGrantContainer = vi.fn()
 const planGrantContainerContents = vi.fn()
 const planGrantContainerAndContents = vi.fn()
 const planChangeContainerAccess = vi.fn()
+const planSwapContainerAccess = vi.fn()
 const planRevoke = vi.fn()
 const planRevokeContainer = vi.fn()
 const planRevokeContainerContents = vi.fn()
@@ -50,6 +51,7 @@ vi.mock('solid-logic', async (importOriginal) => {
         planGrantContainerContents,
         planGrantContainerAndContents,
         planChangeContainerAccess,
+        planSwapContainerAccess,
         planPublicRead,
         planRevoke,
         planRevokeContainer,
@@ -91,6 +93,7 @@ describe('AccessControlModal submit', () => {
     planGrantContainerContents.mockReset()
     planGrantContainerAndContents.mockReset()
     planChangeContainerAccess.mockReset()
+    planSwapContainerAccess.mockReset()
     planRevoke.mockReset()
     planRevokeContainer.mockReset()
     planRevokeContainerContents.mockReset()
@@ -114,6 +117,7 @@ describe('AccessControlModal submit', () => {
     planGrantContainerContents.mockResolvedValue({ target: 'https://example.com/container/.acl', deletes: [], inserts: [] })
     planGrantContainerAndContents.mockResolvedValue({ target: 'https://example.com/container/.acl', deletes: [], inserts: [] })
     planChangeContainerAccess.mockResolvedValue({ target: 'https://example.com/container/.acl', deletes: [], inserts: [] })
+    planSwapContainerAccess.mockResolvedValue({ target: 'https://example.com/container/.acl', deletes: [], inserts: [] })
     planRevokeContainerContents.mockResolvedValue({ target: 'https://example.com/container/.acl', deletes: [], inserts: [] })
     planRevokeContainer.mockResolvedValue({ target: 'https://example.com/container/.acl', deletes: [], inserts: [] })
     planPublicRead.mockResolvedValue({ target: 'https://example.com/resource.ttl.acl', deletes: [], inserts: [] })
@@ -893,6 +897,70 @@ describe('AccessControlModal submit', () => {
     expect(planRevokeContainerContents).not.toHaveBeenCalled()
     expect(planGrantContainerContents).not.toHaveBeenCalled()
     expect(applyPlan).toHaveBeenCalledTimes(failure === 'planning' ? 0 : 1)
+  })
+
+  it.each(['planning', 'patch'] as const)('does not remove existing Control when the replacement %s fails', async failure => {
+    const { applyAccessChanges } = await import('../../src/components/access-control-modal/applyAccessChanges')
+    if (failure === 'planning') planGrant.mockRejectedValueOnce(new Error('Replacement grant failed'))
+    else applyPlan.mockRejectedValueOnce(new Error('Replacement grant failed'))
+
+    const errors = await applyAccessChanges('https://example.com/resource.ttl', [
+      { subject: { type: 'agent', iri: 'https://example.com/owner#me' }, label: 'Owner', role: 'No Access' },
+      { subject: { type: 'agent', iri: 'https://example.com/replacement#me' }, label: 'Replacement', role: 'Owner' }
+    ])
+
+    expect(planRevoke).not.toHaveBeenCalled()
+    expect(errors).toEqual([
+      expect.objectContaining({ label: 'Replacement', message: 'Replacement grant failed' }),
+      expect.objectContaining({ label: 'Owner', message: expect.stringContaining('not applied') })
+    ])
+    expect(applyPlan).toHaveBeenCalledTimes(failure === 'planning' ? 0 : 1)
+  })
+
+  it('grants replacement Control before removing existing Control', async () => {
+    const { applyAccessChanges } = await import('../../src/components/access-control-modal/applyAccessChanges')
+    planRevoke.mockResolvedValueOnce({ target: 'https://example.com/resource.ttl.acl', deletes: [], inserts: [] })
+
+    const errors = await applyAccessChanges('https://example.com/resource.ttl', [
+      { subject: { type: 'agent', iri: 'https://example.com/owner#me' }, label: 'Owner', role: 'No Access' },
+      { subject: { type: 'agent', iri: 'https://example.com/replacement#me' }, label: 'Replacement', role: 'Owner' }
+    ])
+
+    expect(errors).toEqual([])
+    expect(planGrant.mock.invocationCallOrder[0]).toBeLessThan(planRevoke.mock.invocationCallOrder[0])
+    expect(applyPlan.mock.invocationCallOrder[0]).toBeLessThan(planRevoke.mock.invocationCallOrder[0])
+    expect(applyPlan).toHaveBeenCalledTimes(2)
+  })
+
+  it('plans reciprocal scope changes together and applies one patch', async () => {
+    const { applyAccessChanges } = await import('../../src/components/access-control-modal/applyAccessChanges')
+    const subject = { type: 'agent' as const, iri: 'https://example.com/alice#me' }
+    const errors = await applyAccessChanges('https://example.com/container/', [
+      { subject, label: 'Alice', role: 'Viewer', previousScope: 'folder', scope: 'contents' },
+      { subject, label: 'Alice', role: 'Editor', previousScope: 'contents', scope: 'folder' }
+    ])
+
+    expect(errors).toEqual([])
+    expect(planSwapContainerAccess).toHaveBeenCalledExactlyOnceWith('https://example.com/container/', subject, [
+      { previousScope: 'folder', scope: 'contents', modes: ['Read'] },
+      { previousScope: 'contents', scope: 'folder', modes: ['Read', 'Write'] }
+    ])
+    expect(planChangeContainerAccess).not.toHaveBeenCalled()
+    expect(applyPlan).toHaveBeenCalledTimes(1)
+  })
+
+  it('reports both scope changes when their combined plan fails', async () => {
+    const { applyAccessChanges } = await import('../../src/components/access-control-modal/applyAccessChanges')
+    planSwapContainerAccess.mockRejectedValueOnce(new Error('Cannot safely swap scopes'))
+    const subject = { type: 'agent' as const, iri: 'https://example.com/alice#me' }
+    const errors = await applyAccessChanges('https://example.com/container/', [
+      { subject, label: 'Alice', role: 'Viewer', previousScope: 'folder', scope: 'contents' },
+      { subject, label: 'Alice', role: 'Editor', previousScope: 'contents', scope: 'folder' }
+    ])
+
+    expect(errors).toHaveLength(2)
+    expect(errors.every(error => error.message === 'Cannot safely swap scopes')).toBe(true)
+    expect(applyPlan).not.toHaveBeenCalled()
   })
 
   it('reads the selected role from the rendered combobox change event', async () => {

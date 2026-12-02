@@ -94,4 +94,64 @@ describe('access-control target resolver', () => {
     classifySpy.mockRestore()
     loadSpy.mockRestore()
   })
+
+  it('keeps directory entries whose WebID profile is not readable', async () => {
+    const directorySearchSpy = vi.spyOn(solidLogicSingleton.directory, 'search').mockResolvedValue([{
+      kind: 'person',
+      uri: 'https://private-contact.example/profile#me',
+      label: 'Private Contact',
+      subjectType: 'agent',
+      relationshipLabel: 'Contact',
+      sources: ['contacts']
+    }])
+    const classifySpy = vi.spyOn(solidLogicSingleton.acl, 'classifyAccessControlSubject')
+      .mockRejectedValue(new Error('profile is not readable'))
+
+    try {
+      await expect(accessPrincipalOptionsProvider('private contact')).resolves.toEqual([
+        expect.objectContaining({
+          label: 'Private Contact',
+          value: 'https://private-contact.example/profile#me',
+          subjectType: 'agent'
+        })
+      ])
+      expect(classifySpy).not.toHaveBeenCalled()
+    } finally {
+      directorySearchSpy.mockRestore()
+      classifySpy.mockRestore()
+    }
+  })
+
+  it('deduplicates the same WebID returned by multiple directory sources', async () => {
+    const directorySearchSpy = vi.spyOn(solidLogicSingleton.directory, 'search').mockResolvedValue([
+      {
+        kind: 'person',
+        uri: 'https://shared-contact.example/profile#me',
+        label: 'Shared Contact',
+        subjectType: 'agent',
+        relationshipLabel: 'Contact',
+        sources: ['contacts']
+      },
+      {
+        kind: 'person',
+        uri: 'https://shared-contact.example/profile#me',
+        label: 'Shared Contact',
+        subjectType: 'agent',
+        relationshipLabel: 'Friend',
+        sources: ['friends']
+      }
+    ])
+
+    try {
+      await expect(accessPrincipalOptionsProvider('shared contact')).resolves.toEqual([
+        expect.objectContaining({
+          label: 'Shared Contact',
+          value: 'https://shared-contact.example/profile#me',
+          subjectType: 'agent'
+        })
+      ])
+    } finally {
+      directorySearchSpy.mockRestore()
+    }
+  })
 })

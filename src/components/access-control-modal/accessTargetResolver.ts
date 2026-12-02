@@ -16,6 +16,7 @@ export type ResolvedAccessTarget = {
 }
 
 type AccessTargetOption = ComboboxOptionData & {
+  subjectType?: AccessControlSubjectKind
   targetKind?: 'origin' | 'trustedApp'
 }
 
@@ -81,10 +82,11 @@ async function createUrlOption (uri: string): Promise<StringComboboxOptionData |
     : undefined
 }
 
-function directoryEntryToOption (entry: DirectoryEntry, labelValue: string): ComboboxOptionData {
+function directoryEntryToOption (entry: DirectoryEntry, labelValue: string): AccessTargetOption {
   return {
     label: labelValue,
     value: entry.uri,
+    subjectType: entry.subjectType,
     icon: directoryEntryOptionIcon(entry)
   }
 }
@@ -184,14 +186,7 @@ export const accessPrincipalOptionsProvider: AsyncComboboxOptionsProvider =
       }
     }
 
-    const verifiedEntries = await Promise.all(entries.map(async entry => {
-      try {
-        const resolved = await resolveAccessTarget(entry.uri, entry.label)
-        return resolved ? { entry, label: resolved.label } : undefined
-      } catch {
-        return undefined
-      }
-    }))
+    const verifiedEntries = entries.map(entry => ({ entry, label: entry.label }))
     const options = verifiedEntries
       .filter((entry): entry is { entry: DirectoryEntry, label: string } => entry !== undefined)
       .map(({ entry, label: entryLabel }) => directoryEntryToOption(entry, entryLabel))
