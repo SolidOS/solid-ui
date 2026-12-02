@@ -17,6 +17,7 @@ export type TargetInputDetail = {
 export type TargetSelectedDetail = {
   value: string
   label: string
+  subjectType?: AccessControlSubjectKind
   targetKind?: 'origin' | 'trustedApp'
 }
 
