@@ -98,7 +98,7 @@ export default class AccessControlSharedAccess extends WebComponent {
       <li>
         ${this.renderAuthorizationBadge(entry.authorization, entry.subjectLabel)}
         <h3>${entry.subjectLabel}</h3>
-        ${this.showContainerScope && (this.advancedSharingOpen || entry.scope !== 'folder+contents')
+        ${this.showContainerScope
           ? html`
             <div class="access-scope-control">
               <solid-ui-combobox
