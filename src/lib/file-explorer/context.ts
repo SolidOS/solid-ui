@@ -11,6 +11,7 @@ export interface FileExplorerContext {
   readonly store: LiveStore | undefined
   readonly subjectUri: string | undefined
   readonly pane: PaneDefinition | undefined
+  readonly layout: 'desktop' | 'mobile'
   readonly isDirty: boolean
   readonly canEdit: boolean            // true while an editor is registered
   registerEditor (editor: FileExplorerEditor): () => void   // returns unregister
