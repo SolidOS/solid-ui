@@ -2347,6 +2347,12 @@ describe('AccessControlModal submit', () => {
     expect(sharedAccess.accessGrantViewModels.map((entry: any) => entry.scope))
       .toEqual(['folder', 'contents', 'folder+contents'])
 
+    element.advancedSharingOpen = false
+    await element.updateComplete
+    await sharedAccess.updateComplete
+    expect(sharedAccess.shadowRoot.querySelectorAll('.access-scope-select')).toHaveLength(3)
+    expect(sharedAccess.shadowRoot.textContent).toContain('Folder And Contents')
+
     document.body.removeChild(element)
   })
 
