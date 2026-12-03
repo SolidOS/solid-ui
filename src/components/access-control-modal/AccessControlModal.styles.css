@@ -1,41 +1,4 @@
 :host {
-  .access-control-mode-confirmation {
-    box-sizing: border-box;
-    width: min(540px, calc(100vw - 32px));
-    max-height: calc(100dvh - 32px);
-    padding: 24px;
-    overflow: auto;
-    border: 1px solid var(--solid-ui-color-slate-200, #E2E8F0);
-    border-radius: 8px;
-    background: var(--solid-ui-color-white, #FFF);
-    color: var(--solid-ui-color-gray-600, #4A5565);
-
-    &::backdrop {
-      background: rgb(0 0 0 / 40%);
-    }
-
-    h2 {
-      margin: 0 0 12px;
-      font-size: var(--solid-ui-font-size-lg, 1.125rem);
-    }
-
-    p {
-      margin: 0;
-      line-height: 1.5;
-    }
-  }
-
-  .access-control-mode-actions {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 8px;
-    margin-top: 20px;
-
-    solid-ui-button {
-      flex: 1 1 auto;
-    }
-  }
-
   .access-control-sharing-state,
   .access-control-contents-prompt {
     box-sizing: border-box;

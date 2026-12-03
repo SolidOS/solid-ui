@@ -8,6 +8,7 @@ import type AccessControlModal from '../../src/components/access-control-modal/A
 import type AccessControlSharedAccess from '../../src/components/access-control-modal/AccessControlSharedAccess'
 import type AccessControlAddAccess from '../../src/components/access-control-modal/AccessControlAddAccess'
 import type AccessControlGeneralAccess from '../../src/components/access-control-modal/AccessControlGeneralAccess'
+import '../../src/components/dialogs-root'
 
 const planGrant = vi.fn()
 const planGrantContainer = vi.fn()
@@ -1898,6 +1899,8 @@ describe('AccessControlModal submit', () => {
 
   describe('leaving Advanced with unsaved changes', () => {
     async function openFolder () {
+      const dialogsRoot = document.createElement('solid-ui-dialogs-root') as HTMLElement & { updateComplete: Promise<unknown> }
+      document.body.appendChild(dialogsRoot)
       const folder = 'https://example.com/folder/'
       const grants = [{
         id: `${folder}.acl#alice`,
@@ -1931,53 +1934,76 @@ describe('AccessControlModal submit', () => {
         await element.updateComplete
       }
       const choose = async (label: string) => {
-        const button = [...element.shadowRoot!.querySelectorAll('dialog solid-ui-button')]
+        const confirmation = await vi.waitFor(() => {
+          const element = dialogsRoot.shadowRoot!.querySelector('solid-ui-advanced-sharing-exit-confirmation')
+          expect(element).not.toBeNull()
+          return element as HTMLElement & { updateComplete: Promise<unknown> }
+        })
+        await confirmation.updateComplete
+        const button = [...confirmation.shadowRoot!.querySelectorAll('solid-ui-button')]
           .find(button => button.textContent?.trim() === label)!
         button.dispatchEvent(new MouseEvent('click', { bubbles: true }))
         await element.updateComplete
       }
-      return { element, addAccess, shared, toggle, changeScope, choose }
+      const getConfirmation = () => dialogsRoot.shadowRoot!.querySelector('solid-ui-advanced-sharing-exit-confirmation')
+      return { element, dialogsRoot, addAccess, shared, toggle, changeScope, choose, getConfirmation }
     }
 
     it('switches freely without edits and does not save', async () => {
-      const { element, addAccess, toggle } = await openFolder()
+      const { element, dialogsRoot, addAccess, toggle, getConfirmation } = await openFolder()
       try {
         await toggle(true)
         await toggle(false)
         expect(addAccess.advancedSharingOpen).toBe(false)
-        expect(element.shadowRoot!.querySelector('.access-control-mode-confirmation')).toBeNull()
+        expect(getConfirmation()).toBeNull()
         expect(applyPlan).not.toHaveBeenCalled()
       } finally {
         element.remove()
+        dialogsRoot.remove()
       }
     })
 
-    it.each(['Stay in Advanced', 'Escape', 'Keep Changes and Switch'])('preserves independent edits on %s without saving', async choice => {
-      const { element, addAccess, shared, toggle, changeScope, choose } = await openFolder()
+    it.each(['Escape', 'Save'])('preserves independent edits on %s without saving', async choice => {
+      const { element, dialogsRoot, addAccess, shared, toggle, changeScope, choose, getConfirmation } = await openFolder()
       try {
         await toggle(true)
         await changeScope()
         await toggle(false)
-        const confirmation = element.shadowRoot!.querySelector<HTMLDialogElement>('.access-control-mode-confirmation')!
+        await vi.waitFor(() => expect(getConfirmation()).not.toBeNull())
+        const confirmation = getConfirmation() as HTMLElement & { updateComplete: Promise<unknown> }
+        await confirmation.updateComplete
+        const solidDialog = confirmation.shadowRoot!.querySelector('solid-ui-dialog') as HTMLElement & { updateComplete: Promise<unknown> }
+        await solidDialog.updateComplete
+        const nativeDialog = solidDialog.shadowRoot!.querySelector('dialog')!
+        expect(nativeDialog.getAttribute('aria-label')).toBe('Leave Advanced mode?')
         expect(confirmation).not.toBeNull()
         expect(addAccess.advancedSharingOpen).toBe(true)
         if (choice === 'Escape') {
-          confirmation.dispatchEvent(new Event('cancel', { cancelable: true }))
+          nativeDialog.dispatchEvent(new Event('cancel', { cancelable: true }))
+          nativeDialog.dispatchEvent(new Event('close'))
           await element.updateComplete
         } else {
           await choose(choice)
         }
-        expect(addAccess.advancedSharingOpen).toBe(choice !== 'Keep Changes and Switch')
+        expect(addAccess.advancedSharingOpen).toBe(true)
         expect(shared.accessGrantViewModels[0].scope).toBe('contents')
-        expect(element.shadowRoot!.querySelector('.access-control-mode-confirmation')).toBeNull()
-        expect(applyPlan).not.toHaveBeenCalled()
+        await dialogsRoot.updateComplete
+        expect(getConfirmation()).toBeNull()
+        if (choice === 'Save') {
+          await vi.waitFor(() => expect(applyPlan).toHaveBeenCalled())
+          await vi.waitFor(() => expect(addAccess.advancedSharingOpen).toBe(false))
+          expect(element.isConnected).toBe(true)
+        } else {
+          expect(applyPlan).not.toHaveBeenCalled()
+        }
       } finally {
         element.remove()
+        dialogsRoot.remove()
       }
     })
 
     it.each(['Discard', 'resource change', 'close'] as const)('ignores a target lookup that finishes after %s', async action => {
-      const { element, addAccess, shared, toggle, changeScope, choose } = await openFolder()
+      const { element, dialogsRoot, addAccess, shared, toggle, changeScope, choose } = await openFolder()
       try {
         await toggle(true)
         await changeScope()
@@ -1989,7 +2015,7 @@ describe('AccessControlModal submit', () => {
         await vi.waitFor(() => expect(finish).toBeTypeOf('function'))
         if (action === 'Discard') {
           await toggle(false)
-          await choose('Discard Changes and Switch')
+          await choose('Discard')
         } else if (action === 'resource change') {
           element.subjectUri = 'https://example.com/other/'
           await element.updateComplete
@@ -2006,11 +2032,12 @@ describe('AccessControlModal submit', () => {
         expect(applyPlan).not.toHaveBeenCalled()
       } finally {
         element.remove()
+        dialogsRoot.remove()
       }
     })
 
     it('discards additions, typed targets, role/scope edits and general access edits without saving', async () => {
-      const { element, addAccess, shared, toggle, changeScope, choose } = await openFolder()
+      const { element, dialogsRoot, addAccess, shared, toggle, changeScope, choose } = await openFolder()
       try {
         await toggle(true)
         await changeScope()
@@ -2027,7 +2054,7 @@ describe('AccessControlModal submit', () => {
         general.dispatchEvent(new CustomEvent('authenticated-role-changed', { detail: { role: 'Editor' } }))
         await element.updateComplete
         await toggle(false)
-        await choose('Discard Changes and Switch')
+        await choose('Discard')
         expect(addAccess.advancedSharingOpen).toBe(false)
         expect(addAccess.pendingAccessGrants).toEqual([])
         expect(addAccess.principalInputValue).toBe('')
@@ -2038,6 +2065,7 @@ describe('AccessControlModal submit', () => {
         expect(applyPlan).not.toHaveBeenCalled()
       } finally {
         element.remove()
+        dialogsRoot.remove()
       }
     })
   })
