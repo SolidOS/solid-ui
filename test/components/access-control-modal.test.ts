@@ -31,6 +31,18 @@ const currentUser = vi.fn()
 const findStorage = vi.fn()
 const load = vi.fn()
 
+function addExistingOwner (element: any) {
+  const iri = 'https://example.com/owner#me'
+  element.accessGrantDrafts = [...element.accessGrantDrafts, {
+    id: `agent:${iri}`,
+    authorization: { agent: [iri], agentGroup: [], agentClass: [], origin: [], mode: ['Read', 'Write', 'Control'] },
+    role: 'Owner',
+    initialRole: 'Owner',
+    subjectLabel: 'Owner',
+    subjects: [{ type: 'agent', iri }]
+  }]
+}
+
 vi.mock('@/components/combobox', () => ({
   defineAsyncComboboxOptionsProvider: <T>(provider: T) => provider
 }))
@@ -124,7 +136,16 @@ describe('AccessControlModal submit', () => {
     planPublicRead.mockResolvedValue({ target: 'https://example.com/resource.ttl.acl', deletes: [], inserts: [] })
     applyPlan.mockResolvedValue(new Response('ok', { status: 200 }))
     findAccessGrants.mockResolvedValue([])
-    findEffectiveAcl.mockResolvedValue({ inherited: true, authorizations: [] })
+    findEffectiveAcl.mockResolvedValue({
+      inherited: true,
+      authorizations: [{
+        agent: ['https://example.com/owner#me'],
+        agentGroup: [],
+        agentClass: [],
+        origin: [],
+        mode: ['Read', 'Write', 'Control']
+      }]
+    })
     resetToDefault.mockResolvedValue(new Response(null, { status: 204 }))
     isProtectedResource.mockReturnValue(false)
     load.mockResolvedValue(undefined)
@@ -355,6 +376,7 @@ describe('AccessControlModal submit', () => {
     element.principalInputValue = 'https://alice.example.com/profile/card.ttl#me'
     element.addAccessRoleValue = 'Editor'
 
+    addExistingOwner(element)
     await element.onSaveClick()
 
     expect(planGrant).toHaveBeenCalledTimes(1)
@@ -371,8 +393,107 @@ describe('AccessControlModal submit', () => {
     expect(element.pendingAccessGrants).toEqual([])
   })
 
+  it('shows an owner validation error and does not save when no owner is listed', async () => {
+    const element = document.createElement('solid-ui-access-control-modal') as any
+    element.subjectUri = 'https://example.com/resource.ttl'
+    element.accessContext = { inherited: false, authorizations: [] }
+    element.pendingAccessGrants = [{
+      subjectType: 'agent',
+      subjectValue: 'https://alice.example.com/profile/card.ttl#me',
+      role: 'Editor',
+      label: 'Alice'
+    }]
+
+    await element.onSaveClick()
+
+    expect(applyPlan).not.toHaveBeenCalled()
+    expect(element.saveErrors).toEqual([expect.objectContaining({
+      action: 'validation',
+      label: 'Owner',
+      message: 'An owner or admin is required. Add or select one before saving.'
+    })])
+  })
+
+  it.each(['Owner', 'Admin'])('allows saving when %s is listed', async role => {
+    const element = document.createElement('solid-ui-access-control-modal') as any
+    element.subjectUri = 'https://example.com/resource.ttl'
+    element.accessContext = { inherited: false, authorizations: [] }
+    element.pendingAccessGrants = [{
+      subjectType: 'agent',
+      subjectValue: 'https://alice.example.com/profile/card.ttl#me',
+      role,
+      label: 'Alice'
+    }]
+
+    await element.onSaveClick()
+
+    expect(applyPlan).toHaveBeenCalledTimes(1)
+    expect(element.saveErrors).toEqual([])
+  })
+
+  it.each(['No Access', 'Viewer', 'Editor'])('blocks saving when the last owner is changed to %s', async role => {
+    const element = document.createElement('solid-ui-access-control-modal') as any
+    element.subjectUri = 'https://example.com/resource.ttl'
+    addExistingOwner(element)
+    element.accessContext = {
+      inherited: false,
+      authorizations: [element.accessGrantDrafts[0].authorization]
+    }
+    element.onAccessGrantRoleInput(new CustomEvent('access-grant-role-changed', {
+      detail: { id: element.accessGrantDrafts[0].id, role }
+    }))
+
+    await element.onSaveClick()
+
+    expect(planGrant).not.toHaveBeenCalled()
+    expect(planRevoke).not.toHaveBeenCalled()
+    expect(applyPlan).not.toHaveBeenCalled()
+    expect(element.saveErrors).toEqual([expect.objectContaining({ action: 'validation' })])
+
+    element.onAccessGrantRoleInput(new CustomEvent('access-grant-role-changed', {
+      detail: { id: element.accessGrantDrafts[0].id, role: 'Admin' }
+    }))
+    expect(element.saveErrors).toEqual([])
+    await element.onSaveClick()
+    expect(applyPlan).toHaveBeenCalledTimes(1)
+  })
+
+  it('shows a dismissible validation error without closing the dialog', async () => {
+    findEffectiveAcl.mockResolvedValueOnce({ inherited: false, authorizations: [] })
+    const element = document.createElement('solid-ui-access-control-modal') as any
+    element.subjectUri = 'https://example.com/resource.ttl'
+    document.body.appendChild(element)
+    try {
+      await vi.waitFor(() => expect(element.canMutate()).toBe(true))
+      element.onPublicAccessRoleInput(new CustomEvent('public-role-changed', { detail: { role: 'Viewer' } }))
+      await element.onSaveClick()
+      await element.updateComplete
+
+      const errors = element.shadowRoot.querySelector('solid-ui-access-control-errors')
+      await errors.updateComplete
+      const errorState = errors.shadowRoot.querySelector('solid-ui-error-state')
+      expect(errorState.getAttribute('message')).toBe('Update the access settings and try again.')
+      expect(errorState.textContent).toContain('An owner or admin is required')
+      errors.dispatchEvent(new CustomEvent('close'))
+      await element.updateComplete
+      expect(element.isConnected).toBe(true)
+      expect(element.saveErrors).toEqual([])
+      expect(applyPlan).not.toHaveBeenCalled()
+    } finally {
+      element.remove()
+    }
+  })
+
+  it.each(['Owner', 'Admin'])('accepts %s authenticated access as an owner', async role => {
+    const element = document.createElement('solid-ui-access-control-modal') as any
+    element.subjectUri = 'https://example.com/resource.ttl'
+    element.authenticatedAccessRoleValue = role
+    await element.onSaveClick()
+    expect(applyPlan).toHaveBeenCalledTimes(1)
+  })
+
   it('does not apply changes while the effective ACL context is loading', async () => {
-    let resolveContext!: (context: { inherited: boolean, authorizations: [] }) => void
+    let resolveContext!: (context: { inherited: boolean, authorizations: unknown[] }) => void
     findEffectiveAcl.mockImplementationOnce(() => new Promise(resolve => {
       resolveContext = resolve
     }))
@@ -396,7 +517,16 @@ describe('AccessControlModal submit', () => {
     await Promise.resolve()
     expect(applyPlan).not.toHaveBeenCalled()
 
-    resolveContext({ inherited: true, authorizations: [] })
+    resolveContext({
+      inherited: true,
+      authorizations: [{
+        agent: ['https://example.com/owner#me'],
+        agentGroup: [],
+        agentClass: [],
+        origin: [],
+        mode: ['Read', 'Write', 'Control']
+      }]
+    })
     await savePromise
 
     expect(applyPlan).toHaveBeenCalledTimes(1)
@@ -444,6 +574,7 @@ describe('AccessControlModal submit', () => {
     element.principalInputValue = 'www.sharonstratsianis.com'
     element.addAccessRoleValue = 'Editor'
 
+    addExistingOwner(element)
     await element.onSaveClick()
 
     expect(planGrant).toHaveBeenCalledWith(
@@ -471,6 +602,7 @@ describe('AccessControlModal submit', () => {
     element.principalInputValue = 'https://alice.example.com/profile/card.ttl#me'
     element.addAccessRoleValue = role
 
+    addExistingOwner(element)
     await element.onSaveClick()
 
     expect(planGrant).toHaveBeenCalledWith(
@@ -501,6 +633,7 @@ describe('AccessControlModal submit', () => {
       subjects: [{ type: 'agent', iri: 'https://alice.example.com/profile/card.ttl#me' }]
     }]
 
+    addExistingOwner(element)
     await element.onSaveClick()
 
     expect(planGrant).not.toHaveBeenCalled()
@@ -522,6 +655,13 @@ describe('AccessControlModal submit', () => {
       authorizations: []
     }
     element.accessContextSubjectUri = element.subjectUri
+    element.accessContext.authorizations = [{
+      agent: ['https://example.com/owner#me'],
+      agentGroup: [],
+      agentClass: [],
+      origin: [],
+      mode: ['Read', 'Write', 'Control']
+    }]
     element.accessGrantDrafts = [{
       id: 'agent:https://alice.example.com/profile/card.ttl#me',
       authorization: {
@@ -538,6 +678,7 @@ describe('AccessControlModal submit', () => {
     }]
     document.body.appendChild(element)
 
+    addExistingOwner(element)
     await element.saveAccessChanges('file')
     await element.updateComplete
 
@@ -825,6 +966,7 @@ describe('AccessControlModal submit', () => {
     element.authenticatedAccessRoleValue = 'Editor'
     element.publicAccessRoleValue = 'Viewer'
 
+    addExistingOwner(element)
     await element.onSaveClick()
 
     expect(planGrant).toHaveBeenNthCalledWith(
@@ -1199,6 +1341,16 @@ describe('AccessControlModal submit', () => {
     const group = 'https://example.com/group'
     const agentClass = 'https://example.com/team'
     element.subjectUri = 'https://example.com/resource.ttl'
+    element.accessContext = {
+      inherited: true,
+      authorizations: [{
+        agent: ['https://example.com/owner#me'],
+        agentGroup: [],
+        agentClass: [],
+        origin: [],
+        mode: ['Read', 'Write', 'Control']
+      }]
+    }
     element.accessGrants = [{
       agent: [agent],
       agentGroup: [group],
@@ -1242,6 +1394,7 @@ describe('AccessControlModal submit', () => {
       detail: { option: { value: 'Editor', label: 'Editor' } }
     }))
     await element.updateComplete
+    addExistingOwner(element)
     await element.onSaveClick()
 
     expect(planGrant.mock.calls.map(([, subject]) => subject)).toEqual([
@@ -1433,6 +1586,7 @@ describe('AccessControlModal submit', () => {
     await expect(element.queuePendingPrincipal(alice, 'No Access', 'Alice')).resolves.toBe(false)
     expect(element.inputError).toBe('Alice already has access.')
 
+    addExistingOwner(element)
     await element.saveAccessChanges('folder+contents')
     expect(planGrantContainer).toHaveBeenCalledWith(element.subjectUri, { type: 'agent', iri: alice }, ['Read'])
     expect(planGrantContainerContents).toHaveBeenCalledWith(element.subjectUri, { type: 'agent', iri: alice }, ['Read', 'Write'])
@@ -1443,9 +1597,11 @@ describe('AccessControlModal submit', () => {
     const alice = 'https://alice.example.com/profile/card.ttl#me'
     const bob = 'https://bob.example.com/profile/card.ttl#me'
     element.subjectUri = 'https://example.com/container/'
+    element.accessGrants = []
     document.body.appendChild(element)
     await element.updateComplete
     await vi.waitFor(() => expect(element.accessContextLoading).toBe(false))
+    element.accessGrants = []
     element.advancedSharingOpen = true
     await element.queuePendingPrincipal(alice, 'No Access', 'Alice')
     await element.queuePendingPrincipal(alice, 'No Access', 'Alice')
@@ -1458,6 +1614,7 @@ describe('AccessControlModal submit', () => {
     expect(element.accessGrantDrafts.map((draft: any) => [draft.subjects[0].iri, draft.scope])).toEqual([
       [alice, 'folder'], [alice, 'contents'], [bob, 'folder+contents']
     ])
+    addExistingOwner(element)
     await element.saveAccessChanges('folder+contents')
     expect(planGrantContainer).toHaveBeenCalledWith(element.subjectUri, { type: 'agent', iri: alice }, ['Read'])
     expect(planGrantContainerContents).toHaveBeenCalledWith(element.subjectUri, { type: 'agent', iri: alice }, ['Read'])
@@ -1540,6 +1697,7 @@ describe('AccessControlModal submit', () => {
     const rows = element.getSharedAccessViewModels()
     expect(rows.map((row: any) => [row.subjects.map((subject: any) => subject.iri), row.scope]))
       .toEqual([[[bob], 'folder+contents'], [[alice], 'folder'], [[alice], 'contents']])
+    addExistingOwner(element)
     await element.saveAccessChanges('folder+contents')
     expect(planChangeContainerAccess).toHaveBeenCalledWith(element.subjectUri, { type: 'agent', iri: alice }, {
       previousScope: 'folder+contents', scope: 'folder', modes: ['Read'], revoke: false
@@ -1575,6 +1733,7 @@ describe('AccessControlModal submit', () => {
       initialScope: 'folder',
       subjectLabel: 'Alice'
     }]
+    addExistingOwner(element)
     await element.saveAccessChanges('folder+contents')
     expect(planChangeContainerAccess).toHaveBeenCalledWith(element.subjectUri, { type: 'agent', iri: alice }, {
       previousScope: 'folder', scope: 'folder', modes: undefined, revoke: true
@@ -1586,6 +1745,16 @@ describe('AccessControlModal submit', () => {
   it('persists a changed shared access grant on save', async () => {
     const element = document.createElement('solid-ui-access-control-modal') as any
     element.subjectUri = 'https://example.com/resource.ttl'
+    element.accessContext = {
+      inherited: true,
+      authorizations: [{
+        agent: ['https://example.com/owner#me'],
+        agentGroup: [],
+        agentClass: [],
+        origin: [],
+        mode: ['Read', 'Write', 'Control']
+      }]
+    }
     element.accessGrants = [{
       agent: ['https://alice.example.com/profile/card.ttl#me'],
       agentGroup: [],
@@ -1606,6 +1775,7 @@ describe('AccessControlModal submit', () => {
       detail: { option: { value: 'Editor', label: 'Editor' } }
     }))
 
+    addExistingOwner(element)
     await element.onSaveClick()
 
     expect(planGrant).toHaveBeenCalledWith(
@@ -1651,6 +1821,16 @@ describe('AccessControlModal submit', () => {
 
     document.body.appendChild(element)
     await element.updateComplete
+    element.accessContext = {
+      inherited: true,
+      authorizations: [{
+        agent: ['https://example.com/owner#me'],
+        agentGroup: [],
+        agentClass: [],
+        origin: [],
+        mode: ['Read', 'Write', 'Control']
+      }]
+    }
 
     const sharedAccess = element.shadowRoot.querySelector('solid-ui-access-control-shared-access')
     await sharedAccess.updateComplete
@@ -1661,6 +1841,7 @@ describe('AccessControlModal submit', () => {
       detail: { option: { value: 'Editor', label: 'Editor' } }
     }))
 
+    addExistingOwner(element)
     await element.onSaveClick()
 
     expect(planGrant).toHaveBeenNthCalledWith(
@@ -1691,6 +1872,7 @@ describe('AccessControlModal submit', () => {
       label: 'Alice'
     }]
 
+    addExistingOwner(element)
     await element.onSaveClick()
 
     expect(planGrant).toHaveBeenCalledWith(
@@ -1710,6 +1892,7 @@ describe('AccessControlModal submit', () => {
       label: 'Alice'
     }]
 
+    addExistingOwner(element)
     await element.saveAccessChanges('folder+contents')
 
     expect(planGrant).toHaveBeenCalledWith(
@@ -1738,6 +1921,7 @@ describe('AccessControlModal submit', () => {
       label: 'Alice'
     }]
 
+    addExistingOwner(element)
     await element.onSaveClick()
 
     expect(planGrant).not.toHaveBeenCalled()
@@ -1762,6 +1946,7 @@ describe('AccessControlModal submit', () => {
 
     element.advancedSharingOpen = true
     element.containerScope = 'folder'
+    addExistingOwner(element)
     await element.onSaveClick()
 
     expect(planGrantContainer).toHaveBeenCalledWith(
@@ -1784,6 +1969,7 @@ describe('AccessControlModal submit', () => {
 
     element.advancedSharingOpen = true
     element.containerScope = 'contents'
+    addExistingOwner(element)
     await element.onSaveClick()
 
     expect(planGrantContainerContents).toHaveBeenCalledWith(
@@ -1816,6 +2002,7 @@ describe('AccessControlModal submit', () => {
       subjects: [subject]
     }]
 
+    addExistingOwner(element)
     await element.saveAccessChanges('folder+contents')
 
     expect(planChangeContainerAccess).toHaveBeenCalledExactlyOnceWith(subjectUri, subject, {
@@ -1914,7 +2101,17 @@ describe('AccessControlModal submit', () => {
         accessTo: [folder],
         default: [folder]
       }]
-      findEffectiveAcl.mockResolvedValue({ inherited: false, resource: folder, authorizations: grants })
+      findEffectiveAcl.mockResolvedValue({
+        inherited: false,
+        resource: folder,
+        authorizations: [...grants, {
+          agent: ['https://example.com/owner#me'],
+          agentGroup: [],
+          agentClass: [],
+          origin: [],
+          mode: ['Read', 'Write', 'Control']
+        }]
+      })
       const element = document.createElement('solid-ui-access-control-modal') as AccessControlModal
       element.subjectUri = folder
       element.accessGrants = grants
@@ -1941,7 +2138,7 @@ describe('AccessControlModal submit', () => {
         })
         await confirmation.updateComplete
         const button = [...confirmation.shadowRoot!.querySelectorAll('solid-ui-button')]
-          .find(button => button.textContent?.trim() === label)!
+          .find(button => button.textContent?.trim() === (label === 'Save' ? 'Save Changes' : label))!
         button.dispatchEvent(new MouseEvent('click', { bubbles: true }))
         await element.updateComplete
       }
@@ -1983,10 +2180,12 @@ describe('AccessControlModal submit', () => {
           nativeDialog.dispatchEvent(new Event('close'))
           await element.updateComplete
         } else {
+          addExistingOwner(element)
           await choose(choice)
         }
         expect(addAccess.advancedSharingOpen).toBe(true)
-        expect(shared.accessGrantViewModels[0].scope).toBe('contents')
+        expect(shared.accessGrantViewModels.find(entry =>
+          entry.subjects.some(subject => subject.iri === 'https://example.com/alice#me'))?.scope).toBe('contents')
         await dialogsRoot.updateComplete
         expect(getConfirmation()).toBeNull()
         if (choice === 'Save') {

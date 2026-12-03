@@ -123,6 +123,11 @@ export type AccessSaveError = {
   targetUri: string
   label: string
   message: string
+} | {
+  action: 'validation'
+  targetUri: string
+  label: string
+  message: string
 }
 
 export type AccessControlError = InputAccessControlError | AccessSaveError

@@ -35,15 +35,31 @@ export default class AccessControlErrors extends WebComponent {
           : 'resource'
   }
 
+  private getErrorDetail (error: AccessSaveError): string {
+    switch (error.action) {
+      case 'grant':
+        return `Could not grant ${error.role ?? 'access'} for ${error.scope ? this.getScopeLabel(error.scope) : 'resource'}`
+      case 'revoke':
+        return `Could not remove access for ${error.scope ? this.getScopeLabel(error.scope) : 'resource'}`
+      case 'reset':
+        return 'Could not reset sharing'
+      default:
+        return 'Could not save access changes'
+    }
+  }
+
   protected render () {
     if (!this.errors.length) {
       return html``
     }
 
+    const validationOnly = this.errors.every(error => error.action === 'validation')
     return html`
       <solid-ui-error-state
-        title="Some access changes could not be saved"
-        message=${this.successfulChangesRefreshed
+        title=${validationOnly ? 'Access changes not saved' : 'Some access changes could not be saved'}
+        message=${validationOnly
+          ? 'Update the access settings and try again.'
+          : this.successfulChangesRefreshed
           ? 'Any successful changes are shown above. The list below shows only the changes that failed. Close this dialog and reopen it if you want to try again.'
           : 'Some changes may have been saved, but we could not refresh the Shared with list. The list below shows only the changes that failed. Close this dialog and reopen it if you want to try again.'}
         @close=${this.onClose}
@@ -53,13 +69,7 @@ export default class AccessControlErrors extends WebComponent {
             <li>
               <span class="access-control-save-error-label">${error.label}</span>
               <span class="access-control-save-error-detail">
-                ${error.action === 'grant'
-                ? `Could not grant ${error.role ?? 'access'} for ${error.scope ? this.getScopeLabel(error.scope) : 'resource'}`
-                  : error.action === 'revoke'
-                  ? `Could not remove access for ${error.scope ? this.getScopeLabel(error.scope) : 'resource'}`
-                    : error.action === 'reset'
-                      ? 'Could not reset sharing'
-                    : 'Could not save access changes'}
+                ${this.getErrorDetail(error)}
               </span>
               <span class="access-control-save-error-message">${error.message}</span>
             </li>

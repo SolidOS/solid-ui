@@ -34,6 +34,10 @@ function isDefined<T> (value: T | undefined | null): value is T {
   return value !== undefined && value !== null
 }
 
+function isOwnerOrAdmin (role: AccessGrantViewModel['role']): boolean {
+  return role === 'Owner' || role === 'Admin'
+}
+
 type PendingAccessGrantCreationResult =
   | { grant: PendingAccessGrant }
   | { error: InputAccessControlError }
@@ -120,6 +124,34 @@ export default class AccessControlModal extends DialogComponent<void> {
 
   private get saveErrors (): AccessSaveError[] {
     return this.errors.filter((error): error is AccessSaveError => error.action !== 'input')
+  }
+
+  private get hasSaveFailure (): boolean {
+    return this.saveErrors.some(error => error.action !== 'validation')
+  }
+
+  private get hasOwnerAccess (): boolean {
+    return this.accessGrantDrafts.some(({ role, subjects }) => subjects.length > 0 && isOwnerOrAdmin(role)) ||
+      this.pendingAccessGrants.some(({ role }) => isOwnerOrAdmin(role)) ||
+      isOwnerOrAdmin(this.authenticatedAccessRoleValue)
+  }
+
+  private clearOwnerValidationError () {
+    if (this.errors.some(error => error.action === 'validation')) {
+      this.errors = this.errors.filter(error => error.action !== 'validation')
+    }
+  }
+
+  private setOwnerValidationError () {
+    this.errors = [
+      ...this.errors.filter(error => error.action !== 'validation'),
+      {
+        action: 'validation',
+        targetUri: this.subjectUri ?? '',
+        label: 'Owner',
+        message: 'An owner or admin is required. Add or select one before saving.'
+      }
+    ]
   }
 
   private setInputError (error: InputAccessControlError) {
@@ -456,7 +488,7 @@ export default class AccessControlModal extends DialogComponent<void> {
         <form @submit=${this.onSubmit}>
           <solid-ui-dialog-content>
             ${this.renderAccessContextState()}
-          <solid-ui-access-control-add-access
+            <solid-ui-access-control-add-access
               .disabled=${!this.canMutate()}
               .principalInputValue=${this.principalInputValue}
               .addAccessRoleValue=${this.addAccessRoleValue}
@@ -491,7 +523,7 @@ export default class AccessControlModal extends DialogComponent<void> {
             <solid-ui-access-control-errors
               .errors=${this.saveErrors}
               .successfulChangesRefreshed=${this.successfulChangesRefreshed}
-              @close=${this.onCancelClick}
+              @close=${this.onErrorsClose}
             ></solid-ui-access-control-errors>
           </solid-ui-dialog-content>
 
@@ -504,7 +536,7 @@ export default class AccessControlModal extends DialogComponent<void> {
                 Cancel
               </solid-ui-button>
               <solid-ui-button
-                ?disabled=${!this.canMutate() || !this.hasUnsavedChanges() || this.submitting || this.saveErrors.length > 0}
+                ?disabled=${!this.canMutate() || !this.hasUnsavedChanges() || this.submitting || this.hasSaveFailure}
                 ?loading=${this.submitting}
                 type="button"
                 @click=${this.onSaveClick}
@@ -557,6 +589,14 @@ export default class AccessControlModal extends DialogComponent<void> {
 
   private onCancelClick () {
     this.close()
+  }
+
+  private onErrorsClose () {
+    if (this.hasSaveFailure) {
+      this.close()
+    } else {
+      this.clearOwnerValidationError()
+    }
   }
 
   private async onResetToDefault () {
@@ -615,6 +655,7 @@ export default class AccessControlModal extends DialogComponent<void> {
       this.principalInputValue = ''
       this.addAccessRoleValue = 'No Access'
       this.clearInputError()
+      this.clearOwnerValidationError()
       this.refreshScopedAccessGrantDrafts()
     }
     this.advancedSharingOpen = false
@@ -676,6 +717,11 @@ export default class AccessControlModal extends DialogComponent<void> {
     }
 
     if (!this.subjectUri) {
+      return false
+    }
+
+    if (!this.hasOwnerAccess) {
+      this.setOwnerValidationError()
       return false
     }
 
@@ -744,12 +790,14 @@ export default class AccessControlModal extends DialogComponent<void> {
 
   private onPrincipalInput (event: TargetInputEvent) {
     if (!this.canMutate()) return
+    this.clearOwnerValidationError()
     this.principalInputValue = event.detail.value
     this.clearInputError()
   }
 
   private onPrincipalSelect (event: TargetSelectedEvent) {
     if (!this.canMutate()) return
+    this.clearOwnerValidationError()
     this.queuePendingPrincipal(
       event.detail.value,
       this.addAccessRoleValue,
@@ -790,6 +838,7 @@ export default class AccessControlModal extends DialogComponent<void> {
 
   private onAddAccessRoleInput (event: RoleChangedEvent) {
     if (!this.canMutate()) return
+    this.clearOwnerValidationError()
     const role = event.detail.role
     if (role === 'No Access' || !this.pendingAccessGrants.length) {
       this.addAccessRoleValue = role
@@ -830,16 +879,19 @@ export default class AccessControlModal extends DialogComponent<void> {
 
   private onAuthenticatedAccessRoleInput (event: RoleChangedEvent) {
     if (!this.canMutate()) return
+    this.clearOwnerValidationError()
     this.authenticatedAccessRoleValue = event.detail.role
   }
 
   private onPublicAccessRoleInput (event: RoleChangedEvent) {
     if (!this.canMutate()) return
+    this.clearOwnerValidationError()
     this.publicAccessRoleValue = event.detail.role
   }
 
   private onAccessGrantRoleInput (event: AccessGrantRoleChangedEvent) {
     if (!this.canMutate()) return
+    this.clearOwnerValidationError()
     this.clearInputError()
     if (event.detail.id.startsWith('pending:')) {
       const index = Number(event.detail.id.slice('pending:'.length))
@@ -857,6 +909,7 @@ export default class AccessControlModal extends DialogComponent<void> {
 
   private onPendingGrantRemoved (event: PendingGrantRemovedEvent) {
     if (!this.canMutate()) return
+    this.clearOwnerValidationError()
     const removed = this.pendingAccessGrants[event.detail.index]
     if (removed?.automaticSplit) {
       const { draftId, previousScope } = removed.automaticSplit
