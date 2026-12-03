@@ -1,0 +1,20 @@
+:host {
+  .access-control-mode-confirmation-content {
+    box-sizing: border-box;
+    width: min(540px, calc(100vw - 32px));
+    padding: 15px;
+    border-radius: 5px;
+
+    p {
+      margin: 0;
+      line-height: 1.5;
+    }
+  }
+
+  .access-control-mode-actions {
+    display: flex;
+    width: 100%;
+    justify-content: flex-end;
+    gap: 15px;
+  }
+}

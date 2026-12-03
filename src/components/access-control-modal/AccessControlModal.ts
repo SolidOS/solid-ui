@@ -1,4 +1,5 @@
 import { customElement, DialogComponent } from '@/lib/components'
+import { showDialog } from '@/lib/dialogs'
 import { html, nothing } from 'lit'
 import type { PropertyValues } from 'lit'
 import { property, state } from 'lit/decorators.js'
@@ -20,6 +21,7 @@ import '@/components/combobox-option'
 import './AccessControlSharedAccess'
 import './AccessControlGeneralAccess'
 import './AccessControlErrors'
+import AdvancedSharingExitConfirmation, { type AdvancedExitChoice } from './AdvancedSharingExitConfirmation'
 
 import styles from './AccessControlModal.styles.css'
 import type { AccessChange, AccessControlError, AccessGrantDraft, AccessGrantRoleChangedEvent, AccessGrantScopeChangedEvent, AccessGrantViewModel, AccessSaveError, AccessSaveScope, AdvancedSharingChangedEvent, InputAccessControlError, PendingAccessGrant, PendingGrantRemovedEvent, RoleChangedEvent, TargetInputEvent, TargetSelectedEvent } from './types'
@@ -88,8 +90,7 @@ export default class AccessControlModal extends DialogComponent<void> {
   @state()
   private accessor advancedSharingOpen = false
 
-  @state()
-  private accessor confirmingAdvancedExit = false
+  private confirmingAdvancedExit = false
 
   @state()
   private accessor protectedTarget = false
@@ -513,34 +514,6 @@ export default class AccessControlModal extends DialogComponent<void> {
             </div>
           </solid-ui-dialog-footer>
         </form>
-        ${this.confirmingAdvancedExit
-          ? html`
-            <dialog
-              class="access-control-mode-confirmation"
-              aria-labelledby="access-control-mode-title"
-              aria-describedby="access-control-mode-description"
-              @cancel=${this.onAdvancedExitCancel}
-            >
-              <h2 id="access-control-mode-title">Leave Advanced with unsaved changes?</h2>
-              <p id="access-control-mode-description">
-                Keep your changes or discard all unsaved edits in this dialog.
-                Keeping changes will not merge folder and contents permissions.
-                Nothing is saved until you choose Save Changes.
-              </p>
-              <div class="access-control-mode-actions">
-                <solid-ui-button variant="secondary" @click=${() => this.finishAdvancedExit('stay')}>
-                  Stay in Advanced
-                </solid-ui-button>
-                <solid-ui-button variant="secondary" @click=${() => this.finishAdvancedExit('discard')}>
-                  Discard Changes and Switch
-                </solid-ui-button>
-                <solid-ui-button @click=${() => this.finishAdvancedExit('keep')}>
-                  Keep Changes and Switch
-                </solid-ui-button>
-              </div>
-            </dialog>
-          `
-          : nothing}
       </solid-ui-dialog>
     `
   }
@@ -559,27 +532,27 @@ export default class AccessControlModal extends DialogComponent<void> {
     await this.commitPrincipalFromInputSafely()
   }
 
-  private async onSaveClick () {
+  private async onSaveClick (closeDialog = true): Promise<boolean> {
     if (this.submitting) {
-      return
+      return false
     }
 
     if (this.isConnected && !await this.ensureAccessContext()) {
-      return
+      return false
     }
 
     if (this.principalInputValue.trim()) {
       const committed = await this.commitPrincipalFromInputSafely()
 
       if (!committed) {
-        return
+        return false
       }
     }
 
     const scope = this.isContainer() && !this.protectedTarget
       ? this.getSelectedContainerScope()
       : 'file'
-    await this.saveAccessChanges(scope === 'folder' ? 'container' : scope)
+    return this.saveAccessChanges(scope === 'folder' ? 'container' : scope, closeDialog)
   }
 
   private onCancelClick () {
@@ -611,28 +584,31 @@ export default class AccessControlModal extends DialogComponent<void> {
     }
   }
 
-  private async onAdvancedSharingChanged (event: AdvancedSharingChangedEvent) {
+  private onAdvancedSharingChanged (event: AdvancedSharingChangedEvent) {
     if (!this.canMutate() || this.submitting || this.confirmingAdvancedExit) return
     if (!event.detail.open && this.advancedSharingOpen && this.hasUnsavedChanges()) {
       this.confirmingAdvancedExit = true
-      await this.updateComplete
-      const dialog = this.renderRoot.querySelector<HTMLDialogElement>('.access-control-mode-confirmation')
-      if (typeof dialog?.showModal === 'function') dialog.showModal()
-      else dialog?.setAttribute('open', '')
+      showDialog(AdvancedSharingExitConfirmation, {
+        onClose: (choice?: AdvancedExitChoice) => {
+          this.confirmingAdvancedExit = false
+          if (choice === 'discard') {
+            this.finishAdvancedExit(choice)
+          } else if (choice === 'save') {
+            this.saveAndExitAdvanced()
+          }
+        }
+      })
       return
     }
     this.advancedSharingOpen = event.detail.open
   }
 
-  private onAdvancedExitCancel (event: Event) {
-    event.preventDefault()
-    this.finishAdvancedExit('stay')
-  }
-
-  private finishAdvancedExit (choice: 'stay' | 'keep' | 'discard') {
-    this.renderRoot.querySelector<HTMLDialogElement>('.access-control-mode-confirmation')?.close?.()
+  private finishAdvancedExit (choice: AdvancedExitChoice) {
     this.confirmingAdvancedExit = false
-    if (choice === 'stay') return
+    if (choice === 'save') {
+      this.advancedSharingOpen = false
+      return
+    }
     if (choice === 'discard') {
       this.pendingPrincipalVersion++
       this.pendingAccessGrants = []
@@ -642,6 +618,13 @@ export default class AccessControlModal extends DialogComponent<void> {
       this.refreshScopedAccessGrantDrafts()
     }
     this.advancedSharingOpen = false
+  }
+
+  private async saveAndExitAdvanced () {
+    const saved = await this.onSaveClick(false)
+    if (saved) {
+      this.advancedSharingOpen = false
+    }
   }
 
   private onAccessGrantScopeInput (event: AccessGrantScopeChangedEvent) {
@@ -661,9 +644,9 @@ export default class AccessControlModal extends DialogComponent<void> {
     )
   }
 
-  private async saveAccessChanges (scope: AccessSaveScope = 'file') {
+  private async saveAccessChanges (scope: AccessSaveScope = 'file', closeDialog = true): Promise<boolean> {
     if (this.submitting || !this.canMutate()) {
-      return
+      return false
     }
 
     const unassignedGrant = this.pendingAccessGrants.find(grant => grant.role === 'No Access')
@@ -674,14 +657,14 @@ export default class AccessControlModal extends DialogComponent<void> {
         label: unassignedGrant.label,
         message: 'Choose an access role for the pending additions before saving.'
       })
-      return
+      return false
     }
 
     if (this.isContainer() && !this.protectedTarget) {
       const overlap = validateAccessGrantScopes(this.getSharedAccessViewModels())
       if (overlap) {
         this.setInputError(overlap)
-        return
+        return false
       }
     }
 
@@ -689,11 +672,11 @@ export default class AccessControlModal extends DialogComponent<void> {
     const generalAccessChanges = this.getGeneralAccessChanges()
 
     if (!this.pendingAccessGrants.length && !changedAccessGrants.length && !generalAccessChanges.length) {
-      return
+      return false
     }
 
     if (!this.subjectUri) {
-      return
+      return false
     }
 
     this.submitting = true
@@ -734,12 +717,13 @@ export default class AccessControlModal extends DialogComponent<void> {
         }
 
         debug.error('Failed to save some access changes', saveErrors)
-        return
+        return false
       }
 
       this.principalInputValue = ''
       this.pendingAccessGrants = []
-      this.close()
+      if (closeDialog) this.close()
+      return true
     } catch (error) {
       this.errors = [
         ...this.errors,
@@ -752,6 +736,7 @@ export default class AccessControlModal extends DialogComponent<void> {
             : 'Unexpected error while saving access changes.'
         }
       ]
+      return false
     } finally {
       this.submitting = false
     }
