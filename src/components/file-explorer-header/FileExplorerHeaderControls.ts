@@ -17,7 +17,7 @@ export default class FileExplorerHeaderControls extends WebComponent {
   static styles = styles
 
   private mobileMediaQuery: MediaQueryList | undefined
-  private readonly mobileQuery = '(max-width: 600px)'
+  private readonly mobileQuery = '(max-width: 768px)'
   private readonly handleMobileMediaChange = (event: MediaQueryListEvent) => {
     this.isMobile = event.matches
   }
@@ -36,7 +36,7 @@ export default class FileExplorerHeaderControls extends WebComponent {
 
   @state()
   accessor isMobile = typeof window !== 'undefined' && typeof window.matchMedia === 'function'
-    ? window.matchMedia('(max-width: 600px)').matches
+    ? window.matchMedia('(max-width: 768px)').matches
     : false
 
   connectedCallback () {
@@ -77,7 +77,10 @@ export default class FileExplorerHeaderControls extends WebComponent {
     if (!subjectUri) return
 
     showDialog(AccessControlModal, {
-      props: { subjectUri }
+      props: {
+        subjectUri,
+        layout: this.fileExplorerContext.layout
+      }
     })
   }
 
@@ -90,11 +93,12 @@ export default class FileExplorerHeaderControls extends WebComponent {
   render () {
     const isContainerResource = isContainerSubject(this.fileExplorerContext.store, this.fileExplorerContext.subjectUri)
     const supportsEditing = this.fileExplorerContext.canEdit
+    const isMobile = this.fileExplorerContext.layout === 'mobile' || this.isMobile
 
     return html`
       <div>
         ${this.renderDirtyIndicator()}
-        ${!isContainerResource && !this.isMobile && this.canManageAccess
+        ${!isContainerResource && !isMobile && this.canManageAccess
           ? html`
               <solid-ui-button
                 class="file-explorer-header-action-button"
@@ -130,7 +134,7 @@ export default class FileExplorerHeaderControls extends WebComponent {
           .canManageAccess=${this.canManageAccess}
           .subjectUri=${this.fileExplorerContext.subjectUri}
           .menuItems=${this.menuItems}
-          .isMobile=${this.isMobile}
+          .isMobile=${isMobile}
         ></solid-ui-resource-actions-menu>
       </div>
     `
