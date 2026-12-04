@@ -157,6 +157,18 @@
     font-weight: 500;
   }
 
+  .access-role-readonly {
+    display: inline-flex;
+    width: 120px;
+    min-width: 120px;
+    box-sizing: border-box;
+    align-items: center;
+    min-height: 36px;
+    color: var(--solid-ui-color-gray-600, #4A5565);
+    font-size: var(--solid-ui-font-size-xs, .75rem);
+    font-weight: 500;
+  }
+
   .access-role-select--compact {
     display: block;
     max-width: 100%;

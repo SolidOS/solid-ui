@@ -1111,10 +1111,10 @@ export default class AccessControlModal extends DialogComponent<void> {
     entries[event.detail.index] = { ...current, role: event.detail.role }
     if (event.detail.variant === 'authenticated') {
       this.authenticatedAccessEntries = entries
-      this.authenticatedAccessRoleValue = entries[0].role
+      if (event.detail.index === 0) this.authenticatedAccessRoleValue = event.detail.role
     } else {
       this.publicAccessEntries = entries
-      this.publicAccessRoleValue = entries[0].role
+      if (event.detail.index === 0) this.publicAccessRoleValue = event.detail.role
     }
   }
 
