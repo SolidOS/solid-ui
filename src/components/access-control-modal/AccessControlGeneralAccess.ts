@@ -317,9 +317,13 @@ export default class AccessControlGeneralAccess extends WebComponent {
             ? this.publicAccessEntries
             : [{ scope: this.publicAccessScope, role: this.publicAccessRoleValue }]
         })}
-        <dialog class="access-grants-general-info-dialog" @click=${(event: MouseEvent) => {
+        <dialog
+          class="access-grants-general-info-dialog"
+          aria-label="General access information"
+          @click=${(event: MouseEvent) => {
           if (event.target === event.currentTarget) this.informationDialog?.close()
-        }}>
+          }}
+        >
           <p>${this.informationMessage}</p>
           <button
             class="access-grants-general-info-dialog-close"
