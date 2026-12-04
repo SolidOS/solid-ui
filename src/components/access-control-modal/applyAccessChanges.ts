@@ -42,15 +42,26 @@ export async function applyAccessChanges (
       const modes = role === 'No Access' || role === 'Mixed permissions' ? undefined : getModes(subject, role)
       const plan = partner && previousScope && changeScope && partner.previousScope && partner.scope
         ? await acl.planSwapContainerAccess(subjectUri, subject, [
-          { previousScope, scope: changeScope, modes: requireModes(modes) },
-          { previousScope: partner.previousScope, scope: partner.scope, modes: requireModes(getModes(subject, partner.role)) }
+          {
+            previousScope,
+            scope: changeScope,
+            modes: requireModes(modes),
+            authorizationIds: change.authorizationIds
+          },
+          {
+            previousScope: partner.previousScope,
+            scope: partner.scope,
+            modes: requireModes(getModes(subject, partner.role)),
+            authorizationIds: partner.authorizationIds
+          }
         ])
         : isContainer && previousScope
           ? await acl.planChangeContainerAccess(subjectUri, subject, {
             previousScope,
             scope: saveScope === 'container' ? 'folder' : saveScope === 'file' ? previousScope : saveScope,
             modes,
-            revoke: role === 'No Access'
+            revoke: role === 'No Access',
+            authorizationIds: change.authorizationIds
           })
           : role === 'No Access'
             ? await revokePlanners[saveScope](subjectUri, subject)

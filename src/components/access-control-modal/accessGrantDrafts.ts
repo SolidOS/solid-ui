@@ -58,6 +58,12 @@ export function getAuthorizationRole (authorization: AccessAuthorization): Acces
   return solidLogicSingleton.acl.roleFromModes(authorization.mode)
 }
 
+export function getMixedPermissionsMessage (authorizations: AccessAuthorization[] = []): string {
+  return authorizations.some(authorization => authorization.condition?.length)
+    ? 'This access has conditional permissions. Please update it in the app that created them.'
+    : 'This access has different permission rules that cannot be changed here.'
+}
+
 export function createAccessGrantDraft (authorization: AccessAuthorization): AccessGrantDraft {
   const sharedAuthorization = getSharedAuthorization(authorization)
   return {
@@ -155,7 +161,7 @@ export function getGeneralAccessEntries (
       matching.every(authorization => !authorization.condition?.length) &&
       folder[0].role === contents[0].role &&
       [...new Set(matching[0].mode)].sort().join('|') === [...new Set(matching[1].mode)].sort().join('|')) {
-    return [{ id: `${subjectIri}:folder+contents`, scope: 'folder+contents', role: folder[0].role }]
+    return [{ id: `${subjectIri}:folder+contents`, scope: 'folder+contents', role: folder[0].role, authorizations: matching }]
   }
   const folderEntries: GeneralAccessEntry[] = folder.length
     ? folder
@@ -248,8 +254,9 @@ export function getChangedAccessGrants (drafts: AccessGrantDraft[]): ChangedAcce
       !(role === 'No Access' && initialRole === 'No Access') &&
       (role !== initialRole || scope !== initialScope) &&
       subjects.length > 0)
-    .map(({ authorization, subjects, role, scope, initialScope }) => ({
+    .map(({ authorization, authorizations, subjects, role, scope, initialScope }) => ({
       authorization,
+      ...(authorizations ? { authorizations } : {}),
       subjects,
       role,
       scope,

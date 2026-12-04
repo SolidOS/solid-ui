@@ -1010,30 +1010,25 @@ export default class AccessControlModal extends DialogComponent<void> {
         const previous = entry.id
           ? initial.find(candidate => candidate.id === entry.id)
           : initial[index]
-        const changed = !previous || previous.role !== entry.role || previous.scope !== entry.scope
-        const unchangedEntryCoversScope = entry.role === 'No Access' &&
-          entries.some(candidate => {
-            if (candidate === entry || candidate.role === 'No Access') return false
-            const candidateInitial = candidate.id
-              ? initial.find(initialEntry => initialEntry.id === candidate.id)
-              : undefined
-            if (!candidateInitial ||
-                candidateInitial.role !== candidate.role ||
-                candidateInitial.scope !== candidate.scope) return false
-            return candidate.scope === entry.scope || candidate.scope === 'folder+contents'
-          })
-        const generatedComplement = entry.role === 'No Access' &&
-          !previous &&
-          entry.id?.endsWith(':complement') &&
-          initial.some(candidate => candidate.scope === 'folder+contents' && candidate.role !== 'No Access')
-        if (!changed || (entry.role === 'No Access' && !previous && !generatedComplement) ||
-            (entry.role === 'No Access' && previous?.role === 'No Access' && previous.scope === entry.scope) ||
-            unchangedEntryCoversScope) return []
+        const merged = entry.id && entries.length === 1 && entry.scope === 'folder+contents'
+          ? initial.filter(candidate => candidate.id !== entry.id && candidate.role !== 'No Access')
+          : []
+        const source = previous && previous.role !== 'No Access' ? previous : merged[0]
+        const changed = !previous || previous.role !== entry.role || previous.scope !== entry.scope || merged.length > 0
+        if (!changed || (entry.role === 'No Access' && !source)) return []
+        const authorizations = [entry, ...merged].flatMap(candidate => candidate.authorizations ?? [])
+        const authorizationIds = [...new Set(authorizations
+          .map(authorization => authorization.id)
+          .filter((id): id is string => Boolean(id)))]
         return [{
           subject,
           role: entry.role,
           label: labelText,
-          scope: this.isContainer() ? entry.scope : undefined
+          scope: this.isContainer() ? entry.scope : undefined,
+          previousScope: this.isContainer() && entry.id && source
+            ? entry.role === 'No Access' && merged.length ? 'folder+contents' : source.scope
+            : undefined,
+          authorizationIds: authorizations.length ? authorizationIds : undefined
         }]
       })
 
