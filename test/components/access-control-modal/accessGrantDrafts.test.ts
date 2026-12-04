@@ -28,14 +28,14 @@ describe('access-control grant drafts', () => {
     }
     const contents = { ...grant, accessTo: [], default: [folder] }
     expect(getGeneralAccessEntries([grant, contents], Public.iri, folder)).toEqual([
-      { id: `${Public.iri}:folder+contents`, scope: 'folder+contents', role: 'Viewer' }
+      expect.objectContaining({ id: `${Public.iri}:folder+contents`, scope: 'folder+contents', role: 'Viewer' })
     ])
     expect(getGeneralAccessEntries([
       grant,
       { ...contents, condition: [{ id: 'condition', blankNode: false, properties: {} }] }
     ], Public.iri, folder)).toEqual([
-      { id: `${Public.iri}:folder`, scope: 'folder', role: 'Viewer' },
-      { id: `${Public.iri}:contents`, scope: 'contents', role: 'Viewer' }
+      expect.objectContaining({ id: `${Public.iri}:folder`, scope: 'folder', role: 'Viewer' }),
+      expect.objectContaining({ id: `${Public.iri}:contents`, scope: 'contents', role: 'Viewer' })
     ])
   })
 

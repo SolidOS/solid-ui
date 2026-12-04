@@ -150,6 +150,12 @@ export default class AccessControlModal extends DialogComponent<void> {
   }
 
   private get hasOwnerAccess (): boolean {
+    const unchangedAuthenticatedEntryHasOwnerAccess = (entry: GeneralAccessEntry) => {
+      const initial = this.authenticatedAccessEntriesInitial.find(candidate => candidate.id === entry.id)
+      return initial?.scope === entry.scope &&
+        initial.role === entry.role &&
+        entry.authorizations?.some(authorization => isOwnerOrAdmin(getAuthorizationRole(authorization))) === true
+    }
     const hasOwnerDraft = (draft: AccessGrantDraft) =>
       draft.subjects.length > 0 && (
         draft.role === draft.initialRole && draft.authorizations?.length
@@ -161,7 +167,9 @@ export default class AccessControlModal extends DialogComponent<void> {
       return this.accessGrantDrafts.some(hasOwnerDraft) ||
         this.pendingAccessGrants.some(({ role }) => isOwnerOrAdmin(role)) ||
         (this.authenticatedAccessEntries.length
-          ? this.authenticatedAccessEntries.some(entry => isOwnerOrAdmin(entry.role))
+          ? this.authenticatedAccessEntries.some(entry =>
+            unchangedAuthenticatedEntryHasOwnerAccess(entry) ||
+          isOwnerOrAdmin(entry.role))
           : isOwnerOrAdmin(this.authenticatedAccessRoleValue))
     }
 
@@ -187,7 +195,13 @@ export default class AccessControlModal extends DialogComponent<void> {
     }
     if (this.authenticatedAccessEntries.length) {
       for (const entry of this.authenticatedAccessEntries) {
-        addCoverage(entry.role, entry.scope)
+        if (unchangedAuthenticatedEntryHasOwnerAccess(entry)) {
+          for (const authorization of entry.authorizations ?? []) {
+            addCoverage(getAuthorizationRole(authorization), entry.scope)
+          }
+        } else {
+          addCoverage(entry.role, entry.scope)
+        }
       }
     } else {
       addCoverage(this.authenticatedAccessRoleValue, this.authenticatedAccessScope)
@@ -997,12 +1011,24 @@ export default class AccessControlModal extends DialogComponent<void> {
           ? initial.find(candidate => candidate.id === entry.id)
           : initial[index]
         const changed = !previous || previous.role !== entry.role || previous.scope !== entry.scope
+        const unchangedEntryCoversScope = entry.role === 'No Access' &&
+          entries.some(candidate => {
+            if (candidate === entry || candidate.role === 'No Access') return false
+            const candidateInitial = candidate.id
+              ? initial.find(initialEntry => initialEntry.id === candidate.id)
+              : undefined
+            if (!candidateInitial ||
+                candidateInitial.role !== candidate.role ||
+                candidateInitial.scope !== candidate.scope) return false
+            return candidate.scope === entry.scope || candidate.scope === 'folder+contents'
+          })
         const generatedComplement = entry.role === 'No Access' &&
           !previous &&
           entry.id?.endsWith(':complement') &&
           initial.some(candidate => candidate.scope === 'folder+contents' && candidate.role !== 'No Access')
         if (!changed || (entry.role === 'No Access' && !previous && !generatedComplement) ||
-            (entry.role === 'No Access' && previous?.role === 'No Access' && previous.scope === entry.scope)) return []
+            (entry.role === 'No Access' && previous?.role === 'No Access' && previous.scope === entry.scope) ||
+            unchangedEntryCoversScope) return []
         return [{
           subject,
           role: entry.role,

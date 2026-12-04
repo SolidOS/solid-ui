@@ -130,7 +130,8 @@ export function getGeneralAccessEntries (
     return {
       id: `${subjectIri}:${scope}`,
       scope,
-      role: roles.size === 1 ? [...roles][0] : 'Mixed permissions'
+      role: roles.size === 1 ? [...roles][0] : 'Mixed permissions',
+      authorizations
     }
   }
   if (!container) {

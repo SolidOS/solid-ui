@@ -224,7 +224,7 @@ export default class AccessControlGeneralAccess extends WebComponent {
           class="access-scope-select access-scope-select--compact"
           label="Access to"
           .srOnlyLabel=${true}
-          .disabled=${this.disabled}
+          .disabled=${this.disabled || (variant === 'authenticated' ? this.authenticatedAccessEntries : this.publicAccessEntries).some(entry => entry.role === 'Mixed permissions')}
           .value=${value}
           @change=${(event: ComboboxChangeEvent) => this.onScopeChange(variant, index, event)}
         >

@@ -276,6 +276,21 @@ describe('AccessControlModal submit', () => {
       expect(element.hasUnsavedChanges()).toBe(false)
       expect(element.getGeneralAccessChanges()).toEqual([])
     })
+
+    it('does not revoke a narrower row when an unchanged broader row preserves its scope', () => {
+      const element = document.createElement('solid-ui-access-control-modal') as any
+      element.subjectUri = resource
+      element.publicAccessEntriesInitial = [
+        { id: 'combined', scope: 'folder+contents', role: 'Editor' },
+        { id: 'narrow', scope: 'folder', role: 'Viewer' }
+      ]
+      element.publicAccessEntries = [
+        { id: 'combined', scope: 'folder+contents', role: 'Editor' },
+        { id: 'narrow', scope: 'folder', role: 'No Access' }
+      ]
+
+      expect(element.getGeneralAccessChanges()).toEqual([])
+    })
   })
 
   it.each([
@@ -333,6 +348,45 @@ describe('AccessControlModal submit', () => {
 
     expect(element.saveErrors).not.toContainEqual(expect.objectContaining({ action: 'validation' }))
     expect(applyPlan).toHaveBeenCalled()
+  })
+
+  it('recognizes unchanged authenticated mixed general-access entries from their owner grants', () => {
+    const resource = 'https://example.com/folder/'
+    const ownerAuthorization = {
+      agent: [],
+      agentGroup: [],
+      agentClass: ['http://www.w3.org/ns/auth/acl#AuthenticatedAgent'],
+      origin: [],
+      mode: ['Read', 'Write', 'Control'] as const,
+      accessTo: [resource],
+      default: [resource]
+    }
+    const viewerAuthorization = {
+      ...ownerAuthorization,
+      mode: ['Read'] as const
+    }
+    const entries = [
+      {
+        id: 'http://www.w3.org/ns/auth/acl#AuthenticatedAgent:folder',
+        scope: 'folder' as const,
+        role: 'Mixed permissions' as const,
+        authorizations: [{ ...ownerAuthorization, default: [] }, { ...viewerAuthorization, default: [] }]
+      },
+      {
+        id: 'http://www.w3.org/ns/auth/acl#AuthenticatedAgent:contents',
+        scope: 'contents' as const,
+        role: 'Mixed permissions' as const,
+        authorizations: [{ ...ownerAuthorization, accessTo: [] }, { ...viewerAuthorization, accessTo: [] }]
+      }
+    ]
+    const element = document.createElement('solid-ui-access-control-modal') as any
+    element.subjectUri = resource
+    element.authenticatedAccessEntries = entries
+    element.authenticatedAccessEntriesInitial = entries.map(entry => ({ ...entry }))
+    element.accessGrantDrafts = []
+    element.pendingAccessGrants = []
+
+    expect(element.hasOwnerAccess).toBe(true)
   })
 
   describe('access-control URL predicates', () => {
