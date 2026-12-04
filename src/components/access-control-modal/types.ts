@@ -34,6 +34,7 @@ export type TargetSelectedEvent = CustomEvent<TargetSelectedDetail>
 export type RoleChangedEvent = CustomEvent<RoleChangedDetail>
 export type GeneralAccessVariant = 'authenticated' | 'public'
 export type GeneralAccessEntry = {
+  id?: string
   scope: ContainerAccessScope
   role: AccessRole
 }
@@ -94,6 +95,7 @@ export type AccessGrantViewModel = AccessGrantEntry & {
   initialScope?: ContainerAccessScope
   subjects: AccessSubject[]
   scope?: ContainerAccessScope
+  authorizations?: AccessAuthorization[]
 }
 
 export type AccessGrantDraft = AccessGrantViewModel

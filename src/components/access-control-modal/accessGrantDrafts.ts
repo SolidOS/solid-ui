@@ -127,10 +127,15 @@ export function getGeneralAccessEntries (
   const matching = accessGrants.filter(authorization => authorization.agentClass.includes(subjectIri))
   if (!container) {
     return matching.length
-      ? matching.map(authorization => ({ scope: 'folder+contents', role: getAuthorizationRole(authorization) }))
+      ? matching.map((authorization, index) => ({
+        id: `${subjectIri}:${index}`,
+        scope: 'folder+contents',
+        role: getAuthorizationRole(authorization)
+      }))
       : [{ scope: 'folder+contents', role: 'No Access' }]
   }
-  const entries: GeneralAccessEntry[] = matching.map(authorization => ({
+  const entries: GeneralAccessEntry[] = matching.map((authorization, index) => ({
+    id: `${subjectIri}:${index}`,
     scope: getAuthorizationContainerScope(container, authorization, inherited),
     role: getAuthorizationRole(authorization)
   }))
@@ -207,6 +212,7 @@ export function createAccessGrantDrafts (
     return {
       id: `${indices.map(index => ids[index]).join('|')}${scope ? `:${scope}` : ''}`,
       authorization,
+      authorizations: indices.map(index => getSharedAuthorization(authorizations[index])),
       subjects,
       role,
       initialRole: role,
