@@ -141,6 +141,7 @@
 		"@types/node": "^24.13.2",
 		"@typescript-eslint/parser": "^8.59.3",
 		"@vitest/coverage-v8": "^4.0.18",
+		"axe-core": "^4.14.1",
 		"concurrently": "^10.0.3",
 		"eslint": "^9.39.4",
 		"eslint-import-resolver-typescript": "^4.4.4",
@@ -166,7 +167,8 @@
 		"unplugin-icons": "^23.0.1",
 		"vite": "^8.0.16",
 		"vite-plugin-lit-css": "^3.0.0",
-		"vitest": "^4.0.18"
+		"vitest": "^4.0.18",
+		"vitest-axe": "^0.1.0"
 	},
 	"optionalDependencies": {
 		"fsevents": "*"
