@@ -812,6 +812,12 @@ export default class AccessControlModal extends DialogComponent<void> {
       return false
     }
 
+    const saveStartedConnected = this.isConnected
+    if (saveStartedConnected) {
+      await this.updateComplete
+      if (!this.isConnected) return false
+    }
+
     const unassignedGrant = this.pendingAccessGrants.find(grant => grant.role === 'No Access')
     if (unassignedGrant) {
       this.setInputError({
@@ -842,6 +848,13 @@ export default class AccessControlModal extends DialogComponent<void> {
       return false
     }
 
+    const saveSubjectUri = this.subjectUri
+    const saveLifecycleVersion = this.accessControlLifecycleVersion
+    const isCurrentSave = () =>
+      this.subjectUri === saveSubjectUri &&
+      this.accessControlLifecycleVersion === saveLifecycleVersion &&
+      (!saveStartedConnected || this.isConnected)
+
     if (!this.hasOwnerAccess) {
       this.setOwnerValidationError()
       return false
@@ -858,9 +871,10 @@ export default class AccessControlModal extends DialogComponent<void> {
         changedAccessGrants
       })
 
-      const saveErrors = await applyAccessChanges(this.subjectUri, accessChanges, {
+      const saveErrors = await applyAccessChanges(saveSubjectUri, accessChanges, {
         containerScope: scope
       })
+      if (!isCurrentSave()) return false
       if (saveErrors.length) {
         this.errors = [...this.errors, ...saveErrors]
         this.principalInputValue = ''
@@ -868,14 +882,17 @@ export default class AccessControlModal extends DialogComponent<void> {
         this.pendingAccessGrants = this.pendingAccessGrants.filter(grant => failedTargets.has(grant.subjectValue))
 
         try {
-          this.accessGrants = await solidLogicSingleton.acl.findAccessGrants(this.subjectUri)
+          const refreshedGrants = await solidLogicSingleton.acl.findAccessGrants(saveSubjectUri)
+          if (!isCurrentSave()) return false
+          this.accessGrants = refreshedGrants
         } catch (error) {
+          if (!isCurrentSave()) return false
           this.successfulChangesRefreshed = false
           this.errors = [
             ...this.errors,
             {
               action: 'save',
-              targetUri: this.subjectUri,
+              targetUri: saveSubjectUri,
               label: 'Shared with list',
               message: error instanceof Error
                 ? error.message
@@ -893,19 +910,23 @@ export default class AccessControlModal extends DialogComponent<void> {
       this.pendingAccessGrants = []
       if (!closeDialog) {
         try {
-          const refreshedGrants = await solidLogicSingleton.acl.findAccessGrants(this.subjectUri)
+          const refreshedGrants = await solidLogicSingleton.acl.findAccessGrants(saveSubjectUri)
+          if (!isCurrentSave()) return false
           this.accessGrants = refreshedGrants
           if (this.accessContext) {
-            this.accessContext = await solidLogicSingleton.acl.findEffectiveAcl(this.subjectUri)
+            const refreshedContext = await solidLogicSingleton.acl.findEffectiveAcl(saveSubjectUri)
+            if (!isCurrentSave()) return false
+            this.accessContext = refreshedContext
           }
           this.refreshScopedAccessGrantDrafts()
         } catch (error) {
+          if (!isCurrentSave()) return false
           this.successfulChangesRefreshed = false
           this.errors = [
             ...this.errors,
             {
               action: 'save',
-              targetUri: this.subjectUri,
+              targetUri: saveSubjectUri,
               label: 'Shared with list',
               message: error instanceof Error
                 ? error.message
@@ -919,11 +940,12 @@ export default class AccessControlModal extends DialogComponent<void> {
       if (closeDialog) this.close()
       return true
     } catch (error) {
+      if (!isCurrentSave()) return false
       this.errors = [
         ...this.errors,
         {
           action: 'save',
-          targetUri: this.subjectUri ?? '',
+          targetUri: saveSubjectUri,
           label: 'Access changes',
           message: error instanceof Error
             ? error.message
@@ -967,7 +989,12 @@ export default class AccessControlModal extends DialogComponent<void> {
           ? initial.find(candidate => candidate.id === entry.id)
           : initial[index]
         const changed = !previous || previous.role !== entry.role || previous.scope !== entry.scope
-        if (!changed || (entry.role === 'No Access' && (!previous || previous.role === 'No Access'))) return []
+        const generatedComplement = entry.role === 'No Access' &&
+          !previous &&
+          entry.id?.endsWith(':complement') &&
+          initial.some(candidate => candidate.scope === 'folder+contents' && candidate.role !== 'No Access')
+        if (!changed || (entry.role === 'No Access' && !previous && !generatedComplement) ||
+            (entry.role === 'No Access' && previous?.role === 'No Access')) return []
         return [{
           subject,
           role: entry.role,
