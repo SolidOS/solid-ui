@@ -43,6 +43,8 @@ export default class AccessControlErrors extends WebComponent {
         return `Could not remove access for ${error.scope ? this.getScopeLabel(error.scope) : 'resource'}`
       case 'reset':
         return 'Could not reset sharing'
+      case 'validation':
+        return 'Could not save changes'
       default:
         return 'Could not save access changes'
     }
@@ -67,7 +69,6 @@ export default class AccessControlErrors extends WebComponent {
         <ul class="access-control-save-errors">
           ${this.errors.map(error => html`
             <li>
-              <span class="access-control-save-error-label">${error.label}</span>
               <span class="access-control-save-error-detail">
                 ${this.getErrorDetail(error)}
               </span>

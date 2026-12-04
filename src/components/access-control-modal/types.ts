@@ -32,6 +32,23 @@ export type PendingGrantRemovedDetail = {
 export type TargetInputEvent = CustomEvent<TargetInputDetail>
 export type TargetSelectedEvent = CustomEvent<TargetSelectedDetail>
 export type RoleChangedEvent = CustomEvent<RoleChangedDetail>
+export type GeneralAccessVariant = 'authenticated' | 'public'
+export type GeneralAccessEntry = {
+  scope: ContainerAccessScope
+  role: AccessRole
+}
+export type GeneralAccessScopeChangedDetail = {
+  variant: GeneralAccessVariant
+  index: number
+  scope: ContainerAccessScope
+}
+export type GeneralAccessScopeChangedEvent = CustomEvent<GeneralAccessScopeChangedDetail>
+export type GeneralAccessRoleChangedDetail = {
+  variant: GeneralAccessVariant
+  index: number
+  role: AccessRole
+}
+export type GeneralAccessRoleChangedEvent = CustomEvent<GeneralAccessRoleChangedDetail>
 export type PendingGrantRemovedEvent = CustomEvent<PendingGrantRemovedDetail>
 export type ContainerScopeChangedDetail = {
   scope: ContainerAccessScope

@@ -63,6 +63,10 @@ export default class AccessControlAddAccess extends WebComponent {
   @query('.access-role-select--top')
   private accessor roleCombobox: HTMLElement & { value?: string } | null = null
 
+  public focusAdvancedToggle () {
+    this.renderRoot.querySelector<HTMLButtonElement>('.access-control-advanced-toggle')?.focus()
+  }
+
   protected updated (changedProperties: PropertyValues<this>) {
     super.updated(changedProperties)
 

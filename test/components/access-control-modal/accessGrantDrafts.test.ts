@@ -7,6 +7,7 @@ import {
   getChangedAccessGrants,
   getSharedAuthorization,
   getAuthenticatedAccessRole,
+  getGeneralAccessEntries,
   getPublicAccessRole,
   createAccessGrantDrafts,
   stagePendingAccessGrant,
@@ -14,6 +15,30 @@ import {
 } from '../../../src/components/access-control-modal/accessGrantDrafts'
 
 describe('access-control grant drafts', () => {
+  it('displays equivalent unconditional folder and contents grants together without merging conditions', () => {
+    const folder = 'https://example.com/folder/'
+    const grant: AccessAuthorization = {
+      agent: [],
+      agentClass: [Public.iri],
+      agentGroup: [],
+      origin: [],
+      mode: ['Read'],
+      accessTo: [folder],
+      default: []
+    }
+    const contents = { ...grant, accessTo: [], default: [folder] }
+    expect(getGeneralAccessEntries([grant, contents], Public.iri, folder)).toEqual([
+      { scope: 'folder+contents', role: 'Viewer' }
+    ])
+    expect(getGeneralAccessEntries([
+      grant,
+      { ...contents, condition: [{ id: 'condition', blankNode: false, properties: {} }] }
+    ], Public.iri, folder)).toEqual([
+      { scope: 'folder', role: 'Viewer' },
+      { scope: 'contents', role: 'Viewer' }
+    ])
+  })
+
   it('groups matching recipients without exposing their distinct conditions or unioning modes', () => {
     const source = (id: string, mode: AccessMode[], agents: string[]) => ({
       id,
