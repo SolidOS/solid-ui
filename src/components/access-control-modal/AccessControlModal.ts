@@ -815,7 +815,7 @@ export default class AccessControlModal extends DialogComponent<void> {
     const saveStartedConnected = this.isConnected
     if (saveStartedConnected) {
       await this.updateComplete
-      if (!this.isConnected) return false
+      if (!this.isConnected || this.submitting || !this.canMutate()) return false
     }
 
     const unassignedGrant = this.pendingAccessGrants.find(grant => grant.role === 'No Access')
@@ -878,8 +878,16 @@ export default class AccessControlModal extends DialogComponent<void> {
       if (saveErrors.length) {
         this.errors = [...this.errors, ...saveErrors]
         this.principalInputValue = ''
-        const failedTargets = new Set(saveErrors.map(error => error.targetUri))
-        this.pendingAccessGrants = this.pendingAccessGrants.filter(grant => failedTargets.has(grant.subjectValue))
+        this.pendingAccessGrants = this.pendingAccessGrants.filter(grant => {
+          const grantScope = this.isContainer()
+            ? grant.scope === 'folder' ? 'container' : grant.scope ?? scope
+            : 'file'
+          return saveErrors.some(error =>
+            error.action === 'grant' &&
+            error.targetUri === grant.subjectValue &&
+            error.scope === grantScope &&
+            error.role === grant.role)
+        })
 
         try {
           const refreshedGrants = await solidLogicSingleton.acl.findAccessGrants(saveSubjectUri)
@@ -994,7 +1002,7 @@ export default class AccessControlModal extends DialogComponent<void> {
           entry.id?.endsWith(':complement') &&
           initial.some(candidate => candidate.scope === 'folder+contents' && candidate.role !== 'No Access')
         if (!changed || (entry.role === 'No Access' && !previous && !generatedComplement) ||
-            (entry.role === 'No Access' && previous?.role === 'No Access')) return []
+            (entry.role === 'No Access' && previous?.role === 'No Access' && previous.scope === entry.scope)) return []
         return [{
           subject,
           role: entry.role,
