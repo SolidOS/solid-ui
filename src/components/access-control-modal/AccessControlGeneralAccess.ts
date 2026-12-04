@@ -57,6 +57,9 @@ export default class AccessControlGeneralAccess extends WebComponent {
   @state()
   private accessor informationMessage = ''
 
+  @state()
+  private accessor informationTriggerId = 'general-access-info-authenticated'
+
   private informationAnchor: HTMLElement | undefined
 
   @query('.access-grants-general-info-dialog')
@@ -218,6 +221,7 @@ export default class AccessControlGeneralAccess extends WebComponent {
     this.informationAnchor = event.currentTarget instanceof HTMLElement
       ? event.currentTarget
       : undefined
+    this.informationTriggerId = this.informationAnchor?.id ?? this.informationTriggerId
     this.updateComplete.then(() => {
       if (!this.informationDialog || !this.informationAnchor) return
       const anchor = this.informationAnchor.getBoundingClientRect()
@@ -263,8 +267,10 @@ export default class AccessControlGeneralAccess extends WebComponent {
               <span>${options.title}</span>
               <button
                 class="access-grants-general-info-button"
+                id="general-access-info-${options.variant}"
                 type="button"
                 aria-label="More information about ${options.title}"
+                aria-controls="general-access-info-dialog"
                 aria-haspopup="dialog"
                 @click=${(event: Event) => this.showInformation(options.description, event)}
               >
@@ -319,12 +325,14 @@ export default class AccessControlGeneralAccess extends WebComponent {
         })}
         <dialog
           class="access-grants-general-info-dialog"
-          aria-label="General access information"
+          id="general-access-info-dialog"
+          aria-labelledby=${this.informationTriggerId}
+          aria-describedby="general-access-info-message"
           @click=${(event: MouseEvent) => {
           if (event.target === event.currentTarget) this.informationDialog?.close()
           }}
         >
-          <p>${this.informationMessage}</p>
+          <p id="general-access-info-message">${this.informationMessage}</p>
           <button
             class="access-grants-general-info-dialog-close"
             type="button"

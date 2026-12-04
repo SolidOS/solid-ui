@@ -13,6 +13,7 @@ describe('solid-ui-error-state', () => {
 
     await (element as unknown as { updateComplete: Promise<boolean> }).updateComplete
 
+    expect(element.shadowRoot?.querySelector('[role="alert"]')).not.toBeNull()
     expect(element.shadowRoot?.textContent).toContain('Changes could not be synced')
     expect(element.shadowRoot?.textContent).toContain('Try again when your connection is restored.')
     const closeButton = element.shadowRoot?.querySelector('solid-ui-button.close-button')

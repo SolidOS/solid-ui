@@ -598,6 +598,7 @@ describe('AccessControlModal submit', () => {
       const errors = element.shadowRoot.querySelector('solid-ui-access-control-errors')!
       await errors.updateComplete
       const errorState = errors.shadowRoot.querySelector('solid-ui-error-state')!
+      expect(errorState.shadowRoot?.querySelector('[role="alert"]')).not.toBeNull()
       expect(errorState.getAttribute('message')).toBe('Update the access settings and try again.')
       expect(errorState.textContent).not.toContain('Owner')
       expect(errorState.textContent).not.toContain('Could not save changes')
@@ -935,7 +936,9 @@ describe('AccessControlModal submit', () => {
     expect(close).not.toHaveBeenCalled()
     const errors = element.shadowRoot.querySelector('solid-ui-access-control-errors')
     await errors.updateComplete
-    expect(errors.shadowRoot.querySelector('solid-ui-error-state')).not.toBeNull()
+    const saveErrorState = errors.shadowRoot.querySelector('solid-ui-error-state')
+    expect(saveErrorState).not.toBeNull()
+    expect(saveErrorState.shadowRoot?.querySelector('[role="alert"]')).not.toBeNull()
     expect(errors.shadowRoot.querySelector('solid-ui-error-state').textContent)
       .toContain('Failed agent: Could not grant Editor')
     expect(errors.shadowRoot.querySelector('solid-ui-error-state').getAttribute('message'))
@@ -1492,13 +1495,20 @@ describe('AccessControlModal submit', () => {
 
     const infoButton = generalAccess.shadowRoot.querySelector('.access-grants-general-info-button') as HTMLButtonElement
     const infoDialog = generalAccess.shadowRoot.querySelector('.access-grants-general-info-dialog') as HTMLDialogElement
-    expect(infoDialog.getAttribute('aria-label')).toBe('General access information')
+    expect(infoDialog.getAttribute('aria-labelledby')).toBe('general-access-info-authenticated')
+    expect(infoDialog.getAttribute('aria-describedby')).toBe('general-access-info-message')
+    expect(infoButton.getAttribute('aria-controls')).toBe('general-access-info-dialog')
     infoDialog.showModal = vi.fn()
     expect(generalAccess.shadowRoot.querySelectorAll('.access-grants-general-info-button')).toHaveLength(2)
     expect(generalAccess.shadowRoot.textContent).not.toContain('Users must sign in to SolidOS')
     infoButton.click()
     await generalAccess.updateComplete
     expect(generalAccess.shadowRoot.textContent).toContain('Users must sign in to SolidOS')
+    expect(infoDialog.getAttribute('aria-labelledby')).toBe('general-access-info-authenticated')
+    const publicInfoButton = generalAccess.shadowRoot.querySelectorAll('.access-grants-general-info-button')[1] as HTMLButtonElement
+    publicInfoButton.click()
+    await generalAccess.updateComplete
+    expect(infoDialog.getAttribute('aria-labelledby')).toBe('general-access-info-public')
 
     for (const selector of generalAccess.shadowRoot.querySelectorAll('.access-role-select--general')) {
       expect(selector.textContent).not.toContain('Owner')
