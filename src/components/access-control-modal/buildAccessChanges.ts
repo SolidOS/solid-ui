@@ -12,13 +12,16 @@ export function buildAccessChanges ({
   generalAccessChanges,
   changedAccessGrants
 }: AccessChangeDrafts): AccessChange[] {
-  const changed = changedAccessGrants.flatMap(({ subjects, role, scope, initialScope }) =>
+  const changed = changedAccessGrants.flatMap(({ authorizations, subjects, role, scope, initialScope }) =>
     subjects.map(subject => ({
       subject,
       role,
       label: getAccessSubjectLabel(subject),
       scope,
-      previousScope: initialScope
+      previousScope: initialScope,
+      authorizationIds: subjects.length === 1
+        ? authorizations?.map(authorization => authorization.id).filter((id): id is string => Boolean(id))
+        : undefined
     }))
   )
   return [

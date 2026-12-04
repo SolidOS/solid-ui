@@ -103,6 +103,7 @@ export type AccessGrantDraft = AccessGrantViewModel
 
 export type ChangedAccessGrant = {
   authorization: AccessAuthorization
+  authorizations?: AccessAuthorization[]
   subjects: AccessSubject[]
   role: AccessDisplayRole
   scope?: ContainerAccessScope
@@ -120,6 +121,7 @@ export type AccessChange = {
   label: string
   scope?: ContainerAccessScope
   previousScope?: ContainerAccessScope
+  authorizationIds?: string[]
 }
 
 export type AccessSaveScope = 'folder+contents' | 'container' | 'contents' | 'file'

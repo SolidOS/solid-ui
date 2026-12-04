@@ -16,6 +16,7 @@ import '@/components/combobox-option'
 
 import styles from './AccessControlGeneralAccess.styles.css'
 import type { AccessDisplayRole, GeneralAccessEntry, GeneralAccessRoleChangedDetail, GeneralAccessScopeChangedDetail, GeneralAccessVariant, RoleChangedDetail } from './types'
+import { getMixedPermissionsMessage } from './accessGrantDrafts'
 
 @customElement('solid-ui-access-control-general-access')
 export default class AccessControlGeneralAccess extends WebComponent {
@@ -137,15 +138,18 @@ export default class AccessControlGeneralAccess extends WebComponent {
     `)
   }
 
-  private renderAuthenticatedModeSelector (index: number, role: AccessDisplayRole) {
+  private renderAuthenticatedModeSelector (index: number, role: AccessDisplayRole, authorizations: GeneralAccessEntry['authorizations'] = []) {
     if (role === 'Mixed permissions') {
+      const message = getMixedPermissionsMessage(authorizations)
       return html`
         <span
           class="access-role-readonly"
           role="status"
-          aria-label="Mixed permissions. This access has conditional permissions. Please update it in the app that created them."
-          title="This access has conditional permissions. Please update it in the app that created them."
-        >Mixed permissions</span>
+          title=${message}
+        >
+          Mixed permissions
+          <span class="sr-only">${message}</span>
+        </span>
       `
     }
     return html`
@@ -162,15 +166,18 @@ export default class AccessControlGeneralAccess extends WebComponent {
     `
   }
 
-  private renderPublicModeSelector (index: number, role: AccessDisplayRole) {
+  private renderPublicModeSelector (index: number, role: AccessDisplayRole, authorizations: GeneralAccessEntry['authorizations'] = []) {
     if (role === 'Mixed permissions') {
+      const message = getMixedPermissionsMessage(authorizations)
       return html`
         <span
           class="access-role-readonly"
           role="status"
-          aria-label="Mixed permissions. This access has conditional permissions. Please update it in the app that created them."
-          title="This access has conditional permissions. Please update it in the app that created them."
-        >Mixed permissions</span>
+          title=${message}
+        >
+          Mixed permissions
+          <span class="sr-only">${message}</span>
+        </span>
       `
     }
     return html`
@@ -304,8 +311,8 @@ export default class AccessControlGeneralAccess extends WebComponent {
             <div class="access-grants-general-share-entry">
               ${this.renderScopeSelector(options.variant, index, entry.scope)}
               ${options.variant === 'authenticated'
-                ? this.renderAuthenticatedModeSelector(index, entry.role)
-                : this.renderPublicModeSelector(index, entry.role)}
+                ? this.renderAuthenticatedModeSelector(index, entry.role, entry.authorizations)
+                : this.renderPublicModeSelector(index, entry.role, entry.authorizations)}
             </div>
           `)}
         </div>

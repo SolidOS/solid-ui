@@ -31,6 +31,7 @@ const currentUser = vi.fn()
 const findStorage = vi.fn()
 const load = vi.fn()
 let getGeneralAccessEntries: typeof import('../../src/components/access-control-modal/accessGrantDrafts').getGeneralAccessEntries
+let buildAccessChanges: typeof import('../../src/components/access-control-modal/buildAccessChanges').buildAccessChanges
 
 function addExistingOwner (element: any) {
   const iri = 'https://example.com/owner#me'
@@ -154,6 +155,7 @@ describe('AccessControlModal submit', () => {
     await import('../../src/components/access-control-modal/AccessControlModal')
     await import('../../src/components/access-control-modal/AccessControlErrors')
     getGeneralAccessEntries = (await import('../../src/components/access-control-modal/accessGrantDrafts')).getGeneralAccessEntries
+    buildAccessChanges = (await import('../../src/components/access-control-modal/buildAccessChanges')).buildAccessChanges
   })
 
   describe('general access entries', () => {
@@ -282,15 +284,135 @@ describe('AccessControlModal submit', () => {
       element.subjectUri = resource
       element.publicAccessEntriesInitial = [
         { id: 'combined', scope: 'folder+contents', role: 'Editor' },
-        { id: 'narrow', scope: 'folder', role: 'Viewer' }
+        {
+          id: 'narrow',
+          scope: 'folder',
+          role: 'Viewer',
+          authorizations: [{
+            id: 'narrow-authorization',
+            agent: [],
+            agentGroup: [],
+            agentClass: ['http://xmlns.com/foaf/0.1/Agent'],
+            origin: [],
+            mode: ['Read'],
+            accessTo: [resource],
+            default: []
+          }]
+        }
       ]
       element.publicAccessEntries = [
         { id: 'combined', scope: 'folder+contents', role: 'Editor' },
-        { id: 'narrow', scope: 'folder', role: 'No Access' }
+        {
+          ...element.publicAccessEntriesInitial[1],
+          role: 'No Access'
+        }
       ]
 
-      expect(element.getGeneralAccessChanges()).toEqual([])
+      expect(element.getGeneralAccessChanges()).toEqual([{
+        subject: { type: 'agentClass', iri: 'http://xmlns.com/foaf/0.1/Agent' },
+        role: 'No Access',
+        label: 'Public',
+        scope: 'folder',
+        previousScope: 'folder',
+        authorizationIds: ['narrow-authorization']
+      }])
     })
+
+    it('targets the original authorization when changing a General Access role', async () => {
+      const element = document.createElement('solid-ui-access-control-modal') as any
+      element.subjectUri = resource
+      const initial = {
+        id: 'public:folder',
+        scope: 'folder',
+        role: 'Viewer',
+        authorizations: [{ id: 'folder-authorization' }]
+      }
+      element.publicAccessEntriesInitial = [initial]
+      element.publicAccessEntries = [{ ...initial, role: 'Editor' }]
+      addExistingOwner(element)
+
+      await element.onSaveClick()
+
+      expect(element.getGeneralAccessChanges()).toEqual([{
+        subject: { type: 'agentClass', iri: 'http://xmlns.com/foaf/0.1/Agent' },
+        role: 'Editor',
+        label: 'Public',
+        scope: 'folder',
+        previousScope: 'folder',
+        authorizationIds: ['folder-authorization']
+      }])
+      expect(planChangeContainerAccess).toHaveBeenCalledExactlyOnceWith(element.subjectUri, {
+        type: 'agentClass',
+        iri: 'http://xmlns.com/foaf/0.1/Agent'
+      }, {
+        previousScope: 'folder',
+        scope: 'folder',
+        modes: ['Read', 'Write'],
+        revoke: false,
+        authorizationIds: ['folder-authorization']
+      })
+    })
+  })
+
+  it('carries single-subject authorization identity into planner changes', () => {
+    const subject = { type: 'agent' as const, iri: 'https://alice.example/profile#me' }
+    const changes = buildAccessChanges({
+      pendingAccessGrants: [],
+      generalAccessChanges: [],
+      changedAccessGrants: [{
+        authorization: { agent: [subject.iri], agentGroup: [], agentClass: [], origin: [], mode: ['Read'] },
+        authorizations: [{ id: 'folder-auth', agent: [subject.iri], agentGroup: [], agentClass: [], origin: [], mode: ['Read'] }],
+        subjects: [subject],
+        role: 'Editor',
+        scope: 'folder',
+        initialScope: 'folder'
+      }]
+    })
+
+    expect(changes).toEqual([expect.objectContaining({
+      subject,
+      role: 'Editor',
+      scope: 'folder',
+      previousScope: 'folder',
+      authorizationIds: ['folder-auth']
+    })])
+  })
+
+  it('renders mixed shared permissions as read-only and disables scope editing', async () => {
+    const element = document.createElement('solid-ui-access-control-shared-access') as any
+    const alice = 'https://alice.example/profile#me'
+    const authorization = {
+      id: 'alice-read',
+      agent: [alice],
+      agentGroup: [],
+      agentClass: [],
+      origin: [],
+      mode: ['Read'],
+      condition: [{ id: 'condition', blankNode: false, properties: {} }]
+    }
+    element.showContainerScope = true
+    element.accessGrantViewModels = [{
+      id: 'alice-mixed',
+      authorization,
+      authorizations: [authorization, { ...authorization, id: 'alice-write', mode: ['Write'] }],
+      role: 'Mixed permissions',
+      initialRole: 'Mixed permissions',
+      subjects: [{ type: 'agent', iri: alice }],
+      scope: 'folder',
+      initialScope: 'folder',
+      subjectLabel: 'Alice'
+    }]
+    document.body.appendChild(element)
+    await element.updateComplete
+
+    expect(element.shadowRoot.querySelector('.access-role-readonly')?.getAttribute('title'))
+      .toBe('This access has conditional permissions. Please update it in the app that created them.')
+    expect(element.shadowRoot.querySelector('.access-role-readonly .sr-only')?.textContent?.trim())
+      .toBe('This access has conditional permissions. Please update it in the app that created them.')
+    expect(element.shadowRoot.querySelector('solid-ui-combobox.access-grants-role--editable')).toBeNull()
+    expect(element.shadowRoot.querySelector('solid-ui-combobox.access-scope-select').disabled).toBe(true)
+
+    document.body.removeChild(element)
   })
 
   it.each([
@@ -1267,11 +1389,17 @@ describe('AccessControlModal submit', () => {
     expect(applyPlan).toHaveBeenCalledTimes(2)
   })
 
-  it('revokes contents when General Access narrows a combined grant to the folder', async () => {
+  it('narrows a General Access grant by transitioning only its original authorization', async () => {
     const element = document.createElement('solid-ui-access-control-modal') as any
     element.subjectUri = 'https://example.com/container/'
-    element.authenticatedAccessEntriesInitial = [{ scope: 'folder+contents', role: 'Viewer' }]
-    element.authenticatedAccessEntries = [{ scope: 'folder+contents', role: 'Viewer' }]
+    const entry = {
+      id: 'authenticated:folder+contents',
+      scope: 'folder+contents',
+      role: 'Viewer',
+      authorizations: [{ id: 'combined-authorization' }]
+    }
+    element.authenticatedAccessEntriesInitial = [entry]
+    element.authenticatedAccessEntries = [{ ...entry }]
     addExistingOwner(element)
     element.onGeneralAccessScopeInput(new CustomEvent('general-access-scope-changed', {
       detail: { variant: 'authenticated', index: 0, scope: 'folder' }
@@ -1280,10 +1408,17 @@ describe('AccessControlModal submit', () => {
     await element.onSaveClick()
 
     const authenticated = { type: 'agentClass', iri: 'http://www.w3.org/ns/auth/acl#AuthenticatedAgent' }
-    expect(planRevokeContainerContents).toHaveBeenCalledExactlyOnceWith(element.subjectUri, authenticated)
-    expect(planGrantContainer).toHaveBeenCalledExactlyOnceWith(element.subjectUri, authenticated, ['Read'])
+    expect(planChangeContainerAccess).toHaveBeenCalledExactlyOnceWith(element.subjectUri, authenticated, {
+      previousScope: 'folder+contents',
+      scope: 'folder',
+      modes: ['Read'],
+      revoke: false,
+      authorizationIds: ['combined-authorization']
+    })
+    expect(planRevokeContainerContents).not.toHaveBeenCalled()
+    expect(planGrantContainer).not.toHaveBeenCalled()
     expect(planRevokeContainer).not.toHaveBeenCalled()
-    expect(applyPlan).toHaveBeenCalledTimes(2)
+    expect(applyPlan).toHaveBeenCalledTimes(1)
   })
 
   it('merges split General Access using the selected row role', async () => {
@@ -1306,6 +1441,93 @@ describe('AccessControlModal submit', () => {
       element.subjectUri,
       { type: 'agentClass', iri: 'http://xmlns.com/foaf/0.1/Agent' },
       ['Read', 'Write']
+    )
+  })
+
+  it('includes both original authorizations when merging split General Access', async () => {
+    const element = document.createElement('solid-ui-access-control-modal') as any
+    element.subjectUri = 'https://example.com/container/'
+    element.publicAccessEntriesInitial = [
+      { id: 'public:folder', scope: 'folder', role: 'Viewer', authorizations: [{ id: 'folder-auth' }] },
+      { id: 'public:contents', scope: 'contents', role: 'Editor', authorizations: [{ id: 'contents-auth' }] }
+    ]
+    element.publicAccessEntries = element.publicAccessEntriesInitial.map((entry: object) => ({ ...entry }))
+    addExistingOwner(element)
+
+    element.onGeneralAccessScopeInput(new CustomEvent('general-access-scope-changed', {
+      detail: { variant: 'public', index: 0, scope: 'folder+contents' }
+    }))
+    await element.onSaveClick()
+
+    expect(planChangeContainerAccess).toHaveBeenCalledExactlyOnceWith(
+      element.subjectUri,
+      { type: 'agentClass', iri: 'http://xmlns.com/foaf/0.1/Agent' },
+      {
+        previousScope: 'folder',
+        scope: 'folder+contents',
+        modes: ['Read'],
+        revoke: false,
+        authorizationIds: ['folder-auth', 'contents-auth']
+      }
+    )
+  })
+
+  it('revokes the other original authorization when merging a No Access row', async () => {
+    const element = document.createElement('solid-ui-access-control-modal') as any
+    element.subjectUri = 'https://example.com/container/'
+    element.publicAccessEntriesInitial = [
+      { id: 'public:folder', scope: 'folder', role: 'No Access' },
+      { id: 'public:contents', scope: 'contents', role: 'Editor', authorizations: [{ id: 'contents-auth' }] }
+    ]
+    element.publicAccessEntries = element.publicAccessEntriesInitial.map((entry: object) => ({ ...entry }))
+    addExistingOwner(element)
+
+    element.onGeneralAccessScopeInput(new CustomEvent('general-access-scope-changed', {
+      detail: { variant: 'public', index: 0, scope: 'folder+contents' }
+    }))
+    await element.onSaveClick()
+
+    expect(planChangeContainerAccess).toHaveBeenCalledExactlyOnceWith(
+      element.subjectUri,
+      { type: 'agentClass', iri: 'http://xmlns.com/foaf/0.1/Agent' },
+      {
+        previousScope: 'folder+contents',
+        scope: 'folder+contents',
+        modes: undefined,
+        revoke: true,
+        authorizationIds: ['contents-auth']
+      }
+    )
+  })
+
+  it('updates the other original authorization when granting a merged No Access row', async () => {
+    const element = document.createElement('solid-ui-access-control-modal') as any
+    element.subjectUri = 'https://example.com/container/'
+    element.publicAccessEntriesInitial = [
+      { id: 'public:folder', scope: 'folder', role: 'No Access' },
+      { id: 'public:contents', scope: 'contents', role: 'Editor', authorizations: [{ id: 'contents-auth' }] }
+    ]
+    element.publicAccessEntries = element.publicAccessEntriesInitial.map((entry: object) => ({ ...entry }))
+    addExistingOwner(element)
+
+    element.onGeneralAccessScopeInput(new CustomEvent('general-access-scope-changed', {
+      detail: { variant: 'public', index: 0, scope: 'folder+contents' }
+    }))
+    element.onGeneralAccessRoleInput(new CustomEvent('general-access-role-changed', {
+      detail: { variant: 'public', index: 0, role: 'Viewer' }
+    }))
+    await element.onSaveClick()
+
+    expect(planChangeContainerAccess).toHaveBeenCalledExactlyOnceWith(
+      element.subjectUri,
+      { type: 'agentClass', iri: 'http://xmlns.com/foaf/0.1/Agent' },
+      {
+        previousScope: 'contents',
+        scope: 'folder+contents',
+        modes: ['Read'],
+        revoke: false,
+        authorizationIds: ['contents-auth']
+      }
     )
   })
 

@@ -5,6 +5,7 @@ import {
   getAccessGrantId,
   getAccessGrantIds,
   getChangedAccessGrants,
+  getMixedPermissionsMessage,
   getSharedAuthorization,
   getAuthenticatedAccessRole,
   getGeneralAccessEntries,
@@ -15,6 +16,20 @@ import {
 } from '../../../src/components/access-control-modal/accessGrantDrafts'
 
 describe('access-control grant drafts', () => {
+  it('explains mixed permissions accurately based on whether conditions are present', () => {
+    expect(getMixedPermissionsMessage()).toBe(
+      'This access has different permission rules that cannot be changed here.'
+    )
+    expect(getMixedPermissionsMessage([{
+      agent: [],
+      agentClass: [],
+      agentGroup: [],
+      origin: [],
+      mode: ['Read'],
+      condition: [{ id: 'condition', blankNode: false, properties: {} }]
+    }])).toBe('This access has conditional permissions. Please update it in the app that created them.')
+  })
+
   it('displays equivalent unconditional folder and contents grants together without merging conditions', () => {
     const folder = 'https://example.com/folder/'
     const grant: AccessAuthorization = {
@@ -28,7 +43,12 @@ describe('access-control grant drafts', () => {
     }
     const contents = { ...grant, accessTo: [], default: [folder] }
     expect(getGeneralAccessEntries([grant, contents], Public.iri, folder)).toEqual([
-      expect.objectContaining({ id: `${Public.iri}:folder+contents`, scope: 'folder+contents', role: 'Viewer' })
+      expect.objectContaining({
+        id: `${Public.iri}:folder+contents`,
+        scope: 'folder+contents',
+        role: 'Viewer',
+        authorizations: [grant, contents]
+      })
     ])
     expect(getGeneralAccessEntries([
       grant,
