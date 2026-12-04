@@ -1109,7 +1109,7 @@ export default class AccessControlModal extends DialogComponent<void> {
         entries.splice(1 - event.detail.index, 1)
       } else {
         const otherIndex = 1 - event.detail.index
-        if (entries[otherIndex].scope === event.detail.scope) {
+        if (current.scope !== 'folder+contents' && entries[otherIndex].scope === event.detail.scope) {
           entries[otherIndex] = { ...entries[otherIndex], scope: current.scope }
         }
       }
