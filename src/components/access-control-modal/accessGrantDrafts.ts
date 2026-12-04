@@ -136,7 +136,9 @@ export function getGeneralAccessEntries (
     return {
       id: `${subjectIri}:${scope}`,
       scope,
-      role: roles.size === 1 ? [...roles][0] : 'Mixed permissions',
+      role: authorizations.some(authorization => authorization.condition?.length) || roles.size !== 1
+        ? 'Mixed permissions'
+        : [...roles][0],
       authorizations
     }
   }
