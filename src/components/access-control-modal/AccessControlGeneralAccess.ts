@@ -1,18 +1,21 @@
 import { customElement, WebComponent } from '@/lib/components'
-import { html } from 'lit'
-import { property } from 'lit/decorators.js'
-import { ACCESS_ROLES, PUBLIC_ACCESS_ROLES, type AccessRole } from 'solid-logic'
+import { html, nothing } from 'lit'
+import { property, query, state } from 'lit/decorators.js'
+import { ACCESS_ROLES, PUBLIC_ACCESS_ROLES, type AccessRole, type ContainerAccessScope } from 'solid-logic'
 import * as debug from '@/lib/debug'
 import type { ComboboxChangeEvent } from '@/components/combobox'
 
 import '~icons/lucide/link'
 import '~icons/lucide/globe'
+import '~icons/lucide/globe-lock'
+import '~icons/lucide/info'
+import '~icons/lucide/x'
 import '@/components/button'
 import '@/components/combobox'
 import '@/components/combobox-option'
 
 import styles from './AccessControlGeneralAccess.styles.css'
-import type { RoleChangedDetail } from './types'
+import type { GeneralAccessEntry, GeneralAccessRoleChangedDetail, GeneralAccessScopeChangedDetail, GeneralAccessVariant, RoleChangedDetail } from './types'
 
 @customElement('solid-ui-access-control-general-access')
 export default class AccessControlGeneralAccess extends WebComponent {
@@ -30,12 +33,59 @@ export default class AccessControlGeneralAccess extends WebComponent {
   @property({ type: Boolean })
   accessor disabled = false
 
-  private onAuthenticatedRoleChange (event: ComboboxChangeEvent) {
-    this.dispatchRoleChange('authenticated-role-changed', event, ACCESS_ROLES)
+  @property({ type: Boolean })
+  accessor showContainerScope = false
+
+  @property({ type: Boolean })
+  accessor advancedSharingOpen = false
+
+  @property({ reflect: true })
+  accessor layout: 'desktop' | 'mobile' = 'desktop'
+
+  @property({ attribute: false })
+  accessor authenticatedAccessScope: ContainerAccessScope = 'folder+contents'
+
+  @property({ attribute: false })
+  accessor publicAccessScope: ContainerAccessScope = 'folder+contents'
+
+  @property({ attribute: false })
+  accessor authenticatedAccessEntries: GeneralAccessEntry[] = []
+
+  @property({ attribute: false })
+  accessor publicAccessEntries: GeneralAccessEntry[] = []
+
+  @state()
+  private accessor informationMessage = ''
+
+  private informationAnchor: HTMLElement | undefined
+
+  @query('.access-grants-general-info-dialog')
+  private accessor informationDialog: HTMLDialogElement | null = null
+
+  private onAuthenticatedRoleChange (index: number, event: ComboboxChangeEvent) {
+    this.dispatchGeneralRoleChange('authenticated-role-changed', 'authenticated', index, event, ACCESS_ROLES)
   }
 
-  private onPublicRoleChange (event: ComboboxChangeEvent) {
-    this.dispatchRoleChange('public-role-changed', event, PUBLIC_ACCESS_ROLES)
+  private onPublicRoleChange (index: number, event: ComboboxChangeEvent) {
+    this.dispatchGeneralRoleChange('public-role-changed', 'public', index, event, PUBLIC_ACCESS_ROLES)
+  }
+
+  private dispatchGeneralRoleChange (
+    eventName: 'authenticated-role-changed' | 'public-role-changed',
+    variant: GeneralAccessVariant,
+    index: number,
+    event: ComboboxChangeEvent,
+    roles: readonly string[]
+  ) {
+    const value = event.detail.option.value
+    if (typeof value !== 'string' || !roles.includes(value) || value === 'Owner' || value === 'Admin') return
+    if (index === 0) this.dispatchRoleChange(eventName, event, roles)
+    const detail: GeneralAccessRoleChangedDetail = { variant, index, role: value as AccessRole }
+    this.dispatchEvent(new CustomEvent<GeneralAccessRoleChangedDetail>('general-access-role-changed', {
+      detail,
+      bubbles: true,
+      composed: true
+    }))
   }
 
   private dispatchRoleChange (
@@ -71,7 +121,9 @@ export default class AccessControlGeneralAccess extends WebComponent {
   }
 
   private renderAuthenticatedRoleOptions () {
-    return ACCESS_ROLES.map(role => html`
+    return ACCESS_ROLES
+      .filter(role => role !== 'Owner' && role !== 'Admin')
+      .map(role => html`
       <solid-ui-combobox-option value=${role}>${role}</solid-ui-combobox-option>
     `)
   }
@@ -82,63 +134,155 @@ export default class AccessControlGeneralAccess extends WebComponent {
     `)
   }
 
-  private renderAuthenticatedModeSelector () {
+  private renderAuthenticatedModeSelector (index: number, role: AccessRole) {
     return html`
       <solid-ui-combobox
         class="access-role-select access-role-select--compact access-role-select--general access-grants-role access-grants-role--editable access-role-select--authenticated"
         label="Access role for logged-in users"
         .srOnlyLabel=${true}
         .disabled=${this.disabled}
-        .value=${this.authenticatedAccessRoleValue}
-        @change=${this.onAuthenticatedRoleChange}
+        .value=${role}
+        @change=${(event: ComboboxChangeEvent) => this.onAuthenticatedRoleChange(index, event)}
       >
         ${this.renderAuthenticatedRoleOptions()}
       </solid-ui-combobox>
     `
   }
 
-  private renderPublicModeSelector () {
+  private renderPublicModeSelector (index: number, role: AccessRole) {
     return html`
       <solid-ui-combobox
         class="access-role-select access-role-select--compact access-role-select--general access-grants-role access-grants-role--editable access-role-select--public"
         label="Access role for anyone with the link"
         .srOnlyLabel=${true}
         .disabled=${this.disabled}
-        .value=${this.publicAccessRoleValue}
-        @change=${this.onPublicRoleChange}
+        .value=${role}
+        @change=${(event: ComboboxChangeEvent) => this.onPublicRoleChange(index, event)}
       >
         ${this.renderPublicRoleOptions()}
       </solid-ui-combobox>
     `
   }
 
-  private renderGeneralAccessIcon () {
+  private renderGeneralAccessIcon (variant: GeneralAccessVariant) {
     return html`
       <div class="access-grants-general-share-icon">
         <div class="access-grants-general-share-icon-inner">
-          <icon-lucide-globe class="access-grants-general-share-icon-image"></icon-lucide-globe>
+          ${variant === 'authenticated'
+            ? html`<icon-lucide-globe-lock class="access-grants-general-share-icon-image"></icon-lucide-globe-lock>`
+            : html`<icon-lucide-globe class="access-grants-general-share-icon-image"></icon-lucide-globe>`}
         </div>
       </div>
     `
   }
 
+  private onScopeChange (variant: GeneralAccessVariant, index: number, event: ComboboxChangeEvent) {
+    const value = event.detail.option.value
+    if (value !== 'folder+contents' && value !== 'folder' && value !== 'contents') {
+      return
+    }
+
+    const detail: GeneralAccessScopeChangedDetail = {
+      variant,
+      index,
+      scope: value
+    }
+    this.dispatchEvent(new CustomEvent<GeneralAccessScopeChangedDetail>('general-access-scope-changed', {
+      detail,
+      bubbles: true,
+      composed: true
+    }))
+  }
+
+  private renderScopeSelector (variant: GeneralAccessVariant, index: number, value: ContainerAccessScope) {
+    return this.showContainerScope
+      ? html`
+        <solid-ui-combobox
+          class="access-scope-select access-scope-select--compact"
+          label="Access to"
+          .srOnlyLabel=${true}
+          .disabled=${this.disabled}
+          .value=${value}
+          @change=${(event: ComboboxChangeEvent) => this.onScopeChange(variant, index, event)}
+        >
+          <solid-ui-combobox-option value="folder+contents">Folder And Contents</solid-ui-combobox-option>
+          <solid-ui-combobox-option value="folder">Folder Only</solid-ui-combobox-option>
+          <solid-ui-combobox-option value="contents">Contents Only</solid-ui-combobox-option>
+        </solid-ui-combobox>
+      `
+      : nothing
+  }
+
+  private showInformation (message: string, event: Event) {
+    this.informationMessage = message
+    this.informationAnchor = event.currentTarget instanceof HTMLElement
+      ? event.currentTarget
+      : undefined
+    this.updateComplete.then(() => {
+      if (!this.informationDialog || !this.informationAnchor) return
+      const anchor = this.informationAnchor.getBoundingClientRect()
+      if (this.informationDialog.open) this.informationDialog.close()
+      this.informationDialog.showModal()
+      // Keep the modal beside its button and within the viewport, including
+      // browsers without CSS anchor positioning and position-try fallbacks.
+      // Those CSS features could replace this calculation when older browsers
+      // no longer need to be supported.
+      const dialog = this.informationDialog.getBoundingClientRect()
+      const horizontalMargin = 12
+      const verticalMargin = 12
+      const left = Math.min(
+        Math.max(horizontalMargin, anchor.left),
+        Math.max(horizontalMargin, window.innerWidth - dialog.width - horizontalMargin)
+      )
+      const belowTop = anchor.bottom + 8
+      const top = belowTop + dialog.height <= window.innerHeight - verticalMargin
+        ? belowTop
+        : Math.max(verticalMargin, anchor.top - dialog.height - 8)
+      this.informationDialog.style.left = `${left}px`
+      this.informationDialog.style.top = `${top}px`
+    })
+  }
+
+  private closeInformation (event: Event) {
+    event.stopPropagation()
+    this.informationDialog?.close()
+  }
+
   private renderGeneralShareRow (options: {
     title: string
     description: string
-    variant: 'authenticated' | 'public'
+    variant: GeneralAccessVariant
+    entries: GeneralAccessEntry[]
   }) {
     return html`
       <div class="access-grants-general-share">
         <div class="access-grants-general-share-content">
-          ${this.renderGeneralAccessIcon()}
+          ${this.renderGeneralAccessIcon(options.variant)}
           <div class="access-grants-general-share-text">
-            <p class="access-grants-general-share-text-title">${options.title}</p>
-            <p class="access-grants-general-share-text-description">${options.description}</p>
+            <div class="access-grants-general-share-text-title">
+              <span>${options.title}</span>
+              <button
+                class="access-grants-general-info-button"
+                type="button"
+                aria-label="More information about ${options.title}"
+                aria-haspopup="dialog"
+                @click=${(event: Event) => this.showInformation(options.description, event)}
+              >
+                <icon-lucide-info aria-hidden="true"></icon-lucide-info>
+              </button>
+            </div>
           </div>
         </div>
-        ${options.variant === 'authenticated'
-          ? this.renderAuthenticatedModeSelector()
-          : this.renderPublicModeSelector()}
+        <div class="access-grants-general-share-entries">
+          ${options.entries.map((entry, index) => html`
+            <div class="access-grants-general-share-entry">
+              ${this.renderScopeSelector(options.variant, index, entry.scope)}
+              ${options.variant === 'authenticated'
+                ? this.renderAuthenticatedModeSelector(index, entry.role)
+                : this.renderPublicModeSelector(index, entry.role)}
+            </div>
+          `)}
+        </div>
       </div>
     `
   }
@@ -158,15 +302,34 @@ export default class AccessControlGeneralAccess extends WebComponent {
           </solid-ui-button>
         </div>
         ${this.renderGeneralShareRow({
-          title: 'Only logged in users with the link',
+          title: 'Anyone logged in',
           description: 'Users must sign in to SolidOS to access this shared item using the link.',
-          variant: 'authenticated'
+          variant: 'authenticated',
+          entries: this.authenticatedAccessEntries.length
+            ? this.authenticatedAccessEntries
+            : [{ scope: this.authenticatedAccessScope, role: this.authenticatedAccessRoleValue }]
         })}
         ${this.renderGeneralShareRow({
           title: 'Anyone with the Link',
           description: 'The selected role applies to anyone on the internet with the link.',
-          variant: 'public'
+          variant: 'public',
+          entries: this.publicAccessEntries.length
+            ? this.publicAccessEntries
+            : [{ scope: this.publicAccessScope, role: this.publicAccessRoleValue }]
         })}
+        <dialog class="access-grants-general-info-dialog" @click=${(event: MouseEvent) => {
+          if (event.target === event.currentTarget) this.informationDialog?.close()
+        }}>
+          <p>${this.informationMessage}</p>
+          <button
+            class="access-grants-general-info-dialog-close"
+            type="button"
+            aria-label="Close information"
+            @click=${this.closeInformation}
+          >
+            <icon-lucide-x aria-hidden="true"></icon-lucide-x>
+          </button>
+        </dialog>
       </section>
     `
   }
