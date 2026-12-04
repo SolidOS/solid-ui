@@ -18,21 +18,18 @@ import '@/components/dialog-footer'
 import '@/components/button'
 import '@/components/combobox'
 import '@/components/combobox-option'
+import AccessControlAddAccess from './AccessControlAddAccess'
 import './AccessControlSharedAccess'
 import './AccessControlGeneralAccess'
 import './AccessControlErrors'
 import AdvancedSharingExitConfirmation, { type AdvancedExitChoice } from './AdvancedSharingExitConfirmation'
 
 import styles from './AccessControlModal.styles.css'
-import type { AccessChange, AccessControlError, AccessGrantDraft, AccessGrantRoleChangedEvent, AccessGrantScopeChangedEvent, AccessGrantViewModel, AccessSaveError, AccessSaveScope, AdvancedSharingChangedEvent, InputAccessControlError, PendingAccessGrant, PendingGrantRemovedEvent, RoleChangedEvent, TargetInputEvent, TargetSelectedEvent } from './types'
-import { createAccessGrantDrafts, getAccessGrantViewModels, getAuthenticatedAccessRole, getAuthorizationSubjectLabel, getChangedAccessGrants, getPublicAccessRole, stagePendingAccessGrant, validateAccessGrantScopes } from './accessGrantDrafts'
+import type { AccessChange, AccessControlError, AccessGrantDraft, AccessGrantRoleChangedEvent, AccessGrantScopeChangedEvent, AccessGrantViewModel, AccessSaveError, AccessSaveScope, AdvancedSharingChangedEvent, GeneralAccessEntry, GeneralAccessRoleChangedEvent, GeneralAccessScopeChangedEvent, InputAccessControlError, PendingAccessGrant, PendingGrantRemovedEvent, RoleChangedEvent, TargetInputEvent, TargetSelectedEvent } from './types'
+import { createAccessGrantDrafts, getAccessGrantViewModels, getAuthenticatedAccessRole, getAuthorizationSubjectLabel, getChangedAccessGrants, getGeneralAccessEntries, getGeneralAccessScope, getPublicAccessRole, stagePendingAccessGrant, validateAccessGrantScopes } from './accessGrantDrafts'
 import { accessPrincipalOptionsProvider, resolveAccessTarget } from './accessTargetResolver'
 import { applyAccessChanges } from './applyAccessChanges'
 import { buildAccessChanges } from './buildAccessChanges'
-
-function isDefined<T> (value: T | undefined | null): value is T {
-  return value !== undefined && value !== null
-}
 
 function isOwnerOrAdmin (role: AccessGrantViewModel['role']): boolean {
   return role === 'Owner' || role === 'Admin'
@@ -51,6 +48,9 @@ export default class AccessControlModal extends DialogComponent<void> {
 
   @property({ attribute: false })
   accessor accessGrants: Authorization[] | undefined = undefined
+
+  @property({ reflect: true })
+  accessor layout: 'desktop' | 'mobile' = 'desktop'
 
   @state()
   private accessor principalInputValue: string = ''
@@ -93,6 +93,21 @@ export default class AccessControlModal extends DialogComponent<void> {
 
   @state()
   private accessor advancedSharingOpen = false
+
+  @state()
+  private accessor authenticatedAccessScope: ContainerAccessScope = 'folder+contents'
+
+  @state()
+  private accessor publicAccessScope: ContainerAccessScope = 'folder+contents'
+
+  @state()
+  private accessor authenticatedAccessEntries: GeneralAccessEntry[] = []
+
+  @state()
+  private accessor publicAccessEntries: GeneralAccessEntry[] = []
+
+  private authenticatedAccessEntriesInitial: GeneralAccessEntry[] = []
+  private publicAccessEntriesInitial: GeneralAccessEntry[] = []
 
   private confirmingAdvancedExit = false
 
@@ -404,7 +419,9 @@ export default class AccessControlModal extends DialogComponent<void> {
   private shouldShowContainerScope (): boolean {
     const hasSpecificScope = this.getSharedAccessViewModels()
       .some(entry => entry.scope !== undefined && entry.scope !== 'folder+contents')
-    return this.isContainer() && !this.protectedTarget && (hasSpecificScope || this.advancedSharingOpen)
+    const hasSpecificGeneralScope = [this.authenticatedAccessScope, this.publicAccessScope]
+      .some(scope => scope !== 'folder+contents')
+    return this.isContainer() && !this.protectedTarget && (hasSpecificScope || hasSpecificGeneralScope || this.advancedSharingOpen)
   }
 
   private renderAccessContextState () {
@@ -451,6 +468,22 @@ export default class AccessControlModal extends DialogComponent<void> {
     }
     this.authenticatedAccessRoleValue = getAuthenticatedAccessRole(accessGrants)
     this.publicAccessRoleValue = getPublicAccessRole(accessGrants)
+    this.authenticatedAccessScope = getGeneralAccessScope(
+      accessGrants,
+      Authenticated.iri,
+      this.subjectUri,
+      this.accessContext?.inherited
+    )
+    this.publicAccessScope = getGeneralAccessScope(
+      accessGrants,
+      Public.iri,
+      this.subjectUri,
+      this.accessContext?.inherited
+    )
+    this.authenticatedAccessEntries = getGeneralAccessEntries(accessGrants, Authenticated.iri, this.subjectUri, this.accessContext?.inherited)
+    this.publicAccessEntries = getGeneralAccessEntries(accessGrants, Public.iri, this.subjectUri, this.accessContext?.inherited)
+    this.authenticatedAccessEntriesInitial = this.authenticatedAccessEntries.map(entry => ({ ...entry }))
+    this.publicAccessEntriesInitial = this.publicAccessEntries.map(entry => ({ ...entry }))
   }
 
   private getSharedAccessViewModels (): AccessGrantViewModel[] {
@@ -512,12 +545,21 @@ export default class AccessControlModal extends DialogComponent<void> {
               @access-grant-scope-changed=${this.onAccessGrantScopeInput}
             ></solid-ui-access-control-shared-access>
             <solid-ui-access-control-general-access
+              .layout=${this.layout}
               .disabled=${!this.canMutate()}
               .subjectUri=${this.subjectUri}
               .authenticatedAccessRoleValue=${this.authenticatedAccessRoleValue}
               .publicAccessRoleValue=${this.publicAccessRoleValue}
+              .showContainerScope=${this.shouldShowContainerScope()}
+              .advancedSharingOpen=${this.advancedSharingOpen}
+              .authenticatedAccessScope=${this.authenticatedAccessScope}
+              .publicAccessScope=${this.publicAccessScope}
+              .authenticatedAccessEntries=${this.authenticatedAccessEntries}
+              .publicAccessEntries=${this.publicAccessEntries}
               @authenticated-role-changed=${this.onAuthenticatedAccessRoleInput}
               @public-role-changed=${this.onPublicAccessRoleInput}
+              @general-access-scope-changed=${this.onGeneralAccessScopeInput}
+              @general-access-role-changed=${this.onGeneralAccessRoleInput}
             ></solid-ui-access-control-general-access>
             ${this.renderSharingInformation()}
             <solid-ui-access-control-errors
@@ -634,8 +676,10 @@ export default class AccessControlModal extends DialogComponent<void> {
           if (choice === 'discard') {
             this.finishAdvancedExit(choice)
           } else if (choice === 'save') {
-            this.saveAndExitAdvanced()
+            this.saveAndExitAdvanced().then(() => this.restoreAdvancedToggleFocus())
+            return
           }
+          this.restoreAdvancedToggleFocus()
         }
       })
       return
@@ -666,6 +710,17 @@ export default class AccessControlModal extends DialogComponent<void> {
     if (saved) {
       this.advancedSharingOpen = false
     }
+  }
+
+  private restoreAdvancedToggleFocus () {
+    setTimeout(async () => {
+      await this.updateComplete
+      const addAccess = this.renderRoot.querySelector<AccessControlAddAccess>('solid-ui-access-control-add-access')
+      if (this.isConnected && addAccess) {
+        await addAccess.updateComplete
+        addAccess.focusAdvancedToggle()
+      }
+    })
   }
 
   private onAccessGrantScopeInput (event: AccessGrantScopeChangedEvent) {
@@ -813,27 +868,27 @@ export default class AccessControlModal extends DialogComponent<void> {
       return []
     }
 
-    const accessGrants = this.getScopedAccessGrants()
-    const currentAuthenticatedRole = getAuthenticatedAccessRole(accessGrants)
-    const currentPublicRole = getPublicAccessRole(accessGrants)
+    const buildChanges = (subject: typeof Authenticated, labelText: string, entries: GeneralAccessEntry[], initial: GeneralAccessEntry[]) =>
+      entries.flatMap(entry => {
+        const previous = initial.find(candidate => candidate.scope === entry.scope) ??
+          (entry.scope !== 'folder+contents'
+            ? initial.find(candidate => candidate.scope === 'folder+contents')
+            : undefined)
+        const merging = entry.scope === 'folder+contents' && initial.some(candidate =>
+          candidate.scope !== 'folder+contents' && candidate.role !== 'No Access')
+        if (!merging && (previous?.role ?? 'No Access') === entry.role) return []
+        return [{
+          subject,
+          role: entry.role,
+          label: labelText,
+          scope: this.isContainer() ? entry.scope : undefined
+        }]
+      })
 
-    const authenticatedChange = this.authenticatedAccessRoleValue === currentAuthenticatedRole
-      ? undefined
-      : {
-          subject: Authenticated,
-          role: this.authenticatedAccessRoleValue,
-          label: 'Authenticated users'
-        }
-
-    const publicChange = this.publicAccessRoleValue === currentPublicRole
-      ? undefined
-      : {
-          subject: Public,
-          role: this.publicAccessRoleValue,
-          label: 'Public'
-        }
-
-    return [authenticatedChange, publicChange].filter(isDefined)
+    return [
+      ...buildChanges(Authenticated, 'Authenticated users', this.authenticatedAccessEntries, this.authenticatedAccessEntriesInitial),
+      ...buildChanges(Public, 'Public', this.publicAccessEntries, this.publicAccessEntriesInitial)
+    ]
   }
 
   private onAddAccessRoleInput (event: RoleChangedEvent) {
@@ -887,6 +942,50 @@ export default class AccessControlModal extends DialogComponent<void> {
     if (!this.canMutate()) return
     this.clearOwnerValidationError()
     this.publicAccessRoleValue = event.detail.role
+  }
+
+  private onGeneralAccessScopeInput (event: GeneralAccessScopeChangedEvent) {
+    if (!this.canMutate()) return
+    this.clearOwnerValidationError()
+    const entries = event.detail.variant === 'authenticated' ? [...this.authenticatedAccessEntries] : [...this.publicAccessEntries]
+    const current = entries[event.detail.index]
+    if (!current) return
+    entries[event.detail.index] = { ...current, scope: event.detail.scope }
+    if (entries.length === 1 && event.detail.scope !== 'folder+contents') {
+      entries.push({ scope: event.detail.scope === 'folder' ? 'contents' : 'folder', role: 'No Access' })
+    } else if (entries.length === 2) {
+      if (event.detail.scope === 'folder+contents') {
+        entries.splice(1 - event.detail.index, 1)
+      } else {
+        const otherIndex = 1 - event.detail.index
+        if (entries[otherIndex].scope === event.detail.scope) {
+          entries[otherIndex] = { ...entries[otherIndex], scope: current.scope }
+        }
+      }
+    }
+    if (event.detail.variant === 'authenticated') {
+      this.authenticatedAccessEntries = entries
+      this.authenticatedAccessScope = event.detail.scope
+    } else {
+      this.publicAccessEntries = entries
+      this.publicAccessScope = event.detail.scope
+    }
+  }
+
+  private onGeneralAccessRoleInput (event: GeneralAccessRoleChangedEvent) {
+    if (!this.canMutate()) return
+    this.clearOwnerValidationError()
+    const entries = event.detail.variant === 'authenticated' ? [...this.authenticatedAccessEntries] : [...this.publicAccessEntries]
+    const current = entries[event.detail.index]
+    if (!current) return
+    entries[event.detail.index] = { ...current, role: event.detail.role }
+    if (event.detail.variant === 'authenticated') {
+      this.authenticatedAccessEntries = entries
+      this.authenticatedAccessRoleValue = entries[0].role
+    } else {
+      this.publicAccessEntries = entries
+      this.publicAccessRoleValue = entries[0].role
+    }
   }
 
   private onAccessGrantRoleInput (event: AccessGrantRoleChangedEvent) {

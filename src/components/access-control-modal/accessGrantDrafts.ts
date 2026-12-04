@@ -1,7 +1,7 @@
 import { label } from '@/utils/label'
 import { Authenticated, Public, classifyAuthorizationScope, solidLogicSingleton, type AccessRole, type AccessSubject, type ContainerAccessScope } from 'solid-logic'
 import { sym } from 'rdflib'
-import type { AccessAuthorization, AccessGrantDraft, AccessGrantViewModel, AuthorizationSubjectSet, ChangedAccessGrant, InputAccessControlError, PendingAccessGrant } from './types'
+import type { AccessAuthorization, AccessGrantDraft, AccessGrantViewModel, AuthorizationSubjectSet, ChangedAccessGrant, GeneralAccessEntry, InputAccessControlError, PendingAccessGrant } from './types'
 
 export function getSharedAuthorization (authorization: AccessAuthorization): AccessAuthorization {
   return {
@@ -80,6 +80,73 @@ export function authorizationForSubjects (authorization: AccessAuthorization, su
   }
 }
 
+export function getAuthorizationContainerScope (
+  container: string,
+  authorization: AccessAuthorization,
+  inherited = false
+): ContainerAccessScope {
+  return classifyAuthorizationScope(container, {
+    ...authorization,
+    id: authorization.id ?? getAccessGrantId(authorization),
+    blankNode: false,
+    mode: [...authorization.mode],
+    accessTo: authorization.accessTo ?? [],
+    default: authorization.default ?? [],
+    condition: authorization.condition ?? []
+  }, inherited) ?? 'folder+contents'
+}
+
+export function getGeneralAccessScope (
+  accessGrants: AccessAuthorization[],
+  subjectIri: string,
+  container: string | undefined,
+  inherited = false
+): ContainerAccessScope {
+  if (!container) {
+    return 'folder+contents'
+  }
+
+  const scopes = accessGrants
+    .filter(authorization => authorization.agentClass.includes(subjectIri))
+    .map(authorization => getAuthorizationContainerScope(container, authorization, inherited))
+
+  if (scopes.includes('folder+contents') ||
+      (scopes.includes('folder') && scopes.includes('contents'))) {
+    return 'folder+contents'
+  }
+
+  return scopes[0] ?? 'folder+contents'
+}
+
+export function getGeneralAccessEntries (
+  accessGrants: AccessAuthorization[],
+  subjectIri: string,
+  container: string | undefined,
+  inherited = false
+): GeneralAccessEntry[] {
+  const matching = accessGrants.filter(authorization => authorization.agentClass.includes(subjectIri))
+  if (!container) return [{ scope: 'folder+contents', role: matching.length ? getAuthorizationRole(matching[0]) : 'No Access' }]
+  const entries = matching.map(authorization => ({
+    scope: getAuthorizationContainerScope(container, authorization, inherited),
+    role: getAuthorizationRole(authorization)
+  }))
+  const combined = entries.find(entry => entry.scope === 'folder+contents')
+  if (combined) return [combined]
+  const folder = entries.find(entry => entry.scope === 'folder')
+  const contents = entries.find(entry => entry.scope === 'contents')
+  if (!folder && !contents) return [{ scope: 'folder+contents', role: 'No Access' }]
+  if (folder && contents && matching.length === 2 &&
+      matching.every(authorization => !authorization.condition?.length) &&
+      folder.role === contents.role &&
+      [...new Set(matching[0].mode)].sort().join('|') === [...new Set(matching[1].mode)].sort().join('|')) {
+    return [{ scope: 'folder+contents', role: folder.role }]
+  }
+  return [
+    folder ?? { scope: 'folder', role: 'No Access' },
+    contents ?? { scope: 'contents', role: 'No Access' }
+  ]
+}
+
 export function createAccessGrantDrafts (
   authorizations: AccessAuthorization[],
   options: { resource?: string, inherited?: boolean } = {}
@@ -90,15 +157,10 @@ export function createAccessGrantDrafts (
   const subjects = new Map<string, { subject: AccessSubject, scopes: Map<DraftScope, number[]> }>()
   authorizations.forEach((authorization, index) => {
     const scope = container
-      ? classifyAuthorizationScope(container, {
+      ? getAuthorizationContainerScope(container, {
         ...authorization,
-        id: ids[index],
-        blankNode: false,
-        mode: [...authorization.mode],
-        accessTo: authorization.accessTo ?? [],
-        default: authorization.default ?? [],
-        condition: authorization.condition ?? []
-      }, options.inherited) ?? 'folder+contents'
+        id: ids[index]
+      }, options.inherited)
       : undefined
     for (const subject of getAuthorizationSubjectEntries(getSharedAuthorization(authorization))) {
       const key = `${subject.type}:${subject.iri}`

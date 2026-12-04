@@ -459,20 +459,18 @@ describe('AccessControlModal submit', () => {
   })
 
   it('shows a dismissible validation error without closing the dialog', async () => {
-    findEffectiveAcl.mockResolvedValueOnce({ inherited: false, authorizations: [] })
     const element = document.createElement('solid-ui-access-control-modal') as any
     element.subjectUri = 'https://example.com/resource.ttl'
     document.body.appendChild(element)
     try {
-      await vi.waitFor(() => expect(element.canMutate()).toBe(true))
-      element.onPublicAccessRoleInput(new CustomEvent('public-role-changed', { detail: { role: 'Viewer' } }))
-      await element.onSaveClick()
+      element.setOwnerValidationError()
       await element.updateComplete
-
-      const errors = element.shadowRoot.querySelector('solid-ui-access-control-errors')
+      const errors = element.shadowRoot.querySelector('solid-ui-access-control-errors')!
       await errors.updateComplete
-      const errorState = errors.shadowRoot.querySelector('solid-ui-error-state')
+      const errorState = errors.shadowRoot.querySelector('solid-ui-error-state')!
       expect(errorState.getAttribute('message')).toBe('Update the access settings and try again.')
+      expect(errorState.textContent).not.toContain('Owner')
+      expect(errorState.textContent).toContain('Could not save changes')
       expect(errorState.textContent).toContain('An owner or admin is required')
       errors.dispatchEvent(new CustomEvent('close'))
       await element.updateComplete
@@ -488,6 +486,12 @@ describe('AccessControlModal submit', () => {
     const element = document.createElement('solid-ui-access-control-modal') as any
     element.subjectUri = 'https://example.com/resource.ttl'
     element.authenticatedAccessRoleValue = role
+    element.pendingAccessGrants = [{
+      subjectType: 'agent',
+      subjectValue: 'https://example.com/viewer#me',
+      role: 'Viewer',
+      label: 'Viewer'
+    }]
     await element.onSaveClick()
     expect(applyPlan).toHaveBeenCalledTimes(1)
   })
@@ -733,9 +737,8 @@ describe('AccessControlModal submit', () => {
     const saveErrorState = errors.shadowRoot.querySelector('solid-ui-error-state')
     expect(saveErrorState).not.toBeNull()
     const errorItems = [...saveErrorState.querySelectorAll('li')].map((item: Element) => item.textContent)
-    const errorLabels = [...saveErrorState.querySelectorAll('li .access-control-save-error-label')].map((label: Element) => label.textContent)
     const errorText = errorItems.join(' ')
-    expect(errorLabels).toEqual(['Agent 2', 'Agent 4', 'Agent 7', 'Agent 10'])
+    expect(saveErrorState.querySelectorAll('li .access-control-save-error-label')).toHaveLength(0)
     expect(errorText.match(/Could not grant Editor/g)).toHaveLength(4)
 
     const saveButton = [...element.shadowRoot.querySelectorAll('solid-ui-button')]
@@ -803,8 +806,7 @@ describe('AccessControlModal submit', () => {
     const errors = element.shadowRoot.querySelector('solid-ui-access-control-errors')
     await errors.updateComplete
     expect(errors.shadowRoot.querySelector('solid-ui-error-state')).not.toBeNull()
-    expect([...errors.shadowRoot.querySelectorAll('solid-ui-error-state li .access-control-save-error-label')].map((label: Element) => label.textContent))
-      .toEqual(['Failed agent'])
+    expect(errors.shadowRoot.querySelectorAll('solid-ui-error-state li .access-control-save-error-label')).toHaveLength(0)
     expect(errors.shadowRoot.querySelector('solid-ui-error-state').getAttribute('message'))
       .toContain('Close this dialog and reopen it if you want to try again.')
     const saveButton = [...element.shadowRoot.querySelectorAll('solid-ui-button')]
@@ -854,8 +856,7 @@ describe('AccessControlModal submit', () => {
     expect(close).not.toHaveBeenCalled()
     const errors = element.shadowRoot.querySelector('solid-ui-access-control-errors')
     await errors.updateComplete
-    expect([...errors.shadowRoot.querySelectorAll('solid-ui-error-state li .access-control-save-error-label')].map((label: Element) => label.textContent))
-      .toEqual(['Failed agent 0', 'Failed agent 1', 'Failed agent 2'])
+    expect(errors.shadowRoot.querySelectorAll('solid-ui-error-state li .access-control-save-error-label')).toHaveLength(0)
 
     document.body.removeChild(element)
   })
@@ -953,8 +954,7 @@ describe('AccessControlModal submit', () => {
     const errorState = errors.shadowRoot.querySelector('solid-ui-error-state')
     expect(errorState).not.toBeNull()
     expect(errorState.textContent).toContain('Could not save access changes')
-    expect([...errorState.querySelectorAll('li .access-control-save-error-label')].map((label: Element) => label.textContent))
-      .toEqual(['Access changes'])
+    expect(errorState.querySelectorAll('li .access-control-save-error-label')).toHaveLength(0)
 
     document.body.removeChild(element)
   })
@@ -965,6 +965,10 @@ describe('AccessControlModal submit', () => {
     element.accessGrants = []
     element.authenticatedAccessRoleValue = 'Editor'
     element.publicAccessRoleValue = 'Viewer'
+    element.authenticatedAccessEntries = [{ scope: 'folder+contents', role: 'Editor' }]
+    element.publicAccessEntries = [{ scope: 'folder+contents', role: 'Viewer' }]
+    element.authenticatedAccessEntriesInitial = [{ scope: 'folder+contents', role: 'No Access' }]
+    element.publicAccessEntriesInitial = [{ scope: 'folder+contents', role: 'No Access' }]
 
     addExistingOwner(element)
     await element.onSaveClick()
@@ -982,6 +986,100 @@ describe('AccessControlModal submit', () => {
       ['Read']
     )
     expect(applyPlan).toHaveBeenCalledTimes(2)
+  })
+
+  it('uses grant planners when adding general access to a container without existing grants', async () => {
+    const element = document.createElement('solid-ui-access-control-modal') as any
+    element.subjectUri = 'https://example.com/container/'
+    element.accessGrants = []
+    element.authenticatedAccessEntries = [{ scope: 'folder+contents', role: 'Editor' }]
+    element.publicAccessEntries = [{ scope: 'folder+contents', role: 'Viewer' }]
+    element.authenticatedAccessEntriesInitial = [{ scope: 'folder+contents', role: 'No Access' }]
+    element.publicAccessEntriesInitial = [{ scope: 'folder+contents', role: 'No Access' }]
+    addExistingOwner(element)
+    await element.onSaveClick()
+
+    expect(planGrantContainerAndContents).toHaveBeenNthCalledWith(
+      1,
+      'https://example.com/container/',
+      { type: 'agentClass', iri: 'http://www.w3.org/ns/auth/acl#AuthenticatedAgent' },
+      ['Read', 'Write']
+    )
+    expect(planGrantContainerAndContents).toHaveBeenNthCalledWith(
+      2,
+      'https://example.com/container/',
+      { type: 'agentClass', iri: 'http://xmlns.com/foaf/0.1/Agent' },
+      ['Read']
+    )
+    expect(planChangeContainerAccess).not.toHaveBeenCalled()
+  })
+
+  it('updates and revokes split General Access against the original combined grant', async () => {
+    const element = document.createElement('solid-ui-access-control-modal') as any
+    element.subjectUri = 'https://example.com/container/'
+    element.authenticatedAccessEntriesInitial = [{ scope: 'folder+contents', role: 'Editor' }]
+    element.authenticatedAccessEntries = [
+      { scope: 'folder', role: 'No Access' },
+      { scope: 'contents', role: 'Viewer' }
+    ]
+    addExistingOwner(element)
+
+    await element.onSaveClick()
+
+    const authenticated = { type: 'agentClass', iri: 'http://www.w3.org/ns/auth/acl#AuthenticatedAgent' }
+    expect(planRevokeContainer).toHaveBeenCalledExactlyOnceWith(element.subjectUri, authenticated)
+    expect(planGrantContainerContents).toHaveBeenCalledExactlyOnceWith(element.subjectUri, authenticated, ['Read'])
+    expect(planChangeContainerAccess).not.toHaveBeenCalled()
+    expect(applyPlan).toHaveBeenCalledTimes(2)
+  })
+
+  it('merges split General Access using the selected row role', async () => {
+    const element = document.createElement('solid-ui-access-control-modal') as any
+    element.subjectUri = 'https://example.com/container/'
+    element.publicAccessEntriesInitial = [
+      { scope: 'folder', role: 'Viewer' },
+      { scope: 'contents', role: 'Editor' }
+    ]
+    element.publicAccessEntries = element.publicAccessEntriesInitial.map((entry: object) => ({ ...entry }))
+    addExistingOwner(element)
+
+    element.onGeneralAccessScopeInput(new CustomEvent('general-access-scope-changed', {
+      detail: { variant: 'public', index: 1, scope: 'folder+contents' }
+    }))
+    expect(element.publicAccessEntries).toEqual([{ scope: 'folder+contents', role: 'Editor' }])
+    await element.onSaveClick()
+
+    expect(planGrantContainerAndContents).toHaveBeenCalledExactlyOnceWith(
+      element.subjectUri,
+      { type: 'agentClass', iri: 'http://xmlns.com/foaf/0.1/Agent' },
+      ['Read', 'Write']
+    )
+  })
+
+  it('swaps General Access scopes without overlapping or revoking the other row', async () => {
+    const element = document.createElement('solid-ui-access-control-modal') as any
+    element.subjectUri = 'https://example.com/container/'
+    element.authenticatedAccessEntriesInitial = [
+      { scope: 'folder', role: 'Viewer' },
+      { scope: 'contents', role: 'Editor' }
+    ]
+    element.authenticatedAccessEntries = element.authenticatedAccessEntriesInitial.map((entry: object) => ({ ...entry }))
+    addExistingOwner(element)
+
+    element.onGeneralAccessScopeInput(new CustomEvent('general-access-scope-changed', {
+      detail: { variant: 'authenticated', index: 0, scope: 'contents' }
+    }))
+    expect(element.authenticatedAccessEntries).toEqual([
+      { scope: 'contents', role: 'Viewer' },
+      { scope: 'folder', role: 'Editor' }
+    ])
+    await element.onSaveClick()
+
+    const authenticated = { type: 'agentClass', iri: 'http://www.w3.org/ns/auth/acl#AuthenticatedAgent' }
+    expect(planGrantContainerContents).toHaveBeenCalledExactlyOnceWith(element.subjectUri, authenticated, ['Read'])
+    expect(planGrantContainer).toHaveBeenCalledExactlyOnceWith(element.subjectUri, authenticated, ['Read', 'Write'])
+    expect(planRevokeContainer).not.toHaveBeenCalled()
+    expect(planRevokeContainerContents).not.toHaveBeenCalled()
   })
 
   it.each<{ role: AccessRole, modes: AccessMode[] }>([
@@ -1003,6 +1101,38 @@ describe('AccessControlModal submit', () => {
       modes
     )
     expect(applyPlan).toHaveBeenCalledTimes(1)
+  })
+
+  it('uses the correct container planners for combined and split General Access scopes', async () => {
+    const { applyAccessChanges } = await import('../../src/components/access-control-modal/applyAccessChanges')
+    const subjectUri = 'https://example.com/folder/'
+    const authenticated = { type: 'agentClass' as const, iri: 'http://www.w3.org/ns/auth/acl#AuthenticatedAgent' }
+    const publicAgent = { type: 'agentClass' as const, iri: 'http://xmlns.com/foaf/0.1/Agent' }
+
+    await applyAccessChanges(subjectUri, [
+      { subject: authenticated, label: 'Authenticated users', role: 'Editor', scope: 'folder+contents' },
+      { subject: publicAgent, label: 'Public', role: 'Viewer', scope: 'folder+contents' }
+    ], { containerScope: 'folder+contents' })
+    expect(planGrantContainerAndContents).toHaveBeenCalledTimes(2)
+    expect(planGrantContainer).not.toHaveBeenCalled()
+    expect(planGrantContainerContents).not.toHaveBeenCalled()
+
+    planGrantContainerAndContents.mockClear()
+    await applyAccessChanges(subjectUri, [
+      { subject: authenticated, label: 'Authenticated users', role: 'Viewer', scope: 'folder' },
+      { subject: publicAgent, label: 'Public', role: 'Editor', scope: 'contents' }
+    ], { containerScope: 'folder+contents' })
+    expect(planGrantContainer).toHaveBeenCalledWith(subjectUri, authenticated, ['Read'])
+    expect(planGrantContainerContents).toHaveBeenCalledWith(subjectUri, publicAgent, ['Read', 'Write'])
+
+    planGrantContainer.mockClear()
+    planGrantContainerContents.mockClear()
+    await applyAccessChanges(subjectUri, [
+      { subject: authenticated, label: 'Authenticated users', role: 'No Access', scope: 'folder' },
+      { subject: publicAgent, label: 'Public', role: 'No Access', scope: 'contents' }
+    ], { containerScope: 'folder+contents' })
+    expect(planRevokeContainer).toHaveBeenCalledWith(subjectUri, authenticated)
+    expect(planRevokeContainerContents).toHaveBeenCalledWith(subjectUri, publicAgent)
   })
 
   it.each(['Owner', 'Admin'] as const)('rejects programmatic public %s access without applying a plan', async role => {
@@ -1198,6 +1328,53 @@ describe('AccessControlModal submit', () => {
     document.body.removeChild(element)
   })
 
+  it('shows general access scope controls and on-demand information for containers', async () => {
+    const folder = 'https://example.com/folder/'
+    const grants = [{
+      agent: [],
+      agentGroup: [],
+      agentClass: ['http://www.w3.org/ns/auth/acl#AuthenticatedAgent'],
+      origin: [],
+      mode: ['Read'] as AccessMode[],
+      accessTo: [folder],
+      default: []
+    }]
+    const element = document.createElement('solid-ui-access-control-modal') as any
+    element.subjectUri = folder
+    element.accessContext = {
+      inherited: false,
+      resource: folder,
+      effectiveContainer: folder,
+      authorizations: grants
+    }
+    element.accessGrants = grants
+    document.body.appendChild(element)
+    await element.updateComplete
+
+    const generalAccess = element.shadowRoot.querySelector('solid-ui-access-control-general-access') as any
+    await generalAccess.updateComplete
+    expect(generalAccess.showContainerScope).toBe(true)
+    expect(generalAccess.shadowRoot.querySelectorAll('.access-scope-select')).toHaveLength(3)
+    expect(generalAccess.shadowRoot.querySelector('.access-scope-select')?.textContent)
+      .toContain('Folder Only')
+
+    const infoButton = generalAccess.shadowRoot.querySelector('.access-grants-general-info-button') as HTMLButtonElement
+    const infoDialog = generalAccess.shadowRoot.querySelector('.access-grants-general-info-dialog') as HTMLDialogElement
+    infoDialog.showModal = vi.fn()
+    expect(generalAccess.shadowRoot.querySelectorAll('.access-grants-general-info-button')).toHaveLength(2)
+    expect(generalAccess.shadowRoot.textContent).not.toContain('Users must sign in to SolidOS')
+    infoButton.click()
+    await generalAccess.updateComplete
+    expect(generalAccess.shadowRoot.textContent).toContain('Users must sign in to SolidOS')
+
+    for (const selector of generalAccess.shadowRoot.querySelectorAll('.access-role-select--general')) {
+      expect(selector.textContent).not.toContain('Owner')
+      expect(selector.textContent).not.toContain('Admin')
+    }
+
+    document.body.removeChild(element)
+  })
+
   it('enables save when a shared access grant is changed', async () => {
     const element = document.createElement('solid-ui-access-control-modal') as any
     element.accessGrants = [{
@@ -1236,7 +1413,7 @@ describe('AccessControlModal submit', () => {
     expect(element.getDialogTitle()).toBe('Manage Access of "this resource"')
   })
 
-  it('offers public roles without Owner or Admin while retaining authenticated roles', async () => {
+  it('excludes Owner and Admin from General Access roles', async () => {
     const element = document.createElement('solid-ui-access-control-modal') as any
     document.body.appendChild(element)
     await element.updateComplete
@@ -1261,7 +1438,8 @@ describe('AccessControlModal submit', () => {
     expect(authenticatedOptions).toContain('No Access')
     expect(authenticatedOptions).toContain('Editor')
     expect(publicOptions).toEqual(['No Access', 'Viewer', 'Commenter', 'Appender', 'Editor'])
-    expect(authenticatedOptions).toEqual(expect.arrayContaining(['Owner', 'Admin']))
+    expect(authenticatedOptions).not.toEqual(expect.arrayContaining(['Owner']))
+    expect(authenticatedOptions).not.toEqual(expect.arrayContaining(['Admin']))
 
     document.body.removeChild(element)
   })

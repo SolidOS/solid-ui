@@ -20,29 +20,33 @@
 
     li {
       display: grid;
-      grid-template-columns: minmax(0, 18rem) minmax(0, 1fr);
-      align-items: baseline;
-      gap: 6px;
+      gap: 4px;
       min-width: 0;
       color: var(--solid-ui-color-red-600, #be2e48);
       font-size: var(--solid-ui-font-size-sm, .875rem);
       line-height: 1.4;
     }
 
-    .access-control-save-error-label {
+    .access-control-save-error-detail {
       font-weight: 500;
+      min-width: 0;
       overflow-wrap: anywhere;
     }
 
-    .access-control-save-error-detail {
+    .access-control-save-error-message {
       min-width: 0;
       overflow-wrap: anywhere;
     }
   }
 
-  @media (max-width: 600px) {
-    .access-control-save-errors li {
-      grid-template-columns: minmax(0, 40%) minmax(0, 1fr);
+  @media (max-width: 768px) {
+    .access-control-save-errors {
+      gap: 10px;
+
+      li {
+        gap: 6px;
+        font-size: var(--solid-ui-font-size-xs, .75rem);
+      }
     }
   }
 }
