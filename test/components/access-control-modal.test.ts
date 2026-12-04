@@ -30,6 +30,7 @@ const isStorageRoot = vi.fn()
 const currentUser = vi.fn()
 const findStorage = vi.fn()
 const load = vi.fn()
+let getGeneralAccessEntries: typeof import('../../src/components/access-control-modal/accessGrantDrafts').getGeneralAccessEntries
 
 function addExistingOwner (element: any) {
   const iri = 'https://example.com/owner#me'
@@ -146,11 +147,118 @@ describe('AccessControlModal submit', () => {
         mode: ['Read', 'Write', 'Control']
       }]
     })
+
     resetToDefault.mockResolvedValue(new Response(null, { status: 204 }))
     isProtectedResource.mockReturnValue(false)
     load.mockResolvedValue(undefined)
     await import('../../src/components/access-control-modal/AccessControlModal')
     await import('../../src/components/access-control-modal/AccessControlErrors')
+    getGeneralAccessEntries = (await import('../../src/components/access-control-modal/accessGrantDrafts')).getGeneralAccessEntries
+  })
+
+  describe('general access entries', () => {
+    const resource = 'https://example.com/container/'
+    const publicIri = 'http://xmlns.com/foaf/0.1/Agent'
+
+    it('preserves a combined grant and additional folder grant', () => {
+      const entries = getGeneralAccessEntries([
+        {
+          agent: [],
+          agentGroup: [],
+          agentClass: [publicIri],
+          origin: [],
+          mode: ['Read'],
+          accessTo: [resource],
+          default: [resource],
+          condition: []
+        },
+        {
+          agent: [],
+          agentGroup: [],
+          agentClass: [publicIri],
+          origin: [],
+          mode: ['Read', 'Write'],
+          accessTo: [resource],
+          default: [],
+          condition: []
+        }
+      ], publicIri, resource)
+
+      expect(entries).toEqual([
+        { scope: 'folder+contents', role: 'Viewer' },
+        { scope: 'folder', role: 'Editor' }
+      ])
+    })
+
+    it('preserves multiple authorizations in the same scope when conditions differ', () => {
+      const entries = getGeneralAccessEntries([
+        {
+          agent: [],
+          agentGroup: [],
+          agentClass: [publicIri],
+          origin: [],
+          mode: ['Read'],
+          accessTo: [resource],
+          default: [],
+          condition: [{
+            id: 'condition-1',
+            blankNode: false,
+            properties: {}
+          }]
+        },
+        {
+          agent: [],
+          agentGroup: [],
+          agentClass: [publicIri],
+          origin: [],
+          mode: ['Read', 'Write'],
+          accessTo: [resource],
+          default: [],
+          condition: []
+        }
+      ], publicIri, resource)
+
+      expect(entries).toEqual([
+        { scope: 'folder', role: 'Viewer' },
+        { scope: 'folder', role: 'Editor' },
+        { scope: 'contents', role: 'No Access' }
+      ])
+    })
+
+    it('shows scopes for individually scoped general-access grants', async () => {
+      const element = document.createElement('solid-ui-access-control-modal') as any
+      element.subjectUri = resource
+      element.accessGrants = [
+        {
+          agent: [],
+          agentGroup: [],
+          agentClass: ['http://www.w3.org/ns/auth/acl#AuthenticatedAgent'],
+          origin: [],
+          mode: ['Read'],
+          accessTo: [resource],
+          default: []
+        },
+        {
+          agent: [],
+          agentGroup: [],
+          agentClass: ['http://www.w3.org/ns/auth/acl#AuthenticatedAgent'],
+          origin: [],
+          mode: ['Read', 'Write'],
+          accessTo: [],
+          default: [resource]
+        }
+      ]
+      element.accessContext = { inherited: false }
+
+      element.refreshScopedAccessGrantDrafts()
+
+      expect(element.authenticatedAccessScope).toBe('folder+contents')
+      expect(element.authenticatedAccessEntries).toEqual([
+        { scope: 'folder', role: 'Viewer' },
+        { scope: 'contents', role: 'Editor' }
+      ])
+      expect(element.shouldShowContainerScope()).toBe(true)
+    })
   })
 
   describe('access-control URL predicates', () => {
@@ -458,6 +566,28 @@ describe('AccessControlModal submit', () => {
     expect(applyPlan).toHaveBeenCalledTimes(1)
   })
 
+  it.each(['folder', 'contents'] as const)('blocks saving when the sole container owner is scoped to %s', async scope => {
+    const element = document.createElement('solid-ui-access-control-modal') as any
+    element.subjectUri = 'https://example.com/container/'
+    addExistingOwner(element)
+    element.accessContext = {
+      inherited: false,
+      authorizations: [element.accessGrantDrafts[0].authorization]
+    }
+    element.accessGrantDrafts[0] = {
+      ...element.accessGrantDrafts[0],
+      scope,
+      initialScope: 'folder+contents'
+    }
+
+    await element.onSaveClick()
+
+    expect(planGrant).not.toHaveBeenCalled()
+    expect(planRevoke).not.toHaveBeenCalled()
+    expect(applyPlan).not.toHaveBeenCalled()
+    expect(element.saveErrors).toEqual([expect.objectContaining({ action: 'validation' })])
+  })
+
   it('shows a dismissible validation error without closing the dialog', async () => {
     const element = document.createElement('solid-ui-access-control-modal') as any
     element.subjectUri = 'https://example.com/resource.ttl'
@@ -470,7 +600,7 @@ describe('AccessControlModal submit', () => {
       const errorState = errors.shadowRoot.querySelector('solid-ui-error-state')!
       expect(errorState.getAttribute('message')).toBe('Update the access settings and try again.')
       expect(errorState.textContent).not.toContain('Owner')
-      expect(errorState.textContent).toContain('Could not save changes')
+      expect(errorState.textContent).not.toContain('Could not save changes')
       expect(errorState.textContent).toContain('An owner or admin is required')
       errors.dispatchEvent(new CustomEvent('close'))
       await element.updateComplete
@@ -738,8 +868,10 @@ describe('AccessControlModal submit', () => {
     expect(saveErrorState).not.toBeNull()
     const errorItems = [...saveErrorState.querySelectorAll('li')].map((item: Element) => item.textContent)
     const errorText = errorItems.join(' ')
-    expect(saveErrorState.querySelectorAll('li .access-control-save-error-label')).toHaveLength(0)
-    expect(errorText.match(/Could not grant Editor/g)).toHaveLength(4)
+    expect(errorText).toContain('Agent 2: Could not grant Editor')
+    expect(errorText).toContain('Agent 7: Could not grant Editor')
+    expect(errorText).toContain('Agent 4: Could not grant Editor')
+    expect(errorText).toContain('Agent 10: Could not grant Editor')
 
     const saveButton = [...element.shadowRoot.querySelectorAll('solid-ui-button')]
       .find((button: Element) => button.textContent?.includes('Save Changes')) as HTMLElement
@@ -786,15 +918,13 @@ describe('AccessControlModal submit', () => {
     await element.onSaveClick()
     await element.updateComplete
 
-    // The refreshed authorizations replace pending drafts, so successful
-    // changes are visible while failed changes cannot be retried in-place.
     expect(planGrant).toHaveBeenCalledTimes(2)
     expect(applyPlan).toHaveBeenCalledTimes(1)
     expect(applyPlan).toHaveBeenCalledWith(expect.objectContaining({
       target: `${successfulGrant.subjectValue}.acl`
     }))
     expect(findAccessGrants).toHaveBeenCalledWith(element.subjectUri)
-    expect(element.pendingAccessGrants).toEqual([])
+    expect(element.pendingAccessGrants).toEqual([failedGrant])
     expect(element.accessGrants).toEqual([{
       agent: [successfulGrant.subjectValue],
       agentGroup: [],
@@ -806,7 +936,8 @@ describe('AccessControlModal submit', () => {
     const errors = element.shadowRoot.querySelector('solid-ui-access-control-errors')
     await errors.updateComplete
     expect(errors.shadowRoot.querySelector('solid-ui-error-state')).not.toBeNull()
-    expect(errors.shadowRoot.querySelectorAll('solid-ui-error-state li .access-control-save-error-label')).toHaveLength(0)
+    expect(errors.shadowRoot.querySelector('solid-ui-error-state').textContent)
+      .toContain('Failed agent: Could not grant Editor')
     expect(errors.shadowRoot.querySelector('solid-ui-error-state').getAttribute('message'))
       .toContain('Close this dialog and reopen it if you want to try again.')
     const saveButton = [...element.shadowRoot.querySelectorAll('solid-ui-button')]
@@ -856,7 +987,8 @@ describe('AccessControlModal submit', () => {
     expect(close).not.toHaveBeenCalled()
     const errors = element.shadowRoot.querySelector('solid-ui-access-control-errors')
     await errors.updateComplete
-    expect(errors.shadowRoot.querySelectorAll('solid-ui-error-state li .access-control-save-error-label')).toHaveLength(0)
+    expect(errors.shadowRoot.querySelector('solid-ui-error-state').textContent)
+      .toContain('Failed agent 0: Could not grant Editor')
 
     document.body.removeChild(element)
   })
@@ -892,7 +1024,7 @@ describe('AccessControlModal submit', () => {
     await element.updateComplete
 
     expect(findAccessGrants).toHaveBeenCalledWith(element.subjectUri)
-    expect(element.pendingAccessGrants).toEqual([])
+    expect(element.pendingAccessGrants).toEqual([failedGrant])
     expect(element.successfulChangesRefreshed).toBe(false)
     const errors = element.shadowRoot.querySelector('solid-ui-access-control-errors')
     await errors.updateComplete
@@ -954,7 +1086,7 @@ describe('AccessControlModal submit', () => {
     const errorState = errors.shadowRoot.querySelector('solid-ui-error-state')
     expect(errorState).not.toBeNull()
     expect(errorState.textContent).toContain('Could not save access changes')
-    expect(errorState.querySelectorAll('li .access-control-save-error-label')).toHaveLength(0)
+    expect(errorState.textContent).toContain('Could not save access changes')
 
     document.body.removeChild(element)
   })
@@ -1360,6 +1492,7 @@ describe('AccessControlModal submit', () => {
 
     const infoButton = generalAccess.shadowRoot.querySelector('.access-grants-general-info-button') as HTMLButtonElement
     const infoDialog = generalAccess.shadowRoot.querySelector('.access-grants-general-info-dialog') as HTMLDialogElement
+    expect(infoDialog.getAttribute('aria-label')).toBe('General access information')
     infoDialog.showModal = vi.fn()
     expect(generalAccess.shadowRoot.querySelectorAll('.access-grants-general-info-button')).toHaveLength(2)
     expect(generalAccess.shadowRoot.textContent).not.toContain('Users must sign in to SolidOS')
@@ -2321,7 +2454,7 @@ describe('AccessControlModal submit', () => {
         await element.updateComplete
       }
       const getConfirmation = () => dialogsRoot.shadowRoot!.querySelector('solid-ui-advanced-sharing-exit-confirmation')
-      return { element, dialogsRoot, addAccess, shared, toggle, changeScope, choose, getConfirmation }
+      return { element, dialogsRoot, addAccess, shared, toggle, changeScope, choose, getConfirmation, grants }
     }
 
     it('switches freely without edits and does not save', async () => {
@@ -2339,7 +2472,7 @@ describe('AccessControlModal submit', () => {
     })
 
     it.each(['Escape', 'Save'])('preserves independent edits on %s without saving', async choice => {
-      const { element, dialogsRoot, addAccess, shared, toggle, changeScope, choose, getConfirmation } = await openFolder()
+      const { element, dialogsRoot, addAccess, shared, toggle, changeScope, choose, getConfirmation, grants } = await openFolder()
       try {
         await toggle(true)
         await changeScope()
@@ -2359,6 +2492,18 @@ describe('AccessControlModal submit', () => {
           await element.updateComplete
         } else {
           addExistingOwner(element)
+          if (choice === 'Save') {
+            const refreshedGrant = {
+              agent: ['https://example.com/refreshed#me'],
+              agentGroup: [],
+              agentClass: [],
+              origin: [],
+              mode: ['Read'] as AccessMode[],
+              accessTo: [grants[0].accessTo[0]],
+              default: [grants[0].default[0]]
+            }
+            findAccessGrants.mockResolvedValueOnce([refreshedGrant])
+          }
           await choose(choice)
         }
         expect(addAccess.advancedSharingOpen).toBe(true)
@@ -2369,6 +2514,15 @@ describe('AccessControlModal submit', () => {
         if (choice === 'Save') {
           await vi.waitFor(() => expect(applyPlan).toHaveBeenCalled())
           await vi.waitFor(() => expect(addAccess.advancedSharingOpen).toBe(false))
+          await vi.waitFor(() => expect(element.accessGrants).toEqual([expect.objectContaining({
+            agent: ['https://example.com/refreshed#me']
+          })]))
+          expect((element as any).accessGrantDrafts[0]).toMatchObject({
+            initialRole: 'Viewer',
+            role: 'Viewer',
+            initialScope: 'folder+contents',
+            scope: 'folder+contents'
+          })
           expect(element.isConnected).toBe(true)
         } else {
           expect(applyPlan).not.toHaveBeenCalled()

@@ -125,26 +125,33 @@ export function getGeneralAccessEntries (
   inherited = false
 ): GeneralAccessEntry[] {
   const matching = accessGrants.filter(authorization => authorization.agentClass.includes(subjectIri))
-  if (!container) return [{ scope: 'folder+contents', role: matching.length ? getAuthorizationRole(matching[0]) : 'No Access' }]
-  const entries = matching.map(authorization => ({
+  if (!container) {
+    return matching.length
+      ? matching.map(authorization => ({ scope: 'folder+contents', role: getAuthorizationRole(authorization) }))
+      : [{ scope: 'folder+contents', role: 'No Access' }]
+  }
+  const entries: GeneralAccessEntry[] = matching.map(authorization => ({
     scope: getAuthorizationContainerScope(container, authorization, inherited),
     role: getAuthorizationRole(authorization)
   }))
-  const combined = entries.find(entry => entry.scope === 'folder+contents')
-  if (combined) return [combined]
-  const folder = entries.find(entry => entry.scope === 'folder')
-  const contents = entries.find(entry => entry.scope === 'contents')
-  if (!folder && !contents) return [{ scope: 'folder+contents', role: 'No Access' }]
-  if (folder && contents && matching.length === 2 &&
+  if (entries.some(entry => entry.scope === 'folder+contents')) return entries
+
+  const folder = entries.filter(entry => entry.scope === 'folder')
+  const contents = entries.filter(entry => entry.scope === 'contents')
+  if (!folder.length && !contents.length) return [{ scope: 'folder+contents', role: 'No Access' }]
+  if (folder.length === 1 && contents.length === 1 && matching.length === 2 &&
       matching.every(authorization => !authorization.condition?.length) &&
-      folder.role === contents.role &&
+      folder[0].role === contents[0].role &&
       [...new Set(matching[0].mode)].sort().join('|') === [...new Set(matching[1].mode)].sort().join('|')) {
-    return [{ scope: 'folder+contents', role: folder.role }]
+    return [{ scope: 'folder+contents', role: folder[0].role }]
   }
-  return [
-    folder ?? { scope: 'folder', role: 'No Access' },
-    contents ?? { scope: 'contents', role: 'No Access' }
-  ]
+  const folderEntries: GeneralAccessEntry[] = folder.length
+    ? folder
+    : [{ scope: 'folder', role: 'No Access' }]
+  const contentsEntries: GeneralAccessEntry[] = contents.length
+    ? contents
+    : [{ scope: 'contents', role: 'No Access' }]
+  return [...folderEntries, ...contentsEntries]
 }
 
 export function createAccessGrantDrafts (

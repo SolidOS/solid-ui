@@ -90,7 +90,7 @@ export async function applyAccessChanges (
 }
 
 function isControlGrant (role: AccessChange['role']): boolean {
-  return role === 'Owner' || role === 'Owner (write locked)' || role === 'Admin'
+  return role === 'Owner' || role === 'Admin'
 }
 
 function toAccessSaveScope (scope: ContainerAccessScope | AccessSaveScope): AccessSaveScope {

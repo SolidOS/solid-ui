@@ -146,9 +146,28 @@ export default class AccessControlModal extends DialogComponent<void> {
   }
 
   private get hasOwnerAccess (): boolean {
-    return this.accessGrantDrafts.some(({ role, subjects }) => subjects.length > 0 && isOwnerOrAdmin(role)) ||
-      this.pendingAccessGrants.some(({ role }) => isOwnerOrAdmin(role)) ||
-      isOwnerOrAdmin(this.authenticatedAccessRoleValue)
+    if (!this.isContainer()) {
+      return this.accessGrantDrafts.some(({ role, subjects }) => subjects.length > 0 && isOwnerOrAdmin(role)) ||
+        this.pendingAccessGrants.some(({ role }) => isOwnerOrAdmin(role)) ||
+        isOwnerOrAdmin(this.authenticatedAccessRoleValue)
+    }
+
+    const coverage = { folder: false, contents: false }
+    const addCoverage = (role: AccessGrantViewModel['role'], scope: ContainerAccessScope = 'folder+contents', hasSubject = true) => {
+      if (!hasSubject || !isOwnerOrAdmin(role)) return
+      if (scope === 'folder' || scope === 'folder+contents') coverage.folder = true
+      if (scope === 'contents' || scope === 'folder+contents') coverage.contents = true
+    }
+
+    for (const draft of this.accessGrantDrafts) {
+      addCoverage(draft.role, draft.scope, draft.subjects.length > 0)
+    }
+    for (const grant of this.pendingAccessGrants) {
+      addCoverage(grant.role, grant.scope)
+    }
+    addCoverage(this.authenticatedAccessRoleValue, this.authenticatedAccessScope)
+
+    return coverage.folder && coverage.contents
   }
 
   private clearOwnerValidationError () {
@@ -419,8 +438,10 @@ export default class AccessControlModal extends DialogComponent<void> {
   private shouldShowContainerScope (): boolean {
     const hasSpecificScope = this.getSharedAccessViewModels()
       .some(entry => entry.scope !== undefined && entry.scope !== 'folder+contents')
-    const hasSpecificGeneralScope = [this.authenticatedAccessScope, this.publicAccessScope]
-      .some(scope => scope !== 'folder+contents')
+    const hasSpecificGeneralScope = [
+      ...this.authenticatedAccessEntries,
+      ...this.publicAccessEntries
+    ].some(entry => entry.scope !== 'folder+contents')
     return this.isContainer() && !this.protectedTarget && (hasSpecificScope || hasSpecificGeneralScope || this.advancedSharingOpen)
   }
 
@@ -797,7 +818,8 @@ export default class AccessControlModal extends DialogComponent<void> {
       if (saveErrors.length) {
         this.errors = [...this.errors, ...saveErrors]
         this.principalInputValue = ''
-        this.pendingAccessGrants = []
+        const failedTargets = new Set(saveErrors.map(error => error.targetUri))
+        this.pendingAccessGrants = this.pendingAccessGrants.filter(grant => failedTargets.has(grant.subjectValue))
 
         try {
           this.accessGrants = await solidLogicSingleton.acl.findAccessGrants(this.subjectUri)
@@ -823,6 +845,31 @@ export default class AccessControlModal extends DialogComponent<void> {
 
       this.principalInputValue = ''
       this.pendingAccessGrants = []
+      if (!closeDialog) {
+        try {
+          const refreshedGrants = await solidLogicSingleton.acl.findAccessGrants(this.subjectUri)
+          this.accessGrants = refreshedGrants
+          if (this.accessContext) {
+            this.accessContext = { ...this.accessContext, authorizations: refreshedGrants }
+          }
+          this.refreshScopedAccessGrantDrafts()
+        } catch (error) {
+          this.successfulChangesRefreshed = false
+          this.errors = [
+            ...this.errors,
+            {
+              action: 'save',
+              targetUri: this.subjectUri,
+              label: 'Shared with list',
+              message: error instanceof Error
+                ? error.message
+                : 'Unable to refresh the access list.'
+            }
+          ]
+          debug.error('Failed to refresh access grants after saving without closing', error)
+          return false
+        }
+      }
       if (closeDialog) this.close()
       return true
     } catch (error) {

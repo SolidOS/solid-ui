@@ -35,16 +35,16 @@ export default class AccessControlErrors extends WebComponent {
           : 'resource'
   }
 
-  private getErrorDetail (error: AccessSaveError): string {
+  private getErrorDetail (error: AccessSaveError): string | undefined {
     switch (error.action) {
       case 'grant':
-        return `Could not grant ${error.role ?? 'access'} for ${error.scope ? this.getScopeLabel(error.scope) : 'resource'}`
+        return `${error.label}: Could not grant ${error.role ?? 'access'} for ${error.scope ? this.getScopeLabel(error.scope) : 'resource'}`
       case 'revoke':
-        return `Could not remove access for ${error.scope ? this.getScopeLabel(error.scope) : 'resource'}`
+        return `${error.label}: Could not remove access for ${error.scope ? this.getScopeLabel(error.scope) : 'resource'}`
       case 'reset':
         return 'Could not reset sharing'
       case 'validation':
-        return 'Could not save changes'
+        return undefined
       default:
         return 'Could not save access changes'
     }
@@ -69,9 +69,9 @@ export default class AccessControlErrors extends WebComponent {
         <ul class="access-control-save-errors">
           ${this.errors.map(error => html`
             <li>
-              <span class="access-control-save-error-detail">
-                ${this.getErrorDetail(error)}
-              </span>
+              ${this.getErrorDetail(error)
+                ? html`<span class="access-control-save-error-detail">${this.getErrorDetail(error)}</span>`
+                : ''}
               <span class="access-control-save-error-message">${error.message}</span>
             </li>
           `)}
