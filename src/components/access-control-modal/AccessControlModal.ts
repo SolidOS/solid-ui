@@ -149,7 +149,9 @@ export default class AccessControlModal extends DialogComponent<void> {
     if (!this.isContainer()) {
       return this.accessGrantDrafts.some(({ role, subjects }) => subjects.length > 0 && isOwnerOrAdmin(role)) ||
         this.pendingAccessGrants.some(({ role }) => isOwnerOrAdmin(role)) ||
-        isOwnerOrAdmin(this.authenticatedAccessRoleValue)
+        (this.authenticatedAccessEntries.length
+          ? this.authenticatedAccessEntries.some(entry => isOwnerOrAdmin(entry.role))
+          : isOwnerOrAdmin(this.authenticatedAccessRoleValue))
     }
 
     const coverage = { folder: false, contents: false }
@@ -165,7 +167,13 @@ export default class AccessControlModal extends DialogComponent<void> {
     for (const grant of this.pendingAccessGrants) {
       addCoverage(grant.role, grant.scope)
     }
-    addCoverage(this.authenticatedAccessRoleValue, this.authenticatedAccessScope)
+    if (this.authenticatedAccessEntries.length) {
+      for (const entry of this.authenticatedAccessEntries) {
+        addCoverage(entry.role, entry.scope)
+      }
+    } else {
+      addCoverage(this.authenticatedAccessRoleValue, this.authenticatedAccessScope)
+    }
 
     return coverage.folder && coverage.contents
   }
@@ -850,7 +858,7 @@ export default class AccessControlModal extends DialogComponent<void> {
           const refreshedGrants = await solidLogicSingleton.acl.findAccessGrants(this.subjectUri)
           this.accessGrants = refreshedGrants
           if (this.accessContext) {
-            this.accessContext = { ...this.accessContext, authorizations: refreshedGrants }
+            this.accessContext = await solidLogicSingleton.acl.findEffectiveAcl(this.subjectUri)
           }
           this.refreshScopedAccessGrantDrafts()
         } catch (error) {
