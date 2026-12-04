@@ -190,7 +190,7 @@ describe('AccessControlModal submit', () => {
       ])
     })
 
-    it('preserves multiple authorizations in the same scope when conditions differ', () => {
+    it('aggregates authorizations in the same scope when conditions or roles differ', () => {
       const entries = getGeneralAccessEntries([
         {
           agent: [],
@@ -219,8 +219,7 @@ describe('AccessControlModal submit', () => {
       ], publicIri, resource)
 
       expect(entries).toEqual([
-        expect.objectContaining({ scope: 'folder', role: 'Viewer' }),
-        expect.objectContaining({ scope: 'folder', role: 'Editor' }),
+        expect.objectContaining({ scope: 'folder', role: 'Mixed permissions' }),
         expect.objectContaining({ scope: 'contents', role: 'No Access' })
       ])
     })

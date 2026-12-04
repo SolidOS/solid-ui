@@ -15,7 +15,7 @@ import '@/components/combobox'
 import '@/components/combobox-option'
 
 import styles from './AccessControlGeneralAccess.styles.css'
-import type { GeneralAccessEntry, GeneralAccessRoleChangedDetail, GeneralAccessScopeChangedDetail, GeneralAccessVariant, RoleChangedDetail } from './types'
+import type { AccessDisplayRole, GeneralAccessEntry, GeneralAccessRoleChangedDetail, GeneralAccessScopeChangedDetail, GeneralAccessVariant, RoleChangedDetail } from './types'
 
 @customElement('solid-ui-access-control-general-access')
 export default class AccessControlGeneralAccess extends WebComponent {
@@ -137,7 +137,17 @@ export default class AccessControlGeneralAccess extends WebComponent {
     `)
   }
 
-  private renderAuthenticatedModeSelector (index: number, role: AccessRole) {
+  private renderAuthenticatedModeSelector (index: number, role: AccessDisplayRole) {
+    if (role === 'Mixed permissions') {
+      return html`
+        <span
+          class="access-role-readonly"
+          role="status"
+          aria-label="Mixed permissions. This access has conditional permissions. Please update it in the app that created them."
+          title="This access has conditional permissions. Please update it in the app that created them."
+        >Mixed permissions</span>
+      `
+    }
     return html`
       <solid-ui-combobox
         class="access-role-select access-role-select--compact access-role-select--general access-grants-role access-grants-role--editable access-role-select--authenticated"
@@ -152,7 +162,17 @@ export default class AccessControlGeneralAccess extends WebComponent {
     `
   }
 
-  private renderPublicModeSelector (index: number, role: AccessRole) {
+  private renderPublicModeSelector (index: number, role: AccessDisplayRole) {
+    if (role === 'Mixed permissions') {
+      return html`
+        <span
+          class="access-role-readonly"
+          role="status"
+          aria-label="Mixed permissions. This access has conditional permissions. Please update it in the app that created them."
+          title="This access has conditional permissions. Please update it in the app that created them."
+        >Mixed permissions</span>
+      `
+    }
     return html`
       <solid-ui-combobox
         class="access-role-select access-role-select--compact access-role-select--general access-grants-role access-grants-role--editable access-role-select--public"

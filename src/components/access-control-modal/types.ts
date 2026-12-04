@@ -36,7 +36,7 @@ export type GeneralAccessVariant = 'authenticated' | 'public'
 export type GeneralAccessEntry = {
   id?: string
   scope: ContainerAccessScope
-  role: AccessRole
+  role: AccessDisplayRole
 }
 export type GeneralAccessScopeChangedDetail = {
   variant: GeneralAccessVariant
