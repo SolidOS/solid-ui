@@ -34,8 +34,8 @@ describe('access-control grant drafts', () => {
       grant,
       { ...contents, condition: [{ id: 'condition', blankNode: false, properties: {} }] }
     ], Public.iri, folder)).toEqual([
-      { scope: 'folder', role: 'Viewer' },
-      { scope: 'contents', role: 'Viewer' }
+      { id: `${Public.iri}:0`, scope: 'folder', role: 'Viewer' },
+      { id: `${Public.iri}:1`, scope: 'contents', role: 'Viewer' }
     ])
   })
 

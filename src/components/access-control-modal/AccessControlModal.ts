@@ -26,7 +26,7 @@ import AdvancedSharingExitConfirmation, { type AdvancedExitChoice } from './Adva
 
 import styles from './AccessControlModal.styles.css'
 import type { AccessChange, AccessControlError, AccessGrantDraft, AccessGrantRoleChangedEvent, AccessGrantScopeChangedEvent, AccessGrantViewModel, AccessSaveError, AccessSaveScope, AdvancedSharingChangedEvent, GeneralAccessEntry, GeneralAccessRoleChangedEvent, GeneralAccessScopeChangedEvent, InputAccessControlError, PendingAccessGrant, PendingGrantRemovedEvent, RoleChangedEvent, TargetInputEvent, TargetSelectedEvent } from './types'
-import { createAccessGrantDrafts, getAccessGrantViewModels, getAuthenticatedAccessRole, getAuthorizationSubjectLabel, getChangedAccessGrants, getGeneralAccessEntries, getGeneralAccessScope, getPublicAccessRole, stagePendingAccessGrant, validateAccessGrantScopes } from './accessGrantDrafts'
+import { createAccessGrantDrafts, getAccessGrantViewModels, getAuthenticatedAccessRole, getAuthorizationRole, getAuthorizationSubjectLabel, getChangedAccessGrants, getGeneralAccessEntries, getGeneralAccessScope, getPublicAccessRole, stagePendingAccessGrant, validateAccessGrantScopes } from './accessGrantDrafts'
 import { accessPrincipalOptionsProvider, resolveAccessTarget } from './accessTargetResolver'
 import { applyAccessChanges } from './applyAccessChanges'
 import { buildAccessChanges } from './buildAccessChanges'
@@ -110,6 +110,8 @@ export default class AccessControlModal extends DialogComponent<void> {
   private publicAccessEntriesInitial: GeneralAccessEntry[] = []
 
   private confirmingAdvancedExit = false
+  private advancedExitConfirmation?: AdvancedSharingExitConfirmation
+  private accessControlLifecycleVersion = 0
 
   @state()
   private accessor protectedTarget = false
@@ -122,11 +124,13 @@ export default class AccessControlModal extends DialogComponent<void> {
 
   protected override close () {
     this.pendingPrincipalVersion++
+    this.invalidateAdvancedExitConfirmation()
     super.close()
   }
 
   disconnectedCallback (): void {
     this.pendingPrincipalVersion++
+    this.invalidateAdvancedExitConfirmation()
     this.accessGrantLabelRequestVersion++
     this.accessContextRequestVersion++
     this.errors = []
@@ -146,8 +150,15 @@ export default class AccessControlModal extends DialogComponent<void> {
   }
 
   private get hasOwnerAccess (): boolean {
+    const hasOwnerDraft = (draft: AccessGrantDraft) =>
+      draft.subjects.length > 0 && (
+        draft.authorizations?.length
+          ? draft.authorizations.some(authorization => isOwnerOrAdmin(getAuthorizationRole(authorization)))
+          : isOwnerOrAdmin(draft.role)
+      )
+
     if (!this.isContainer()) {
-      return this.accessGrantDrafts.some(({ role, subjects }) => subjects.length > 0 && isOwnerOrAdmin(role)) ||
+      return this.accessGrantDrafts.some(hasOwnerDraft) ||
         this.pendingAccessGrants.some(({ role }) => isOwnerOrAdmin(role)) ||
         (this.authenticatedAccessEntries.length
           ? this.authenticatedAccessEntries.some(entry => isOwnerOrAdmin(entry.role))
@@ -162,7 +173,14 @@ export default class AccessControlModal extends DialogComponent<void> {
     }
 
     for (const draft of this.accessGrantDrafts) {
-      addCoverage(draft.role, draft.scope, draft.subjects.length > 0)
+      const authorizations = draft.authorizations ?? []
+      if (authorizations.length) {
+        for (const authorization of authorizations) {
+          addCoverage(getAuthorizationRole(authorization), draft.scope, draft.subjects.length > 0)
+        }
+      } else {
+        addCoverage(draft.role, draft.scope, draft.subjects.length > 0)
+      }
     }
     for (const grant of this.pendingAccessGrants) {
       addCoverage(grant.role, grant.scope)
@@ -220,8 +238,8 @@ export default class AccessControlModal extends DialogComponent<void> {
     super.updated(changedProperties)
 
     if (changedProperties.has('subjectUri')) {
+      this.invalidateAdvancedExitConfirmation()
       this.advancedSharingOpen = false
-      this.confirmingAdvancedExit = false
       this.loadAccessContext().catch(error => {
         debug.error('Failed to load access control context', error)
       })
@@ -699,8 +717,19 @@ export default class AccessControlModal extends DialogComponent<void> {
     if (!this.canMutate() || this.submitting || this.confirmingAdvancedExit) return
     if (!event.detail.open && this.advancedSharingOpen && this.hasUnsavedChanges()) {
       this.confirmingAdvancedExit = true
-      showDialog(AdvancedSharingExitConfirmation, {
+      const lifecycleVersion = this.accessControlLifecycleVersion
+      const originatingSubjectUri = this.subjectUri
+      const confirmation = showDialog(AdvancedSharingExitConfirmation, {
         onClose: (choice?: AdvancedExitChoice) => {
+          if (
+            this.advancedExitConfirmation !== confirmation ||
+            lifecycleVersion !== this.accessControlLifecycleVersion ||
+            originatingSubjectUri !== this.subjectUri ||
+            !this.isConnected
+          ) {
+            return
+          }
+          this.advancedExitConfirmation = undefined
           this.confirmingAdvancedExit = false
           if (choice === 'discard') {
             this.finishAdvancedExit(choice)
@@ -711,6 +740,7 @@ export default class AccessControlModal extends DialogComponent<void> {
           this.restoreAdvancedToggleFocus()
         }
       })
+      this.advancedExitConfirmation = confirmation
       return
     }
     this.advancedSharingOpen = event.detail.open
@@ -750,6 +780,14 @@ export default class AccessControlModal extends DialogComponent<void> {
         addAccess.focusAdvancedToggle()
       }
     })
+  }
+
+  private invalidateAdvancedExitConfirmation () {
+    this.accessControlLifecycleVersion++
+    const confirmation = this.advancedExitConfirmation
+    this.advancedExitConfirmation = undefined
+    this.confirmingAdvancedExit = false
+    confirmation?.dismiss()
   }
 
   private onAccessGrantScopeInput (event: AccessGrantScopeChangedEvent) {
@@ -924,14 +962,12 @@ export default class AccessControlModal extends DialogComponent<void> {
     }
 
     const buildChanges = (subject: typeof Authenticated, labelText: string, entries: GeneralAccessEntry[], initial: GeneralAccessEntry[]) =>
-      entries.flatMap(entry => {
-        const previous = initial.find(candidate => candidate.scope === entry.scope) ??
-          (entry.scope !== 'folder+contents'
-            ? initial.find(candidate => candidate.scope === 'folder+contents')
-            : undefined)
-        const merging = entry.scope === 'folder+contents' && initial.some(candidate =>
-          candidate.scope !== 'folder+contents' && candidate.role !== 'No Access')
-        if (!merging && (previous?.role ?? 'No Access') === entry.role) return []
+      entries.flatMap((entry, index) => {
+        const previous = entry.id
+          ? initial.find(candidate => candidate.id === entry.id)
+          : initial[index]
+        const changed = !previous || previous.role !== entry.role || previous.scope !== entry.scope
+        if (!changed || (entry.role === 'No Access' && (!previous || previous.role === 'No Access'))) return []
         return [{
           subject,
           role: entry.role,
@@ -1007,7 +1043,11 @@ export default class AccessControlModal extends DialogComponent<void> {
     if (!current) return
     entries[event.detail.index] = { ...current, scope: event.detail.scope }
     if (entries.length === 1 && event.detail.scope !== 'folder+contents') {
-      entries.push({ scope: event.detail.scope === 'folder' ? 'contents' : 'folder', role: 'No Access' })
+      entries.push({
+        id: `${current.id ?? `${event.detail.variant}:${event.detail.index}`}:complement`,
+        scope: event.detail.scope === 'folder' ? 'contents' : 'folder',
+        role: 'No Access'
+      })
     } else if (entries.length === 2) {
       if (event.detail.scope === 'folder+contents') {
         entries.splice(1 - event.detail.index, 1)
