@@ -152,7 +152,7 @@ export default class AccessControlModal extends DialogComponent<void> {
   private get hasOwnerAccess (): boolean {
     const hasOwnerDraft = (draft: AccessGrantDraft) =>
       draft.subjects.length > 0 && (
-        draft.authorizations?.length
+        draft.role === draft.initialRole && draft.authorizations?.length
           ? draft.authorizations.some(authorization => isOwnerOrAdmin(getAuthorizationRole(authorization)))
           : isOwnerOrAdmin(draft.role)
       )
@@ -174,7 +174,7 @@ export default class AccessControlModal extends DialogComponent<void> {
 
     for (const draft of this.accessGrantDrafts) {
       const authorizations = draft.authorizations ?? []
-      if (authorizations.length) {
+      if (authorizations.length && draft.role === draft.initialRole) {
         for (const authorization of authorizations) {
           addCoverage(getAuthorizationRole(authorization), draft.scope, draft.subjects.length > 0)
         }
