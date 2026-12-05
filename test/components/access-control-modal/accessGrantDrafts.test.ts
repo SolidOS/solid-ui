@@ -55,7 +55,7 @@ describe('access-control grant drafts', () => {
       { ...contents, condition: [{ id: 'condition', blankNode: false, properties: {} }] }
     ], Public.iri, folder)).toEqual([
       expect.objectContaining({ id: `${Public.iri}:folder`, scope: 'folder', role: 'Viewer' }),
-      expect.objectContaining({ id: `${Public.iri}:contents`, scope: 'contents', role: 'Viewer' })
+      expect.objectContaining({ id: `${Public.iri}:contents`, scope: 'contents', role: 'Mixed permissions' })
     ])
   })
 
@@ -126,6 +126,84 @@ describe('access-control grant drafts', () => {
     expect(stagePendingAccessGrant(result.drafts, result.pending, addition, true, 'third')).toMatchObject({
       error: { message: 'Alice already has access.' }
     })
+  })
+
+  it.each([
+    ['conditional', {
+      role: 'Viewer' as const,
+      authorizations: [{
+        agent: ['https://alice.example/profile#me'],
+        agentClass: [],
+        agentGroup: [],
+        origin: [],
+        mode: ['Read'] as AccessMode[],
+        condition: [{ id: 'condition', blankNode: false, properties: {} }]
+      }]
+    }],
+    ['mixed-permission', {
+      role: 'Mixed permissions' as const,
+      authorizations: [{
+        agent: ['https://alice.example/profile#me'],
+        agentClass: [],
+        agentGroup: [],
+        origin: [],
+        mode: ['Read'] as AccessMode[]
+      }, {
+        agent: ['https://alice.example/profile#me'],
+        agentClass: [],
+        agentGroup: [],
+        origin: [],
+        mode: ['Read', 'Write'] as AccessMode[]
+      }]
+    }]
+  ])('rejects re-adding a recipient with a %s combined draft', (_kind, details) => {
+    const alice = 'https://alice.example/profile#me'
+    const draft = {
+      id: 'existing',
+      authorization: {
+        agent: [alice],
+        agentClass: [],
+        agentGroup: [],
+        origin: [],
+        mode: ['Read'] as AccessMode[]
+      },
+      subjects: [{ type: 'agent' as const, iri: alice }],
+      subjectLabel: 'Alice',
+      initialRole: details.role,
+      initialScope: 'folder+contents' as const,
+      scope: 'folder+contents' as const,
+      ...details
+    }
+    const pending = [{
+      subjectType: 'agent' as const,
+      subjectValue: 'https://bob.example/profile#me',
+      role: 'Viewer' as const,
+      label: 'Bob'
+    }]
+    const addition = {
+      subjectType: 'agent' as const,
+      subjectValue: alice,
+      role: 'Editor' as const,
+      label: 'Alice'
+    }
+
+    const result = stagePendingAccessGrant([draft], pending, addition, true, 'split')
+
+    expect(result).toEqual({
+      error: {
+        action: 'input',
+        targetUri: alice,
+        label: 'Alice',
+        message: details.role === 'Mixed permissions'
+          ? 'This access has different permission rules that cannot be changed here.'
+          : 'This access has conditional permissions. Please update it in the app that created them.'
+      }
+    })
+    expect([draft]).toEqual([expect.objectContaining({
+      scope: 'folder+contents',
+      subjects: [{ type: 'agent', iri: alice }]
+    })])
+    expect(pending).toHaveLength(1)
   })
 
   it('preserves complementary pending grants when adding or replacing a basic-mode recipient', () => {
