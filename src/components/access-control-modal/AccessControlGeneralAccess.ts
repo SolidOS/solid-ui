@@ -229,7 +229,7 @@ export default class AccessControlGeneralAccess extends WebComponent {
       ? html`
         <solid-ui-combobox
           class="access-scope-select access-scope-select--compact"
-          label="Access to"
+          label="Access scope for ${variant === 'authenticated' ? 'logged-in users' : 'anyone with the link'}"
           .srOnlyLabel=${true}
           .disabled=${this.disabled || (variant === 'authenticated' ? this.authenticatedAccessEntries : this.publicAccessEntries).some(entry => entry.role === 'Mixed permissions')}
           .value=${value}
