@@ -1854,7 +1854,7 @@ describe('AccessControlModal submit', () => {
 
     expect(planChangeContainerAccess).toHaveBeenCalledOnce()
     expect(errors).toEqual([
-      expect.objectContaining({ scope: 'file', message: 'Pending Owner replacement failed' }),
+      expect.objectContaining({ scope: 'folder+contents', message: 'Pending Owner replacement failed' }),
       expect.objectContaining({ scope: 'container', message: expect.stringContaining('replacement Control grant failed') })
     ])
   })
@@ -2112,8 +2112,8 @@ describe('AccessControlModal submit', () => {
     const addRoleSelect = addAccess.shadowRoot.querySelector('solid-ui-combobox.access-role-select--top')
 
     expect(addRoleSelect.getAttribute('label')).toBe('Access role for added people')
-    expect(authenticatedRoleSelect.getAttribute('label')).toBe('Access role for logged-in users')
-    expect(publicRoleSelect.getAttribute('label')).toBe('Access role for anyone with the link')
+    expect(authenticatedRoleSelect.getAttribute('label')).toBe('Access role for logged-in users (Folder and Contents)')
+    expect(publicRoleSelect.getAttribute('label')).toBe('Access role for anyone with the link (Folder and Contents)')
     const addOptions = [...addRoleSelect.querySelectorAll('solid-ui-combobox-option')].map((option: Element) => option.textContent?.trim())
     const authenticatedOptions = [...authenticatedRoleSelect.querySelectorAll('solid-ui-combobox-option')].map((option: Element) => option.textContent?.trim())
     const publicOptions = [...publicRoleSelect.querySelectorAll('solid-ui-combobox-option')].map((option: Element) => option.textContent?.trim())
