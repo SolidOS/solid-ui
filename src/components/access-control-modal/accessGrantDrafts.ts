@@ -333,6 +333,12 @@ export function stagePendingAccessGrant (
 ): { drafts: AccessGrantDraft[], pending: PendingAccessGrant[] } | { error: InputAccessControlError } {
   const grant = { ...addition }
   const matches = (subject: AccessSubject) => subject.type === grant.subjectType && subject.iri === grant.subjectValue
+  const pendingIndex = pending.findIndex(item => item.subjectType === grant.subjectType && item.subjectValue === grant.subjectValue)
+  const existingDrafts = drafts.filter(draft => draft.role !== 'No Access' && draft.subjects.some(matches))
+  const existing = pendingIndex >= 0 ? pending[pendingIndex] : existingDrafts[0]
+  if (advanced && existing) {
+    grant.scope = existing.scope === 'contents' ? 'folder' : 'contents'
+  }
   const overlappingDraft = drafts.find(draft =>
     draft.role !== 'No Access' &&
     draft.subjects.some(matches) &&
@@ -353,8 +359,6 @@ export function stagePendingAccessGrant (
     const deduped = new Map([...pending, grant].map(item => [JSON.stringify([item.subjectType, item.subjectValue, item.scope ?? 'folder+contents']), item]))
     return { drafts, pending: [...deduped.values()] }
   }
-  const pendingIndex = pending.findIndex(item => item.subjectType === grant.subjectType && item.subjectValue === grant.subjectValue)
-  const existingDrafts = drafts.filter(draft => draft.role !== 'No Access' && draft.subjects.some(matches))
   const pendingCount = pending.filter(item => item.subjectType === grant.subjectType && item.subjectValue === grant.subjectValue).length
   if (pendingCount + existingDrafts.length >= 2) {
     return {
@@ -366,10 +370,8 @@ export function stagePendingAccessGrant (
       }
     }
   }
-  const existing = pendingIndex >= 0 ? pending[pendingIndex] : existingDrafts[0]
   if (existing) {
     const scope = existing.scope ?? 'folder+contents'
-    grant.scope = scope === 'contents' ? 'folder' : 'contents'
     if (scope === 'folder+contents') {
       const existingDraft = pendingIndex < 0 ? existingDrafts[0] : undefined
       const hasConditionalPermissions = existingDraft?.authorizations?.some(authorization => authorization.condition?.length) ?? false
