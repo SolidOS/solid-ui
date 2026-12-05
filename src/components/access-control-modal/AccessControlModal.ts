@@ -1163,14 +1163,12 @@ export default class AccessControlModal extends DialogComponent<void> {
         scope: event.detail.scope === 'folder' ? 'contents' : 'folder',
         role: 'No Access'
       })
+    } else if (event.detail.scope === 'folder+contents') {
+      entries.splice(0, entries.length, entries[event.detail.index])
     } else if (entries.length === 2) {
-      if (event.detail.scope === 'folder+contents') {
-        entries.splice(1 - event.detail.index, 1)
-      } else {
-        const otherIndex = 1 - event.detail.index
-        if (current.scope !== 'folder+contents' && entries[otherIndex].scope === event.detail.scope) {
-          entries[otherIndex] = { ...entries[otherIndex], scope: current.scope }
-        }
+      const otherIndex = 1 - event.detail.index
+      if (current.scope !== 'folder+contents' && entries[otherIndex].scope === event.detail.scope) {
+        entries[otherIndex] = { ...entries[otherIndex], scope: current.scope }
       }
     }
     if (event.detail.variant === 'authenticated') {

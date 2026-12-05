@@ -1800,6 +1800,65 @@ describe('AccessControlModal submit', () => {
     expect(applyPlan).toHaveBeenCalledTimes(failure === 'planning' ? 0 : 1)
   })
 
+  it('applies a complementary Owner grant before narrowing an existing Owner scope', async () => {
+    const { applyAccessChanges } = await import('../../src/components/access-control-modal/applyAccessChanges')
+    const subject = { type: 'agent' as const, iri: 'https://example.com/owner#me' }
+    planGrantContainerContents.mockRejectedValueOnce(new Error('Contents Owner grant failed'))
+
+    const errors = await applyAccessChanges('https://example.com/container/', [
+      {
+        subject,
+        label: 'Owner',
+        role: 'Owner',
+        previousScope: 'folder+contents',
+        scope: 'folder',
+        authorizationIds: ['existing-owner']
+      },
+      {
+        subject,
+        label: 'Owner',
+        role: 'Owner',
+        scope: 'contents'
+      }
+    ])
+
+    expect(planGrantContainerContents).toHaveBeenCalledOnce()
+    expect(planChangeContainerAccess).not.toHaveBeenCalled()
+    expect(errors).toEqual([
+      expect.objectContaining({ scope: 'contents', message: 'Contents Owner grant failed' }),
+      expect.objectContaining({ scope: 'container', message: expect.stringContaining('replacement Control grant failed') })
+    ])
+  })
+
+  it('protects a narrowing Owner scope when a pending replacement fails', async () => {
+    const { applyAccessChanges } = await import('../../src/components/access-control-modal/applyAccessChanges')
+    const subject = { type: 'agent' as const, iri: 'https://example.com/owner#me' }
+    planChangeContainerAccess.mockRejectedValueOnce(new Error('Pending Owner replacement failed'))
+
+    const errors = await applyAccessChanges('https://example.com/container/', [
+      {
+        subject,
+        label: 'Owner',
+        role: 'Owner',
+        previousScope: 'folder+contents'
+      },
+      {
+        subject,
+        label: 'Owner',
+        role: 'Owner',
+        previousScope: 'folder+contents',
+        scope: 'folder',
+        authorizationIds: ['existing-owner']
+      }
+    ])
+
+    expect(planChangeContainerAccess).toHaveBeenCalledOnce()
+    expect(errors).toEqual([
+      expect.objectContaining({ scope: 'file', message: 'Pending Owner replacement failed' }),
+      expect.objectContaining({ scope: 'container', message: expect.stringContaining('replacement Control grant failed') })
+    ])
+  })
+
   it('grants replacement Control before removing existing Control', async () => {
     const { applyAccessChanges } = await import('../../src/components/access-control-modal/applyAccessChanges')
     planRevoke.mockResolvedValueOnce({ target: 'https://example.com/resource.ttl.acl', deletes: [], inserts: [] })

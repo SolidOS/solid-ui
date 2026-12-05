@@ -24,7 +24,8 @@ export async function applyAccessChanges (
   }
 
   const orderedChanges = [...accessChanges].sort((left, right) =>
-    Number(isControlGrant(right.role)) - Number(isControlGrant(left.role)))
+    Number(isControlGrant(right.role)) - Number(isControlGrant(left.role)) ||
+    Number(isDestructiveControlChange(left)) - Number(isDestructiveControlChange(right)))
   let controlGrantFailed = false
   const handled = new Set<AccessChange>()
 
@@ -36,7 +37,7 @@ export async function applyAccessChanges (
     const partner = isContainer ? findSwapPartner(change, orderedChanges, handled) : undefined
     if (partner) handled.add(partner)
     try {
-      if (controlGrantFailed && !isControlGrant(role)) {
+      if (controlGrantFailed && (!isControlGrant(role) || isDestructiveControlChange(change))) {
         throw new Error('Access change was not applied because a replacement Control grant failed.')
       }
       const modes = role === 'No Access' || role === 'Mixed permissions' ? undefined : getModes(subject, role)
@@ -102,6 +103,12 @@ export async function applyAccessChanges (
 
 function isControlGrant (role: AccessChange['role']): boolean {
   return role === 'Owner' || role === 'Admin'
+}
+
+function isDestructiveControlChange (change: AccessChange): boolean {
+  return isControlGrant(change.role) &&
+    change.previousScope === 'folder+contents' &&
+    (change.scope === 'folder' || change.scope === 'contents')
 }
 
 function toAccessSaveScope (scope: ContainerAccessScope | AccessSaveScope): AccessSaveScope {
