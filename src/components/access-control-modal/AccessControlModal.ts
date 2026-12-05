@@ -197,6 +197,7 @@ export default class AccessControlModal extends DialogComponent<void> {
     }
 
     for (const draft of this.accessGrantDrafts) {
+      if (pendingReplacesDraft(draft) || draftReplacesDraft(draft)) continue
       const authorizations = draft.authorizations ?? []
       if (authorizations.length && draft.role === draft.initialRole) {
         for (const authorization of authorizations) {
@@ -1145,7 +1146,7 @@ export default class AccessControlModal extends DialogComponent<void> {
     this.clearOwnerValidationError()
     const entries = event.detail.variant === 'authenticated' ? [...this.authenticatedAccessEntries] : [...this.publicAccessEntries]
     const current = entries[event.detail.index]
-    if (!current) return
+    if (!current || current.scope === event.detail.scope) return
     entries[event.detail.index] = { ...current, scope: event.detail.scope }
     if (entries.length === 1 && event.detail.scope !== 'folder+contents') {
       entries.push({
