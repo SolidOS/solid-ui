@@ -79,7 +79,7 @@ export default class FileExplorerHeaderControls extends WebComponent {
     showDialog(AccessControlModal, {
       props: {
         subjectUri,
-        layout: this.fileExplorerContext.layout
+        layout: this.fileExplorerContext.layout === 'mobile' || this.isMobile ? 'mobile' : 'desktop'
       }
     })
   }

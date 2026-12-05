@@ -824,11 +824,14 @@ export default class AccessControlModal extends DialogComponent<void> {
     const confirmation = this.advancedExitConfirmation
     this.advancedExitConfirmation = undefined
     this.confirmingAdvancedExit = false
-    confirmation?.dismiss()
+    if (confirmation) {
+      void confirmation.updateComplete.then(() => confirmation.dismiss())
+    }
   }
 
   private onAccessGrantScopeInput (event: AccessGrantScopeChangedEvent) {
     if (!this.canMutate()) return
+    this.clearOwnerValidationError()
     this.clearInputError()
     if (event.detail.id.startsWith('pending:')) {
       const index = Number(event.detail.id.slice('pending:'.length))
