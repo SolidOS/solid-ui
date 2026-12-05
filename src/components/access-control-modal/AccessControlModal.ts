@@ -152,10 +152,10 @@ export default class AccessControlModal extends DialogComponent<void> {
 
   private get hasOwnerAccess (): boolean {
     const draftReplacesDraft = (draft: AccessGrantDraft) =>
-      draft.initialRole === 'No Access' &&
-      draft.role !== 'No Access' &&
+      draft.initialRole !== 'No Access' &&
       draft.subjects.every(subject => this.accessGrantDrafts.some(candidate =>
         candidate !== draft &&
+        candidate.initialRole === 'No Access' &&
         candidate.role !== 'No Access' &&
         candidate.subjects.some(candidateSubject =>
           candidateSubject.type === subject.type &&
