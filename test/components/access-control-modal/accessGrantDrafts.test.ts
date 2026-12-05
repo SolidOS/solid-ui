@@ -206,6 +206,45 @@ describe('access-control grant drafts', () => {
     expect(pending).toHaveLength(1)
   })
 
+  it.each([
+    ['conditional', 'folder'],
+    ['conditional', 'contents'],
+    ['mixed-permission', 'folder'],
+    ['mixed-permission', 'contents']
+  ] as const)('stages complementary access beside a %s %s draft without changing its rules', (kind, scope) => {
+    const folder = 'https://example.com/folder/'
+    const alice = 'https://alice.example/profile#me'
+    const authorization: AccessAuthorization = {
+      id: 'existing',
+      agent: [alice],
+      agentClass: [],
+      agentGroup: [],
+      origin: [],
+      mode: ['Read'],
+      accessTo: scope === 'folder' ? [folder] : [],
+      default: scope === 'contents' ? [folder] : [],
+      ...(kind === 'conditional'
+        ? { condition: [{ id: 'condition', blankNode: false, properties: {} }] }
+        : {})
+    }
+    const drafts = createAccessGrantDrafts(kind === 'conditional'
+      ? [authorization]
+      : [authorization, { ...authorization, id: 'other', mode: ['Append'] }],
+    { resource: folder })
+    const before = structuredClone(drafts)
+    const addition = { subjectType: 'agent' as const, subjectValue: alice, role: 'Editor' as const, label: 'Alice' }
+    const result = stagePendingAccessGrant(drafts, [], addition, true, 'split')
+
+    expect(result).toEqual({
+      drafts: before,
+      pending: [{ ...addition, scope: scope === 'contents' ? 'folder' : 'contents' }]
+    })
+    expect(drafts).toEqual(before)
+    expect(addition).not.toHaveProperty('scope')
+    if ('error' in result) throw new Error(result.error.message)
+    expect(stagePendingAccessGrant(result.drafts, result.pending, addition, true, 'third')).toHaveProperty('error')
+  })
+
   it('rejects a basic-mode re-add for an overlapping conditional draft', () => {
     const alice = 'https://alice.example/profile#me'
     const draft = {
