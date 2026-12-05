@@ -345,6 +345,18 @@ export function stagePendingAccessGrant (
     const scope = existing.scope ?? 'folder+contents'
     grant.scope = scope === 'contents' ? 'folder' : 'contents'
     if (scope === 'folder+contents') {
+      const existingDraft = pendingIndex < 0 ? existingDrafts[0] : undefined
+      const hasConditionalPermissions = existingDraft?.authorizations?.some(authorization => authorization.condition?.length) ?? false
+      if (existingDraft && (existingDraft.role === 'Mixed permissions' || hasConditionalPermissions)) {
+        return {
+          error: {
+            action: 'input',
+            targetUri: grant.subjectValue,
+            label: grant.label,
+            message: getMixedPermissionsMessage(existingDraft.authorizations)
+          }
+        }
+      }
       if (pendingIndex >= 0) {
         grant.automaticSplit = { previousScope: pending[pendingIndex].scope }
         pending = pending.map((item, index) => index === pendingIndex ? { ...item, scope: 'folder' } : item)

@@ -860,6 +860,46 @@ describe('AccessControlModal submit', () => {
     expect(element.saveErrors).toEqual([])
   })
 
+  it('validates ownership after a pending overlapping replacement', async () => {
+    const element = document.createElement('solid-ui-access-control-modal') as any
+    element.subjectUri = 'https://example.com/resource.ttl'
+    addExistingOwner(element)
+    element.pendingAccessGrants = [{
+      subjectType: 'agent',
+      subjectValue: 'https://example.com/owner#me',
+      role: 'Viewer',
+      label: 'Owner'
+    }]
+
+    await element.onSaveClick()
+
+    expect(applyPlan).not.toHaveBeenCalled()
+    expect(element.saveErrors).toEqual([expect.objectContaining({ action: 'validation' })])
+  })
+
+  it('reconciles an overlapping owner replacement before planning the save', async () => {
+    const element = document.createElement('solid-ui-access-control-modal') as any
+    element.subjectUri = 'https://example.com/resource.ttl'
+    addExistingOwner(element)
+    element.accessGrantDrafts[0] = { ...element.accessGrantDrafts[0], role: 'No Access' }
+    element.pendingAccessGrants = [{
+      subjectType: 'agent',
+      subjectValue: 'https://example.com/owner#me',
+      role: 'Owner',
+      label: 'Owner'
+    }]
+
+    await element.onSaveClick()
+
+    expect(planRevoke).not.toHaveBeenCalled()
+    expect(planGrant).toHaveBeenCalledWith(
+      element.subjectUri,
+      { type: 'agent', iri: 'https://example.com/owner#me' },
+      ['Read', 'Write', 'Control']
+    )
+    expect(applyPlan).toHaveBeenCalledTimes(1)
+  })
+
   it.each(['No Access', 'Viewer', 'Editor'])('blocks saving when the last owner is changed to %s', async role => {
     const element = document.createElement('solid-ui-access-control-modal') as any
     element.subjectUri = 'https://example.com/resource.ttl'
@@ -885,6 +925,32 @@ describe('AccessControlModal submit', () => {
     expect(element.saveErrors).toEqual([])
     await element.onSaveClick()
     expect(applyPlan).toHaveBeenCalledTimes(1)
+  })
+
+  it('ignores advanced edits while a save is submitting', async () => {
+    const element = document.createElement('solid-ui-access-control-modal') as any
+    element.subjectUri = 'https://example.com/resource.ttl'
+    element.accessContextSubjectUri = element.subjectUri
+    element.accessContext = { inherited: false, authorizations: [] }
+    element.accessGrantDrafts = [{
+      id: 'alice',
+      authorization: { agent: ['https://example.com/alice#me'], agentGroup: [], agentClass: [], origin: [], mode: ['Read'] },
+      role: 'Viewer',
+      initialRole: 'Viewer',
+      subjectLabel: 'Alice',
+      subjects: [{ type: 'agent', iri: 'https://example.com/alice#me' }]
+    }]
+    document.body.appendChild(element)
+    try {
+      await element.updateComplete
+      element.submitting = true
+      element.onAccessGrantRoleInput(new CustomEvent('access-grant-role-changed', {
+        detail: { id: 'alice', role: 'Editor' }
+      }))
+      expect(element.accessGrantDrafts[0].role).toBe('Viewer')
+    } finally {
+      element.remove()
+    }
   })
 
   it.each(['folder', 'contents'] as const)('blocks saving when the sole container owner is scoped to %s', async scope => {

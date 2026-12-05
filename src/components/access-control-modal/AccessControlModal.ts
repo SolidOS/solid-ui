@@ -29,7 +29,7 @@ import type { AccessChange, AccessControlError, AccessGrantDraft, AccessGrantRol
 import { createAccessGrantDrafts, getAccessGrantViewModels, getAuthenticatedAccessRole, getAuthorizationRole, getAuthorizationSubjectLabel, getChangedAccessGrants, getGeneralAccessEntries, getGeneralAccessScope, getPublicAccessRole, stagePendingAccessGrant, validateAccessGrantScopes } from './accessGrantDrafts'
 import { accessPrincipalOptionsProvider, resolveAccessTarget } from './accessTargetResolver'
 import { applyAccessChanges } from './applyAccessChanges'
-import { buildAccessChanges } from './buildAccessChanges'
+import { accessScopesOverlap, buildAccessChanges } from './buildAccessChanges'
 
 function isOwnerOrAdmin (role: AccessGrantViewModel['role']): boolean {
   return role === 'Owner' || role === 'Admin'
@@ -150,6 +150,11 @@ export default class AccessControlModal extends DialogComponent<void> {
   }
 
   private get hasOwnerAccess (): boolean {
+    const pendingReplacesDraft = (draft: AccessGrantDraft) =>
+      draft.subjects.some(subject => this.pendingAccessGrants.some(grant =>
+        grant.subjectType === subject.type &&
+        grant.subjectValue === subject.iri &&
+        accessScopesOverlap(draft.scope, grant.scope)))
     const unchangedAuthenticatedEntryHasOwnerAccess = (entry: GeneralAccessEntry) => {
       const initial = this.authenticatedAccessEntriesInitial.find(candidate => candidate.id === entry.id)
       return initial?.scope === entry.scope &&
@@ -157,7 +162,7 @@ export default class AccessControlModal extends DialogComponent<void> {
         entry.authorizations?.some(authorization => isOwnerOrAdmin(getAuthorizationRole(authorization))) === true
     }
     const hasOwnerDraft = (draft: AccessGrantDraft) =>
-      draft.subjects.length > 0 && (
+      draft.subjects.length > 0 && !pendingReplacesDraft(draft) && (
         draft.role === draft.initialRole && draft.authorizations?.length
           ? draft.authorizations.some(authorization => isOwnerOrAdmin(getAuthorizationRole(authorization)))
           : isOwnerOrAdmin(draft.role)
@@ -404,7 +409,8 @@ export default class AccessControlModal extends DialogComponent<void> {
       this.accessContextSubjectUri === this.subjectUri &&
       this.accessContext &&
       !this.accessContextLoading &&
-      !this.accessContextError
+      !this.accessContextError &&
+      !this.submitting
     )
   }
 
