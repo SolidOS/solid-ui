@@ -36,6 +36,10 @@ function isOwnerOrAdmin (role: AccessGrantViewModel['role']): boolean {
   return role === 'Owner' || role === 'Admin'
 }
 
+function isReliableControlAuthorization (authorization: Parameters<typeof getAuthorizationRole>[0]): boolean {
+  return !authorization.condition?.length && isOwnerOrAdmin(getAuthorizationRole(authorization))
+}
+
 type PendingAccessGrantCreationResult =
   | { grant: PendingAccessGrant }
   | { error: InputAccessControlError }
@@ -175,12 +179,12 @@ export default class AccessControlModal extends DialogComponent<void> {
       const initial = this.authenticatedAccessEntriesInitial.find(candidate => candidate.id === entry.id)
       return initial?.scope === entry.scope &&
         initial.role === entry.role &&
-        entry.authorizations?.some(authorization => isOwnerOrAdmin(getAuthorizationRole(authorization))) === true
+        entry.authorizations?.some(isReliableControlAuthorization) === true
     }
     const hasOwnerDraft = (draft: AccessGrantDraft) =>
       draft.subjects.length > 0 && !pendingReplacesDraft(draft) && !draftReplacesDraft(draft) && (
         draft.role === draft.initialRole && draft.authorizations?.length
-          ? draft.authorizations.some(authorization => isOwnerOrAdmin(getAuthorizationRole(authorization)))
+          ? draft.authorizations.some(isReliableControlAuthorization)
           : isOwnerOrAdmin(draft.role)
       )
 
@@ -206,7 +210,9 @@ export default class AccessControlModal extends DialogComponent<void> {
       const authorizations = draft.authorizations ?? []
       if (authorizations.length && draft.role === draft.initialRole) {
         for (const authorization of authorizations) {
-          addCoverage(getAuthorizationRole(authorization), draft.scope, draft.subjects.length > 0)
+          if (isReliableControlAuthorization(authorization)) {
+            addCoverage(getAuthorizationRole(authorization), draft.scope, draft.subjects.length > 0)
+          }
         }
       } else {
         addCoverage(draft.role, draft.scope, draft.subjects.length > 0)
@@ -219,7 +225,9 @@ export default class AccessControlModal extends DialogComponent<void> {
       for (const entry of this.authenticatedAccessEntries) {
         if (unchangedAuthenticatedEntryHasOwnerAccess(entry)) {
           for (const authorization of entry.authorizations ?? []) {
-            addCoverage(getAuthorizationRole(authorization), entry.scope)
+            if (isReliableControlAuthorization(authorization)) {
+              addCoverage(getAuthorizationRole(authorization), entry.scope)
+            }
           }
         } else {
           addCoverage(entry.role, entry.scope)
@@ -771,6 +779,10 @@ export default class AccessControlModal extends DialogComponent<void> {
           if (choice === 'discard') {
             this.finishAdvancedExit(choice)
           } else if (choice === 'save') {
+            if (this.hasSaveFailure) {
+              this.restoreAdvancedToggleFocus()
+              return
+            }
             this.saveAndExitAdvanced().then(() => this.restoreAdvancedToggleFocus())
             return
           }
@@ -802,6 +814,7 @@ export default class AccessControlModal extends DialogComponent<void> {
   }
 
   private async saveAndExitAdvanced () {
+    if (this.hasSaveFailure) return
     const saved = await this.onSaveClick(false)
     if (saved) {
       this.advancedSharingOpen = false

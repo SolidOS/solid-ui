@@ -16,7 +16,13 @@ import '@/components/combobox-option'
 
 import styles from './AccessControlGeneralAccess.styles.css'
 import type { AccessDisplayRole, GeneralAccessEntry, GeneralAccessRoleChangedDetail, GeneralAccessScopeChangedDetail, GeneralAccessVariant, RoleChangedDetail } from './types'
-import { getMixedPermissionsMessage } from './accessGrantDrafts'
+import { getAuthorizationRole, getMixedPermissionsMessage } from './accessGrantDrafts'
+
+function getAccessScopeLabel (scope: string): string {
+  if (scope === 'folder') return 'Folder Only'
+  if (scope === 'contents') return 'Contents Only'
+  return 'Folder and Contents'
+}
 
 @customElement('solid-ui-access-control-general-access')
 export default class AccessControlGeneralAccess extends WebComponent {
@@ -82,7 +88,11 @@ export default class AccessControlGeneralAccess extends WebComponent {
     roles: readonly string[]
   ) {
     const value = event.detail.option.value
-    if (typeof value !== 'string' || !roles.includes(value) || value === 'Owner' || value === 'Admin') return
+    const originalElevatedRole = variant === 'authenticated' &&
+      this.authenticatedAccessEntries[index]?.authorizations?.some(authorization =>
+        getAuthorizationRole(authorization) === value)
+    if (typeof value !== 'string' || !roles.includes(value) ||
+        (value === 'Owner' || value === 'Admin') && !originalElevatedRole) return
     if (index === 0) this.dispatchRoleChange(eventName, event, roles)
     const detail: GeneralAccessRoleChangedDetail = { variant, index, role: value as AccessRole }
     this.dispatchEvent(new CustomEvent<GeneralAccessRoleChangedDetail>('general-access-role-changed', {
@@ -124,9 +134,14 @@ export default class AccessControlGeneralAccess extends WebComponent {
     }
   }
 
-  private renderAuthenticatedRoleOptions () {
+  private renderAuthenticatedRoleOptions (authorizations: GeneralAccessEntry['authorizations'] = []) {
+    const originalElevatedRoles = new Set(
+      authorizations
+        .map(authorization => getAuthorizationRole(authorization))
+        .filter(role => role === 'Owner' || role === 'Admin')
+    )
     return ACCESS_ROLES
-      .filter(role => role !== 'Owner' && role !== 'Admin')
+      .filter(role => role !== 'Owner' && role !== 'Admin' || originalElevatedRoles.has(role))
       .map(role => html`
       <solid-ui-combobox-option value=${role}>${role}</solid-ui-combobox-option>
     `)
@@ -138,7 +153,7 @@ export default class AccessControlGeneralAccess extends WebComponent {
     `)
   }
 
-  private renderAuthenticatedModeSelector (index: number, role: AccessDisplayRole, authorizations: GeneralAccessEntry['authorizations'] = []) {
+  private renderAuthenticatedModeSelector (index: number, role: AccessDisplayRole, scope: ContainerAccessScope, authorizations: GeneralAccessEntry['authorizations'] = []) {
     if (role === 'Mixed permissions') {
       const message = getMixedPermissionsMessage(authorizations)
       return html`
@@ -155,18 +170,18 @@ export default class AccessControlGeneralAccess extends WebComponent {
     return html`
       <solid-ui-combobox
         class="access-role-select access-role-select--compact access-role-select--general access-grants-role access-grants-role--editable access-role-select--authenticated"
-        label="Access role for logged-in users"
+        label=${`Access role for logged-in users (${getAccessScopeLabel(scope)})`}
         .srOnlyLabel=${true}
         .disabled=${this.disabled}
         .value=${role}
         @change=${(event: ComboboxChangeEvent) => this.onAuthenticatedRoleChange(index, event)}
       >
-        ${this.renderAuthenticatedRoleOptions()}
+        ${this.renderAuthenticatedRoleOptions(authorizations)}
       </solid-ui-combobox>
     `
   }
 
-  private renderPublicModeSelector (index: number, role: AccessDisplayRole, authorizations: GeneralAccessEntry['authorizations'] = []) {
+  private renderPublicModeSelector (index: number, role: AccessDisplayRole, scope: ContainerAccessScope, authorizations: GeneralAccessEntry['authorizations'] = []) {
     if (role === 'Mixed permissions') {
       const message = getMixedPermissionsMessage(authorizations)
       return html`
@@ -183,7 +198,7 @@ export default class AccessControlGeneralAccess extends WebComponent {
     return html`
       <solid-ui-combobox
         class="access-role-select access-role-select--compact access-role-select--general access-grants-role access-grants-role--editable access-role-select--public"
-        label="Access role for anyone with the link"
+        label=${`Access role for anyone with the link (${getAccessScopeLabel(scope)})`}
         .srOnlyLabel=${true}
         .disabled=${this.disabled}
         .value=${role}
@@ -229,7 +244,7 @@ export default class AccessControlGeneralAccess extends WebComponent {
       ? html`
         <solid-ui-combobox
           class="access-scope-select access-scope-select--compact"
-          label="Access scope for ${variant === 'authenticated' ? 'logged-in users' : 'anyone with the link'}"
+          label=${`Access scope for ${variant === 'authenticated' ? 'logged-in users' : 'anyone with the link'} (${getAccessScopeLabel(value)})`}
           .srOnlyLabel=${true}
           .disabled=${this.disabled || (variant === 'authenticated' ? this.authenticatedAccessEntries : this.publicAccessEntries).some(entry => entry.role === 'Mixed permissions')}
           .value=${value}
@@ -313,8 +328,8 @@ export default class AccessControlGeneralAccess extends WebComponent {
             <div class="access-grants-general-share-entry">
               ${this.renderScopeSelector(options.variant, index, entry.scope)}
               ${options.variant === 'authenticated'
-                ? this.renderAuthenticatedModeSelector(index, entry.role, entry.authorizations)
-                : this.renderPublicModeSelector(index, entry.role, entry.authorizations)}
+                ? this.renderAuthenticatedModeSelector(index, entry.role, entry.scope, entry.authorizations)
+                : this.renderPublicModeSelector(index, entry.role, entry.scope, entry.authorizations)}
             </div>
           `)}
         </div>

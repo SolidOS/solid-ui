@@ -7,8 +7,8 @@ export async function applyAccessChanges (
   options: { containerScope?: AccessSaveScope } = {}
 ): Promise<AccessSaveError[]> {
   const errors: AccessSaveError[] = []
-  const scope = options.containerScope ?? 'file'
   const isContainer = new URL(subjectUri).pathname.endsWith('/')
+  const scope = options.containerScope ?? (isContainer ? 'folder+contents' : 'file')
   const acl = solidLogicSingleton.acl
   const grantPlanners = {
     file: acl.planGrant,
@@ -26,7 +26,29 @@ export async function applyAccessChanges (
   const orderedChanges = [...accessChanges].sort((left, right) =>
     Number(isControlGrant(right.role)) - Number(isControlGrant(left.role)) ||
     Number(isDestructiveControlChange(left)) - Number(isDestructiveControlChange(right)))
-  let controlGrantFailed = false
+  type PreplannedChange = {
+    plan?: Awaited<ReturnType<typeof acl.planChangeContainerAccess>>
+    error?: unknown
+  }
+  const preplanned = new Map<AccessChange, PreplannedChange>()
+  for (const change of orderedChanges) {
+    if (!isContainer || !isDestructiveControlChange(change) || !hasReciprocalTransfer(change, orderedChanges)) continue
+    try {
+      const selectedScope = change.scope ?? scope
+      const saveScope = toAccessSaveScope(selectedScope)
+      preplanned.set(change, {
+        plan: await acl.planChangeContainerAccess(subjectUri, change.subject, {
+          previousScope: change.previousScope!,
+          scope: saveScope === 'container' ? 'folder' : saveScope === 'file' ? change.previousScope! : saveScope,
+          modes: requireModes(getModes(change.subject, change.role)),
+          authorizationIds: change.authorizationIds
+        })
+      })
+    } catch (error) {
+      preplanned.set(change, { error })
+    }
+  }
+  let controlGrantFailed = [...preplanned.values()].some(change => change.error !== undefined)
   const handled = new Set<AccessChange>()
 
   for (const change of orderedChanges) {
@@ -37,11 +59,14 @@ export async function applyAccessChanges (
     const partner = isContainer ? findSwapPartner(change, orderedChanges, handled) : undefined
     if (partner) handled.add(partner)
     try {
+      const plannedChange = preplanned.get(change)
+      if (plannedChange?.error) throw plannedChange.error
       if (controlGrantFailed && (!isControlGrant(role) || isDestructiveControlChange(change))) {
         throw new Error('Access change was not applied because a replacement Control grant failed.')
       }
       const modes = role === 'No Access' || role === 'Mixed permissions' ? undefined : getModes(subject, role)
-      const plan = partner && previousScope && changeScope && partner.previousScope && partner.scope
+      const plan = plannedChange?.plan ??
+        (partner && previousScope && changeScope && partner.previousScope && partner.scope
         ? await acl.planSwapContainerAccess(subjectUri, subject, [
           {
             previousScope,
@@ -66,7 +91,7 @@ export async function applyAccessChanges (
           })
           : role === 'No Access'
             ? await revokePlanners[saveScope](subjectUri, subject)
-            : await grantPlanners[saveScope](subjectUri, subject, requireModes(modes))
+            : await grantPlanners[saveScope](subjectUri, subject, requireModes(modes)))
 
       await acl.applyPlan(plan)
     } catch (error) {
@@ -106,9 +131,22 @@ function isControlGrant (role: AccessChange['role']): boolean {
 }
 
 function isDestructiveControlChange (change: AccessChange): boolean {
-  return isControlGrant(change.role) &&
-    change.previousScope === 'folder+contents' &&
-    (change.scope === 'folder' || change.scope === 'contents')
+  if (!isControlGrant(change.role) || !change.previousScope || !change.scope) return false
+  if (change.previousScope === 'folder+contents') {
+    return change.scope === 'folder' || change.scope === 'contents'
+  }
+  return (change.previousScope === 'folder' && change.scope === 'contents') ||
+    (change.previousScope === 'contents' && change.scope === 'folder')
+}
+
+function hasReciprocalTransfer (change: AccessChange, changes: AccessChange[]): boolean {
+  return changes.some(candidate =>
+    candidate !== change &&
+    isDestructiveControlChange(candidate) &&
+    candidate.subject.type === change.subject.type &&
+    candidate.subject.iri !== change.subject.iri &&
+    candidate.previousScope === change.scope &&
+    candidate.scope === change.previousScope)
 }
 
 function toAccessSaveScope (scope: ContainerAccessScope | AccessSaveScope): AccessSaveScope {
