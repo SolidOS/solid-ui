@@ -1005,8 +1005,17 @@ export default class AccessControlModal extends DialogComponent<void> {
       return []
     }
 
-    const buildChanges = (subject: typeof Authenticated, labelText: string, entries: GeneralAccessEntry[], initial: GeneralAccessEntry[]) =>
-      entries.flatMap((entry, index) => {
+    const buildChanges = (subject: typeof Authenticated, labelText: string, entries: GeneralAccessEntry[], initial: GeneralAccessEntry[]) => {
+      const representedEntryIds = new Set(entries.map(entry => entry.id).filter((id): id is string => Boolean(id)))
+      const representedAuthorizationIds = new Set(entries
+        .flatMap(entry => entry.authorizations ?? [])
+        .map(authorization => authorization.id)
+        .filter((id): id is string => Boolean(id)))
+      const getAuthorizationIds = (entry: GeneralAccessEntry) => [...new Set((entry.authorizations ?? [])
+        .map(authorization => authorization.id)
+        .filter((id): id is string => Boolean(id)))]
+      const mergedEntryRepresentsAll = entries.length === 1 && entries[0].scope === 'folder+contents'
+      const changes = entries.flatMap((entry, index) => {
         const previous = entry.id
           ? initial.find(candidate => candidate.id === entry.id)
           : initial[index]
@@ -1031,6 +1040,29 @@ export default class AccessControlModal extends DialogComponent<void> {
           authorizationIds: authorizations.length ? authorizationIds : undefined
         }]
       })
+      const missingRevocations = initial
+        .filter(entry => entry.role !== 'No Access')
+        .filter(entry => {
+          const authorizationIds = getAuthorizationIds(entry)
+          const representedByScope = !entry.id && entries.some(candidate =>
+            candidate.role !== 'No Access' &&
+            (candidate.scope === entry.scope || candidate.scope === 'folder+contents'))
+          return !mergedEntryRepresentsAll &&
+            Boolean(entry.id || authorizationIds.length) &&
+            !representedEntryIds.has(entry.id ?? '') &&
+            !representedByScope &&
+            !authorizationIds.some(id => representedAuthorizationIds.has(id))
+        })
+        .map(entry => ({
+          subject,
+          role: 'No Access' as const,
+          label: labelText,
+          scope: this.isContainer() ? entry.scope : undefined,
+          previousScope: this.isContainer() ? entry.scope : undefined,
+          authorizationIds: getAuthorizationIds(entry).length ? getAuthorizationIds(entry) : undefined
+        }))
+      return [...changes, ...missingRevocations]
+    }
 
     return [
       ...buildChanges(Authenticated, 'Authenticated users', this.authenticatedAccessEntries, this.authenticatedAccessEntriesInitial),

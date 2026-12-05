@@ -318,6 +318,42 @@ describe('AccessControlModal submit', () => {
       }])
     })
 
+    it('revokes an initial scope removed by merging and narrowing a row before saving', () => {
+      const element = document.createElement('solid-ui-access-control-modal') as any
+      element.subjectUri = 'https://example.com/container/'
+      element.publicAccessEntriesInitial = [
+        {
+          id: 'public:folder',
+          scope: 'folder',
+          role: 'Viewer',
+          authorizations: [{ id: 'folder-auth' }]
+        },
+        {
+          id: 'public:contents',
+          scope: 'contents',
+          role: 'Editor',
+          authorizations: [{ id: 'contents-auth' }]
+        }
+      ]
+      element.publicAccessEntries = element.publicAccessEntriesInitial.map((entry: object) => ({ ...entry }))
+
+      element.onGeneralAccessScopeInput(new CustomEvent('general-access-scope-changed', {
+        detail: { variant: 'public', index: 0, scope: 'folder+contents' }
+      }))
+      element.onGeneralAccessScopeInput(new CustomEvent('general-access-scope-changed', {
+        detail: { variant: 'public', index: 0, scope: 'folder' }
+      }))
+
+      expect(element.getGeneralAccessChanges()).toEqual([{
+        subject: { type: 'agentClass', iri: publicIri },
+        role: 'No Access',
+        label: 'Public',
+        scope: 'contents',
+        previousScope: 'contents',
+        authorizationIds: ['contents-auth']
+      }])
+    })
+
     it('targets the original authorization when changing a General Access role', async () => {
       const element = document.createElement('solid-ui-access-control-modal') as any
       element.subjectUri = resource
@@ -408,6 +444,41 @@ describe('AccessControlModal submit', () => {
     expect(element.shadowRoot.querySelector('.access-role-readonly')?.getAttribute('title'))
       .toBe('This access has conditional permissions. Please update it in the app that created them.')
     expect(element.shadowRoot.querySelector('.access-role-readonly .sr-only')?.textContent?.trim())
+      .toBe('This access has conditional permissions. Please update it in the app that created them.')
+    expect(element.shadowRoot.querySelector('solid-ui-combobox.access-grants-role--editable')).toBeNull()
+    expect(element.shadowRoot.querySelector('solid-ui-combobox.access-scope-select').disabled).toBe(true)
+
+    document.body.removeChild(element)
+  })
+
+  it('renders a conditional shared grant as read-only even with one role', async () => {
+    const element = document.createElement('solid-ui-access-control-shared-access') as any
+    const alice = 'https://alice.example/profile#me'
+    const authorization = {
+      id: 'alice-conditional-read',
+      agent: [alice],
+      agentGroup: [],
+      agentClass: [],
+      origin: [],
+      mode: ['Read'],
+      condition: [{ id: 'condition', blankNode: false, properties: {} }]
+    }
+    element.showContainerScope = true
+    element.accessGrantViewModels = [{
+      id: 'alice-conditional',
+      authorization,
+      authorizations: [authorization],
+      role: 'Viewer',
+      initialRole: 'Viewer',
+      subjects: [{ type: 'agent', iri: alice }],
+      scope: 'folder',
+      initialScope: 'folder',
+      subjectLabel: 'Alice'
+    }]
+    document.body.appendChild(element)
+    await element.updateComplete
+
+    expect(element.shadowRoot.querySelector('.access-role-readonly')?.getAttribute('title'))
       .toBe('This access has conditional permissions. Please update it in the app that created them.')
     expect(element.shadowRoot.querySelector('solid-ui-combobox.access-grants-role--editable')).toBeNull()
     expect(element.shadowRoot.querySelector('solid-ui-combobox.access-scope-select').disabled).toBe(true)
@@ -1839,12 +1910,20 @@ describe('AccessControlModal submit', () => {
     expect(infoDialog.getAttribute('aria-describedby')).toBe('general-access-info-message')
     expect(infoButton.getAttribute('aria-controls')).toBe('general-access-info-dialog')
     infoDialog.showModal = vi.fn()
+    const parentDialog = generalAccess.closest('solid-ui-dialog')
+    await parentDialog.updateComplete
+    vi.spyOn(parentDialog.shadowRoot.querySelector('dialog'), 'getBoundingClientRect')
+      .mockReturnValue(new DOMRect(20, 20, 320, 500))
+    vi.spyOn(infoButton, 'getBoundingClientRect').mockReturnValue(new DOMRect(245, 100, 42, 42))
+    vi.spyOn(infoDialog, 'getBoundingClientRect').mockReturnValue(new DOMRect(0, 0, 296, 80))
     expect(generalAccess.shadowRoot.querySelectorAll('.access-grants-general-info-button')).toHaveLength(2)
     expect(generalAccess.shadowRoot.textContent).not.toContain('Users must sign in to SolidOS')
     infoButton.click()
     await generalAccess.updateComplete
     expect(generalAccess.shadowRoot.textContent).toContain('Users must sign in to SolidOS')
     expect(infoDialog.getAttribute('aria-labelledby')).toBe('general-access-info-authenticated')
+    expect(infoDialog.style.maxWidth).toBe('296px')
+    expect(infoDialog.style.left).toBe('32px')
     const publicInfoButton = generalAccess.shadowRoot.querySelectorAll('.access-grants-general-info-button')[1] as HTMLButtonElement
     publicInfoButton.click()
     await generalAccess.updateComplete

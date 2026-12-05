@@ -210,6 +210,7 @@
       width: 42px;
       height: 42px;
       padding: 13px;
+      margin: -8px -8px 0 0;
       flex: 0 0 42px;
       border: 0;
       border-radius: 50%;
@@ -262,10 +263,6 @@
       }
     }
 
-    .access-grants-general-info-dialog {
-      width: calc(100vw - 24px);
-      max-width: none;
-    }
   }
 }
 
@@ -301,8 +298,4 @@
     }
   }
 
-  .access-grants-general-info-dialog {
-    width: calc(100vw - 24px);
-    max-width: none;
-  }
 }

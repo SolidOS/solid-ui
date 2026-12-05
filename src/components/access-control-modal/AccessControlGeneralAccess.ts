@@ -254,16 +254,18 @@ export default class AccessControlGeneralAccess extends WebComponent {
       const anchor = this.informationAnchor.getBoundingClientRect()
       if (this.informationDialog.open) this.informationDialog.close()
       this.informationDialog.showModal()
-      // Keep the modal beside its button and within the viewport, including
-      // browsers without CSS anchor positioning and position-try fallbacks.
-      // Those CSS features could replace this calculation when older browsers
-      // no longer need to be supported.
-      const dialog = this.informationDialog.getBoundingClientRect()
       const horizontalMargin = 12
       const verticalMargin = 12
+      const parentDialog = this.closest('solid-ui-dialog')?.shadowRoot?.querySelector('dialog')
+      const parentBounds = parentDialog?.getBoundingClientRect()
+      const leftEdge = Math.max(0, parentBounds?.left ?? 0)
+      const rightEdge = Math.min(window.innerWidth, parentBounds?.right ?? window.innerWidth)
+      const availableWidth = rightEdge - leftEdge - 2 * horizontalMargin
+      this.informationDialog.style.maxWidth = availableWidth > 0 ? `${availableWidth}px` : ''
+      const dialog = this.informationDialog.getBoundingClientRect()
       const left = Math.min(
-        Math.max(horizontalMargin, anchor.left),
-        Math.max(horizontalMargin, window.innerWidth - dialog.width - horizontalMargin)
+        Math.max(leftEdge + horizontalMargin, anchor.left),
+        Math.max(leftEdge + horizontalMargin, rightEdge - dialog.width - horizontalMargin)
       )
       const belowTop = anchor.bottom + 8
       const top = belowTop + dialog.height <= window.innerHeight - verticalMargin
