@@ -1198,17 +1198,15 @@ describe('AccessControlModal submit', () => {
       subjectLabel: 'Alice',
       subjects: [{ type: 'agent', iri: 'https://alice.example.com/profile/card.ttl#me' }]
     }]
-    document.body.appendChild(element)
 
     addExistingOwner(element)
     await element.saveAccessChanges('file')
-    await element.updateComplete
 
+    expect(planRevoke).toHaveBeenCalled()
     expect(element.saveErrors[0]).toMatchObject({
       action: 'revoke',
       message: 'revoke failed'
     })
-    document.body.removeChild(element)
   })
 
   it('attempts every queued change and reports only the failed changes', async () => {

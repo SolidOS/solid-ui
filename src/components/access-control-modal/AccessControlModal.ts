@@ -850,9 +850,13 @@ export default class AccessControlModal extends DialogComponent<void> {
     }
 
     const saveStartedConnected = this.isConnected
+    const originatingSubjectUri = this.subjectUri
+    const originatingLifecycleVersion = this.accessControlLifecycleVersion
     if (saveStartedConnected) {
       await this.updateComplete
-      if (!this.isConnected || this.submitting || !this.canMutate()) return false
+      if (!this.isConnected || this.submitting || !this.canMutate() ||
+          this.subjectUri !== originatingSubjectUri ||
+          this.accessControlLifecycleVersion !== originatingLifecycleVersion) return false
     }
 
     const unassignedGrant = this.pendingAccessGrants.find(grant => grant.role === 'No Access')
