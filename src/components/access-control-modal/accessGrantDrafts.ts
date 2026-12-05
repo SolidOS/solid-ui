@@ -64,6 +64,15 @@ export function getMixedPermissionsMessage (authorizations: AccessAuthorization[
     : 'This access has different permission rules that cannot be changed here.'
 }
 
+export function accessScopesOverlap (
+  left: ContainerAccessScope | undefined,
+  right: ContainerAccessScope | undefined
+): boolean {
+  const first = left ?? 'folder+contents'
+  const second = right ?? 'folder+contents'
+  return first === 'folder+contents' || second === 'folder+contents' || first === second
+}
+
 export function createAccessGrantDraft (authorization: AccessAuthorization): AccessGrantDraft {
   const sharedAuthorization = getSharedAuthorization(authorization)
   return {
@@ -256,13 +265,14 @@ export function getChangedAccessGrants (drafts: AccessGrantDraft[]): ChangedAcce
       !(role === 'No Access' && initialRole === 'No Access') &&
       (role !== initialRole || scope !== initialScope) &&
       subjects.length > 0)
-    .map(({ authorization, authorizations, subjects, role, scope, initialScope }) => ({
+    .map(({ authorization, authorizations, subjects, role, scope, initialScope, initialRole }) => ({
       authorization,
       ...(authorizations ? { authorizations } : {}),
       subjects,
       role,
       scope,
-      initialScope
+      initialScope,
+      ...(initialRole === 'No Access' ? { initialRole } : {})
     }))
 }
 
@@ -323,6 +333,22 @@ export function stagePendingAccessGrant (
 ): { drafts: AccessGrantDraft[], pending: PendingAccessGrant[] } | { error: InputAccessControlError } {
   const grant = { ...addition }
   const matches = (subject: AccessSubject) => subject.type === grant.subjectType && subject.iri === grant.subjectValue
+  const overlappingDraft = drafts.find(draft =>
+    draft.role !== 'No Access' &&
+    draft.subjects.some(matches) &&
+    accessScopesOverlap(draft.scope, grant.scope) &&
+    (draft.role === 'Mixed permissions' ||
+      draft.authorizations?.some(authorization => authorization.condition?.length)))
+  if (overlappingDraft) {
+    return {
+      error: {
+        action: 'input',
+        targetUri: grant.subjectValue,
+        label: grant.label,
+        message: getMixedPermissionsMessage(overlappingDraft.authorizations)
+      }
+    }
+  }
   if (!advanced) {
     const deduped = new Map([...pending, grant].map(item => [JSON.stringify([item.subjectType, item.subjectValue, item.scope ?? 'folder+contents']), item]))
     return { drafts, pending: [...deduped.values()] }

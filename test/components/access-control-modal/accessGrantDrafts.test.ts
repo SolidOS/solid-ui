@@ -206,6 +206,45 @@ describe('access-control grant drafts', () => {
     expect(pending).toHaveLength(1)
   })
 
+  it('rejects a basic-mode re-add for an overlapping conditional draft', () => {
+    const alice = 'https://alice.example/profile#me'
+    const draft = {
+      id: 'existing',
+      authorization: {
+        agent: [alice],
+        agentClass: [],
+        agentGroup: [],
+        origin: [],
+        mode: ['Read'] as AccessMode[]
+      },
+      authorizations: [{
+        agent: [alice],
+        agentClass: [],
+        agentGroup: [],
+        origin: [],
+        mode: ['Read'] as AccessMode[],
+        condition: [{ id: 'condition', blankNode: false, properties: {} }]
+      }],
+      subjects: [{ type: 'agent' as const, iri: alice }],
+      role: 'Viewer' as const,
+      initialRole: 'Viewer' as const,
+      subjectLabel: 'Alice',
+      scope: 'folder+contents' as const,
+      initialScope: 'folder+contents' as const
+    }
+
+    expect(stagePendingAccessGrant([draft], [], {
+      subjectType: 'agent',
+      subjectValue: alice,
+      role: 'Viewer',
+      label: 'Alice'
+    }, false, 'split')).toMatchObject({
+      error: {
+        message: 'This access has conditional permissions. Please update it in the app that created them.'
+      }
+    })
+  })
+
   it('preserves complementary pending grants when adding or replacing a basic-mode recipient', () => {
     const alice = { subjectType: 'agent' as const, subjectValue: 'https://alice.example/profile#me', label: 'Alice', role: 'Viewer' as const }
     const bob = { ...alice, subjectValue: 'https://bob.example/profile#me', label: 'Bob' }
