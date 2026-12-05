@@ -13,8 +13,7 @@
     padding: 0 10px;
     align-self: stretch;
 
-    solid-ui-combobox,
-    solid-ui-input {
+    solid-ui-combobox {
       --solid-ui-input-border-color: var(--solid-ui-color-slate-200, #E2E8F0);
     }
 
@@ -39,17 +38,19 @@
     }
 
     .access-grants-general-share {
-      display: flex;
-      align-items: center;
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 150px 120px;
+      align-items: start;
       gap: 10px;
       align-self: stretch;
 
       .access-grants-general-share-content {
+        grid-column: 1;
+        grid-row: 1;
         display: flex;
         flex-direction: row;
         align-items: flex-start;
         gap: 10px;
-        flex: 1 0 0;
 
         .access-grants-general-share-icon {
           display: flex;
@@ -73,12 +74,13 @@
           flex-shrink: 0;
           aspect-ratio: 1/1;
 
-          icon-lucide-globe {
+          .access-grants-general-share-icon-image {
             width: 17.5px;
             height: 17.5px;
             flex-shrink: 0;
             aspect-ratio: 1/1;
           }
+
         }
 
         .access-grants-general-share-text {
@@ -86,16 +88,63 @@
           min-width: 0;
 
           .access-grants-general-share-text-title {
+            display: flex;
+            align-items: center;
+            gap: 4px;
             color: var(--solid-ui-color-gray-900, #101828);
-            font-size: var(--solid-ui-font-size-sm, .875rem);
+            font-size: var(--solid-ui-font-size-xs, .75rem);
             font-weight: 600;
+
+            .access-grants-general-info-button {
+              display: inline-flex;
+              align-items: center;
+              justify-content: center;
+              width: 42px;
+              height: 42px;
+              padding: 13px;
+              flex: 0 0 42px;
+              border: 0;
+              border-radius: 50%;
+              color: var(--solid-ui-color-gray-600, #4A5565);
+              background: transparent;
+              cursor: pointer;
+
+              &:hover,
+              &:focus-visible {
+                color: var(--solid-ui-color-gray-900, #101828);
+                background: var(--solid-ui-color-slate-100, #F1F5F9);
+              }
+
+              icon-lucide-info {
+                width: 16px;
+                height: 16px;
+              }
+            }
           }
 
-          .access-grants-general-share-text-description {
-            color: var(--solid-ui-color-gray-700, #364153);
-            font-size: var(--solid-ui-font-size-sm, .875rem);
-          }
         }
+      }
+
+      .access-grants-general-share-entries {
+        grid-column: 2 / 4;
+        grid-row: 1;
+        display: flex;
+        flex-direction: column;
+        gap: 4px;
+      }
+
+      .access-grants-general-share-entry {
+        display: flex;
+        align-items: center;
+        justify-content: flex-end;
+        gap: 10px;
+      }
+
+      .access-scope-select {
+        width: 150px;
+        min-width: 150px;
+        font-size: var(--solid-ui-font-size-xs, .75rem);
+        font-weight: 500;
       }
     }
   }
@@ -108,10 +157,145 @@
     font-weight: 500;
   }
 
+  .access-role-readonly {
+    display: inline-flex;
+    width: 120px;
+    min-width: 120px;
+    box-sizing: border-box;
+    align-items: center;
+    min-height: 36px;
+    color: var(--solid-ui-color-gray-600, #4A5565);
+    font-size: var(--solid-ui-font-size-xs, .75rem);
+    font-weight: 500;
+  }
+
   .access-role-select--compact {
     display: block;
     max-width: 100%;
     --solid-ui-input-border-color: transparent;
     margin-top: 0;
   }
+
+  .access-grants-general-info-dialog {
+    position: fixed;
+    left: 0;
+    top: 0;
+    box-sizing: border-box;
+    width: min(320px, calc(100vw - 32px));
+    max-width: min(320px, calc(100vw - 32px));
+    max-height: calc(100vh - 24px);
+    margin: 0;
+    padding: 16px;
+    align-items: flex-start;
+    gap: 8px;
+    overflow: auto;
+    border: 1px solid var(--solid-ui-color-slate-200, #E2E8F0);
+    border-radius: 6px;
+    color: var(--solid-ui-color-gray-700, #364153);
+    font-size: var(--solid-ui-font-size-xs, .75rem);
+
+    &[open] {
+      display: flex;
+    }
+
+    p {
+      margin: 0;
+      flex: 1;
+    }
+
+    .access-grants-general-info-dialog-close {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 42px;
+      height: 42px;
+      padding: 13px;
+      margin: -8px -8px 0 0;
+      flex: 0 0 42px;
+      border: 0;
+      border-radius: 50%;
+      color: var(--solid-ui-color-gray-900, #101828);
+      background: transparent;
+      cursor: pointer;
+
+      &:hover,
+      &:focus-visible {
+        background: var(--solid-ui-color-slate-100, #F1F5F9);
+      }
+
+      icon-lucide-x {
+        width: 16px;
+        height: 16px;
+      }
+    }
+
+  }
+
+  @media (max-width: 768px) {
+    .access-grants-general {
+      padding: 0;
+
+      .access-grants-general-share {
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+
+        .access-grants-general-share-content {
+          width: 100%;
+          flex: 0 0 auto;
+        }
+
+        .access-grants-general-share-entries {
+          width: 100%;
+        }
+
+        .access-grants-general-share-entry {
+          justify-content: flex-start;
+          flex-wrap: wrap;
+        }
+
+        .access-scope-select,
+        .access-role-select--general {
+          min-width: 0;
+          width: auto;
+          flex: 1 1 140px;
+        }
+      }
+    }
+
+  }
+}
+
+:host([layout='mobile']) {
+  .access-grants-general {
+    padding: 0;
+
+    .access-grants-general-share {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+
+      .access-grants-general-share-content {
+        width: 100%;
+        flex: 0 0 auto;
+      }
+
+      .access-grants-general-share-entries {
+        width: 100%;
+      }
+
+      .access-grants-general-share-entry {
+        justify-content: flex-start;
+        flex-wrap: wrap;
+      }
+
+      .access-scope-select,
+      .access-role-select--general {
+        min-width: 0;
+        width: auto;
+        flex: 1 1 140px;
+      }
+    }
+  }
+
 }

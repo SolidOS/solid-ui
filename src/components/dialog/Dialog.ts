@@ -69,7 +69,7 @@ export default class Dialog extends WebComponent {
       : nothing
 
     return html`
-        <dialog>
+        <dialog aria-label=${this.title || nothing}>
             <slot name="header">${header}</slot>
             <slot></slot>
             <slot name="footer"></slot>

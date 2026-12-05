@@ -11,7 +11,8 @@ import '@/components/combobox-option'
 import '~icons/lucide/globe'
 
 import styles from './AccessControlSharedAccess.styles.css'
-import type { AccessDisplayRole, AccessGrantRoleChangedDetail, AccessGrantScopeChangedDetail, AccessGrantViewModel } from './types'
+import type { AccessGrantRoleChangedDetail, AccessGrantScopeChangedDetail, AccessGrantViewModel } from './types'
+import { getMixedPermissionsMessage } from './accessGrantDrafts'
 
 @customElement('solid-ui-access-control-shared-access')
 export default class AccessControlSharedAccess extends WebComponent {
@@ -94,18 +95,19 @@ export default class AccessControlSharedAccess extends WebComponent {
   }
 
   private renderAccessGrant (entry: AccessGrantViewModel) {
+    const hasConditionalPermissions = entry.authorizations?.some(authorization => authorization.condition?.length) ?? false
     return html`
       <li>
         ${this.renderAuthorizationBadge(entry.authorization, entry.subjectLabel)}
         <h3>${entry.subjectLabel}</h3>
-        ${this.showContainerScope && (this.advancedSharingOpen || entry.scope !== 'folder+contents')
+        ${this.showContainerScope
           ? html`
             <div class="access-scope-control">
               <solid-ui-combobox
                 class="access-scope-select access-scope-select--compact"
                 label="Applies To"
                 .srOnlyLabel=${true}
-                .disabled=${this.disabled}
+                .disabled=${this.disabled || entry.role === 'Mixed permissions' || hasConditionalPermissions}
                 .value=${entry.scope ?? 'folder+contents'}
                 @change=${(event: ComboboxChangeEvent) => this.onAccessGrantScopeChange(entry.id, event)}
               >
@@ -116,7 +118,7 @@ export default class AccessControlSharedAccess extends WebComponent {
             </div>
           `
           : nothing}
-        ${this.renderAuthorizationRole(entry.role, entry.id, entry.subjectLabel)}
+        ${this.renderAuthorizationRole(entry)}
       </li>
     `
   }
@@ -187,15 +189,30 @@ export default class AccessControlSharedAccess extends WebComponent {
     return (initials || value.slice(0, maxWords)).toUpperCase()
   }
 
-  private renderAuthorizationRole (role: AccessDisplayRole, id: string, subjectLabel: string) {
+  private renderAuthorizationRole (entry: AccessGrantViewModel) {
+    const hasConditionalPermissions = entry.authorizations?.some(authorization => authorization.condition?.length) ?? false
+    if (entry.role === 'Mixed permissions' || hasConditionalPermissions) {
+      const message = getMixedPermissionsMessage(entry.authorizations)
+      return html`
+        <span
+          class="access-role-readonly"
+          role="status"
+          title=${message}
+        >
+          Mixed permissions
+          <span class="sr-only">${message}</span>
+        </span>
+      `
+    }
+
     return html`
       <solid-ui-combobox
-        class="access-role-select access-role-select--compact access-grants-role access-grants-role--editable ${role === 'Owner' ? 'access-grants-role--owner' : ''}"
-        label="Access role for ${subjectLabel}"
+        class="access-role-select access-role-select--compact access-grants-role access-grants-role--editable ${entry.role === 'Owner' ? 'access-grants-role--owner' : ''}"
+        label="Access role for ${entry.subjectLabel}"
         .srOnlyLabel=${true}
         .disabled=${this.disabled}
-        .value=${role}
-        @change=${(event: ComboboxChangeEvent) => this.onAccessGrantRoleChange(id, event)}
+        .value=${entry.role}
+        @change=${(event: ComboboxChangeEvent) => this.onAccessGrantRoleChange(entry.id, event)}
       >
         ${this.renderGrantRoleOptions()}
       </solid-ui-combobox>
