@@ -3,6 +3,8 @@
  *
  * This works using `<solid-ui-dialogs-root>` to orchestrate the opening and closing of dialogs under the hood. If
  * you're using `<solid-ui-provider>`, it comes configured out of the box.
+ *
+ * Give each dialog a title; it is also used as the native dialog's accessible name.
  */
 declare const meta: {
     readonly title: "Advanced/Dialogs";

@@ -15,6 +15,7 @@ export default class AccessControlAddAccess extends WebComponent {
     accessor showAdvancedToggle: boolean;
     accessor advancedSharingOpen: boolean;
     private accessor roleCombobox;
+    focusAdvancedToggle(): void;
     protected updated(changedProperties: PropertyValues<this>): void;
     private onAdvancedSharingToggle;
     private onPrincipalInput;

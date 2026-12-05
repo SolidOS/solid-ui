@@ -231,7 +231,7 @@ new (E = (m = /*#__PURE__*/ new WeakMap(), h = /*#__PURE__*/ new WeakMap(), g = 
         </solid-ui-dialog-header>
         ` : r;
 		return n`
-        <dialog>
+        <dialog aria-label=${this.title || r}>
             <slot name="header">${e}</slot>
             <slot></slot>
             <slot name="footer"></slot>

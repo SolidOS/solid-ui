@@ -1,0 +1,2 @@
+var e=require("lit").css`:host .access-control-mode-confirmation-content{box-sizing:border-box;border-radius:5px;width:100%;max-width:540px;padding:15px}:host .access-control-mode-confirmation-content p{margin:0;line-height:1.5}:host .access-control-mode-actions{justify-content:flex-end;gap:15px;width:100%;display:flex}`;module.exports=e;
+//# sourceMappingURL=AdvancedSharingExitConfirmation.styles.css.cjs.js.map

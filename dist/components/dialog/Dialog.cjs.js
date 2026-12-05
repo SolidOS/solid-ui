@@ -8,7 +8,7 @@ require("../../lib/components/index.cjs.js");const e=require("../../lib/componen
             </solid-ui-button>
         </solid-ui-dialog-header>
         `:n.nothing;return n.html`
-        <dialog>
+        <dialog aria-label=${this.title||n.nothing}>
             <slot name="header">${e}</slot>
             <slot></slot>
             <slot name="footer"></slot>

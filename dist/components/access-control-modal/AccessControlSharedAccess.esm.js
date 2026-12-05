@@ -11,33 +11,34 @@ import "../combobox/index.esm.js";
 import "../combobox-option/index.esm.js";
 import "../../_virtual/~icons/lucide/globe.esm.js";
 import l from "./AccessControlSharedAccess.styles.css.esm.js";
+import { getMixedPermissionsMessage as u } from "./accessGrantDrafts.esm.js";
 // src/components/access-control-modal/AccessControlSharedAccess.ts
-var u, d, f, p, m, h, g, _, v, y, b, x, S, C, w, T, E, D, O, k, A, j, M;
-function N(e, t, n) {
-	P(e, t), t.set(e, n);
+var d, f, p, m, h, g, _, v, y, b, x, S, C, w, T, E, D, O, k, A, j, M, N;
+function P(e, t, n) {
+	F(e, t), t.set(e, n);
 }
-function P(e, t) {
+function F(e, t) {
 	if (t.has(e)) throw TypeError("Cannot initialize the same private elements twice on an object");
 }
-function F(e, t, n) {
-	return e.set(L(e, t), n), n;
+function I(e, t, n) {
+	return e.set(R(e, t), n), n;
 }
-function I(e, t) {
-	return e.get(L(e, t));
+function L(e, t) {
+	return e.get(R(e, t));
 }
-function L(e, t, n) {
+function R(e, t, n) {
 	if (typeof e == "function" ? e === t : e.has(t)) return arguments.length < 3 ? t : n;
 	throw TypeError("Private element is not present on this object");
 }
-function R(e, t, n) {
-	return (t = B(t)) in e ? Object.defineProperty(e, t, {
+function z(e, t, n) {
+	return (t = V(t)) in e ? Object.defineProperty(e, t, {
 		value: n,
 		enumerable: !0,
 		configurable: !0,
 		writable: !0
 	}) : e[t] = n, e;
 }
-function z(e, t, n, r, i, a) {
+function B(e, t, n, r, i, a) {
 	function o(e, t, n) {
 		return function(r, i) {
 			return n && n(r), e[t].call(r, i);
@@ -60,13 +61,13 @@ function z(e, t, n, r, i, a) {
 			n || Array.isArray(_) || (_ = [_]);
 			var b = {}, x = [], S = i === 3 ? "get" : i === 4 || p ? "set" : "value";
 			d ? (f || p ? b = {
-				get: H(function() {
+				get: U(function() {
 					return v(this);
 				}, r, "get"),
 				set: function(e) {
 					t[4](this, e);
 				}
-			} : b[S] = v, f || H(b[S], r, i === 2 ? "" : S)) : f || (b = Object.getOwnPropertyDescriptor(e, r));
+			} : b[S] = v, f || U(b[S], r, i === 2 ? "" : S)) : f || (b = Object.getOwnPropertyDescriptor(e, r));
 		}
 		for (var C = e, w = _.length - 1; w >= 0; w -= n ? 2 : 1) {
 			var T = _[w], E = n ? _[w - 1] : void 0, D = {}, O = {
@@ -126,7 +127,7 @@ function z(e, t, n, r, i, a) {
 	if (arguments.length >= 6) var d = a[Symbol.metadata || Symbol.for("Symbol.metadata")];
 	var f = Object.create(d ?? null), p = function(e, t, n, r) {
 		var i, a, o = [], c = function(t) {
-			return U(t) === e;
+			return W(t) === e;
 		}, u = /* @__PURE__ */ new Map();
 		function d(e) {
 			e && o.push(s.bind(null, e));
@@ -140,7 +141,7 @@ function z(e, t, n, r, i, a) {
 					if (!0 === x || x === 3 && m !== 4 || x === 4 && m !== 3) throw Error("Attempted to decorate a public method/accessor that has the same name as a previously decorated public method/accessor. This is not currently supported by the decorators plugin. Property name was: " + h);
 					u.set(b, !(m > 2) || m);
 				}
-				l(v ? e : e.prototype, p, _, g ? "#" + h : B(h), m, r, v ? a ||= [] : i ||= [], o, v, g, y, m === 1, v && g ? c : n);
+				l(v ? e : e.prototype, p, _, g ? "#" + h : V(h), m, r, v ? a ||= [] : i ||= [], o, v, g, y, m === 1, v && g ? c : n);
 			}
 		}
 		return d(i), d(a), o;
@@ -153,11 +154,11 @@ function z(e, t, n, r, i, a) {
 		}
 	};
 }
-function B(e) {
-	var t = V(e, "string");
+function V(e) {
+	var t = H(e, "string");
 	return typeof t == "symbol" ? t : t + "";
 }
-function V(e, t) {
+function H(e, t) {
 	if (typeof e != "object" || !e) return e;
 	var n;
 	if (typeof Symbol < "u" && (n = e[Symbol.toPrimitive]) !== void 0) {
@@ -167,7 +168,7 @@ function V(e, t) {
 	}
 	return (t === "string" ? String : Number)(e);
 }
-function H(e, t, n) {
+function U(e, t, n) {
 	typeof t == "symbol" && (t = (t = t.description) === void 0 ? "" : "[" + t + "]");
 	try {
 		Object.defineProperty(e, "name", {
@@ -177,48 +178,48 @@ function H(e, t, n) {
 	} catch {}
 	return e;
 }
-function U(e) {
+function W(e) {
 	if (Object(e) !== e) throw TypeError("right-hand side of 'in' should be an object, got " + (e === null ? "null" : typeof e));
 	return e;
 }
-function W(e) {
+function G(e) {
 	return e;
 }
-b = [t("solid-ui-access-control-shared-access")];
-var G;
-new (j = (p = /*#__PURE__*/ new WeakMap(), m = /*#__PURE__*/ new WeakMap(), h = /*#__PURE__*/ new WeakMap(), g = /*#__PURE__*/ new WeakMap(), _ = /*#__PURE__*/ new WeakMap(), M = (x = a({ attribute: !1 }), C = a({ type: Boolean }), T = a({ type: Boolean }), D = a({ type: Boolean }), k = o(), "accessGrantViewModels"), f = class extends (u = n) {
+x = [t("solid-ui-access-control-shared-access")];
+var K;
+new (M = (m = /*#__PURE__*/ new WeakMap(), h = /*#__PURE__*/ new WeakMap(), g = /*#__PURE__*/ new WeakMap(), _ = /*#__PURE__*/ new WeakMap(), v = /*#__PURE__*/ new WeakMap(), N = (S = a({ attribute: !1 }), w = a({ type: Boolean }), E = a({ type: Boolean }), O = a({ type: Boolean }), A = o(), "accessGrantViewModels"), p = class extends (d = n) {
 	constructor(...e) {
-		super(...e), N(this, p, (v(this), S(this, []))), N(this, m, w(this, !1)), N(this, h, E(this, !1)), N(this, g, O(this, !1)), N(this, _, A(this, ""));
+		super(...e), P(this, m, (y(this), C(this, []))), P(this, h, T(this, !1)), P(this, g, D(this, !1)), P(this, _, k(this, !1)), P(this, v, j(this, ""));
 	}
-	get [M]() {
-		return I(p, this);
+	get [N]() {
+		return L(m, this);
 	}
 	set accessGrantViewModels(e) {
-		F(p, this, e);
+		I(m, this, e);
 	}
 	get disabled() {
-		return I(m, this);
+		return L(h, this);
 	}
 	set disabled(e) {
-		F(m, this, e);
+		I(h, this, e);
 	}
 	get showContainerScope() {
-		return I(h, this);
+		return L(g, this);
 	}
 	set showContainerScope(e) {
-		F(h, this, e);
+		I(g, this, e);
 	}
 	get advancedSharingOpen() {
-		return I(g, this);
+		return L(_, this);
 	}
 	set advancedSharingOpen(e) {
-		F(g, this, e);
+		I(_, this, e);
 	}
 	get searchValue() {
-		return I(_, this);
+		return L(v, this);
 	}
 	set searchValue(e) {
-		F(_, this, e);
+		I(v, this, e);
 	}
 	onSearchInput(e) {
 		let t = e.currentTarget;
@@ -259,17 +260,18 @@ new (j = (p = /*#__PURE__*/ new WeakMap(), m = /*#__PURE__*/ new WeakMap(), h = 
 		return this.accessGrantViewModels.filter(({ subjectLabel: t, subjects: n }) => n.length ? !e || t.toLowerCase().includes(e) : !1);
 	}
 	renderAccessGrant(e) {
+		let t = e.authorizations?.some((e) => e.condition?.length) ?? !1;
 		return r`
       <li>
         ${this.renderAuthorizationBadge(e.authorization, e.subjectLabel)}
         <h3>${e.subjectLabel}</h3>
-        ${this.showContainerScope && (this.advancedSharingOpen || e.scope !== "folder+contents") ? r`
+        ${this.showContainerScope ? r`
             <div class="access-scope-control">
               <solid-ui-combobox
                 class="access-scope-select access-scope-select--compact"
                 label="Applies To"
                 .srOnlyLabel=${!0}
-                .disabled=${this.disabled}
+                .disabled=${this.disabled || e.role === "Mixed permissions" || t}
                 .value=${e.scope ?? "folder+contents"}
                 @change=${(t) => this.onAccessGrantScopeChange(e.id, t)}
               >
@@ -279,7 +281,7 @@ new (j = (p = /*#__PURE__*/ new WeakMap(), m = /*#__PURE__*/ new WeakMap(), h = 
               </solid-ui-combobox>
             </div>
           ` : i}
-        ${this.renderAuthorizationRole(e.role, e.id, e.subjectLabel)}
+        ${this.renderAuthorizationRole(e)}
       </li>
     `;
 	}
@@ -326,15 +328,29 @@ new (j = (p = /*#__PURE__*/ new WeakMap(), m = /*#__PURE__*/ new WeakMap(), h = 
 	getInitials(e, t = 2) {
 		return (e.split(/\s+/).filter(Boolean).slice(0, t).map((e) => e[0]).join("") || e.slice(0, t)).toUpperCase();
 	}
-	renderAuthorizationRole(e, t, n) {
+	renderAuthorizationRole(e) {
+		let t = e.authorizations?.some((e) => e.condition?.length) ?? !1;
+		if (e.role === "Mixed permissions" || t) {
+			let t = u(e.authorizations);
+			return r`
+        <span
+          class="access-role-readonly"
+          role="status"
+          title=${t}
+        >
+          Mixed permissions
+          <span class="sr-only">${t}</span>
+        </span>
+      `;
+		}
 		return r`
       <solid-ui-combobox
-        class="access-role-select access-role-select--compact access-grants-role access-grants-role--editable ${e === "Owner" ? "access-grants-role--owner" : ""}"
-        label="Access role for ${n}"
+        class="access-role-select access-role-select--compact access-grants-role access-grants-role--editable ${e.role === "Owner" ? "access-grants-role--owner" : ""}"
+        label="Access role for ${e.subjectLabel}"
         .srOnlyLabel=${!0}
         .disabled=${this.disabled}
-        .value=${e}
-        @change=${(e) => this.onAccessGrantRoleChange(t, e)}
+        .value=${e.role}
+        @change=${(t) => this.onAccessGrantRoleChange(e.id, t)}
       >
         ${this.renderGrantRoleOptions()}
       </solid-ui-combobox>
@@ -375,37 +391,37 @@ new (j = (p = /*#__PURE__*/ new WeakMap(), m = /*#__PURE__*/ new WeakMap(), h = 
       </section>
     `;
 	}
-}, {e: [S, w, E, O, A, v], c: [G, y]} = z(f, [
+}, {e: [C, T, D, k, j, y], c: [K, b]} = B(p, [
 	[
-		x,
+		S,
 		1,
 		"accessGrantViewModels"
 	],
 	[
-		C,
+		w,
 		1,
 		"disabled"
 	],
 	[
-		T,
+		E,
 		1,
 		"showContainerScope"
 	],
 	[
-		D,
+		O,
 		1,
 		"advancedSharingOpen"
 	],
 	[
-		k,
+		A,
 		1,
 		"searchValue"
 	]
-], b, 0, void 0, u), f), d = class extends W {
+], x, 0, void 0, d), p), f = class extends G {
 	constructor() {
-		super(G), R(this, "styles", l), y();
+		super(K), z(this, "styles", l), b();
 	}
-}, R(d, j, void 0), d)();
-export { G as default };
+}, z(f, M, void 0), f)();
+export { K as default };
 
 //# sourceMappingURL=AccessControlSharedAccess.esm.js.map

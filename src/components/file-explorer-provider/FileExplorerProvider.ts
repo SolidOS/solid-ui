@@ -38,6 +38,7 @@ export default class FileExplorerProvider extends WebComponent {
       store: this.context?.session.store,
       subjectUri: this.subjectUri,
       pane: this.pane,
+      layout: this.context?.environment?.layout ?? 'desktop',
       isDirty: this.isDirty,
       canEdit: !!this.editor,
       registerEditor: this.registerEditor,

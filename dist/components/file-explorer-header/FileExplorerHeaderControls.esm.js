@@ -194,11 +194,14 @@ new (P = (g = /*#__PURE__*/ new WeakMap(), _ = /*#__PURE__*/ new WeakMap(), v = 
 	subscribe: !0
 }), E = r({ attribute: !1 }), O = r({ type: Boolean }), A = r({ type: Boolean }), M = i(), "mobileMediaQuery"), h = class extends (p = t) {
 	constructor(...e) {
-		super(...e), V(this, F, void x(this)), V(this, "mobileQuery", "(max-width: 600px)"), V(this, "handleMobileMediaChange", (e) => {
+		super(...e), V(this, F, void x(this)), V(this, "mobileQuery", "(max-width: 768px)"), V(this, "handleMobileMediaChange", (e) => {
 			this.isMobile = e.matches;
-		}), I(this, g, T(this, u)), I(this, _, D(this, [])), I(this, v, k(this, !1)), I(this, y, j(this, !1)), I(this, b, N(this, typeof window < "u" && typeof window.matchMedia == "function" && window.matchMedia("(max-width: 600px)").matches)), V(this, "handleManageAccess", () => {
+		}), I(this, g, T(this, u)), I(this, _, D(this, [])), I(this, v, k(this, !1)), I(this, y, j(this, !1)), I(this, b, N(this, typeof window < "u" && typeof window.matchMedia == "function" && window.matchMedia("(max-width: 768px)").matches)), V(this, "handleManageAccess", () => {
 			let e = this.fileExplorerContext.subjectUri;
-			e && n(c, { props: { subjectUri: e } });
+			e && n(c, { props: {
+				subjectUri: e,
+				layout: this.fileExplorerContext.layout === "mobile" || this.isMobile ? "mobile" : "desktop"
+			} });
 		});
 	}
 	get fileExplorerContext() {
@@ -244,11 +247,11 @@ new (P = (g = /*#__PURE__*/ new WeakMap(), _ = /*#__PURE__*/ new WeakMap(), v = 
 		return this.fileExplorerContext.isDirty ? o`<span class="dirtyIndicator" title="This file has unsaved changes">Unsaved</span>` : s;
 	}
 	render() {
-		let e = f(this.fileExplorerContext.store, this.fileExplorerContext.subjectUri), t = this.fileExplorerContext.canEdit;
+		let e = f(this.fileExplorerContext.store, this.fileExplorerContext.subjectUri), t = this.fileExplorerContext.canEdit, n = this.fileExplorerContext.layout === "mobile" || this.isMobile;
 		return o`
       <div>
         ${this.renderDirtyIndicator()}
-        ${!e && !this.isMobile && this.canManageAccess ? o`
+        ${!e && !n && this.canManageAccess ? o`
               <solid-ui-button
                 class="file-explorer-header-action-button"
                 variant="ghost"
@@ -280,7 +283,7 @@ new (P = (g = /*#__PURE__*/ new WeakMap(), _ = /*#__PURE__*/ new WeakMap(), v = 
           .canManageAccess=${this.canManageAccess}
           .subjectUri=${this.fileExplorerContext.subjectUri}
           .menuItems=${this.menuItems}
-          .isMobile=${this.isMobile}
+          .isMobile=${n}
         ></solid-ui-resource-actions-menu>
       </div>
     `;

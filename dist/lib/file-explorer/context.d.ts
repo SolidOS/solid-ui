@@ -7,6 +7,7 @@ export interface FileExplorerContext {
     readonly store: LiveStore | undefined;
     readonly subjectUri: string | undefined;
     readonly pane: PaneDefinition | undefined;
+    readonly layout: 'desktop' | 'mobile';
     readonly isDirty: boolean;
     readonly canEdit: boolean;
     registerEditor(editor: FileExplorerEditor): () => void;

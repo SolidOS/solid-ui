@@ -6,6 +6,7 @@ export default class AccessControlErrors extends WebComponent {
     accessor successfulChangesRefreshed: boolean;
     private onClose;
     private getScopeLabel;
+    private getErrorDetail;
     protected render(): import('lit-html').TemplateResult<1>;
 }
 //# sourceMappingURL=AccessControlErrors.d.ts.map

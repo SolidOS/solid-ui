@@ -236,6 +236,7 @@ O = (f = i({ attribute: !1 }), m = i({ attribute: !1 }), g = i({ attribute: !1 }
 			store: this.context?.session.store,
 			subjectUri: this.subjectUri,
 			pane: this.pane,
+			layout: this.context?.environment?.layout ?? "desktop",
 			isDirty: this.isDirty,
 			canEdit: !!this.editor,
 			registerEditor: this.registerEditor,

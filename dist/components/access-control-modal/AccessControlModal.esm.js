@@ -1,12 +1,14 @@
 import "../../lib/components/index.esm.js";
-import { html as e, nothing as t } from "lit";
-import { property as n, state as r } from "lit/decorators.js";
-import { label as i } from "../../utils/label.esm.js";
-import { customElement as a } from "../../lib/components/decorators.esm.js";
-import o from "../../lib/components/dialog-component/DialogComponent.esm.js";
-import { error as s } from "../../lib/debug.esm.js";
-import { Authenticated as c, Public as l, solidLogicSingleton as u } from "solid-logic";
-import { sym as d } from "rdflib";
+import "../../lib/dialogs/index.esm.js";
+import { customElement as e } from "../../lib/components/decorators.esm.js";
+import t from "../../lib/components/dialog-component/DialogComponent.esm.js";
+import { html as n, nothing as r } from "lit";
+import { property as i, state as a } from "lit/decorators.js";
+import { label as o } from "../../utils/label.esm.js";
+import { showDialog as s } from "../../lib/dialogs/helpers.esm.js";
+import { error as c } from "../../lib/debug.esm.js";
+import { Authenticated as l, Public as u, solidLogicSingleton as d } from "solid-logic";
+import { sym as f } from "rdflib";
 import "../../_virtual/~icons/lucide/circle-x.esm.js";
 import "../../_virtual/~icons/lucide/folder.esm.js";
 import "../../_virtual/~icons/lucide/folder-open.esm.js";
@@ -20,38 +22,39 @@ import "../combobox-option/index.esm.js";
 import "./AccessControlSharedAccess.esm.js";
 import "./AccessControlGeneralAccess.esm.js";
 import "./AccessControlErrors.esm.js";
-import f from "./AccessControlModal.styles.css.esm.js";
-import { createAccessGrantDrafts as p, getAccessGrantViewModels as m, getAuthenticatedAccessRole as h, getAuthorizationSubjectLabel as g, getChangedAccessGrants as _, getPublicAccessRole as v, stagePendingAccessGrant as y, validateAccessGrantScopes as b } from "./accessGrantDrafts.esm.js";
-import { accessPrincipalOptionsProvider as x, resolveAccessTarget as S } from "./accessTargetResolver.esm.js";
-import { applyAccessChanges as C } from "./applyAccessChanges.esm.js";
-import { buildAccessChanges as w } from "./buildAccessChanges.esm.js";
+import p from "./AdvancedSharingExitConfirmation.esm.js";
+import m from "./AccessControlModal.styles.css.esm.js";
+import { accessScopesOverlap as h, createAccessGrantDrafts as g, getAccessGrantViewModels as _, getAuthenticatedAccessRole as v, getAuthorizationRole as y, getAuthorizationSubjectLabel as b, getChangedAccessGrants as x, getGeneralAccessEntries as S, getGeneralAccessScope as C, getPublicAccessRole as w, stagePendingAccessGrant as ee, validateAccessGrantScopes as te } from "./accessGrantDrafts.esm.js";
+import { accessPrincipalOptionsProvider as ne, resolveAccessTarget as T } from "./accessTargetResolver.esm.js";
+import { applyAccessChanges as E } from "./applyAccessChanges.esm.js";
+import { buildAccessChanges as D } from "./buildAccessChanges.esm.js";
 // src/components/access-control-modal/AccessControlModal.ts
-var T, E, D, O, k, A, j, M, N, P, F, I, L, R, z, B, V, H, U, W, G, ee, te, ne, re, ie, ae, oe, K, q, se, ce, le, ue, de, fe, pe, me, he, ge, _e, ve, ye, be, xe, Se, Ce, we, Te, Ee, De, Oe, ke, Ae, je, Me, Ne, Pe, Fe, J, Ie, Le;
+var O, re, ie, ae, oe, k, A, j, M, N, P, F, I, L, R, z, B, V, H, U, W, G, K, q, J, se, ce, le, ue, de, fe, pe, me, he, ge, _e, ve, ye, be, xe, Se, Ce, we, Te, Ee, De, Oe, ke, Ae, je, Me, Ne, Pe, Fe, Ie, Le, Re, ze, Be, Ve, He, Ue, We, Ge, Ke, qe, Je, Ye, Xe, Ze, Qe, $e, et, tt;
 function Y(e, t, n) {
-	Re(e, t), t.set(e, n);
+	nt(e, t), t.set(e, n);
 }
-function Re(e, t) {
+function nt(e, t) {
 	if (t.has(e)) throw TypeError("Cannot initialize the same private elements twice on an object");
 }
 function X(e, t, n) {
-	return e.set(ze(e, t), n), n;
+	return e.set(rt(e, t), n), n;
 }
 function Z(e, t) {
-	return e.get(ze(e, t));
+	return e.get(rt(e, t));
 }
-function ze(e, t, n) {
+function rt(e, t, n) {
 	if (typeof e == "function" ? e === t : e.has(t)) return arguments.length < 3 ? t : n;
 	throw TypeError("Private element is not present on this object");
 }
 function Q(e, t, n) {
-	return (t = Ve(t)) in e ? Object.defineProperty(e, t, {
+	return (t = at(t)) in e ? Object.defineProperty(e, t, {
 		value: n,
 		enumerable: !0,
 		configurable: !0,
 		writable: !0
 	}) : e[t] = n, e;
 }
-function Be(e, t, n, r, i, a) {
+function it(e, t, n, r, i, a) {
 	function o(e, t, n) {
 		return function(r, i) {
 			return n && n(r), e[t].call(r, i);
@@ -74,16 +77,16 @@ function Be(e, t, n, r, i, a) {
 			n || Array.isArray(_) || (_ = [_]);
 			var b = {}, x = [], S = i === 3 ? "get" : i === 4 || p ? "set" : "value";
 			d ? (f || p ? b = {
-				get: Ue(function() {
+				get: st(function() {
 					return v(this);
 				}, r, "get"),
 				set: function(e) {
 					t[4](this, e);
 				}
-			} : b[S] = v, f || Ue(b[S], r, i === 2 ? "" : S)) : f || (b = Object.getOwnPropertyDescriptor(e, r));
+			} : b[S] = v, f || st(b[S], r, i === 2 ? "" : S)) : f || (b = Object.getOwnPropertyDescriptor(e, r));
 		}
 		for (var C = e, w = _.length - 1; w >= 0; w -= n ? 2 : 1) {
-			var T = _[w], E = n ? _[w - 1] : void 0, D = {}, O = {
+			var ee = _[w], te = n ? _[w - 1] : void 0, ne = {}, T = {
 				kind: [
 					"field",
 					"accessor",
@@ -97,32 +100,32 @@ function Be(e, t, n, r, i, a) {
 				addInitializer: function(e, t) {
 					if (e.v) throw Error("attempted to call addInitializer after decoration was finished");
 					c(t, "An initializer", "be", !0), s.push(t);
-				}.bind(null, D)
+				}.bind(null, ne)
 			};
 			try {
-				if (y) (g = c(T.call(E, C, O), "class decorators", "return")) && (C = g);
+				if (y) (g = c(ee.call(te, C, T), "class decorators", "return")) && (C = g);
 				else {
-					var k, A;
-					O.static = u, O.private = d, d ? i === 2 ? k = function(e) {
+					var E, D;
+					T.static = u, T.private = d, d ? i === 2 ? E = function(e) {
 						return h(e), b.value;
-					} : (i < 4 && (k = o(b, "get", h)), i !== 3 && (A = o(b, "set", h))) : (k = function(e) {
+					} : (i < 4 && (E = o(b, "get", h)), i !== 3 && (D = o(b, "set", h))) : (E = function(e) {
 						return e[r];
-					}, (i < 2 || i === 4) && (A = function(e, t) {
+					}, (i < 2 || i === 4) && (D = function(e, t) {
 						e[r] = t;
 					}));
-					var j = O.access = { has: d ? m.bind() : function(e) {
+					var O = T.access = { has: d ? m.bind() : function(e) {
 						return r in e;
 					} };
-					if (k && (j.get = k), A && (j.set = A), C = T.call(E, p ? {
+					if (E && (O.get = E), D && (O.set = D), C = ee.call(te, p ? {
 						get: b.get,
 						set: b.set
-					} : b[S], O), p) {
+					} : b[S], T), p) {
 						if (typeof C == "object" && C) (g = c(C.get, "accessor.get")) && (b.get = g), (g = c(C.set, "accessor.set")) && (b.set = g), (g = c(C.init, "accessor.init")) && x.push(g);
 						else if (C !== void 0) throw TypeError("accessor decorators must return an object with get, set, or init properties or void 0");
 					} else c(C, (f ? "field" : "method") + " decorators", "return") && (f ? x.push(C) : b[S] = C);
 				}
 			} finally {
-				D.v = !0;
+				ne.v = !0;
 			}
 		}
 		return (f || p) && l.push(function(e, t) {
@@ -140,7 +143,7 @@ function Be(e, t, n, r, i, a) {
 	if (arguments.length >= 6) var d = a[Symbol.metadata || Symbol.for("Symbol.metadata")];
 	var f = Object.create(d ?? null), p = function(e, t, n, r) {
 		var i, a, o = [], c = function(t) {
-			return We(t) === e;
+			return ct(t) === e;
 		}, u = /* @__PURE__ */ new Map();
 		function d(e) {
 			e && o.push(s.bind(null, e));
@@ -154,7 +157,7 @@ function Be(e, t, n, r, i, a) {
 					if (!0 === x || x === 3 && m !== 4 || x === 4 && m !== 3) throw Error("Attempted to decorate a public method/accessor that has the same name as a previously decorated public method/accessor. This is not currently supported by the decorators plugin. Property name was: " + h);
 					u.set(b, !(m > 2) || m);
 				}
-				l(v ? e : e.prototype, p, _, g ? "#" + h : Ve(h), m, r, v ? a ||= [] : i ||= [], o, v, g, y, m === 1, v && g ? c : n);
+				l(v ? e : e.prototype, p, _, g ? "#" + h : at(h), m, r, v ? a ||= [] : i ||= [], o, v, g, y, m === 1, v && g ? c : n);
 			}
 		}
 		return d(i), d(a), o;
@@ -167,11 +170,11 @@ function Be(e, t, n, r, i, a) {
 		}
 	};
 }
-function Ve(e) {
-	var t = He(e, "string");
+function at(e) {
+	var t = ot(e, "string");
 	return typeof t == "symbol" ? t : t + "";
 }
-function He(e, t) {
+function ot(e, t) {
 	if (typeof e != "object" || !e) return e;
 	var n;
 	if (typeof Symbol < "u" && (n = e[Symbol.toPrimitive]) !== void 0) {
@@ -181,7 +184,7 @@ function He(e, t) {
 	}
 	return (t === "string" ? String : Number)(e);
 }
-function Ue(e, t, n) {
+function st(e, t, n) {
 	typeof t == "symbol" && (t = (t = t.description) === void 0 ? "" : "[" + t + "]");
 	try {
 		Object.defineProperty(e, "name", {
@@ -191,32 +194,41 @@ function Ue(e, t, n) {
 	} catch {}
 	return e;
 }
-function We(e) {
+function ct(e) {
 	if (Object(e) !== e) throw TypeError("right-hand side of 'in' should be an object, got " + (e === null ? "null" : typeof e));
 	return e;
 }
-function Ge(e) {
+function lt(e) {
 	return e;
 }
-function Ke(e) {
-	return e != null;
+function $(e) {
+	return e === "Owner" || e === "Admin";
 }
-ne = [a("solid-ui-access-control-modal")];
-var $;
-new (Ie = (O = /*#__PURE__*/ new WeakMap(), k = /*#__PURE__*/ new WeakMap(), A = /*#__PURE__*/ new WeakMap(), j = /*#__PURE__*/ new WeakMap(), M = /*#__PURE__*/ new WeakMap(), N = /*#__PURE__*/ new WeakMap(), P = /*#__PURE__*/ new WeakMap(), F = /*#__PURE__*/ new WeakMap(), I = /*#__PURE__*/ new WeakMap(), L = /*#__PURE__*/ new WeakMap(), R = /*#__PURE__*/ new WeakMap(), z = /*#__PURE__*/ new WeakMap(), B = /*#__PURE__*/ new WeakMap(), V = /*#__PURE__*/ new WeakMap(), H = /*#__PURE__*/ new WeakMap(), U = /*#__PURE__*/ new WeakMap(), W = /*#__PURE__*/ new WeakMap(), G = /*#__PURE__*/ new WeakMap(), Le = (re = n({ attribute: !1 }), ae = n({ attribute: !1 }), K = r(), se = r(), le = r(), de = r(), pe = r(), he = r(), _e = r(), ye = r(), xe = r(), Ce = r(), Te = r(), De = r(), ke = r(), je = r(), Ne = r(), Fe = r(), "subjectUri"), D = class extends (T = o) {
+function ut(e) {
+	return !e.condition?.length && $(y(e));
+}
+le = [e("solid-ui-access-control-modal")];
+var dt;
+new (et = (ae = /*#__PURE__*/ new WeakMap(), oe = /*#__PURE__*/ new WeakMap(), k = /*#__PURE__*/ new WeakMap(), A = /*#__PURE__*/ new WeakMap(), j = /*#__PURE__*/ new WeakMap(), M = /*#__PURE__*/ new WeakMap(), N = /*#__PURE__*/ new WeakMap(), P = /*#__PURE__*/ new WeakMap(), F = /*#__PURE__*/ new WeakMap(), I = /*#__PURE__*/ new WeakMap(), L = /*#__PURE__*/ new WeakMap(), R = /*#__PURE__*/ new WeakMap(), z = /*#__PURE__*/ new WeakMap(), B = /*#__PURE__*/ new WeakMap(), V = /*#__PURE__*/ new WeakMap(), H = /*#__PURE__*/ new WeakMap(), U = /*#__PURE__*/ new WeakMap(), W = /*#__PURE__*/ new WeakMap(), G = /*#__PURE__*/ new WeakMap(), K = /*#__PURE__*/ new WeakMap(), q = /*#__PURE__*/ new WeakMap(), J = /*#__PURE__*/ new WeakMap(), tt = (ue = i({ attribute: !1 }), fe = i({ attribute: !1 }), me = i({ reflect: !0 }), ge = a(), ve = a(), be = a(), Se = a(), we = a(), Ee = a(), Oe = a(), Ae = a(), Me = a(), Pe = a(), Ie = a(), Re = a(), Be = a(), He = a(), We = a(), Ke = a(), Je = a(), Xe = a(), Qe = a(), "subjectUri"), ie = class extends (O = t) {
 	constructor(...e) {
-		super(...e), Y(this, O, (ee(this), ie(this, void 0))), Y(this, k, oe(this, void 0)), Y(this, A, q(this, "")), Y(this, j, ce(this, "No Access")), Y(this, M, ue(this, "No Access")), Y(this, N, fe(this, "No Access")), Y(this, P, me(this, !1)), Y(this, F, ge(this, [])), Y(this, I, ve(this, [])), Y(this, L, be(this, [])), Y(this, R, Se(this, !0)), Y(this, z, we(this)), Y(this, B, Ee(this, !1)), Y(this, V, Oe(this, "")), Y(this, H, Ae(this, "folder+contents")), Y(this, U, Me(this, !1)), Y(this, W, Pe(this, !1)), Y(this, G, J(this, !1)), Q(this, "accessGrantLabelRequestVersion", 0), Q(this, "accessContextRequestVersion", 0), Q(this, "accessContextSubjectUri", void 0), Q(this, "stagedGrantSequence", 0), Q(this, "pendingPrincipalVersion", 0);
+		super(...e), Y(this, ae, (se(this), de(this, void 0))), Y(this, oe, pe(this, void 0)), Y(this, k, he(this, "desktop")), Y(this, A, _e(this, "")), Y(this, j, ye(this, "No Access")), Y(this, M, xe(this, "No Access")), Y(this, N, Ce(this, "No Access")), Y(this, P, Te(this, !1)), Y(this, F, De(this, [])), Y(this, I, ke(this, [])), Y(this, L, je(this, [])), Y(this, R, Ne(this, !0)), Y(this, z, Fe(this)), Y(this, B, Le(this, !1)), Y(this, V, ze(this, "")), Y(this, H, Ve(this, "folder+contents")), Y(this, U, Ue(this, !1)), Y(this, W, Ge(this, "folder+contents")), Y(this, G, qe(this, "folder+contents")), Y(this, K, Ye(this, [])), Y(this, q, Ze(this, [])), Q(this, "authenticatedAccessEntriesInitial", []), Q(this, "publicAccessEntriesInitial", []), Q(this, "confirmingAdvancedExit", !1), Q(this, "advancedExitConfirmation", void 0), Q(this, "accessControlLifecycleVersion", 0), Y(this, J, $e(this, !1)), Q(this, "accessGrantLabelRequestVersion", 0), Q(this, "accessContextRequestVersion", 0), Q(this, "accessContextSubjectUri", void 0), Q(this, "stagedGrantSequence", 0), Q(this, "pendingPrincipalVersion", 0);
 	}
-	get [Le]() {
-		return Z(O, this);
+	get [tt]() {
+		return Z(ae, this);
 	}
 	set subjectUri(e) {
-		X(O, this, e);
+		X(ae, this, e);
 	}
 	get accessGrants() {
-		return Z(k, this);
+		return Z(oe, this);
 	}
 	set accessGrants(e) {
+		X(oe, this, e);
+	}
+	get layout() {
+		return Z(k, this);
+	}
+	set layout(e) {
 		X(k, this, e);
 	}
 	get principalInputValue() {
@@ -303,29 +315,85 @@ new (Ie = (O = /*#__PURE__*/ new WeakMap(), k = /*#__PURE__*/ new WeakMap(), A =
 	set advancedSharingOpen(e) {
 		X(U, this, e);
 	}
-	get confirmingAdvancedExit() {
+	get authenticatedAccessScope() {
 		return Z(W, this);
 	}
-	set confirmingAdvancedExit(e) {
+	set authenticatedAccessScope(e) {
 		X(W, this, e);
 	}
-	get protectedTarget() {
+	get publicAccessScope() {
 		return Z(G, this);
 	}
-	set protectedTarget(e) {
+	set publicAccessScope(e) {
 		X(G, this, e);
 	}
+	get authenticatedAccessEntries() {
+		return Z(K, this);
+	}
+	set authenticatedAccessEntries(e) {
+		X(K, this, e);
+	}
+	get publicAccessEntries() {
+		return Z(q, this);
+	}
+	set publicAccessEntries(e) {
+		X(q, this, e);
+	}
+	get protectedTarget() {
+		return Z(J, this);
+	}
+	set protectedTarget(e) {
+		X(J, this, e);
+	}
 	close() {
-		this.pendingPrincipalVersion++, super.close();
+		this.pendingPrincipalVersion++, this.invalidateAdvancedExitConfirmation(), super.close();
 	}
 	disconnectedCallback() {
-		this.pendingPrincipalVersion++, this.accessGrantLabelRequestVersion++, this.accessContextRequestVersion++, this.errors = [], super.disconnectedCallback();
+		this.pendingPrincipalVersion++, this.invalidateAdvancedExitConfirmation(), this.accessGrantLabelRequestVersion++, this.accessContextRequestVersion++, this.errors = [], super.disconnectedCallback();
 	}
 	get inputError() {
 		return this.errors.find((e) => e.action === "input")?.message ?? "";
 	}
 	get saveErrors() {
 		return this.errors.filter((e) => e.action !== "input");
+	}
+	get hasSaveFailure() {
+		return this.saveErrors.some((e) => e.action !== "validation");
+	}
+	get hasOwnerAccess() {
+		let e = (e) => e.initialRole !== "No Access" && e.subjects.every((t) => this.accessGrantDrafts.some((n) => n !== e && n.initialRole === "No Access" && n.role !== "No Access" && n.subjects.some((e) => e.type === t.type && e.iri === t.iri) && h(n.scope, e.scope)) || this.pendingAccessGrants.some((n) => n.subjectType === t.type && n.subjectValue === t.iri && h(e.scope, n.scope))), t = (e) => e.subjects.every((t) => this.pendingAccessGrants.some((n) => n.subjectType === t.type && n.subjectValue === t.iri && h(e.scope, n.scope))), n = (e) => {
+			let t = this.authenticatedAccessEntriesInitial.find((t) => t.id === e.id);
+			return t?.scope === e.scope && t.role === e.role && e.authorizations?.some(ut) === !0;
+		}, r = (n) => n.subjects.length > 0 && !t(n) && !e(n) && (n.role === n.initialRole && n.authorizations?.length ? n.authorizations.some(ut) : $(n.role));
+		if (!this.isContainer()) return this.accessGrantDrafts.some(r) || this.pendingAccessGrants.some(({ role: e }) => $(e)) || (this.authenticatedAccessEntries.length ? this.authenticatedAccessEntries.some((e) => n(e) || $(e.role)) : $(this.authenticatedAccessRoleValue));
+		let i = {
+			folder: !1,
+			contents: !1
+		}, a = (e, t = "folder+contents", n = !0) => {
+			n && $(e) && ((t === "folder" || t === "folder+contents") && (i.folder = !0), (t === "contents" || t === "folder+contents") && (i.contents = !0));
+		};
+		for (let n of this.accessGrantDrafts) {
+			if (t(n) || e(n)) continue;
+			let r = n.authorizations ?? [];
+			if (r.length && n.role === n.initialRole) for (let e of r) ut(e) && a(y(e), n.scope, n.subjects.length > 0);
+			else a(n.role, n.scope, n.subjects.length > 0);
+		}
+		for (let e of this.pendingAccessGrants) a(e.role, e.scope);
+		if (this.authenticatedAccessEntries.length) for (let e of this.authenticatedAccessEntries) if (n(e)) for (let t of e.authorizations ?? []) ut(t) && a(y(t), e.scope);
+		else a(e.role, e.scope);
+		else a(this.authenticatedAccessRoleValue, this.authenticatedAccessScope);
+		return i.folder && i.contents;
+	}
+	clearOwnerValidationError() {
+		this.errors.some((e) => e.action === "validation") && (this.errors = this.errors.filter((e) => e.action !== "validation"));
+	}
+	setOwnerValidationError() {
+		this.errors = [...this.errors.filter((e) => e.action !== "validation"), {
+			action: "validation",
+			targetUri: this.subjectUri ?? "",
+			label: "Owner",
+			message: "An owner or admin is required. Add or select one before saving."
+		}];
 	}
 	setInputError(e) {
 		this.errors = [...this.errors.filter((e) => e.action !== "input"), e];
@@ -337,10 +405,10 @@ new (Ie = (O = /*#__PURE__*/ new WeakMap(), k = /*#__PURE__*/ new WeakMap(), A =
 		super.willUpdate(e), e.has("subjectUri") && this.pendingPrincipalVersion++, e.has("accessGrants") && this.refreshScopedAccessGrantDrafts();
 	}
 	updated(e) {
-		super.updated(e), e.has("subjectUri") && (this.advancedSharingOpen = !1, this.confirmingAdvancedExit = !1, this.loadAccessContext().catch((e) => {
-			s("Failed to load access control context", e);
+		super.updated(e), e.has("subjectUri") && (this.invalidateAdvancedExitConfirmation(), this.advancedSharingOpen = !1, this.loadAccessContext().catch((e) => {
+			c("Failed to load access control context", e);
 		})), e.has("accessGrants") && this.refreshAccessGrantLabels().catch((e) => {
-			s("Failed to refresh access grant labels", e);
+			c("Failed to refresh access grant labels", e);
 		}), e.has("accessContext") && !e.has("subjectUri") && this.refreshContainerScopeState();
 	}
 	refreshContainerScopeState() {
@@ -351,16 +419,16 @@ new (Ie = (O = /*#__PURE__*/ new WeakMap(), k = /*#__PURE__*/ new WeakMap(), A =
 		r.length ? (await Promise.all(r.map(async (e) => {
 			await Promise.all(e.agentGroup.map(async (e) => {
 				try {
-					await u.store.fetcher.load(d(e).doc());
+					await d.store.fetcher.load(f(e).doc());
 				} catch {}
 			}));
 		})), e === this.accessGrantLabelRequestVersion && this.accessGrants === t && this.subjectUri === n && this.getScopedAccessGrants() === r && (this.accessGrantDrafts = this.accessGrantDrafts.map((e) => ({
 			...e,
-			subjectLabel: e.initialRole === "No Access" ? e.subjectLabel : g(e.authorization)
+			subjectLabel: e.initialRole === "No Access" ? e.subjectLabel : b(e.authorization)
 		})))) : this.accessGrantDrafts = [];
 	}
 	getDialogTitle() {
-		let e = this.subjectUri ? d(this.subjectUri) : void 0, t = e ? i(e).trim() : "";
+		let e = this.subjectUri ? f(this.subjectUri) : void 0, t = e ? o(e).trim() : "";
 		return !t || t === "this resource" ? "Manage Access of \"this resource\"" : `Manage Access of "${t}"`;
 	}
 	isContainer() {
@@ -370,12 +438,12 @@ new (Ie = (O = /*#__PURE__*/ new WeakMap(), k = /*#__PURE__*/ new WeakMap(), A =
 		let e = ++this.accessContextRequestVersion, t = this.subjectUri;
 		if (this.accessContext = void 0, this.accessContextSubjectUri = void 0, this.accessContextError = "", this.accessContextLoading = !!t, !t) this.accessContextLoading = !1;
 		else try {
-			let n = await u.acl.findEffectiveAcl(t);
+			let n = await d.acl.findEffectiveAcl(t);
 			if (e !== this.accessContextRequestVersion || this.subjectUri !== t) return;
-			this.accessContext = n, this.accessContextSubjectUri = t, this.accessGrants?.length || (this.accessGrants = this.accessContext.authorizations), this.refreshContainerScopeState(), this.protectedTarget = u.acl.isProtectedResource(t), this.protectedTarget && this.refreshScopedAccessGrantDrafts();
+			this.accessContext = n, this.accessContextSubjectUri = t, this.accessGrants?.length || (this.accessGrants = this.accessContext.authorizations), this.refreshContainerScopeState(), this.protectedTarget = d.acl.isProtectedResource(t), this.protectedTarget && this.refreshScopedAccessGrantDrafts();
 		} catch (n) {
 			if (e !== this.accessContextRequestVersion || this.subjectUri !== t) return;
-			this.accessContextError = n instanceof Error && n.message.trim() ? n.message : "Unable to load access settings for this resource.", s("Failed to load access control context", n);
+			this.accessContextError = n instanceof Error && n.message.trim() ? n.message : "Unable to load access settings for this resource.", c("Failed to load access control context", n);
 		} finally {
 			e === this.accessContextRequestVersion && this.subjectUri === t && (this.accessContextLoading = !1);
 		}
@@ -384,26 +452,26 @@ new (Ie = (O = /*#__PURE__*/ new WeakMap(), k = /*#__PURE__*/ new WeakMap(), A =
 		return this.subjectUri ? !this.isConnected || this.accessContextSubjectUri === this.subjectUri && this.accessContext && !this.accessContextError ? !0 : (await this.loadAccessContext(), this.accessContextSubjectUri === this.subjectUri && !!this.accessContext && !this.accessContextError) : !1;
 	}
 	canMutate() {
-		return !this.isConnected || !this.subjectUri || !(!this.subjectUri || this.accessContextSubjectUri !== this.subjectUri || !this.accessContext || this.accessContextLoading || this.accessContextError);
+		return !this.isConnected || !this.subjectUri || !(!this.subjectUri || this.accessContextSubjectUri !== this.subjectUri || !this.accessContext || this.accessContextLoading || this.accessContextError || this.submitting);
 	}
 	async retryAccessContext() {
 		await this.loadAccessContext();
 	}
 	getInheritedContainerDisplayName(e) {
-		let t = d(e), n = u.resource.isStorageRoot(t), r = u.authn.currentUser(), a = (r ? u.profile.findStorage(r) : null)?.toString() === t.toString();
-		return n || a ? "your main storage" : i(t);
+		let t = f(e), n = d.resource.isStorageRoot(t), r = d.authn.currentUser(), i = (r ? d.profile.findStorage(r) : null)?.toString() === t.toString();
+		return n || i ? "your main storage" : o(t);
 	}
 	renderSharingInformation() {
-		if (!this.accessContext) return t;
-		let n = this.accessContext.effectiveContainer, r = n ? this.getInheritedContainerDisplayName(n) : "the parent container.";
-		return e`
+		if (!this.accessContext) return r;
+		let e = this.accessContext.effectiveContainer, t = e ? this.getInheritedContainerDisplayName(e) : "the parent container.";
+		return n`
       <div class="access-control-sharing-state-panel">
         <icon-lucide-lock-keyhole class="access-control-sharing-state-icon" aria-hidden="true"></icon-lucide-lock-keyhole>
         <div class="access-control-sharing-state-message">
-          ${this.accessContext.inherited ? n ? e`<p>Permissions on this resource come from <span class="access-control-sharing-state-emphasis">${r}</span>.</p>` : e`<p>Permissions on this resource come from a parent folder, but no sharing rules are in place.</p>` : e`
+          ${this.accessContext.inherited ? e ? n`<p>Permissions on this resource come from <span class="access-control-sharing-state-emphasis">${t}</span>.</p>` : n`<p>Permissions on this resource come from a parent folder, but no sharing rules are in place.</p>` : n`
               <div class="access-control-sharing-state-custom-row">
                 <p>This resource has explicitly defined sharing permissions.</p>
-                ${this.protectedTarget ? t : e`
+                ${this.protectedTarget ? r : n`
                     <solid-ui-button
                       type="button"
                       variant="tertiary"
@@ -415,7 +483,7 @@ new (Ie = (O = /*#__PURE__*/ new WeakMap(), k = /*#__PURE__*/ new WeakMap(), A =
                   `}
               </div>
             `}
-          ${this.protectedTarget ? e`<p class="access-control-sharing-state-protected-message">This is a protected storage resource. Its primary access-control settings cannot be changed here.</p>` : t}
+          ${this.protectedTarget ? n`<p class="access-control-sharing-state-protected-message">This is a protected storage resource. Its primary access-control settings cannot be changed here.</p>` : r}
         </div>
       </div>
     `;
@@ -424,11 +492,11 @@ new (Ie = (O = /*#__PURE__*/ new WeakMap(), k = /*#__PURE__*/ new WeakMap(), A =
 		return this.containerScope;
 	}
 	shouldShowContainerScope() {
-		let e = this.getSharedAccessViewModels().some((e) => e.scope !== void 0 && e.scope !== "folder+contents");
-		return this.isContainer() && !this.protectedTarget && (e || this.advancedSharingOpen);
+		let e = this.getSharedAccessViewModels().some((e) => e.scope !== void 0 && e.scope !== "folder+contents"), t = [...this.authenticatedAccessEntries, ...this.publicAccessEntries].some((e) => e.scope !== "folder+contents");
+		return this.isContainer() && !this.protectedTarget && (e || t || this.advancedSharingOpen);
 	}
 	renderAccessContextState() {
-		return this.accessContextLoading ? e`<p role="status">Loading access settings...</p>` : this.accessContextError ? e`
+		return this.accessContextLoading ? n`<p role="status">Loading access settings...</p>` : this.accessContextError ? n`
         <solid-ui-error-state
           title="Could not load access settings"
           message=${this.accessContextError}
@@ -437,17 +505,17 @@ new (Ie = (O = /*#__PURE__*/ new WeakMap(), k = /*#__PURE__*/ new WeakMap(), A =
             Retry
           </solid-ui-button>
         </solid-ui-error-state>
-      ` : this.accessContext ? t : e`<p role="status">Access settings are not ready yet.</p>`;
+      ` : this.accessContext ? r : n`<p role="status">Access settings are not ready yet.</p>`;
 	}
 	getScopedAccessGrants() {
 		return this.accessGrants ?? [];
 	}
 	refreshScopedAccessGrantDrafts() {
 		let e = this.getScopedAccessGrants();
-		this.accessGrantDrafts = p(e, {
+		this.accessGrantDrafts = g(e, {
 			resource: this.subjectUri,
 			inherited: this.accessContext?.inherited
-		}), this.isContainer() && this.accessContext && this.accessGrantDrafts.some((e) => e.scope !== void 0 && e.scope !== "folder+contents") && (this.advancedSharingOpen = !0), this.authenticatedAccessRoleValue = h(e), this.publicAccessRoleValue = v(e);
+		}), this.isContainer() && this.accessContext && this.accessGrantDrafts.some((e) => e.scope !== void 0 && e.scope !== "folder+contents") && (this.advancedSharingOpen = !0), this.authenticatedAccessRoleValue = v(e), this.publicAccessRoleValue = w(e), this.authenticatedAccessScope = C(e, l.iri, this.subjectUri, this.accessContext?.inherited), this.publicAccessScope = C(e, u.iri, this.subjectUri, this.accessContext?.inherited), this.authenticatedAccessEntries = S(e, l.iri, this.isContainer() ? this.subjectUri : void 0, this.accessContext?.inherited), this.publicAccessEntries = S(e, u.iri, this.isContainer() ? this.subjectUri : void 0, this.accessContext?.inherited), this.authenticatedAccessEntriesInitial = this.authenticatedAccessEntries.map((e) => ({ ...e })), this.publicAccessEntriesInitial = this.publicAccessEntries.map((e) => ({ ...e }));
 	}
 	getSharedAccessViewModels() {
 		let e = this.pendingAccessGrants.map((e, t) => ({
@@ -472,16 +540,16 @@ new (Ie = (O = /*#__PURE__*/ new WeakMap(), k = /*#__PURE__*/ new WeakMap(), A =
 				iri: e.subjectValue
 			}]
 		}));
-		return [...m(this.accessGrantDrafts), ...e];
+		return [..._(this.accessGrantDrafts), ...e];
 	}
 	render() {
-		let n = this.getDialogTitle();
-		return e`
-      <solid-ui-dialog title=${n}>
+		let e = this.getDialogTitle();
+		return n`
+      <solid-ui-dialog title=${e}>
         <form @submit=${this.onSubmit}>
           <solid-ui-dialog-content>
             ${this.renderAccessContextState()}
-          <solid-ui-access-control-add-access
+            <solid-ui-access-control-add-access
               .disabled=${!this.canMutate()}
               .principalInputValue=${this.principalInputValue}
               .addAccessRoleValue=${this.addAccessRoleValue}
@@ -489,7 +557,7 @@ new (Ie = (O = /*#__PURE__*/ new WeakMap(), k = /*#__PURE__*/ new WeakMap(), A =
               .showAdvancedToggle=${this.isContainer() && !this.protectedTarget}
               .advancedSharingOpen=${this.advancedSharingOpen}
               .inputError=${this.inputError}
-              .asyncOptionsProvider=${x}
+              .asyncOptionsProvider=${ne}
               @target-input=${this.onPrincipalInput}
               @target-selected=${this.onPrincipalSelect}
               @role-changed=${this.onAddAccessRoleInput}
@@ -505,18 +573,27 @@ new (Ie = (O = /*#__PURE__*/ new WeakMap(), k = /*#__PURE__*/ new WeakMap(), A =
               @access-grant-scope-changed=${this.onAccessGrantScopeInput}
             ></solid-ui-access-control-shared-access>
             <solid-ui-access-control-general-access
+              .layout=${this.layout}
               .disabled=${!this.canMutate()}
               .subjectUri=${this.subjectUri}
               .authenticatedAccessRoleValue=${this.authenticatedAccessRoleValue}
               .publicAccessRoleValue=${this.publicAccessRoleValue}
+              .showContainerScope=${this.shouldShowContainerScope()}
+              .advancedSharingOpen=${this.advancedSharingOpen}
+              .authenticatedAccessScope=${this.authenticatedAccessScope}
+              .publicAccessScope=${this.publicAccessScope}
+              .authenticatedAccessEntries=${this.authenticatedAccessEntries}
+              .publicAccessEntries=${this.publicAccessEntries}
               @authenticated-role-changed=${this.onAuthenticatedAccessRoleInput}
               @public-role-changed=${this.onPublicAccessRoleInput}
+              @general-access-scope-changed=${this.onGeneralAccessScopeInput}
+              @general-access-role-changed=${this.onGeneralAccessRoleInput}
             ></solid-ui-access-control-general-access>
             ${this.renderSharingInformation()}
             <solid-ui-access-control-errors
               .errors=${this.saveErrors}
               .successfulChangesRefreshed=${this.successfulChangesRefreshed}
-              @close=${this.onCancelClick}
+              @close=${this.onErrorsClose}
             ></solid-ui-access-control-errors>
           </solid-ui-dialog-content>
 
@@ -529,7 +606,7 @@ new (Ie = (O = /*#__PURE__*/ new WeakMap(), k = /*#__PURE__*/ new WeakMap(), A =
                 Cancel
               </solid-ui-button>
               <solid-ui-button
-                ?disabled=${!this.canMutate() || !this.hasUnsavedChanges() || this.submitting || this.saveErrors.length > 0}
+                ?disabled=${!this.canMutate() || !this.hasUnsavedChanges() || this.submitting || this.hasSaveFailure}
                 ?loading=${this.submitting}
                 type="button"
                 @click=${this.onSaveClick}
@@ -539,52 +616,29 @@ new (Ie = (O = /*#__PURE__*/ new WeakMap(), k = /*#__PURE__*/ new WeakMap(), A =
             </div>
           </solid-ui-dialog-footer>
         </form>
-        ${this.confirmingAdvancedExit ? e`
-            <dialog
-              class="access-control-mode-confirmation"
-              aria-labelledby="access-control-mode-title"
-              aria-describedby="access-control-mode-description"
-              @cancel=${this.onAdvancedExitCancel}
-            >
-              <h2 id="access-control-mode-title">Leave Advanced with unsaved changes?</h2>
-              <p id="access-control-mode-description">
-                Keep your changes or discard all unsaved edits in this dialog.
-                Keeping changes will not merge folder and contents permissions.
-                Nothing is saved until you choose Save Changes.
-              </p>
-              <div class="access-control-mode-actions">
-                <solid-ui-button variant="secondary" @click=${() => this.finishAdvancedExit("stay")}>
-                  Stay in Advanced
-                </solid-ui-button>
-                <solid-ui-button variant="secondary" @click=${() => this.finishAdvancedExit("discard")}>
-                  Discard Changes and Switch
-                </solid-ui-button>
-                <solid-ui-button @click=${() => this.finishAdvancedExit("keep")}>
-                  Keep Changes and Switch
-                </solid-ui-button>
-              </div>
-            </dialog>
-          ` : t}
       </solid-ui-dialog>
     `;
 	}
 	async onSubmit(e) {
 		e.preventDefault(), this.submitting || (!this.isConnected || await this.ensureAccessContext()) && await this.commitPrincipalFromInputSafely();
 	}
-	async onSaveClick() {
-		if (this.submitting || this.isConnected && !await this.ensureAccessContext() || this.principalInputValue.trim() && !await this.commitPrincipalFromInputSafely()) return;
-		let e = this.isContainer() && !this.protectedTarget ? this.getSelectedContainerScope() : "file";
-		await this.saveAccessChanges(e === "folder" ? "container" : e);
+	async onSaveClick(e = !0) {
+		if (this.submitting || this.isConnected && !await this.ensureAccessContext() || this.principalInputValue.trim() && !await this.commitPrincipalFromInputSafely()) return !1;
+		let t = this.isContainer() && !this.protectedTarget ? this.getSelectedContainerScope() : "file";
+		return this.saveAccessChanges(t === "folder" ? "container" : t, e);
 	}
 	onCancelClick() {
 		this.close();
+	}
+	onErrorsClose() {
+		this.hasSaveFailure ? this.close() : this.clearOwnerValidationError();
 	}
 	async onResetToDefault() {
 		if (this.subjectUri && this.canMutate() && this.accessContext && !this.accessContext.inherited && !this.submitting) {
 			this.submitting = !0, this.errors = this.errors.filter((e) => e.action === "input");
 			try {
-				await u.acl.resetToDefault(this.subjectUri), await this.loadAccessContext();
-				let e = await u.acl.findAccessGrants(this.subjectUri);
+				await d.acl.resetToDefault(this.subjectUri), await this.loadAccessContext();
+				let e = await d.acl.findAccessGrants(this.subjectUri);
 				this.accessGrants = this.accessContext?.inherited ? this.accessContext.authorizations : e;
 			} catch (e) {
 				this.errors = [...this.errors, {
@@ -592,30 +646,55 @@ new (Ie = (O = /*#__PURE__*/ new WeakMap(), k = /*#__PURE__*/ new WeakMap(), A =
 					targetUri: this.subjectUri,
 					label: "Custom sharing",
 					message: e instanceof Error ? e.message : "Unable to reset sharing."
-				}], s("Failed to reset access control", e);
+				}], c("Failed to reset access control", e);
 			} finally {
 				this.submitting = !1;
 			}
 		}
 	}
-	async onAdvancedSharingChanged(e) {
+	onAdvancedSharingChanged(e) {
 		if (!(!this.canMutate() || this.submitting || this.confirmingAdvancedExit)) {
 			if (!e.detail.open && this.advancedSharingOpen && this.hasUnsavedChanges()) {
-				this.confirmingAdvancedExit = !0, await this.updateComplete;
-				let e = this.renderRoot.querySelector(".access-control-mode-confirmation");
-				typeof e?.showModal == "function" ? e.showModal() : e?.setAttribute("open", "");
+				this.confirmingAdvancedExit = !0;
+				let e = this.accessControlLifecycleVersion, t = this.subjectUri, n = s(p, { onClose: (r) => {
+					if (this.advancedExitConfirmation === n && e === this.accessControlLifecycleVersion && t === this.subjectUri && this.isConnected) {
+						if (this.advancedExitConfirmation = void 0, this.confirmingAdvancedExit = !1, r === "discard") this.finishAdvancedExit(r);
+						else if (r === "save") {
+							if (this.hasSaveFailure) {
+								this.restoreAdvancedToggleFocus();
+								return;
+							}
+							this.saveAndExitAdvanced().then(() => this.restoreAdvancedToggleFocus());
+							return;
+						}
+						this.restoreAdvancedToggleFocus();
+					}
+				} });
+				this.advancedExitConfirmation = n;
 			} else this.advancedSharingOpen = e.detail.open;
 		}
 	}
-	onAdvancedExitCancel(e) {
-		e.preventDefault(), this.finishAdvancedExit("stay");
-	}
 	finishAdvancedExit(e) {
-		this.renderRoot.querySelector(".access-control-mode-confirmation")?.close?.(), this.confirmingAdvancedExit = !1, e !== "stay" && (e === "discard" && (this.pendingPrincipalVersion++, this.pendingAccessGrants = [], this.principalInputValue = "", this.addAccessRoleValue = "No Access", this.clearInputError(), this.refreshScopedAccessGrantDrafts()), this.advancedSharingOpen = !1);
+		this.confirmingAdvancedExit = !1, e === "save" || e === "discard" && (this.pendingPrincipalVersion++, this.pendingAccessGrants = [], this.principalInputValue = "", this.addAccessRoleValue = "No Access", this.clearInputError(), this.clearOwnerValidationError(), this.refreshScopedAccessGrantDrafts()), this.advancedSharingOpen = !1;
+	}
+	async saveAndExitAdvanced() {
+		this.hasSaveFailure || await this.onSaveClick(!1) && (this.advancedSharingOpen = !1);
+	}
+	restoreAdvancedToggleFocus() {
+		setTimeout(async () => {
+			await this.updateComplete;
+			let e = this.renderRoot.querySelector("solid-ui-access-control-add-access");
+			this.isConnected && e && (await e.updateComplete, e.focusAdvancedToggle());
+		});
+	}
+	invalidateAdvancedExitConfirmation() {
+		this.accessControlLifecycleVersion++;
+		let e = this.advancedExitConfirmation;
+		this.advancedExitConfirmation = void 0, this.confirmingAdvancedExit = !1, e && e.updateComplete.then(() => e.dismiss());
 	}
 	onAccessGrantScopeInput(e) {
 		if (this.canMutate()) {
-			if (this.clearInputError(), e.detail.id.startsWith("pending:")) {
+			if (this.clearOwnerValidationError(), this.clearInputError(), e.detail.id.startsWith("pending:")) {
 				let t = Number(e.detail.id.slice(8));
 				this.pendingAccessGrants = this.pendingAccessGrants.map((n, r) => r === t ? {
 					...n,
@@ -627,83 +706,121 @@ new (Ie = (O = /*#__PURE__*/ new WeakMap(), k = /*#__PURE__*/ new WeakMap(), A =
 			} : t);
 		}
 	}
-	async saveAccessChanges(e = "file") {
-		if (this.submitting || !this.canMutate()) return;
-		let t = this.pendingAccessGrants.find((e) => e.role === "No Access");
-		if (t) {
-			this.setInputError({
-				action: "input",
-				targetUri: t.subjectValue,
-				label: t.label,
-				message: "Choose an access role for the pending additions before saving."
-			});
-			return;
-		}
+	async saveAccessChanges(e = "file", t = !0) {
+		if (this.submitting || !this.canMutate()) return !1;
+		let n = this.isConnected, r = this.subjectUri, i = this.accessControlLifecycleVersion;
+		if (n && (await this.updateComplete, !this.isConnected || this.submitting || !this.canMutate() || this.subjectUri !== r || this.accessControlLifecycleVersion !== i)) return !1;
+		let a = this.pendingAccessGrants.find((e) => e.role === "No Access");
+		if (a) return this.setInputError({
+			action: "input",
+			targetUri: a.subjectValue,
+			label: a.label,
+			message: "Choose an access role for the pending additions before saving."
+		}), !1;
 		if (this.isContainer() && !this.protectedTarget) {
-			let e = b(this.getSharedAccessViewModels());
-			if (e) {
-				this.setInputError(e);
-				return;
-			}
+			let e = te(this.getSharedAccessViewModels());
+			if (e) return this.setInputError(e), !1;
 		}
-		let n = _(this.accessGrantDrafts), r = this.getGeneralAccessChanges();
-		if ((this.pendingAccessGrants.length || n.length || r.length) && this.subjectUri) {
-			this.submitting = !0, this.errors = this.errors.filter((e) => e.action === "input"), this.successfulChangesRefreshed = !0;
-			try {
-				let t = w({
-					pendingAccessGrants: this.pendingAccessGrants,
-					generalAccessChanges: r,
-					changedAccessGrants: n
-				}), i = await C(this.subjectUri, t, { containerScope: e });
-				if (i.length) {
-					this.errors = [...this.errors, ...i], this.principalInputValue = "", this.pendingAccessGrants = [];
-					try {
-						this.accessGrants = await u.acl.findAccessGrants(this.subjectUri);
-					} catch (e) {
-						this.successfulChangesRefreshed = !1, this.errors = [...this.errors, {
-							action: "save",
-							targetUri: this.subjectUri,
-							label: "Shared with list",
-							message: e instanceof Error ? e.message : "Unable to refresh the access list."
-						}], s("Failed to refresh access grants after save errors", e);
-					}
-					s("Failed to save some access changes", i);
-					return;
+		let o = x(this.accessGrantDrafts), s = this.getGeneralAccessChanges();
+		if (!this.pendingAccessGrants.length && !o.length && !s.length || !this.subjectUri) return !1;
+		let l = this.subjectUri, u = this.accessControlLifecycleVersion, f = () => this.subjectUri === l && this.accessControlLifecycleVersion === u && (!n || this.isConnected);
+		if (!this.hasOwnerAccess) return this.setOwnerValidationError(), !1;
+		this.submitting = !0, this.errors = this.errors.filter((e) => e.action === "input"), this.successfulChangesRefreshed = !0;
+		try {
+			let n = D({
+				pendingAccessGrants: this.pendingAccessGrants,
+				generalAccessChanges: s,
+				changedAccessGrants: o
+			}), r = await E(l, n, { containerScope: e });
+			if (!f()) return !1;
+			if (r.length) {
+				this.errors = [...this.errors, ...r], this.principalInputValue = "", this.pendingAccessGrants = this.pendingAccessGrants.filter((t) => {
+					let n = this.isContainer() ? t.scope === "folder" ? "container" : t.scope ?? e : "file";
+					return r.some((e) => e.action === "grant" && e.targetUri === t.subjectValue && e.scope === n && e.role === t.role);
+				});
+				try {
+					let e = await d.acl.findAccessGrants(l);
+					if (!f()) return !1;
+					this.accessGrants = e;
+				} catch (e) {
+					if (!f()) return !1;
+					this.successfulChangesRefreshed = !1, this.errors = [...this.errors, {
+						action: "save",
+						targetUri: l,
+						label: "Shared with list",
+						message: e instanceof Error ? e.message : "Unable to refresh the access list."
+					}], c("Failed to refresh access grants after save errors", e);
 				}
-				this.principalInputValue = "", this.pendingAccessGrants = [], this.close();
-			} catch (e) {
-				this.errors = [...this.errors, {
-					action: "save",
-					targetUri: this.subjectUri ?? "",
-					label: "Access changes",
-					message: e instanceof Error ? e.message : "Unexpected error while saving access changes."
-				}];
-			} finally {
-				this.submitting = !1;
+				return c("Failed to save some access changes", r), !1;
 			}
+			if (this.principalInputValue = "", this.pendingAccessGrants = [], !t) try {
+				let e = await d.acl.findAccessGrants(l);
+				if (!f()) return !1;
+				if (this.accessGrants = e, this.accessContext) {
+					let e = await d.acl.findEffectiveAcl(l);
+					if (!f()) return !1;
+					this.accessContext = e;
+				}
+				this.refreshScopedAccessGrantDrafts();
+			} catch (e) {
+				return f() && (this.successfulChangesRefreshed = !1, this.errors = [...this.errors, {
+					action: "save",
+					targetUri: l,
+					label: "Shared with list",
+					message: e instanceof Error ? e.message : "Unable to refresh the access list."
+				}], c("Failed to refresh access grants after saving without closing", e)), !1;
+			}
+			return t && this.close(), !0;
+		} catch (e) {
+			return f() && (this.errors = [...this.errors, {
+				action: "save",
+				targetUri: l,
+				label: "Access changes",
+				message: e instanceof Error ? e.message : "Unexpected error while saving access changes."
+			}]), !1;
+		} finally {
+			this.submitting = !1;
 		}
 	}
 	onPrincipalInput(e) {
-		this.canMutate() && (this.principalInputValue = e.detail.value, this.clearInputError());
+		this.canMutate() && (this.clearOwnerValidationError(), this.principalInputValue = e.detail.value, this.clearInputError());
 	}
 	onPrincipalSelect(e) {
-		this.canMutate() && this.queuePendingPrincipal(e.detail.value, this.addAccessRoleValue, e.detail.label, void 0, e.detail.targetKind, e.detail.subjectType);
+		this.canMutate() && (this.clearOwnerValidationError(), this.queuePendingPrincipal(e.detail.value, this.addAccessRoleValue, e.detail.label, void 0, e.detail.targetKind, e.detail.subjectType));
 	}
 	getGeneralAccessChanges() {
 		if (!this.subjectUri) return [];
-		let e = this.getScopedAccessGrants(), t = h(e), n = v(e);
-		return [this.authenticatedAccessRoleValue === t ? void 0 : {
-			subject: c,
-			role: this.authenticatedAccessRoleValue,
-			label: "Authenticated users"
-		}, this.publicAccessRoleValue === n ? void 0 : {
-			subject: l,
-			role: this.publicAccessRoleValue,
-			label: "Public"
-		}].filter(Ke);
+		let e = (e, t, n, r) => {
+			let i = new Set(n.map((e) => e.id).filter((e) => !!e)), a = new Set(n.flatMap((e) => e.authorizations ?? []).map((e) => e.id).filter((e) => !!e)), o = (e) => [...new Set((e.authorizations ?? []).map((e) => e.id).filter((e) => !!e))], s = n.length === 1 && n[0].scope === "folder+contents", c = n.flatMap((i, a) => {
+				let o = i.id ? r.find((e) => e.id === i.id) : r[a], s = i.id && n.length === 1 && i.scope === "folder+contents" ? r.filter((e) => e.id !== i.id && e.role !== "No Access") : [], c = o && o.role !== "No Access" ? o : s[0];
+				if (!(!o || o.role !== i.role || o.scope !== i.scope || s.length > 0) || i.role === "No Access" && !c) return [];
+				let l = [i, ...s].flatMap((e) => e.authorizations ?? []), u = [...new Set(l.map((e) => e.id).filter((e) => !!e))];
+				return [{
+					subject: e,
+					role: i.role,
+					label: t,
+					scope: this.isContainer() ? i.scope : void 0,
+					previousScope: this.isContainer() && i.id && c ? i.role === "No Access" && s.length ? "folder+contents" : c.scope : void 0,
+					authorizationIds: l.length ? u : void 0
+				}];
+			}), l = r.filter((e) => e.role !== "No Access").filter((e) => {
+				let t = o(e), r = !e.id && n.some((t) => t.role !== "No Access" && (t.scope === e.scope || t.scope === "folder+contents"));
+				return !s && !!(e.id || t.length) && !i.has(e.id ?? "") && !r && !t.some((e) => a.has(e));
+			}).map((n) => ({
+				subject: e,
+				role: "No Access",
+				label: t,
+				scope: this.isContainer() ? n.scope : void 0,
+				previousScope: this.isContainer() ? n.scope : void 0,
+				authorizationIds: o(n).length ? o(n) : void 0
+			}));
+			return [...c, ...l];
+		};
+		return [...e(l, "Authenticated users", this.authenticatedAccessEntries, this.authenticatedAccessEntriesInitial), ...e(u, "Public", this.publicAccessEntries, this.publicAccessEntriesInitial)];
 	}
 	onAddAccessRoleInput(e) {
 		if (!this.canMutate()) return;
+		this.clearOwnerValidationError();
 		let t = e.detail.role;
 		if (t === "No Access" || !this.pendingAccessGrants.length) {
 			this.addAccessRoleValue = t;
@@ -742,14 +859,47 @@ new (Ie = (O = /*#__PURE__*/ new WeakMap(), k = /*#__PURE__*/ new WeakMap(), A =
 		this.accessGrantDrafts = [...r.values()], this.pendingAccessGrants = [], this.addAccessRoleValue = "No Access";
 	}
 	onAuthenticatedAccessRoleInput(e) {
-		this.canMutate() && (this.authenticatedAccessRoleValue = e.detail.role);
+		this.canMutate() && (this.clearOwnerValidationError(), this.authenticatedAccessRoleValue = e.detail.role);
 	}
 	onPublicAccessRoleInput(e) {
-		this.canMutate() && (this.publicAccessRoleValue = e.detail.role);
+		this.canMutate() && (this.clearOwnerValidationError(), this.publicAccessRoleValue = e.detail.role);
+	}
+	onGeneralAccessScopeInput(e) {
+		if (!this.canMutate()) return;
+		this.clearOwnerValidationError();
+		let t = e.detail.variant === "authenticated" ? [...this.authenticatedAccessEntries] : [...this.publicAccessEntries], n = t[e.detail.index];
+		if (n && n.scope !== e.detail.scope) {
+			if (t[e.detail.index] = {
+				...n,
+				scope: e.detail.scope
+			}, t.length === 1 && e.detail.scope !== "folder+contents") t.push({
+				id: `${n.id ?? `${e.detail.variant}:${e.detail.index}`}:complement`,
+				scope: e.detail.scope === "folder" ? "contents" : "folder",
+				role: "No Access"
+			});
+			else if (e.detail.scope === "folder+contents") t.splice(0, t.length, t[e.detail.index]);
+			else if (t.length === 2) {
+				let r = 1 - e.detail.index;
+				n.scope !== "folder+contents" && t[r].scope === e.detail.scope && (t[r] = {
+					...t[r],
+					scope: n.scope
+				});
+			}
+			e.detail.variant === "authenticated" ? (this.authenticatedAccessEntries = t, this.authenticatedAccessScope = e.detail.scope) : (this.publicAccessEntries = t, this.publicAccessScope = e.detail.scope);
+		}
+	}
+	onGeneralAccessRoleInput(e) {
+		if (!this.canMutate()) return;
+		this.clearOwnerValidationError();
+		let t = e.detail.variant === "authenticated" ? [...this.authenticatedAccessEntries] : [...this.publicAccessEntries], n = t[e.detail.index];
+		n && (t[e.detail.index] = {
+			...n,
+			role: e.detail.role
+		}, e.detail.variant === "authenticated" ? (this.authenticatedAccessEntries = t, e.detail.index === 0 && (this.authenticatedAccessRoleValue = e.detail.role)) : (this.publicAccessEntries = t, e.detail.index === 0 && (this.publicAccessRoleValue = e.detail.role)));
 	}
 	onAccessGrantRoleInput(e) {
 		if (this.canMutate()) {
-			if (this.clearInputError(), e.detail.id.startsWith("pending:")) {
+			if (this.clearOwnerValidationError(), this.clearInputError(), e.detail.id.startsWith("pending:")) {
 				let t = Number(e.detail.id.slice(8));
 				this.pendingAccessGrants = this.pendingAccessGrants.map((n, r) => r === t ? {
 					...n,
@@ -763,6 +913,7 @@ new (Ie = (O = /*#__PURE__*/ new WeakMap(), k = /*#__PURE__*/ new WeakMap(), A =
 	}
 	onPendingGrantRemoved(e) {
 		if (!this.canMutate()) return;
+		this.clearOwnerValidationError();
 		let t = this.pendingAccessGrants[e.detail.index];
 		if (t?.automaticSplit) {
 			let { draftId: n, previousScope: r } = t.automaticSplit;
@@ -777,7 +928,7 @@ new (Ie = (O = /*#__PURE__*/ new WeakMap(), k = /*#__PURE__*/ new WeakMap(), A =
 		this.pendingAccessGrants = this.pendingAccessGrants.filter((t, n) => n !== e.detail.index);
 	}
 	hasUnsavedChanges() {
-		return !!(this.pendingAccessGrants.length || this.principalInputValue.trim() || _(this.accessGrantDrafts).length || this.getGeneralAccessChanges().length);
+		return !!(this.pendingAccessGrants.length || this.principalInputValue.trim() || x(this.accessGrantDrafts).length || this.getGeneralAccessChanges().length);
 	}
 	async commitPrincipalFromInput() {
 		if (!this.canMutate()) return !1;
@@ -794,14 +945,14 @@ new (Ie = (O = /*#__PURE__*/ new WeakMap(), k = /*#__PURE__*/ new WeakMap(), A =
 				label: "Access target",
 				targetUri: this.principalInputValue.trim(),
 				message: "We could not verify this access target. Check the value and try again."
-			}), s("Failed to commit pending access grants", t), !1) : (s("Ignored stale access-target validation error", t), !1);
+			}), c("Failed to commit pending access grants", t), !1) : (c("Ignored stale access-target validation error", t), !1);
 		}
 	}
 	async queuePendingPrincipal(e, t = this.addAccessRoleValue, n, r, i, a) {
-		let o = this.pendingPrincipalVersion, c = this.subjectUri, l = r ?? this.principalInputValue.trim(), u = await this.createPendingAccessGrant(e, t, n, i, a);
-		if (o !== this.pendingPrincipalVersion || c !== this.subjectUri) return !1;
-		if ("error" in u) return this.principalInputValue.trim() === l && this.setInputError(u.error), s("Failed to add access grant:", u.error.message), !1;
-		let d = y(this.accessGrantDrafts, this.pendingAccessGrants, u.grant, this.isContainer() && !this.protectedTarget && this.advancedSharingOpen, `split:${++this.stagedGrantSequence}`);
+		let o = this.pendingPrincipalVersion, s = this.subjectUri, l = r ?? this.principalInputValue.trim(), u = await this.createPendingAccessGrant(e, t, n, i, a);
+		if (o !== this.pendingPrincipalVersion || s !== this.subjectUri) return !1;
+		if ("error" in u) return this.principalInputValue.trim() === l && this.setInputError(u.error), c("Failed to add access grant:", u.error.message), !1;
+		let d = ee(this.accessGrantDrafts, this.pendingAccessGrants, u.grant, this.isContainer() && !this.protectedTarget && this.advancedSharingOpen, `split:${++this.stagedGrantSequence}`);
 		return "error" in d ? (this.setInputError(d.error), !1) : (this.accessGrantDrafts = d.drafts, this.pendingAccessGrants = d.pending, this.principalInputValue.trim() === l && (this.clearInputError(), this.principalInputValue = ""), !0);
 	}
 	async createPendingAccessGrant(e, t = this.addAccessRoleValue, n, r, i) {
@@ -811,7 +962,7 @@ new (Ie = (O = /*#__PURE__*/ new WeakMap(), k = /*#__PURE__*/ new WeakMap(), A =
 				subjectValue: a,
 				label: n?.trim() || a,
 				targetKind: void 0
-			} : await S(a, n);
+			} : await T(a, n);
 			return o ? { grant: {
 				subjectType: o.subjectType,
 				subjectValue: o.subjectValue,
@@ -834,102 +985,122 @@ new (Ie = (O = /*#__PURE__*/ new WeakMap(), k = /*#__PURE__*/ new WeakMap(), A =
 			} };
 		}
 	}
-}, {e: [ie, oe, q, ce, ue, fe, me, ge, ve, be, Se, we, Ee, Oe, Ae, Me, Pe, J, ee], c: [$, te]} = Be(D, [
+}, {e: [de, pe, he, _e, ye, xe, Ce, Te, De, ke, je, Ne, Fe, Le, ze, Ve, Ue, Ge, qe, Ye, Ze, $e, se], c: [dt, ce]} = it(ie, [
 	[
-		re,
+		ue,
 		1,
 		"subjectUri"
 	],
 	[
-		ae,
+		fe,
 		1,
 		"accessGrants"
 	],
 	[
-		K,
+		me,
+		1,
+		"layout"
+	],
+	[
+		ge,
 		1,
 		"principalInputValue"
 	],
 	[
-		se,
+		ve,
 		1,
 		"addAccessRoleValue"
 	],
 	[
-		le,
+		be,
 		1,
 		"authenticatedAccessRoleValue"
 	],
 	[
-		de,
+		Se,
 		1,
 		"publicAccessRoleValue"
 	],
 	[
-		pe,
+		we,
 		1,
 		"submitting"
 	],
 	[
-		he,
+		Ee,
 		1,
 		"pendingAccessGrants"
 	],
 	[
-		_e,
+		Oe,
 		1,
 		"accessGrantDrafts"
 	],
 	[
-		ye,
+		Ae,
 		1,
 		"errors"
 	],
 	[
-		xe,
+		Me,
 		1,
 		"successfulChangesRefreshed"
 	],
 	[
-		Ce,
+		Pe,
 		1,
 		"accessContext"
 	],
 	[
-		Te,
+		Ie,
 		1,
 		"accessContextLoading"
 	],
 	[
-		De,
+		Re,
 		1,
 		"accessContextError"
 	],
 	[
-		ke,
+		Be,
 		1,
 		"containerScope"
 	],
 	[
-		je,
+		He,
 		1,
 		"advancedSharingOpen"
 	],
 	[
-		Ne,
+		We,
 		1,
-		"confirmingAdvancedExit"
+		"authenticatedAccessScope"
 	],
 	[
-		Fe,
+		Ke,
+		1,
+		"publicAccessScope"
+	],
+	[
+		Je,
+		1,
+		"authenticatedAccessEntries"
+	],
+	[
+		Xe,
+		1,
+		"publicAccessEntries"
+	],
+	[
+		Qe,
 		1,
 		"protectedTarget"
 	]
-], ne, 0, void 0, T), D), E = class extends Ge {
+], le, 0, void 0, O), ie), re = class extends lt {
 	constructor() {
-		super($), Q(this, "styles", f), te();
+		super(dt), Q(this, "styles", m), ce();
 	}
-}, Q(E, Ie, void 0), E)();
-export { $ as default };
+}, Q(re, et, void 0), re)();
+export { dt as default };
 
 //# sourceMappingURL=AccessControlModal.esm.js.map

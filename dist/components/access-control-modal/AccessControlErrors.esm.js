@@ -205,26 +205,34 @@ new (_ = (c = /*#__PURE__*/ new WeakMap(), l = /*#__PURE__*/ new WeakMap(), v = 
 	getScopeLabel(e) {
 		return e === "folder+contents" ? "folder and contents" : e === "container" ? "folder" : e === "contents" ? "contents" : "resource";
 	}
+	getErrorDetail(e) {
+		switch (e.action) {
+			case "grant": return `${e.label}: Could not grant ${e.role ?? "access"} for ${e.scope ? this.getScopeLabel(e.scope) : "resource"}`;
+			case "revoke": return `${e.label}: Could not remove access for ${e.scope ? this.getScopeLabel(e.scope) : "resource"}`;
+			case "reset": return "Could not reset sharing";
+			case "validation": return;
+			default: return "Could not save access changes";
+		}
+	}
 	render() {
-		return this.errors.length ? n`
+		if (!this.errors.length) return n``;
+		let e = this.errors.every((e) => e.action === "validation");
+		return n`
       <solid-ui-error-state
-        title="Some access changes could not be saved"
-        message=${this.successfulChangesRefreshed ? "Any successful changes are shown above. The list below shows only the changes that failed. Close this dialog and reopen it if you want to try again." : "Some changes may have been saved, but we could not refresh the Shared with list. The list below shows only the changes that failed. Close this dialog and reopen it if you want to try again."}
+        title=${e ? "Access changes not saved" : "Some access changes could not be saved"}
+        message=${e ? "Update the access settings and try again." : this.successfulChangesRefreshed ? "Any successful changes are shown above. The list below shows only the changes that failed. Close this dialog and reopen it if you want to try again." : "Some changes may have been saved, but we could not refresh the Shared with list. The list below shows only the changes that failed. Close this dialog and reopen it if you want to try again."}
         @close=${this.onClose}
       >
         <ul class="access-control-save-errors">
           ${this.errors.map((e) => n`
             <li>
-              <span class="access-control-save-error-label">${e.label}</span>
-              <span class="access-control-save-error-detail">
-                ${e.action === "grant" ? `Could not grant ${e.role ?? "access"} for ${e.scope ? this.getScopeLabel(e.scope) : "resource"}` : e.action === "revoke" ? `Could not remove access for ${e.scope ? this.getScopeLabel(e.scope) : "resource"}` : e.action === "reset" ? "Could not reset sharing" : "Could not save access changes"}
-              </span>
+              ${this.getErrorDetail(e) ? n`<span class="access-control-save-error-detail">${this.getErrorDetail(e)}</span>` : ""}
               <span class="access-control-save-error-message">${e.message}</span>
             </li>
           `)}
         </ul>
       </solid-ui-error-state>
-    ` : n``;
+    `;
 	}
 }, {e: [m, g, u], c: [j, d]} = T(s, [[
 	p,

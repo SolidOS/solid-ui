@@ -1,43 +1,47 @@
 import "../../lib/components/index.esm.js";
 import { customElement as e } from "../../lib/components/decorators.esm.js";
 import t from "../../lib/components/web-component/WebComponent.esm.js";
-import { html as n } from "lit";
-import { property as r } from "lit/decorators.js";
-import { ACCESS_ROLES as i, PUBLIC_ACCESS_ROLES as a } from "solid-logic";
-import { error as o } from "../../lib/debug.esm.js";
+import { html as n, nothing as r } from "lit";
+import { property as i, query as a, state as o } from "lit/decorators.js";
+import { ACCESS_ROLES as s, PUBLIC_ACCESS_ROLES as c } from "solid-logic";
+import { error as l } from "../../lib/debug.esm.js";
 import "../../_virtual/~icons/lucide/link.esm.js";
 import "../../_virtual/~icons/lucide/globe.esm.js";
+import "../../_virtual/~icons/lucide/globe-lock.esm.js";
+import "../../_virtual/~icons/lucide/info.esm.js";
+import "../../_virtual/~icons/lucide/x.esm.js";
 import "../button/index.esm.js";
 import "../combobox/index.esm.js";
 import "../combobox-option/index.esm.js";
-import s from "./AccessControlGeneralAccess.styles.css.esm.js";
+import u from "./AccessControlGeneralAccess.styles.css.esm.js";
+import { getAuthorizationRole as d, getMixedPermissionsMessage as f } from "./accessGrantDrafts.esm.js";
 // src/components/access-control-modal/AccessControlGeneralAccess.ts
-var c, l, u, d, f, p, m, h, g, _, v, y, b, x, S, C, w, T, E, D;
-function O(e, t, n) {
-	k(e, t), t.set(e, n);
+var p, m, h, g, _, v, y, b, x, S, C, w, T, E, D, O, k, A, j, ee, te, ne, re, ie, ae, oe, se, M, N, P, F, I, L, R, z, B, V, H, U, W, G, K, ce, le, ue, de, fe, pe, me, he;
+function q(e, t, n) {
+	ge(e, t), t.set(e, n);
 }
-function k(e, t) {
+function ge(e, t) {
 	if (t.has(e)) throw TypeError("Cannot initialize the same private elements twice on an object");
 }
-function A(e, t, n) {
-	return e.set(M(e, t), n), n;
+function J(e, t, n) {
+	return e.set(_e(e, t), n), n;
 }
-function j(e, t) {
-	return e.get(M(e, t));
+function Y(e, t) {
+	return e.get(_e(e, t));
 }
-function M(e, t, n) {
+function _e(e, t, n) {
 	if (typeof e == "function" ? e === t : e.has(t)) return arguments.length < 3 ? t : n;
 	throw TypeError("Private element is not present on this object");
 }
-function N(e, t, n) {
-	return (t = F(t)) in e ? Object.defineProperty(e, t, {
+function X(e, t, n) {
+	return (t = Z(t)) in e ? Object.defineProperty(e, t, {
 		value: n,
 		enumerable: !0,
 		configurable: !0,
 		writable: !0
 	}) : e[t] = n, e;
 }
-function P(e, t, n, r, i, a) {
+function ve(e, t, n, r, i, a) {
 	function o(e, t, n) {
 		return function(r, i) {
 			return n && n(r), e[t].call(r, i);
@@ -60,13 +64,13 @@ function P(e, t, n, r, i, a) {
 			n || Array.isArray(_) || (_ = [_]);
 			var b = {}, x = [], S = i === 3 ? "get" : i === 4 || p ? "set" : "value";
 			d ? (f || p ? b = {
-				get: L(function() {
+				get: be(function() {
 					return v(this);
 				}, r, "get"),
 				set: function(e) {
 					t[4](this, e);
 				}
-			} : b[S] = v, f || L(b[S], r, i === 2 ? "" : S)) : f || (b = Object.getOwnPropertyDescriptor(e, r));
+			} : b[S] = v, f || be(b[S], r, i === 2 ? "" : S)) : f || (b = Object.getOwnPropertyDescriptor(e, r));
 		}
 		for (var C = e, w = _.length - 1; w >= 0; w -= n ? 2 : 1) {
 			var T = _[w], E = n ? _[w - 1] : void 0, D = {}, O = {
@@ -126,7 +130,7 @@ function P(e, t, n, r, i, a) {
 	if (arguments.length >= 6) var d = a[Symbol.metadata || Symbol.for("Symbol.metadata")];
 	var f = Object.create(d ?? null), p = function(e, t, n, r) {
 		var i, a, o = [], c = function(t) {
-			return R(t) === e;
+			return xe(t) === e;
 		}, u = /* @__PURE__ */ new Map();
 		function d(e) {
 			e && o.push(s.bind(null, e));
@@ -140,7 +144,7 @@ function P(e, t, n, r, i, a) {
 					if (!0 === x || x === 3 && m !== 4 || x === 4 && m !== 3) throw Error("Attempted to decorate a public method/accessor that has the same name as a previously decorated public method/accessor. This is not currently supported by the decorators plugin. Property name was: " + h);
 					u.set(b, !(m > 2) || m);
 				}
-				l(v ? e : e.prototype, p, _, g ? "#" + h : F(h), m, r, v ? a ||= [] : i ||= [], o, v, g, y, m === 1, v && g ? c : n);
+				l(v ? e : e.prototype, p, _, g ? "#" + h : Z(h), m, r, v ? a ||= [] : i ||= [], o, v, g, y, m === 1, v && g ? c : n);
 			}
 		}
 		return d(i), d(a), o;
@@ -153,11 +157,11 @@ function P(e, t, n, r, i, a) {
 		}
 	};
 }
-function F(e) {
-	var t = I(e, "string");
+function Z(e) {
+	var t = ye(e, "string");
 	return typeof t == "symbol" ? t : t + "";
 }
-function I(e, t) {
+function ye(e, t) {
 	if (typeof e != "object" || !e) return e;
 	var n;
 	if (typeof Symbol < "u" && (n = e[Symbol.toPrimitive]) !== void 0) {
@@ -167,7 +171,7 @@ function I(e, t) {
 	}
 	return (t === "string" ? String : Number)(e);
 }
-function L(e, t, n) {
+function be(e, t, n) {
 	typeof t == "symbol" && (t = (t = t.description) === void 0 ? "" : "[" + t + "]");
 	try {
 		Object.defineProperty(e, "name", {
@@ -177,48 +181,126 @@ function L(e, t, n) {
 	} catch {}
 	return e;
 }
-function R(e) {
+function xe(e) {
 	if (Object(e) !== e) throw TypeError("right-hand side of 'in' should be an object, got " + (e === null ? "null" : typeof e));
 	return e;
 }
-function z(e) {
+function Se(e) {
 	return e;
 }
-_ = [e("solid-ui-access-control-general-access")];
-var B;
-new (E = (d = /*#__PURE__*/ new WeakMap(), f = /*#__PURE__*/ new WeakMap(), p = /*#__PURE__*/ new WeakMap(), m = /*#__PURE__*/ new WeakMap(), D = (v = r({ attribute: !1 }), b = r({ attribute: !1 }), S = r({ attribute: !1 }), w = r({ type: Boolean }), "subjectUri"), u = class extends (c = t) {
+function Q(e) {
+	return e === "folder" ? "Folder Only" : e === "contents" ? "Contents Only" : "Folder and Contents";
+}
+ee = [e("solid-ui-access-control-general-access")];
+var $;
+new (me = (g = /*#__PURE__*/ new WeakMap(), _ = /*#__PURE__*/ new WeakMap(), v = /*#__PURE__*/ new WeakMap(), y = /*#__PURE__*/ new WeakMap(), b = /*#__PURE__*/ new WeakMap(), x = /*#__PURE__*/ new WeakMap(), S = /*#__PURE__*/ new WeakMap(), C = /*#__PURE__*/ new WeakMap(), w = /*#__PURE__*/ new WeakMap(), T = /*#__PURE__*/ new WeakMap(), E = /*#__PURE__*/ new WeakMap(), D = /*#__PURE__*/ new WeakMap(), O = /*#__PURE__*/ new WeakMap(), k = /*#__PURE__*/ new WeakMap(), he = (te = i({ attribute: !1 }), re = i({ attribute: !1 }), ae = i({ attribute: !1 }), se = i({ type: Boolean }), N = i({ type: Boolean }), F = i({ type: Boolean }), L = i({ reflect: !0 }), z = i({ attribute: !1 }), V = i({ attribute: !1 }), U = i({ attribute: !1 }), G = i({ attribute: !1 }), ce = o(), ue = o(), fe = a(".access-grants-general-info-dialog"), "subjectUri"), h = class extends (p = t) {
 	constructor(...e) {
-		super(...e), O(this, d, (h(this), y(this, void 0))), O(this, f, x(this, "No Access")), O(this, p, C(this, "No Access")), O(this, m, T(this, !1));
+		super(...e), q(this, g, (A(this), ne(this, void 0))), q(this, _, ie(this, "No Access")), q(this, v, oe(this, "No Access")), q(this, y, M(this, !1)), q(this, b, P(this, !1)), q(this, x, I(this, !1)), q(this, S, R(this, "desktop")), q(this, C, B(this, "folder+contents")), q(this, w, H(this, "folder+contents")), q(this, T, W(this, [])), q(this, E, K(this, [])), q(this, D, le(this, "")), q(this, O, de(this, "general-access-info-authenticated")), X(this, "informationAnchor", void 0), q(this, k, pe(this, null));
 	}
-	get [D]() {
-		return j(d, this);
+	get [he]() {
+		return Y(g, this);
 	}
 	set subjectUri(e) {
-		A(d, this, e);
+		J(g, this, e);
 	}
 	get authenticatedAccessRoleValue() {
-		return j(f, this);
+		return Y(_, this);
 	}
 	set authenticatedAccessRoleValue(e) {
-		A(f, this, e);
+		J(_, this, e);
 	}
 	get publicAccessRoleValue() {
-		return j(p, this);
+		return Y(v, this);
 	}
 	set publicAccessRoleValue(e) {
-		A(p, this, e);
+		J(v, this, e);
 	}
 	get disabled() {
-		return j(m, this);
+		return Y(y, this);
 	}
 	set disabled(e) {
-		A(m, this, e);
+		J(y, this, e);
 	}
-	onAuthenticatedRoleChange(e) {
-		this.dispatchRoleChange("authenticated-role-changed", e, i);
+	get showContainerScope() {
+		return Y(b, this);
 	}
-	onPublicRoleChange(e) {
-		this.dispatchRoleChange("public-role-changed", e, a);
+	set showContainerScope(e) {
+		J(b, this, e);
+	}
+	get advancedSharingOpen() {
+		return Y(x, this);
+	}
+	set advancedSharingOpen(e) {
+		J(x, this, e);
+	}
+	get layout() {
+		return Y(S, this);
+	}
+	set layout(e) {
+		J(S, this, e);
+	}
+	get authenticatedAccessScope() {
+		return Y(C, this);
+	}
+	set authenticatedAccessScope(e) {
+		J(C, this, e);
+	}
+	get publicAccessScope() {
+		return Y(w, this);
+	}
+	set publicAccessScope(e) {
+		J(w, this, e);
+	}
+	get authenticatedAccessEntries() {
+		return Y(T, this);
+	}
+	set authenticatedAccessEntries(e) {
+		J(T, this, e);
+	}
+	get publicAccessEntries() {
+		return Y(E, this);
+	}
+	set publicAccessEntries(e) {
+		J(E, this, e);
+	}
+	get informationMessage() {
+		return Y(D, this);
+	}
+	set informationMessage(e) {
+		J(D, this, e);
+	}
+	get informationTriggerId() {
+		return Y(O, this);
+	}
+	set informationTriggerId(e) {
+		J(O, this, e);
+	}
+	get informationDialog() {
+		return Y(k, this);
+	}
+	set informationDialog(e) {
+		J(k, this, e);
+	}
+	onAuthenticatedRoleChange(e, t) {
+		this.dispatchGeneralRoleChange("authenticated-role-changed", "authenticated", e, t, s);
+	}
+	onPublicRoleChange(e, t) {
+		this.dispatchGeneralRoleChange("public-role-changed", "public", e, t, c);
+	}
+	dispatchGeneralRoleChange(e, t, n, r, i) {
+		let a = r.detail.option.value, o = t === "authenticated" && this.authenticatedAccessEntries[n]?.authorizations?.some((e) => d(e) === a);
+		if (typeof a != "string" || !i.includes(a) || (a === "Owner" || a === "Admin") && !o) return;
+		n === 0 && this.dispatchRoleChange(e, r, i);
+		let s = {
+			variant: t,
+			index: n,
+			role: a
+		};
+		this.dispatchEvent(new CustomEvent("general-access-role-changed", {
+			detail: s,
+			bubbles: !0,
+			composed: !0
+		}));
 	}
 	dispatchRoleChange(e, t, n) {
 		let r = t.detail.option.value;
@@ -234,67 +316,157 @@ new (E = (d = /*#__PURE__*/ new WeakMap(), f = /*#__PURE__*/ new WeakMap(), p = 
 		if (e.preventDefault(), this.subjectUri) try {
 			await navigator.clipboard.writeText(this.subjectUri);
 		} catch (e) {
-			o("Failed to copy resource link", e);
+			l("Failed to copy resource link", e);
 		}
 	}
-	renderAuthenticatedRoleOptions() {
-		return i.map((e) => n`
+	renderAuthenticatedRoleOptions(e = []) {
+		let t = new Set(e.map((e) => d(e)).filter((e) => e === "Owner" || e === "Admin"));
+		return s.filter((e) => e !== "Owner" && e !== "Admin" || t.has(e)).map((e) => n`
       <solid-ui-combobox-option value=${e}>${e}</solid-ui-combobox-option>
     `);
 	}
 	renderPublicRoleOptions() {
-		return a.map((e) => n`
+		return c.map((e) => n`
       <solid-ui-combobox-option value=${e}>${e}</solid-ui-combobox-option>
     `);
 	}
-	renderAuthenticatedModeSelector() {
+	renderAuthenticatedModeSelector(e, t, r, i = []) {
+		if (t === "Mixed permissions") {
+			let e = f(i);
+			return n`
+        <span
+          class="access-role-readonly"
+          role="status"
+          title=${e}
+        >
+          Mixed permissions
+          <span class="sr-only">${e}</span>
+        </span>
+      `;
+		}
 		return n`
       <solid-ui-combobox
         class="access-role-select access-role-select--compact access-role-select--general access-grants-role access-grants-role--editable access-role-select--authenticated"
-        label="Access role for logged-in users"
+        label=${`Access role for logged-in users (${Q(r)})`}
         .srOnlyLabel=${!0}
         .disabled=${this.disabled}
-        .value=${this.authenticatedAccessRoleValue}
-        @change=${this.onAuthenticatedRoleChange}
+        .value=${t}
+        @change=${(t) => this.onAuthenticatedRoleChange(e, t)}
       >
-        ${this.renderAuthenticatedRoleOptions()}
+        ${this.renderAuthenticatedRoleOptions(i)}
       </solid-ui-combobox>
     `;
 	}
-	renderPublicModeSelector() {
+	renderPublicModeSelector(e, t, r, i = []) {
+		if (t === "Mixed permissions") {
+			let e = f(i);
+			return n`
+        <span
+          class="access-role-readonly"
+          role="status"
+          title=${e}
+        >
+          Mixed permissions
+          <span class="sr-only">${e}</span>
+        </span>
+      `;
+		}
 		return n`
       <solid-ui-combobox
         class="access-role-select access-role-select--compact access-role-select--general access-grants-role access-grants-role--editable access-role-select--public"
-        label="Access role for anyone with the link"
+        label=${`Access role for anyone with the link (${Q(r)})`}
         .srOnlyLabel=${!0}
         .disabled=${this.disabled}
-        .value=${this.publicAccessRoleValue}
-        @change=${this.onPublicRoleChange}
+        .value=${t}
+        @change=${(t) => this.onPublicRoleChange(e, t)}
       >
         ${this.renderPublicRoleOptions()}
       </solid-ui-combobox>
     `;
 	}
-	renderGeneralAccessIcon() {
+	renderGeneralAccessIcon(e) {
 		return n`
       <div class="access-grants-general-share-icon">
         <div class="access-grants-general-share-icon-inner">
-          <icon-lucide-globe class="access-grants-general-share-icon-image"></icon-lucide-globe>
+          ${e === "authenticated" ? n`<icon-lucide-globe-lock class="access-grants-general-share-icon-image"></icon-lucide-globe-lock>` : n`<icon-lucide-globe class="access-grants-general-share-icon-image"></icon-lucide-globe>`}
         </div>
       </div>
     `;
+	}
+	onScopeChange(e, t, n) {
+		let r = n.detail.option.value;
+		if (r !== "folder+contents" && r !== "folder" && r !== "contents") return;
+		let i = {
+			variant: e,
+			index: t,
+			scope: r
+		};
+		this.dispatchEvent(new CustomEvent("general-access-scope-changed", {
+			detail: i,
+			bubbles: !0,
+			composed: !0
+		}));
+	}
+	renderScopeSelector(e, t, i) {
+		return this.showContainerScope ? n`
+        <solid-ui-combobox
+          class="access-scope-select access-scope-select--compact"
+          label=${`Access scope for ${e === "authenticated" ? "logged-in users" : "anyone with the link"} (${Q(i)})`}
+          .srOnlyLabel=${!0}
+          .disabled=${this.disabled || (e === "authenticated" ? this.authenticatedAccessEntries : this.publicAccessEntries).some((e) => e.role === "Mixed permissions")}
+          .value=${i}
+          @change=${(n) => this.onScopeChange(e, t, n)}
+        >
+          <solid-ui-combobox-option value="folder+contents">Folder And Contents</solid-ui-combobox-option>
+          <solid-ui-combobox-option value="folder">Folder Only</solid-ui-combobox-option>
+          <solid-ui-combobox-option value="contents">Contents Only</solid-ui-combobox-option>
+        </solid-ui-combobox>
+      ` : r;
+	}
+	showInformation(e, t) {
+		this.informationMessage = e, this.informationAnchor = t.currentTarget instanceof HTMLElement ? t.currentTarget : void 0, this.informationTriggerId = this.informationAnchor?.id ?? this.informationTriggerId, this.updateComplete.then(() => {
+			if (!this.informationDialog || !this.informationAnchor) return;
+			let e = this.informationAnchor.getBoundingClientRect();
+			this.informationDialog.open && this.informationDialog.close(), this.informationDialog.showModal();
+			let t = (this.closest("solid-ui-dialog")?.shadowRoot?.querySelector("dialog"))?.getBoundingClientRect(), n = Math.max(0, t?.left ?? 0), r = Math.min(window.innerWidth, t?.right ?? window.innerWidth), i = r - n - 24;
+			this.informationDialog.style.maxWidth = i > 0 ? `${i}px` : "";
+			let a = this.informationDialog.getBoundingClientRect(), o = Math.min(Math.max(n + 12, e.left), Math.max(n + 12, r - a.width - 12)), s = e.bottom + 8, c = s + a.height <= window.innerHeight - 12 ? s : Math.max(12, e.top - a.height - 8);
+			this.informationDialog.style.left = `${o}px`, this.informationDialog.style.top = `${c}px`;
+		});
+	}
+	closeInformation(e) {
+		e.stopPropagation(), this.informationDialog?.close();
 	}
 	renderGeneralShareRow(e) {
 		return n`
       <div class="access-grants-general-share">
         <div class="access-grants-general-share-content">
-          ${this.renderGeneralAccessIcon()}
+          ${this.renderGeneralAccessIcon(e.variant)}
           <div class="access-grants-general-share-text">
-            <p class="access-grants-general-share-text-title">${e.title}</p>
-            <p class="access-grants-general-share-text-description">${e.description}</p>
+            <div class="access-grants-general-share-text-title">
+              <span>${e.title}</span>
+              <button
+                class="access-grants-general-info-button"
+                id="general-access-info-${e.variant}"
+                type="button"
+                aria-label="More information about ${e.title}"
+                aria-controls="general-access-info-dialog"
+                aria-haspopup="dialog"
+                @click=${(t) => this.showInformation(e.description, t)}
+              >
+                <icon-lucide-info aria-hidden="true"></icon-lucide-info>
+              </button>
+            </div>
           </div>
         </div>
-        ${e.variant === "authenticated" ? this.renderAuthenticatedModeSelector() : this.renderPublicModeSelector()}
+        <div class="access-grants-general-share-entries">
+          ${e.entries.map((t, r) => n`
+            <div class="access-grants-general-share-entry">
+              ${this.renderScopeSelector(e.variant, r, t.scope)}
+              ${e.variant === "authenticated" ? this.renderAuthenticatedModeSelector(r, t.role, t.scope, t.authorizations) : this.renderPublicModeSelector(r, t.role, t.scope, t.authorizations)}
+            </div>
+          `)}
+        </div>
       </div>
     `;
 	}
@@ -313,44 +485,121 @@ new (E = (d = /*#__PURE__*/ new WeakMap(), f = /*#__PURE__*/ new WeakMap(), p = 
           </solid-ui-button>
         </div>
         ${this.renderGeneralShareRow({
-			title: "Only logged in users with the link",
+			title: "Anyone logged in",
 			description: "Users must sign in to SolidOS to access this shared item using the link.",
-			variant: "authenticated"
+			variant: "authenticated",
+			entries: this.authenticatedAccessEntries.length ? this.authenticatedAccessEntries : [{
+				scope: this.authenticatedAccessScope,
+				role: this.authenticatedAccessRoleValue
+			}]
 		})}
         ${this.renderGeneralShareRow({
 			title: "Anyone with the Link",
 			description: "The selected role applies to anyone on the internet with the link.",
-			variant: "public"
+			variant: "public",
+			entries: this.publicAccessEntries.length ? this.publicAccessEntries : [{
+				scope: this.publicAccessScope,
+				role: this.publicAccessRoleValue
+			}]
 		})}
+        <dialog
+          class="access-grants-general-info-dialog"
+          id="general-access-info-dialog"
+          aria-labelledby=${this.informationTriggerId}
+          aria-describedby="general-access-info-message"
+          @click=${(e) => {
+			e.target === e.currentTarget && this.informationDialog?.close();
+		}}
+        >
+          <p id="general-access-info-message">${this.informationMessage}</p>
+          <button
+            class="access-grants-general-info-dialog-close"
+            type="button"
+            aria-label="Close information"
+            @click=${this.closeInformation}
+          >
+            <icon-lucide-x aria-hidden="true"></icon-lucide-x>
+          </button>
+        </dialog>
       </section>
     `;
 	}
-}, {e: [y, x, C, T, h], c: [B, g]} = P(u, [
+}, {e: [ne, ie, oe, M, P, I, R, B, H, W, K, le, de, pe, A], c: [$, j]} = ve(h, [
 	[
-		v,
+		te,
 		1,
 		"subjectUri"
 	],
 	[
-		b,
+		re,
 		1,
 		"authenticatedAccessRoleValue"
 	],
 	[
-		S,
+		ae,
 		1,
 		"publicAccessRoleValue"
 	],
 	[
-		w,
+		se,
 		1,
 		"disabled"
+	],
+	[
+		N,
+		1,
+		"showContainerScope"
+	],
+	[
+		F,
+		1,
+		"advancedSharingOpen"
+	],
+	[
+		L,
+		1,
+		"layout"
+	],
+	[
+		z,
+		1,
+		"authenticatedAccessScope"
+	],
+	[
+		V,
+		1,
+		"publicAccessScope"
+	],
+	[
+		U,
+		1,
+		"authenticatedAccessEntries"
+	],
+	[
+		G,
+		1,
+		"publicAccessEntries"
+	],
+	[
+		ce,
+		1,
+		"informationMessage"
+	],
+	[
+		ue,
+		1,
+		"informationTriggerId"
+	],
+	[
+		fe,
+		1,
+		"informationDialog"
 	]
-], _, 0, void 0, c), u), l = class extends z {
+], ee, 0, void 0, p), h), m = class extends Se {
 	constructor() {
-		super(B), N(this, "styles", s), g();
+		super($), X(this, "styles", u), j();
 	}
-}, N(l, E, void 0), l)();
-export { B as default };
+}, X(m, me, void 0), m)();
+export { $ as default };
 
 //# sourceMappingURL=AccessControlGeneralAccess.esm.js.map

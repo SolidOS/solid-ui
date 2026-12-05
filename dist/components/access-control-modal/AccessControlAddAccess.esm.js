@@ -251,6 +251,9 @@ new (V = (d = /*#__PURE__*/ new WeakMap(), f = /*#__PURE__*/ new WeakMap(), p = 
 	set roleCombobox(e) {
 		G(y, this, e);
 	}
+	focusAdvancedToggle() {
+		this.renderRoot.querySelector(".access-control-advanced-toggle")?.focus();
+	}
 	updated(e) {
 		super.updated(e);
 		let t = this.roleCombobox;
