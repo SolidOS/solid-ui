@@ -559,8 +559,8 @@ export default class AccessControlModal extends DialogComponent<void> {
       this.subjectUri,
       this.accessContext?.inherited
     )
-    this.authenticatedAccessEntries = getGeneralAccessEntries(accessGrants, Authenticated.iri, this.subjectUri, this.accessContext?.inherited)
-    this.publicAccessEntries = getGeneralAccessEntries(accessGrants, Public.iri, this.subjectUri, this.accessContext?.inherited)
+    this.authenticatedAccessEntries = getGeneralAccessEntries(accessGrants, Authenticated.iri, this.isContainer() ? this.subjectUri : undefined, this.accessContext?.inherited)
+    this.publicAccessEntries = getGeneralAccessEntries(accessGrants, Public.iri, this.isContainer() ? this.subjectUri : undefined, this.accessContext?.inherited)
     this.authenticatedAccessEntriesInitial = this.authenticatedAccessEntries.map(entry => ({ ...entry }))
     this.publicAccessEntriesInitial = this.publicAccessEntries.map(entry => ({ ...entry }))
   }
