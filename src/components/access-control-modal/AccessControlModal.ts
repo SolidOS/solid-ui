@@ -29,7 +29,8 @@ import type { AccessChange, AccessControlError, AccessGrantDraft, AccessGrantRol
 import { createAccessGrantDrafts, getAccessGrantViewModels, getAuthenticatedAccessRole, getAuthorizationRole, getAuthorizationSubjectLabel, getChangedAccessGrants, getGeneralAccessEntries, getGeneralAccessScope, getPublicAccessRole, stagePendingAccessGrant, validateAccessGrantScopes } from './accessGrantDrafts'
 import { accessPrincipalOptionsProvider, resolveAccessTarget } from './accessTargetResolver'
 import { applyAccessChanges } from './applyAccessChanges'
-import { accessScopesOverlap, buildAccessChanges } from './buildAccessChanges'
+import { buildAccessChanges } from './buildAccessChanges'
+import { accessScopesOverlap } from './accessGrantDrafts'
 
 function isOwnerOrAdmin (role: AccessGrantViewModel['role']): boolean {
   return role === 'Owner' || role === 'Admin'
@@ -150,6 +151,16 @@ export default class AccessControlModal extends DialogComponent<void> {
   }
 
   private get hasOwnerAccess (): boolean {
+    const draftReplacesDraft = (draft: AccessGrantDraft) =>
+      draft.initialRole === 'No Access' &&
+      draft.role !== 'No Access' &&
+      draft.subjects.every(subject => this.accessGrantDrafts.some(candidate =>
+        candidate !== draft &&
+        candidate.role !== 'No Access' &&
+        candidate.subjects.some(candidateSubject =>
+          candidateSubject.type === subject.type &&
+          candidateSubject.iri === subject.iri) &&
+        accessScopesOverlap(candidate.scope, draft.scope)))
     const pendingReplacesDraft = (draft: AccessGrantDraft) =>
       draft.subjects.every(subject => this.pendingAccessGrants.some(grant =>
         grant.subjectType === subject.type &&
@@ -162,7 +173,7 @@ export default class AccessControlModal extends DialogComponent<void> {
         entry.authorizations?.some(authorization => isOwnerOrAdmin(getAuthorizationRole(authorization))) === true
     }
     const hasOwnerDraft = (draft: AccessGrantDraft) =>
-      draft.subjects.length > 0 && !pendingReplacesDraft(draft) && (
+      draft.subjects.length > 0 && !pendingReplacesDraft(draft) && !draftReplacesDraft(draft) && (
         draft.role === draft.initialRole && draft.authorizations?.length
           ? draft.authorizations.some(authorization => isOwnerOrAdmin(getAuthorizationRole(authorization)))
           : isOwnerOrAdmin(draft.role)

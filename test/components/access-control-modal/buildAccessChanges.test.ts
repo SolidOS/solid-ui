@@ -128,6 +128,35 @@ describe('buildAccessChanges', () => {
     }])
   })
 
+  it('reconciles a staged owner replacement with the existing change', () => {
+    const subject = { type: 'agent' as const, iri: 'https://alice.example/profile#me' }
+    expect(buildAccessChanges({
+      pendingAccessGrants: [],
+      generalAccessChanges: [],
+      changedAccessGrants: [{
+        authorization: { agent: [subject.iri], agentGroup: [], agentClass: [], origin: [], mode: ['Read', 'Write', 'Control'] as AccessMode[] },
+        subjects: [subject],
+        role: 'No Access',
+        scope: 'folder+contents',
+        initialScope: 'folder+contents'
+      }, {
+        authorization: { agent: [subject.iri], agentGroup: [], agentClass: [], origin: [], mode: [] as AccessMode[] },
+        subjects: [subject],
+        role: 'Owner',
+        scope: 'folder+contents',
+        initialScope: undefined,
+        initialRole: 'No Access'
+      }]
+    })).toEqual([{
+      subject,
+      role: 'Owner',
+      label: 'profile',
+      scope: 'folder+contents',
+      previousScope: 'folder+contents',
+      authorizationIds: undefined
+    }])
+  })
+
   it('orders all grouped revocations before scope expansions', () => {
     const subjects = ['alice', 'bob'].map(name => ({ type: 'agent' as const, iri: `https://${name}.example/profile#me` }))
     const authorization = { agent: subjects.map(subject => subject.iri), agentGroup: [], agentClass: [], origin: [], mode: ['Read'] as AccessMode[] }

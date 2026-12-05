@@ -108,6 +108,7 @@ export type ChangedAccessGrant = {
   role: AccessDisplayRole
   scope?: ContainerAccessScope
   initialScope?: ContainerAccessScope
+  initialRole?: AccessDisplayRole
 }
 
 export type AuthorizationSubjectSet = {
