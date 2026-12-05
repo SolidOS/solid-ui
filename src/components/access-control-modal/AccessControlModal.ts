@@ -151,7 +151,7 @@ export default class AccessControlModal extends DialogComponent<void> {
 
   private get hasOwnerAccess (): boolean {
     const pendingReplacesDraft = (draft: AccessGrantDraft) =>
-      draft.subjects.some(subject => this.pendingAccessGrants.some(grant =>
+      draft.subjects.every(subject => this.pendingAccessGrants.some(grant =>
         grant.subjectType === subject.type &&
         grant.subjectValue === subject.iri &&
         accessScopesOverlap(draft.scope, grant.scope)))
