@@ -153,14 +153,19 @@ export default class AccessControlModal extends DialogComponent<void> {
   private get hasOwnerAccess (): boolean {
     const draftReplacesDraft = (draft: AccessGrantDraft) =>
       draft.initialRole !== 'No Access' &&
-      draft.subjects.every(subject => this.accessGrantDrafts.some(candidate =>
-        candidate !== draft &&
-        candidate.initialRole === 'No Access' &&
-        candidate.role !== 'No Access' &&
-        candidate.subjects.some(candidateSubject =>
-          candidateSubject.type === subject.type &&
-          candidateSubject.iri === subject.iri) &&
-        accessScopesOverlap(candidate.scope, draft.scope)))
+      draft.subjects.every(subject =>
+        this.accessGrantDrafts.some(candidate =>
+          candidate !== draft &&
+          candidate.initialRole === 'No Access' &&
+          candidate.role !== 'No Access' &&
+          candidate.subjects.some(candidateSubject =>
+            candidateSubject.type === subject.type &&
+            candidateSubject.iri === subject.iri) &&
+          accessScopesOverlap(candidate.scope, draft.scope)) ||
+        this.pendingAccessGrants.some(grant =>
+          grant.subjectType === subject.type &&
+          grant.subjectValue === subject.iri &&
+          accessScopesOverlap(draft.scope, grant.scope)))
     const pendingReplacesDraft = (draft: AccessGrantDraft) =>
       draft.subjects.every(subject => this.pendingAccessGrants.some(grant =>
         grant.subjectType === subject.type &&
