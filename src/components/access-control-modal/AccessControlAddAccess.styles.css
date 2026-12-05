@@ -151,9 +151,7 @@
       }
     }
   }
-
-
-
+  
   .access-role-select {
     display: block;
     max-width: 100%;
@@ -167,4 +165,20 @@
     margin-top: 0;
   }
 
+}
+
+@media (max-width: 768px) {
+  .access-grants-form-main {
+    flex-direction: column;
+  }
+
+  .access-grants-form-main .access-grants-input,
+  .access-grants-form-main .access-role-select--top {
+    box-sizing: border-box;
+    width: 100%;
+  }
+
+  .access-grants-form-main .access-role-select--top {
+    margin-top: 0;
+  }
 }

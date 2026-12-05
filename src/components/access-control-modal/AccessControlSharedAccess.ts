@@ -95,6 +95,7 @@ export default class AccessControlSharedAccess extends WebComponent {
   }
 
   private renderAccessGrant (entry: AccessGrantViewModel) {
+    const hasConditionalPermissions = entry.authorizations?.some(authorization => authorization.condition?.length) ?? false
     return html`
       <li>
         ${this.renderAuthorizationBadge(entry.authorization, entry.subjectLabel)}
@@ -106,7 +107,7 @@ export default class AccessControlSharedAccess extends WebComponent {
                 class="access-scope-select access-scope-select--compact"
                 label="Applies To"
                 .srOnlyLabel=${true}
-                .disabled=${this.disabled || entry.role === 'Mixed permissions'}
+                .disabled=${this.disabled || entry.role === 'Mixed permissions' || hasConditionalPermissions}
                 .value=${entry.scope ?? 'folder+contents'}
                 @change=${(event: ComboboxChangeEvent) => this.onAccessGrantScopeChange(entry.id, event)}
               >
@@ -189,7 +190,8 @@ export default class AccessControlSharedAccess extends WebComponent {
   }
 
   private renderAuthorizationRole (entry: AccessGrantViewModel) {
-    if (entry.role === 'Mixed permissions') {
+    const hasConditionalPermissions = entry.authorizations?.some(authorization => authorization.condition?.length) ?? false
+    if (entry.role === 'Mixed permissions' || hasConditionalPermissions) {
       const message = getMixedPermissionsMessage(entry.authorizations)
       return html`
         <span
