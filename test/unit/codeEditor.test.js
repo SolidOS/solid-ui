@@ -301,5 +301,26 @@ describe('CodeEditor', () => {
         }
       ]
     })
+
+    // The mock does not apply read-only reconfiguration to its state.
+    createdViews[0].state.readOnly = true
+    editor.setAccessibility({
+      label: 'Updated source editor',
+      description: 'Updated read-only source content.'
+    })
+
+    expect(createdViews[0].dispatch).toHaveBeenLastCalledWith({
+      effects: {
+        type: 'reconfigure',
+        value: {
+          type: 'contentAttributes',
+          value: {
+            'aria-label': 'Updated source editor',
+            'aria-description': 'Updated read-only source content.',
+            tabindex: '0'
+          }
+        }
+      }
+    })
   })
 })
