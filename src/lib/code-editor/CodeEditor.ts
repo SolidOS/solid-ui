@@ -143,9 +143,16 @@ export class CodeEditor {
     accessibility: { label?: string, description?: string },
     readOnly: boolean
   ): Record<string, string> {
+    const keyboardDescription = !readOnly
+      ? 'Press Escape, then Tab to move focus out of the editor.'
+      : undefined
+    const description = [accessibility.description, keyboardDescription]
+      .filter(Boolean)
+      .join(' ')
     return {
       ...(accessibility.label ? { 'aria-label': accessibility.label } : {}),
-      ...(accessibility.description ? { 'aria-description': accessibility.description } : {}),
+      ...(description ? { 'aria-description': description } : {}),
+      ...(readOnly ? { 'aria-readonly': 'true' } : {}),
       ...(readOnly ? { tabindex: '0' } : {})
     }
   }

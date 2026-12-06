@@ -175,7 +175,8 @@ describe('CodeEditor', () => {
         type: 'reconfigure',
         value: {
           type: 'contentAttributes',
-          value: { tabindex: '0' }
+          value: {           'aria-readonly': 'true',
+          tabindex: '0' }
         }
       }
       ]
@@ -241,7 +242,7 @@ describe('CodeEditor', () => {
     ).value
     expect(attributes.value).toEqual({
       'aria-label': 'Generated N3 for https://pod.example/card',
-      'aria-description': 'Generated N3 serialization. This content is read-only.'
+      'aria-description': 'Generated N3 serialization. This content is read-only. Press Escape, then Tab to move focus out of the editor.'
     })
   })
 
@@ -266,7 +267,7 @@ describe('CodeEditor', () => {
           type: 'contentAttributes',
           value: {
             'aria-label': 'Source editor for https://pod.example/file.txt',
-            'aria-description': 'Editable source content.'
+            'aria-description': 'Editable source content. Press Escape, then Tab to move focus out of the editor.'
           }
         }
       }
@@ -295,6 +296,7 @@ describe('CodeEditor', () => {
             value: {
               'aria-label': 'Source editor for https://pod.example/file.txt',
               'aria-description': 'Read-only source content.',
+              'aria-readonly': 'true',
               tabindex: '0'
             }
           }
@@ -317,6 +319,7 @@ describe('CodeEditor', () => {
           value: {
             'aria-label': 'Updated source editor',
             'aria-description': 'Updated read-only source content.',
+            'aria-readonly': 'true',
             tabindex: '0'
           }
         }
