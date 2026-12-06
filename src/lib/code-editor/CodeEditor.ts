@@ -20,6 +20,7 @@ export class CodeEditor {
   private _editableCompartment: Compartment | null = null
   private _readOnlyCompartment: Compartment | null = null
   private _accessibilityCompartment: Compartment | null = null
+  private _accessibility: { label?: string, description?: string } = {}
   private _onDirtyChange?: (dirty: boolean) => void
   private _isDirty = false
 
@@ -39,6 +40,7 @@ export class CodeEditor {
     this._editableCompartment = new Compartment()
     this._readOnlyCompartment = new Compartment()
     this._accessibilityCompartment = new Compartment()
+    this._accessibility = accessibility ?? {}
     this._onDirtyChange = onDirtyChange
     this._isDirty = false
     const languageExtension = await this._getLanguageExtension(contentType)
@@ -55,10 +57,9 @@ export class CodeEditor {
         this._languageCompartment.of(languageExtension),
         this._editableCompartment.of(EditorView.editable.of(true)),
         this._readOnlyCompartment.of(EditorState.readOnly.of(false)),
-        this._accessibilityCompartment.of(EditorView.contentAttributes.of({
-          ...(accessibility?.label ? { 'aria-label': accessibility.label } : {}),
-          ...(accessibility?.description ? { 'aria-description': accessibility.description } : {})
-        })),
+        this._accessibilityCompartment.of(EditorView.contentAttributes.of(
+          this._contentAttributes(this._accessibility, false)
+        )),
         syntaxHighlighting(defaultHighlightStyle, { fallback: true }),
         lineNumbers(),
         history(),
@@ -111,27 +112,42 @@ export class CodeEditor {
     if (!this._view) return
     const editableCompartment = this._editableCompartment
     const readOnlyCompartment = this._readOnlyCompartment
-    if (!editableCompartment || !readOnlyCompartment) return
+    const accessibilityCompartment = this._accessibilityCompartment
+    if (!editableCompartment || !readOnlyCompartment || !accessibilityCompartment) return
     this._view.dispatch({
       effects: [
         editableCompartment.reconfigure(EditorView.editable.of(!readOnly)),
-        readOnlyCompartment.reconfigure(EditorState.readOnly.of(readOnly))
+        readOnlyCompartment.reconfigure(EditorState.readOnly.of(readOnly)),
+        accessibilityCompartment.reconfigure(EditorView.contentAttributes.of(
+          this._contentAttributes(this._accessibility, readOnly)
+        ))
       ]
     })
   }
 
   setAccessibility (accessibility: { label?: string, description?: string }) {
     if (!this._view || !this._accessibilityCompartment) return
+    this._accessibility = accessibility
     this._view.dispatch({
       effects: this._accessibilityCompartment.reconfigure(EditorView.contentAttributes.of({
-        ...(accessibility.label ? { 'aria-label': accessibility.label } : {}),
-        ...(accessibility.description ? { 'aria-description': accessibility.description } : {})
+        ...this._contentAttributes(accessibility, this._view.state.readOnly)
       }))
     })
   }
 
   focusEditor () {
     this._view?.focus()
+  }
+
+  private _contentAttributes (
+    accessibility: { label?: string, description?: string },
+    readOnly: boolean
+  ): Record<string, string> {
+    return {
+      ...(accessibility.label ? { 'aria-label': accessibility.label } : {}),
+      ...(accessibility.description ? { 'aria-description': accessibility.description } : {}),
+      ...(readOnly ? { tabindex: '0' } : {})
+    }
   }
 
   async setLanguage (contentType: string) {
