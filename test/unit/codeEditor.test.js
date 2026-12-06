@@ -170,7 +170,14 @@ describe('CodeEditor', () => {
     expect(view.dispatch).toHaveBeenLastCalledWith({
       effects: [
         { type: 'reconfigure', value: { type: 'editable', value: false } },
-        { type: 'reconfigure', value: { type: 'readOnly', value: true } }
+      { type: 'reconfigure', value: { type: 'readOnly', value: true } },
+      {
+        type: 'reconfigure',
+        value: {
+          type: 'contentAttributes',
+          value: { tabindex: '0' }
+        }
+      }
       ]
     })
 
@@ -260,6 +267,57 @@ describe('CodeEditor', () => {
           value: {
             'aria-label': 'Source editor for https://pod.example/file.txt',
             'aria-description': 'Editable source content.'
+          }
+        }
+      }
+    })
+  })
+
+  it('keeps the read-only editing surface keyboard focusable without making it editable', async () => {
+    const editor = new CodeEditor()
+    const container = document.createElement('div')
+    document.body.appendChild(container)
+
+    await editor.initialize(container, 'content', 'text/plain', 'dark', undefined, {
+      label: 'Source editor for https://pod.example/file.txt',
+      description: 'Read-only source content.'
+    })
+    editor.setReadOnly(true)
+
+    expect(createdViews[0].dispatch).toHaveBeenLastCalledWith({
+      effects: [
+        { type: 'reconfigure', value: { type: 'editable', value: false } },
+        { type: 'reconfigure', value: { type: 'readOnly', value: true } },
+        {
+          type: 'reconfigure',
+          value: {
+            type: 'contentAttributes',
+            value: {
+              'aria-label': 'Source editor for https://pod.example/file.txt',
+              'aria-description': 'Read-only source content.',
+              tabindex: '0'
+            }
+          }
+        }
+      ]
+    })
+
+    // The mock does not apply read-only reconfiguration to its state.
+    createdViews[0].state.readOnly = true
+    editor.setAccessibility({
+      label: 'Updated source editor',
+      description: 'Updated read-only source content.'
+    })
+
+    expect(createdViews[0].dispatch).toHaveBeenLastCalledWith({
+      effects: {
+        type: 'reconfigure',
+        value: {
+          type: 'contentAttributes',
+          value: {
+            'aria-label': 'Updated source editor',
+            'aria-description': 'Updated read-only source content.',
+            tabindex: '0'
           }
         }
       }

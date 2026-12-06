@@ -19,10 +19,11 @@ var w = class {
 	_editableCompartment = null;
 	_readOnlyCompartment = null;
 	_accessibilityCompartment = null;
+	_accessibility = {};
 	_onDirtyChange;
 	_isDirty = !1;
 	async initialize(o, p = "", m = "text/turtle", h = "dark", g, _) {
-		this._view && this._view.destroy(), this._languageCompartment = new e(), this._editableCompartment = new e(), this._readOnlyCompartment = new e(), this._accessibilityCompartment = new e(), this._onDirtyChange = g, this._isDirty = !1;
+		this._view && this._view.destroy(), this._languageCompartment = new e(), this._editableCompartment = new e(), this._readOnlyCompartment = new e(), this._accessibilityCompartment = new e(), this._accessibility = _ ?? {}, this._onDirtyChange = g, this._isDirty = !1;
 		let v = await this._getLanguageExtension(m), x = t.create({
 			doc: p,
 			extensions: [
@@ -31,10 +32,7 @@ var w = class {
 				this._languageCompartment.of(v),
 				this._editableCompartment.of(n.editable.of(!0)),
 				this._readOnlyCompartment.of(t.readOnly.of(!1)),
-				this._accessibilityCompartment.of(n.contentAttributes.of({
-					..._?.label ? { "aria-label": _.label } : {},
-					..._?.description ? { "aria-description": _.description } : {}
-				})),
+				this._accessibilityCompartment.of(n.contentAttributes.of(this._contentAttributes(this._accessibility, !1))),
 				c(s, { fallback: !0 }),
 				a(),
 				u(),
@@ -73,17 +71,25 @@ var w = class {
 	}
 	setReadOnly(e) {
 		if (!this._view) return;
-		let r = this._editableCompartment, i = this._readOnlyCompartment;
-		r && i && this._view.dispatch({ effects: [r.reconfigure(n.editable.of(!e)), i.reconfigure(t.readOnly.of(e))] });
+		let r = this._editableCompartment, i = this._readOnlyCompartment, a = this._accessibilityCompartment;
+		r && i && a && this._view.dispatch({ effects: [
+			r.reconfigure(n.editable.of(!e)),
+			i.reconfigure(t.readOnly.of(e)),
+			a.reconfigure(n.contentAttributes.of(this._contentAttributes(this._accessibility, e)))
+		] });
 	}
 	setAccessibility(e) {
-		this._view && this._accessibilityCompartment && this._view.dispatch({ effects: this._accessibilityCompartment.reconfigure(n.contentAttributes.of({
-			...e.label ? { "aria-label": e.label } : {},
-			...e.description ? { "aria-description": e.description } : {}
-		})) });
+		this._view && this._accessibilityCompartment && (this._accessibility = e, this._view.dispatch({ effects: this._accessibilityCompartment.reconfigure(n.contentAttributes.of({ ...this._contentAttributes(e, this._view.state.readOnly) })) }));
 	}
 	focusEditor() {
 		this._view?.focus();
+	}
+	_contentAttributes(e, t) {
+		return {
+			...e.label ? { "aria-label": e.label } : {},
+			...e.description ? { "aria-description": e.description } : {},
+			...t ? { tabindex: "0" } : {}
+		};
 	}
 	async setLanguage(e) {
 		if (!this._view) return;

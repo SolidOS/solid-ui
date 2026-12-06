@@ -22325,10 +22325,11 @@ var v5 = {
 	_editableCompartment = null;
 	_readOnlyCompartment = null;
 	_accessibilityCompartment = null;
+	_accessibility = {};
 	_onDirtyChange;
 	_isDirty = !1;
 	async initialize(e, t = "", n = "text/turtle", r = "dark", i, a) {
-		this._view && this._view.destroy(), this._languageCompartment = new pc(), this._editableCompartment = new pc(), this._readOnlyCompartment = new pc(), this._accessibilityCompartment = new pc(), this._onDirtyChange = i, this._isDirty = !1;
+		this._view && this._view.destroy(), this._languageCompartment = new pc(), this._editableCompartment = new pc(), this._readOnlyCompartment = new pc(), this._accessibilityCompartment = new pc(), this._accessibility = a ?? {}, this._onDirtyChange = i, this._isDirty = !1;
 		let o = await this._getLanguageExtension(n), s = Wc.create({
 			doc: t,
 			extensions: [
@@ -22337,10 +22338,7 @@ var v5 = {
 				this._languageCompartment.of(o),
 				this._editableCompartment.of(W.editable.of(!0)),
 				this._readOnlyCompartment.of(Wc.readOnly.of(!1)),
-				this._accessibilityCompartment.of(W.contentAttributes.of({
-					...a?.label ? { "aria-label": a.label } : {},
-					...a?.description ? { "aria-description": a.description } : {}
-				})),
+				this._accessibilityCompartment.of(W.contentAttributes.of(this._contentAttributes(this._accessibility, !1))),
 				W_(q_, { fallback: !0 }),
 				Oh(),
 				R1(),
@@ -22379,17 +22377,25 @@ var v5 = {
 	}
 	setReadOnly(e) {
 		if (!this._view) return;
-		let t = this._editableCompartment, n = this._readOnlyCompartment;
-		t && n && this._view.dispatch({ effects: [t.reconfigure(W.editable.of(!e)), n.reconfigure(Wc.readOnly.of(e))] });
+		let t = this._editableCompartment, n = this._readOnlyCompartment, r = this._accessibilityCompartment;
+		t && n && r && this._view.dispatch({ effects: [
+			t.reconfigure(W.editable.of(!e)),
+			n.reconfigure(Wc.readOnly.of(e)),
+			r.reconfigure(W.contentAttributes.of(this._contentAttributes(this._accessibility, e)))
+		] });
 	}
 	setAccessibility(e) {
-		this._view && this._accessibilityCompartment && this._view.dispatch({ effects: this._accessibilityCompartment.reconfigure(W.contentAttributes.of({
-			...e.label ? { "aria-label": e.label } : {},
-			...e.description ? { "aria-description": e.description } : {}
-		})) });
+		this._view && this._accessibilityCompartment && (this._accessibility = e, this._view.dispatch({ effects: this._accessibilityCompartment.reconfigure(W.contentAttributes.of({ ...this._contentAttributes(e, this._view.state.readOnly) })) }));
 	}
 	focusEditor() {
 		this._view?.focus();
+	}
+	_contentAttributes(e, t) {
+		return {
+			...e.label ? { "aria-label": e.label } : {},
+			...e.description ? { "aria-description": e.description } : {},
+			...t ? { tabindex: "0" } : {}
+		};
 	}
 	async setLanguage(e) {
 		if (!this._view) return;
@@ -22426,4 +22432,4 @@ var v5 = {
 }, b5 = typeof window < "u" ? window.document : null;
 export { it as S, un as _, fs as a, Xt as b, ss as c, No as d, So as f, fn as g, Aa as h, ps as i, Jo as l, Ia as m, y5 as n, ds as o, xo as p, hs as r, us as s, b5 as t, Po as u, rn as v, Zt as x, en as y };
 
-//# sourceMappingURL=src-CB09GMvB.js.map
+//# sourceMappingURL=src-cCOBpWIo.js.map

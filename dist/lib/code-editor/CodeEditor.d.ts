@@ -5,6 +5,7 @@ export declare class CodeEditor {
     private _editableCompartment;
     private _readOnlyCompartment;
     private _accessibilityCompartment;
+    private _accessibility;
     private _onDirtyChange?;
     private _isDirty;
     initialize(container: HTMLElement, initialDoc?: string, contentType?: string, theme?: ThemeMode, onDirtyChange?: (dirty: boolean) => void, accessibility?: {
@@ -21,6 +22,7 @@ export declare class CodeEditor {
         description?: string;
     }): void;
     focusEditor(): void;
+    private _contentAttributes;
     setLanguage(contentType: string): Promise<void>;
     private _getLanguageExtension;
 }
