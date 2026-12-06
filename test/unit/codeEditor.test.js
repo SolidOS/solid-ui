@@ -152,6 +152,46 @@ describe('CodeEditor', () => {
     expect(createdViews[0].parent).toBe(container)
   })
 
+  it('does not mount an initialization that was superseded by destroy', async () => {
+    const editor = new CodeEditor()
+    const container = document.createElement('div')
+    let resolveLanguage
+    vi.spyOn(editor, '_getLanguageExtension').mockImplementation(
+      () => new Promise(resolve => { resolveLanguage = resolve })
+    )
+
+    const initialization = editor.initialize(container, 'stale', 'text/plain')
+    editor.destroy()
+    resolveLanguage({ type: 'language' })
+    await initialization
+
+    expect(createdViews).toHaveLength(0)
+    expect(editor.getValue()).toBe('')
+  })
+
+  it('does not apply a language extension from an outdated resource update', async () => {
+    const editor = new CodeEditor()
+    const container = document.createElement('div')
+    document.body.appendChild(container)
+    await editor.initialize(container, 'content', 'text/plain')
+    const languagePromises = []
+    vi.spyOn(editor, '_getLanguageExtension').mockImplementation(
+      contentType => new Promise(resolve => languagePromises.push({ contentType, resolve }))
+    )
+
+    const firstUpdate = editor.setLanguage('text/turtle')
+    const secondUpdate = editor.setLanguage('text/n3')
+    languagePromises[0].resolve({ type: 'turtle' })
+    await firstUpdate
+    expect(createdViews[0].dispatch).not.toHaveBeenCalled()
+
+    languagePromises[1].resolve({ type: 'n3' })
+    await secondUpdate
+    expect(createdViews[0].dispatch).toHaveBeenCalledWith({
+      effects: { type: 'reconfigure', value: { type: 'n3' } }
+    })
+  })
+
   it('replaces content and toggles read only state', async () => {
     const editor = new CodeEditor()
     const container = document.createElement('div')
