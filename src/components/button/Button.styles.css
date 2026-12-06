@@ -34,6 +34,11 @@
             border-color: var(--hover-border-color);
         }
 
+        &:focus-visible {
+            outline: var(--focus-indicator-width, 2px) solid var(--color-primary, var(--solid-ui-color-primary, #7C4DFF));
+            outline-offset: 2px;
+        }
+
         icon-svg-spinners-180-ring, ::slotted([slot="left-icon"]), ::slotted([slot="right-icon"]) {
             width: var(--solid-ui-font-size-md);
             height: var(--solid-ui-font-size-md);
