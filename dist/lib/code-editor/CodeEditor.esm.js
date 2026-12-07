@@ -22,14 +22,19 @@ var w = class {
 	_accessibility = {};
 	_onDirtyChange;
 	_isDirty = !1;
+	_initializationGeneration = 0;
+	_languageGeneration = 0;
 	async initialize(o, p = "", m = "text/turtle", h = "dark", g, _) {
-		this._view && this._view.destroy(), this._languageCompartment = new e(), this._editableCompartment = new e(), this._readOnlyCompartment = new e(), this._accessibilityCompartment = new e(), this._accessibility = _ ?? {}, this._onDirtyChange = g, this._isDirty = !1;
-		let v = await this._getLanguageExtension(m), x = t.create({
+		let v = ++this._initializationGeneration;
+		this._languageGeneration++, this._view &&= (this._view.destroy(), null), this._languageCompartment = new e(), this._editableCompartment = new e(), this._readOnlyCompartment = new e(), this._accessibilityCompartment = new e(), this._accessibility = _ ?? {}, this._onDirtyChange = g, this._isDirty = !1;
+		let x = await this._getLanguageExtension(m);
+		if (v !== this._initializationGeneration) return;
+		let S = t.create({
 			doc: p,
 			extensions: [
 				h === "dark" ? y : b,
 				n.theme({ "&": { minHeight: "6lh" } }),
-				this._languageCompartment.of(v),
+				this._languageCompartment.of(x),
 				this._editableCompartment.of(n.editable.of(!0)),
 				this._readOnlyCompartment.of(t.readOnly.of(!1)),
 				this._accessibilityCompartment.of(n.contentAttributes.of(this._contentAttributes(this._accessibility, !1))),
@@ -49,12 +54,12 @@ var w = class {
 			]
 		});
 		this._view = new n({
-			state: x,
+			state: S,
 			parent: o
 		});
 	}
 	destroy() {
-		this._view?.destroy(), this._view = null, this._isDirty = !1;
+		this._initializationGeneration++, this._languageGeneration++, this._view?.destroy(), this._view = null, this._isDirty = !1;
 	}
 	getValue() {
 		return this._view ? this._view.state.doc.toString() : "";
@@ -85,9 +90,11 @@ var w = class {
 		this._view?.focus();
 	}
 	_contentAttributes(e, t) {
+		let n = t ? void 0 : "Press Escape, then Tab to move focus out of the editor.", r = [e.description, n].filter(Boolean).join(" ");
 		return {
 			...e.label ? { "aria-label": e.label } : {},
-			...e.description ? { "aria-description": e.description } : {},
+			...r ? { "aria-description": r } : {},
+			...t ? { "aria-readonly": "true" } : {},
 			...t ? { tabindex: "0" } : {}
 		};
 	}
@@ -95,8 +102,8 @@ var w = class {
 		if (!this._view) return;
 		let t = this._languageCompartment;
 		if (!t) return;
-		let n = await this._getLanguageExtension(e);
-		this._view.dispatch({ effects: t.reconfigure(n) });
+		let n = ++this._languageGeneration, r = await this._getLanguageExtension(e);
+		n === this._languageGeneration && this._view && this._view.dispatch({ effects: t.reconfigure(r) });
 	}
 	async _getLanguageExtension(e) {
 		switch (e) {

@@ -152,6 +152,46 @@ describe('CodeEditor', () => {
     expect(createdViews[0].parent).toBe(container)
   })
 
+  it('does not mount an initialization that was superseded by destroy', async () => {
+    const editor = new CodeEditor()
+    const container = document.createElement('div')
+    let resolveLanguage
+    vi.spyOn(editor, '_getLanguageExtension').mockImplementation(
+      () => new Promise(resolve => { resolveLanguage = resolve })
+    )
+
+    const initialization = editor.initialize(container, 'stale', 'text/plain')
+    editor.destroy()
+    resolveLanguage({ type: 'language' })
+    await initialization
+
+    expect(createdViews).toHaveLength(0)
+    expect(editor.getValue()).toBe('')
+  })
+
+  it('does not apply a language extension from an outdated resource update', async () => {
+    const editor = new CodeEditor()
+    const container = document.createElement('div')
+    document.body.appendChild(container)
+    await editor.initialize(container, 'content', 'text/plain')
+    const languagePromises = []
+    vi.spyOn(editor, '_getLanguageExtension').mockImplementation(
+      contentType => new Promise(resolve => languagePromises.push({ contentType, resolve }))
+    )
+
+    const firstUpdate = editor.setLanguage('text/turtle')
+    const secondUpdate = editor.setLanguage('text/n3')
+    languagePromises[0].resolve({ type: 'turtle' })
+    await firstUpdate
+    expect(createdViews[0].dispatch).not.toHaveBeenCalled()
+
+    languagePromises[1].resolve({ type: 'n3' })
+    await secondUpdate
+    expect(createdViews[0].dispatch).toHaveBeenCalledWith({
+      effects: { type: 'reconfigure', value: { type: 'n3' } }
+    })
+  })
+
   it('replaces content and toggles read only state', async () => {
     const editor = new CodeEditor()
     const container = document.createElement('div')
@@ -175,7 +215,8 @@ describe('CodeEditor', () => {
         type: 'reconfigure',
         value: {
           type: 'contentAttributes',
-          value: { tabindex: '0' }
+          value: {           'aria-readonly': 'true',
+          tabindex: '0' }
         }
       }
       ]
@@ -241,7 +282,7 @@ describe('CodeEditor', () => {
     ).value
     expect(attributes.value).toEqual({
       'aria-label': 'Generated N3 for https://pod.example/card',
-      'aria-description': 'Generated N3 serialization. This content is read-only.'
+      'aria-description': 'Generated N3 serialization. This content is read-only. Press Escape, then Tab to move focus out of the editor.'
     })
   })
 
@@ -266,7 +307,7 @@ describe('CodeEditor', () => {
           type: 'contentAttributes',
           value: {
             'aria-label': 'Source editor for https://pod.example/file.txt',
-            'aria-description': 'Editable source content.'
+            'aria-description': 'Editable source content. Press Escape, then Tab to move focus out of the editor.'
           }
         }
       }
@@ -295,6 +336,7 @@ describe('CodeEditor', () => {
             value: {
               'aria-label': 'Source editor for https://pod.example/file.txt',
               'aria-description': 'Read-only source content.',
+              'aria-readonly': 'true',
               tabindex: '0'
             }
           }
@@ -317,6 +359,7 @@ describe('CodeEditor', () => {
           value: {
             'aria-label': 'Updated source editor',
             'aria-description': 'Updated read-only source content.',
+            'aria-readonly': 'true',
             tabindex: '0'
           }
         }

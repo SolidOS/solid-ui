@@ -8,6 +8,8 @@ export declare class CodeEditor {
     private _accessibility;
     private _onDirtyChange?;
     private _isDirty;
+    private _initializationGeneration;
+    private _languageGeneration;
     initialize(container: HTMLElement, initialDoc?: string, contentType?: string, theme?: ThemeMode, onDirtyChange?: (dirty: boolean) => void, accessibility?: {
         label?: string;
         description?: string;

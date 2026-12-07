@@ -23,6 +23,8 @@ export class CodeEditor {
   private _accessibility: { label?: string, description?: string } = {}
   private _onDirtyChange?: (dirty: boolean) => void
   private _isDirty = false
+  private _initializationGeneration = 0
+  private _languageGeneration = 0
 
   async initialize (
     container: HTMLElement,
@@ -32,8 +34,11 @@ export class CodeEditor {
     onDirtyChange?: (dirty: boolean) => void,
     accessibility?: { label?: string, description?: string }
   ) {
+    const initializationGeneration = ++this._initializationGeneration
+    this._languageGeneration++
     if (this._view) {
       this._view.destroy()
+      this._view = null
     }
 
     this._languageCompartment = new Compartment()
@@ -44,6 +49,7 @@ export class CodeEditor {
     this._onDirtyChange = onDirtyChange
     this._isDirty = false
     const languageExtension = await this._getLanguageExtension(contentType)
+    if (initializationGeneration !== this._initializationGeneration) return
 
     const state = EditorState.create({
       doc: initialDoc,
@@ -86,6 +92,8 @@ export class CodeEditor {
   }
 
   destroy () {
+    this._initializationGeneration++
+    this._languageGeneration++
     this._view?.destroy()
     this._view = null
     this._isDirty = false
@@ -143,9 +151,16 @@ export class CodeEditor {
     accessibility: { label?: string, description?: string },
     readOnly: boolean
   ): Record<string, string> {
+    const keyboardDescription = !readOnly
+      ? 'Press Escape, then Tab to move focus out of the editor.'
+      : undefined
+    const description = [accessibility.description, keyboardDescription]
+      .filter(Boolean)
+      .join(' ')
     return {
       ...(accessibility.label ? { 'aria-label': accessibility.label } : {}),
-      ...(accessibility.description ? { 'aria-description': accessibility.description } : {}),
+      ...(description ? { 'aria-description': description } : {}),
+      ...(readOnly ? { 'aria-readonly': 'true' } : {}),
       ...(readOnly ? { tabindex: '0' } : {})
     }
   }
@@ -155,7 +170,9 @@ export class CodeEditor {
     const languageCompartment = this._languageCompartment
     if (!languageCompartment) return
 
+    const languageGeneration = ++this._languageGeneration
     const extension = await this._getLanguageExtension(contentType)
+    if (languageGeneration !== this._languageGeneration || !this._view) return
     this._view.dispatch({
       effects: languageCompartment.reconfigure(extension)
     })

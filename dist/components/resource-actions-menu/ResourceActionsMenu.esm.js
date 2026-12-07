@@ -193,9 +193,7 @@ new (U = (u = /*#__PURE__*/ new WeakMap(), d = /*#__PURE__*/ new WeakMap(), f = 
 	attribute: "show-access-in-menu"
 }), V = n({ attribute: !1 }), "store"), l = class extends (s = t) {
 	constructor(...e) {
-		super(...e), G(this, u, (b(this), w(this))), G(this, d, E(this)), G(this, f, O(this, void 0)), G(this, p, A(this, void 0)), G(this, m, M(this, !1)), G(this, h, P(this, !1)), G(this, g, I(this, !1)), G(this, _, R(this, !1)), G(this, v, B(this, !1)), G(this, y, H(this, [])), X(this, "handleOpenInNewTab", () => {
-			this.subjectUri && window.open(this.subjectUri, "_blank", "noopener,noreferrer");
-		});
+		super(...e), G(this, u, (b(this), w(this))), G(this, d, E(this)), G(this, f, O(this, void 0)), G(this, p, A(this, void 0)), G(this, m, M(this, !1)), G(this, h, P(this, !1)), G(this, g, I(this, !1)), G(this, _, R(this, !1)), G(this, v, B(this, !1)), G(this, y, H(this, []));
 	}
 	get [W]() {
 		return J(u, this);
@@ -278,7 +276,7 @@ new (U = (u = /*#__PURE__*/ new WeakMap(), d = /*#__PURE__*/ new WeakMap(), f = 
           </solid-ui-menu-item>
         `)}
         ${this.subjectUri ? r`
-              <solid-ui-menu-item @solid-ui-select=${this.handleOpenInNewTab}>
+              <solid-ui-menu-item href=${this.subjectUri}>
                 <icon-lucide-square-arrow-out-up-right slot="left-icon"></icon-lucide-square-arrow-out-up-right>
                 Open in New Tab
               </solid-ui-menu-item>
