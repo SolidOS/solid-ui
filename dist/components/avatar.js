@@ -1,1 +1,1 @@
-export { n as Avatar, t as default } from "../chunks/avatar-DrgFAoD3.js";
+export { n as Avatar, t as default } from "../chunks/avatar-CV4aWVl6.js";
