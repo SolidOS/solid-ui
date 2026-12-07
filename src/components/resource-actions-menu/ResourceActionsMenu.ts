@@ -57,11 +57,6 @@ export default class ResourceActionsMenu extends WebComponent {
   @property({ attribute: false })
   accessor menuItems: ResourceActionMenuItem[] = []
 
-  private handleOpenInNewTab = () => {
-    if (!this.subjectUri) return
-    window.open(this.subjectUri, '_blank', 'noopener,noreferrer')
-  }
-
   render () {
     const isContainerResource = isContainerSubject(this.store, this.subjectUri)
     const canEdit = !isContainerResource && this.isMobile && this.paneSupportsEditing && this.canEdit && !!this.handleEditingClick
@@ -90,7 +85,7 @@ export default class ResourceActionsMenu extends WebComponent {
         `)}
         ${this.subjectUri
           ? html`
-              <solid-ui-menu-item @solid-ui-select=${this.handleOpenInNewTab}>
+              <solid-ui-menu-item href=${this.subjectUri}>
                 <icon-lucide-square-arrow-out-up-right slot="left-icon"></icon-lucide-square-arrow-out-up-right>
                 Open in New Tab
               </solid-ui-menu-item>
