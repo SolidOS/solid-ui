@@ -69,13 +69,12 @@ describe('solid-ui-resource-actions-menu', () => {
     menu.remove()
   })
 
-  it('opens the resource URI, including its fragment, in a new tab', async () => {
+  it('renders the resource URI, including its fragment, as a new-tab link', async () => {
     const menu = document.createElement('solid-ui-resource-actions-menu') as HTMLElement & {
       subjectUri?: string
       updateComplete: Promise<boolean>
     }
     const subjectUri = 'https://example.test/resource.ttl#subject'
-    const open = vi.spyOn(window, 'open').mockReturnValue(null)
     menu.subjectUri = subjectUri
 
     document.body.appendChild(menu)
@@ -84,12 +83,9 @@ describe('solid-ui-resource-actions-menu', () => {
     const item = Array.from(menu.shadowRoot?.querySelectorAll('solid-ui-menu-item') || [])
       .find(item => item.textContent?.includes('Open in New Tab'))
     expect(item).toBeTruthy()
-
-    item?.dispatchEvent(new CustomEvent('solid-ui-select', { bubbles: true, composed: true }))
-    expect(open).toHaveBeenCalledOnce()
-    expect(open).toHaveBeenCalledWith(subjectUri, '_blank', 'noopener,noreferrer')
-
-    open.mockRestore()
+    expect(item?.getAttribute('href')).toBe(subjectUri)
+    expect(item?.shadowRoot?.querySelector('a')?.getAttribute('target')).toBe('_blank')
+    expect(item?.shadowRoot?.querySelector('a')?.getAttribute('rel')).toBe('noopener noreferrer')
     menu.remove()
   })
 
