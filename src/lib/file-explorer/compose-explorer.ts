@@ -33,6 +33,7 @@ export function composeExplorer (
     header.paneIcon = composition.header.paneIcon
     header.menuItems = composition.header.menuItems
     header.showBack = composition.header.showBack ?? true
+    header.logic = composition.context.session.logic
     if (provider.firstElementChild !== header) provider.prepend(header)
   } else {
     currentHeader?.remove()

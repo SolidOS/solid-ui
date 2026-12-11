@@ -1,11 +1,13 @@
 // @vitest-environment jsdom
 
-import { describe, expect, it } from 'vitest'
+import { afterEach, describe, expect, it, vi } from 'vitest'
 import * as paneRegistry from 'pane-registry'
 import type { DataBrowserContext, PaneDefinition } from 'pane-registry'
 import { solidLogicSingleton } from 'solid-logic'
+import { sym } from 'rdflib'
 import '../../src/components/file-explorer-provider'
 import '../../src/components/file-explorer-header'
+import type FileExplorerHeaderControls from '../../src/components/file-explorer-header/FileExplorerHeaderControls'
 import { isExplorerEvent } from '../../src/lib/file-explorer/events'
 import { composeExplorer } from '../../src/lib/file-explorer/compose-explorer'
 
@@ -27,6 +29,11 @@ const composition = {
   relevantPanes: [pane],
   header: { paneIcon: '', menuItems: [] }
 }
+
+afterEach(() => {
+  document.body.replaceChildren()
+  vi.restoreAllMocks()
+})
 
 describe('explorer composition', () => {
   it('places the header first and pane content after it, with provider context', () => {
@@ -112,5 +119,126 @@ describe('explorer composition', () => {
 
     header.dispatchEvent(new CustomEvent('test-explorer', { bubbles: true, composed: true }))
     expect(owners).toEqual([true, false])
+  })
+
+  it('uses the supplied session logic for both deletion eligibility and deletion', async () => {
+    const fetchMetadataWithDelete = vi.fn().mockResolvedValue({
+      access: { canEdit: true, canManageAccess: true, isPublic: false, canDelete: true }
+    })
+    const recursiveDelete = vi.fn().mockResolvedValue(undefined)
+    const logic = {
+      ...solidLogicSingleton,
+      resource: { ...solidLogicSingleton.resource, fetchMetadataWithDelete, recursiveDelete }
+    }
+    const provider = document.createElement('solid-ui-file-explorer-provider')
+    composeExplorer(provider, {
+      ...composition,
+      context: { ...context, session: { ...context.session, logic } }
+    })
+    document.body.appendChild(provider)
+    const header = provider.querySelector('solid-ui-file-explorer-header')!
+
+    await vi.waitFor(() => expect(header.responseMetadata.canDelete).toBe(true))
+    expect(fetchMetadataWithDelete).toHaveBeenCalledWith(sym(composition.subjectUri))
+    await header.updateComplete
+    const controls = header.shadowRoot!.querySelector<FileExplorerHeaderControls>('solid-ui-file-explorer-header-controls')!
+    await controls.updateComplete
+    const menu = controls.shadowRoot!.querySelector('solid-ui-resource-actions-menu')!
+    const confirmDeletion = (event: Event) => {
+      const dialog = (event as Event & { dialog: { closed: (result: boolean) => void } }).dialog
+      dialog.closed(true)
+    }
+    document.addEventListener('solid-ui:show-dialog', confirmDeletion)
+    try {
+      menu.handleDeleteClick!()
+      await vi.waitFor(() => expect(recursiveDelete).toHaveBeenCalledWith(sym(composition.subjectUri)))
+    } finally {
+      document.removeEventListener('solid-ui:show-dialog', confirmDeletion)
+    }
+
+    const otherFetch = vi.fn().mockResolvedValue({
+      access: { canEdit: false, canManageAccess: false, isPublic: false, canDelete: false }
+    })
+    const otherLogic = {
+      ...logic,
+      resource: { ...logic.resource, fetchMetadataWithDelete: otherFetch }
+    }
+    provider.context = { ...context, session: { ...context.session, logic: otherLogic } }
+    await vi.waitFor(() => expect(otherFetch).toHaveBeenCalledWith(sym(composition.subjectUri)))
+    await vi.waitFor(() => expect(header.responseMetadata.canDelete).toBe(false))
+  })
+
+  it('hides Delete while refreshed access is pending after logout', async () => {
+    let resolveRefresh: (value: { access: { canEdit: boolean, canManageAccess: boolean, isPublic: boolean, canDelete: boolean } }) => void = () => {}
+    const refresh = new Promise<{ access: { canEdit: boolean, canManageAccess: boolean, isPublic: boolean, canDelete: boolean } }>(resolve => {
+      resolveRefresh = resolve
+    })
+    const fetchMetadataWithDelete = vi.fn()
+      .mockResolvedValueOnce({ access: { canEdit: true, canManageAccess: true, isPublic: false, canDelete: true } })
+      .mockReturnValueOnce(refresh)
+    const logic = {
+      ...solidLogicSingleton,
+      resource: { ...solidLogicSingleton.resource, fetchMetadataWithDelete }
+    }
+    const provider = document.createElement('solid-ui-file-explorer-provider')
+    composeExplorer(provider, {
+      ...composition,
+      context: { ...context, session: { ...context.session, logic } }
+    })
+    document.body.appendChild(provider)
+    const header = provider.querySelector('solid-ui-file-explorer-header')!
+
+    await vi.waitFor(() => expect(header.responseMetadata.canDelete).toBe(true))
+    await header.updateComplete
+    const controls = header.shadowRoot!.querySelector<FileExplorerHeaderControls>('solid-ui-file-explorer-header-controls')!
+    await controls.updateComplete
+    const menu = controls.shadowRoot!.querySelector('solid-ui-resource-actions-menu')!
+    await menu.updateComplete
+    expect(menu.shadowRoot!.textContent).toContain('Delete')
+
+    logic.authn.authSession.events.emit('logout')
+    expect(header.responseMetadata.canDelete).toBe(false)
+    await header.updateComplete
+    await controls.updateComplete
+    await menu.updateComplete
+    expect(menu.shadowRoot!.textContent).not.toContain('Delete')
+    await vi.waitFor(() => expect(fetchMetadataWithDelete).toHaveBeenCalledTimes(2))
+    resolveRefresh({ access: { canEdit: false, canManageAccess: false, isPublic: false, canDelete: false } })
+    await refresh
+    await header.updateComplete
+    expect(header.responseMetadata.canDelete).toBe(false)
+  })
+
+  it('refreshes eligibility on identity change and ignores the previous identity response', async () => {
+    let resolveOldRequest: (value: { access: { canEdit: boolean, canManageAccess: boolean, isPublic: boolean, canDelete: boolean } }) => void = () => {}
+    const oldRequest = new Promise<{ access: { canEdit: boolean, canManageAccess: boolean, isPublic: boolean, canDelete: boolean } }>(resolve => {
+      resolveOldRequest = resolve
+    })
+    const fetchMetadataWithDelete = vi.fn()
+      .mockReturnValueOnce(oldRequest)
+      .mockResolvedValue({ access: { canEdit: false, canManageAccess: false, isPublic: false, canDelete: false } })
+    const logic = {
+      ...solidLogicSingleton,
+      resource: { ...solidLogicSingleton.resource, fetchMetadataWithDelete }
+    }
+    const provider = document.createElement('solid-ui-file-explorer-provider')
+    composeExplorer(provider, {
+      ...composition,
+      context: { ...context, session: { ...context.session, logic } }
+    })
+    document.body.appendChild(provider)
+    const header = provider.querySelector('solid-ui-file-explorer-header')!
+
+    await vi.waitFor(() => expect(fetchMetadataWithDelete).toHaveBeenCalledTimes(1))
+    logic.authn.authSession.events.emit('sessionChange')
+    await vi.waitFor(() => expect(fetchMetadataWithDelete).toHaveBeenCalledTimes(2))
+    resolveOldRequest({ access: { canEdit: true, canManageAccess: true, isPublic: false, canDelete: true } })
+    await oldRequest
+    await header.updateComplete
+    expect(header.responseMetadata.canDelete).toBe(false)
+
+    provider.remove()
+    logic.authn.authSession.events.emit('sessionChange')
+    expect(fetchMetadataWithDelete).toHaveBeenCalledTimes(2)
   })
 })
