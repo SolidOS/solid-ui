@@ -92,7 +92,7 @@ export default class AccessControlGeneralAccess extends WebComponent {
       this.authenticatedAccessEntries[index]?.authorizations?.some(authorization =>
         getAuthorizationRole(authorization) === value)
     if (typeof value !== 'string' || !roles.includes(value) ||
-        (value === 'Owner' || value === 'Admin') && !originalElevatedRole) return
+        ((value === 'Owner' || value === 'Admin') && !originalElevatedRole)) return
     if (index === 0) this.dispatchRoleChange(eventName, event, roles)
     const detail: GeneralAccessRoleChangedDetail = { variant, index, role: value as AccessRole }
     this.dispatchEvent(new CustomEvent<GeneralAccessRoleChangedDetail>('general-access-role-changed', {
@@ -141,7 +141,7 @@ export default class AccessControlGeneralAccess extends WebComponent {
         .filter(role => role === 'Owner' || role === 'Admin')
     )
     return ACCESS_ROLES
-      .filter(role => role !== 'Owner' && role !== 'Admin' || originalElevatedRoles.has(role))
+      .filter(role => (role !== 'Owner' && role !== 'Admin') || originalElevatedRoles.has(role))
       .map(role => html`
       <solid-ui-combobox-option value=${role}>${role}</solid-ui-combobox-option>
     `)

@@ -210,15 +210,17 @@ describe('CodeEditor', () => {
     expect(view.dispatch).toHaveBeenLastCalledWith({
       effects: [
         { type: 'reconfigure', value: { type: 'editable', value: false } },
-      { type: 'reconfigure', value: { type: 'readOnly', value: true } },
-      {
-        type: 'reconfigure',
-        value: {
-          type: 'contentAttributes',
-          value: {           'aria-readonly': 'true',
-          tabindex: '0' }
+        { type: 'reconfigure', value: { type: 'readOnly', value: true } },
+        {
+          type: 'reconfigure',
+          value: {
+            type: 'contentAttributes',
+            value: {
+              'aria-readonly': 'true',
+              tabindex: '0'
+            }
+          }
         }
-      }
       ]
     })
 
