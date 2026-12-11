@@ -1,5 +1,5 @@
 import { describe, expect, it, vi } from 'vitest'
-import './ResourceActionsMenu.ts'
+import '../../../src/components/resource-actions-menu/ResourceActionsMenu.ts'
 
 describe('solid-ui-resource-actions-menu', () => {
   it('does not duplicate the desktop file header access action in the menu', async () => {
@@ -111,6 +111,36 @@ describe('solid-ui-resource-actions-menu', () => {
     expect(action).toHaveBeenCalledOnce()
     expect(action).toHaveBeenCalledWith(event)
 
+    menu.remove()
+  })
+
+  it('renders Delete immediately before Manage Access and invokes the delete action', async () => {
+    const menu = document.createElement('solid-ui-resource-actions-menu') as HTMLElement & {
+      subjectUri?: string
+      canManageAccess?: boolean
+      showAccessInMenu?: boolean
+      handleAccessClick?: () => void
+      handleDeleteClick?: () => void
+      updateComplete: Promise<boolean>
+    }
+    const deleteAction = vi.fn()
+    menu.subjectUri = 'https://example.test/resource.ttl'
+    menu.showAccessInMenu = true
+    menu.canManageAccess = true
+    menu.handleAccessClick = vi.fn()
+    menu.handleDeleteClick = deleteAction
+
+    document.body.appendChild(menu)
+    await menu.updateComplete
+
+    const items = Array.from(menu.shadowRoot?.querySelectorAll('solid-ui-menu-item') || [])
+    expect(items.map(item => item.textContent?.trim())).toContain('Delete')
+    expect(items.map(item => item.textContent?.trim()).indexOf('Delete'))
+      .toBe(items.map(item => item.textContent?.trim()).indexOf('Manage Access') - 1)
+
+    items.find(item => item.textContent?.includes('Delete'))
+      ?.dispatchEvent(new CustomEvent('solid-ui-select', { bubbles: true, composed: true }))
+    expect(deleteAction).toHaveBeenCalledOnce()
     menu.remove()
   })
 })

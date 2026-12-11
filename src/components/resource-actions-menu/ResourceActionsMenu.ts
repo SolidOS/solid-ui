@@ -9,6 +9,7 @@ import '~icons/lucide/user-round-cog'
 import '~icons/lucide/pencil'
 import '~icons/lucide/file'
 import '~icons/lucide/square-arrow-out-up-right'
+import '~icons/lucide/trash-2'
 import { LiveStore } from 'rdflib'
 import styles from './ResourceActionsMenu.styles.css'
 import { isContainerSubject } from '@/utils/podUtils'
@@ -38,6 +39,9 @@ export default class ResourceActionsMenu extends WebComponent {
 
   @property({ attribute: false })
   accessor handleEditingClick: (() => void) | undefined = undefined
+
+  @property({ attribute: false })
+  accessor handleDeleteClick: (() => void) | undefined = undefined
 
   @property({ type: Boolean })
   accessor paneSupportsEditing = false
@@ -96,6 +100,14 @@ export default class ResourceActionsMenu extends WebComponent {
               <solid-ui-menu-item @solid-ui-select=${this.handleEditingClick}>
                 <icon-lucide-pencil slot="left-icon"></icon-lucide-pencil>
                 Edit
+              </solid-ui-menu-item>
+            `
+          : nothing}
+        ${this.handleDeleteClick
+          ? html`
+              <solid-ui-menu-item @solid-ui-select=${this.handleDeleteClick}>
+                <icon-lucide-trash-2 slot="left-icon" aria-hidden="true"></icon-lucide-trash-2>
+                Delete
               </solid-ui-menu-item>
             `
           : nothing}
