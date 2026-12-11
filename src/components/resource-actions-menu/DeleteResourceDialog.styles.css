@@ -1,0 +1,30 @@
+:host {
+  display: block;
+
+  solid-ui-dialog-footer {
+    justify-content: flex-end;
+    flex-wrap: wrap;
+  }
+
+  solid-ui-dialog-content p {
+    overflow-wrap: anywhere;
+    white-space: pre-line;
+  }
+
+  .resource-delete-dialog-warning {
+    display: block;
+    font-weight: 600;
+    text-align: center;
+  }
+
+  solid-ui-button {
+    min-width: 24px;
+    min-height: 24px;
+  }
+
+  solid-ui-button:focus-within {
+    outline: 1px solid currentColor;
+    outline-offset: 1px;
+    border-radius: 4px;
+  }
+}
