@@ -31,6 +31,7 @@ import type Select from '../components/select/Select'
 import type SelectOption from '../components/select-option/SelectOption'
 import type SignupButton from '../components/signup-button/SignupButton'
 import type SolidEmblem from '../components/solid-emblem/SolidEmblem'
+import type Spinner from '../components/spinner/Spinner'
 
 declare global {
   interface HTMLElementTagNameMap {
@@ -67,5 +68,6 @@ declare global {
     'solid-ui-select-option': SelectOption
     'solid-ui-signup-button': SignupButton
     'solid-ui-solid-emblem': SolidEmblem
+    'solid-ui-spinner': Spinner
   }
 }
