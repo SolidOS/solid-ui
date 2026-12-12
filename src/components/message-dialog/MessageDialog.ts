@@ -41,7 +41,7 @@ export default class MessageDialog extends DialogComponent<boolean> {
     this.closing = true
     this.close(false)
     const nativeDialog = this.shadowRoot?.querySelector('solid-ui-dialog')?.shadowRoot?.querySelector('dialog')
-    if (nativeDialog?.open) nativeDialog.close()
+    if (nativeDialog?.open && typeof nativeDialog.close === 'function') nativeDialog.close()
   }
 
   private markFocusForRestoration () {
