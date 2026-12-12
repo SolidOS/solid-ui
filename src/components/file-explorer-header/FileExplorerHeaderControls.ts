@@ -66,16 +66,6 @@ export default class FileExplorerHeaderControls extends WebComponent {
     super.disconnectedCallback()
   }
 
-  // TODO: Add broken then use this function to set tooltip and disable edit button
-  /* private setEditable() {
-    const sourcePaneState = this.sourceContext?.sourcePaneState
-    const { canEdit } = this.sourceContext?.headerMetadata ?? { canEdit: false }
-    const subject = this.sourceContext?.subject
-    if (!sourcePaneState || !canEdit || sourcePaneState.broken || (subject && subject.endsWith('/'))) return
-
-    this.sourceContext?.setEditing?.()
-  } */
-
   private getEditTooltip () {
     if (!this.canEdit) return 'No Access'
     return 'Edit'
