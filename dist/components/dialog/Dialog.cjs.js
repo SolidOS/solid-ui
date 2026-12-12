@@ -12,6 +12,7 @@ require("../../lib/components/index.cjs.js");const e=require("../../lib/componen
             <slot name="header">${e}</slot>
             <slot></slot>
             <slot name="footer"></slot>
+            <slot name="overlay"></slot>
         </dialog>
     `}},{e:[v,b,S,m],c:[L,h]}=j(u,[[_,1,`title`],[y,1,`nativeDialog`],[x,1,`context`]],g,0,void 0,c),u),l=class extends I{constructor(){super(L),A(this,`styles`,s),h()}},A(l,C,void 0),l),module.exports=L;
 //# sourceMappingURL=Dialog.cjs.js.map

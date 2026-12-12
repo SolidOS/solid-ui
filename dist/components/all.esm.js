@@ -30,3 +30,4 @@ import "./select/index.esm.js";
 import "./select-option/index.esm.js";
 import "./signup-button/index.esm.js";
 import "./solid-emblem/index.esm.js";
+import "./spinner/index.esm.js";

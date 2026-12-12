@@ -230,6 +230,7 @@ new (E = (m = /*#__PURE__*/ new WeakMap(), h = /*#__PURE__*/ new WeakMap(), g = 
             <slot name="header">${e}</slot>
             <slot></slot>
             <slot name="footer"></slot>
+            <slot name="overlay"></slot>
         </dialog>
     `;
 	}

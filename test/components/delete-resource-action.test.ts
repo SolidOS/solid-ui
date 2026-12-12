@@ -68,6 +68,12 @@ describe('resource deletion action', () => {
       expect(dialogs).toHaveLength(1)
       expect(options.onPendingChange).toHaveBeenCalledWith(true)
       expect(dialog.isPending).toBe(true)
+      document.body.append(dialog)
+      await vi.waitFor(() => {
+        const spinner = dialog.shadowRoot?.querySelector('solid-ui-spinner')
+        expect(spinner).toBeTruthy()
+        expect(spinner?.parentElement?.hasAttribute('hidden')).toBe(false)
+      })
       finishDelete()
       await deletion
       await vi.waitFor(() => expect(options.onPendingChange).toHaveBeenLastCalledWith(false))

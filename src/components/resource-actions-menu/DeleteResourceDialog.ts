@@ -8,6 +8,7 @@ import '@/components/dialog-content'
 import '@/components/dialog-footer'
 import '@/components/dialog-header'
 import '@/components/error-state'
+import '@/components/spinner'
 import '~icons/lucide/x'
 import styles from './DeleteResourceDialog.styles.css'
 
@@ -201,6 +202,14 @@ export default class DeleteResourceDialog extends DialogComponent<boolean> {
             ${this.isPending ? 'Deleting...' : this.errorMessage ? 'Retry' : 'Delete'}
           </solid-ui-button>
         </solid-ui-dialog-footer>
+        <div
+          class="dialog-overlay"
+          role="status"
+          aria-label="Deleting resource"
+          ?hidden=${!this.isPending}
+        >
+          <solid-ui-spinner label="Deleting..."></solid-ui-spinner>
+        </div>
       </solid-ui-dialog>
     `
   }

@@ -9,6 +9,19 @@ dialog {
   }
 }
 
+::slotted(.dialog-overlay) {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  display: grid;
+  place-items: center;
+  background: rgb(255 255 255 / 78%);
+}
+
+::slotted(.dialog-overlay[hidden]) {
+  display: none;
+}
+
 dialog:not([open]) {
   display: none;
 }

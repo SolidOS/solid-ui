@@ -9,6 +9,7 @@ import "../dialog-content/index.esm.js";
 import "../dialog-footer/index.esm.js";
 import "../dialog-header/index.esm.js";
 import "../error-state/index.esm.js";
+import "../spinner/index.esm.js";
 import "../../_virtual/~icons/lucide/x.esm.js";
 import a from "./DeleteResourceDialog.styles.css.esm.js";
 // src/components/resource-actions-menu/DeleteResourceDialog.ts
@@ -319,6 +320,14 @@ new (D = (l = /*#__PURE__*/ new WeakMap(), u = /*#__PURE__*/ new WeakMap(), d = 
             ${this.isPending ? "Deleting..." : this.errorMessage ? "Retry" : "Delete"}
           </solid-ui-button>
         </solid-ui-dialog-footer>
+        <div
+          class="dialog-overlay"
+          role="status"
+          aria-label="Deleting resource"
+          ?hidden=${!this.isPending}
+        >
+          <solid-ui-spinner label="Deleting..."></solid-ui-spinner>
+        </div>
       </solid-ui-dialog>
     `;
 	}

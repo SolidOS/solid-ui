@@ -1,0 +1,2 @@
+Object.defineProperties(exports,{__esModule:{value:!0},[Symbol.toStringTag]:{value:`Module`}});const e=require("./Spinner.cjs.js");var t=e;Object.defineProperty(exports,"Spinner",{enumerable:!0,get:function(){return e}}),exports.default=t;
+//# sourceMappingURL=index.cjs.js.map

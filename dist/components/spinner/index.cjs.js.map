@@ -1,0 +1,1 @@
+{"version":3,"file":"index.cjs.js","names":["Spinner","require_Spinner","spinner_default"],"sources":["../../../src/components/spinner/index.ts"],"sourcesContent":["import Spinner from './Spinner'\n\nexport { Spinner }\nexport default Spinner\n"],"mappings":"A,mIAGA,IAAAE,EAAeF,E"}
