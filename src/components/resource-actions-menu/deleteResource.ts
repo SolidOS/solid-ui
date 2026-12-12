@@ -3,7 +3,6 @@ import type { SolidLogic } from 'solid-logic'
 import { error } from '@/lib/debug'
 import { showDialog } from '@/lib/dialogs'
 import DeleteResourceDialog from './DeleteResourceDialog'
-import MessageDialog from '@/components/message-dialog'
 
 interface DeleteResourceOptions {
   logic: SolidLogic['resource']
@@ -58,15 +57,7 @@ export function requestResourceDeletion ({
       onClose: confirmed => {
         if (!confirmed) {
           pendingResources.delete(subject.uri)
-          return
         }
-
-        showDialog(MessageDialog, {
-          props: {
-            title: 'Resource deleted',
-            message: `Deleted "${resourceName}"${isContainer ? ' and all of its contents' : ''}.`
-          }
-        })
       }
     })
   } catch (err) {
