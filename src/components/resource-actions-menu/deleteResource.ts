@@ -28,36 +28,34 @@ export function requestResourceDeletion ({
   if (pending.has(subject.uri)) return
   pending.add(subject.uri)
   const pendingResources = pending
-  let settled = false
 
   try {
     showDialog(DeleteResourceDialog, {
-      props: { resourceName, isContainer },
-      onClose: confirmed => {
-        if (settled) return
-        settled = true
-        if (!confirmed) {
-          pendingResources.delete(subject.uri)
-          return
-        }
-        onPendingChange?.(true)
-        Promise.resolve()
-          .then(() => logic.recursiveDelete(subject))
-          .then(() => {
+      props: {
+        resourceName,
+        isContainer,
+        onConfirm: async () => {
+          onPendingChange?.(true)
+          try {
+            await logic.recursiveDelete(subject)
             onSuccess?.()
             eventTarget.dispatchEvent(new CustomEvent('solid-resource-deleted', {
               detail: { resource: subject },
               bubbles: true,
               composed: true
             }))
-          }, err => {
+          } catch (err) {
             error(`Failed to delete ${resourceName}`, err)
             onError?.(err)
-          })
-          .finally(() => {
+            throw err
+          } finally {
             pendingResources.delete(subject.uri)
             onPendingChange?.(false)
-          })
+          }
+        }
+      },
+      onClose: confirmed => {
+        if (!confirmed) pendingResources.delete(subject.uri)
       }
     })
   } catch (err) {

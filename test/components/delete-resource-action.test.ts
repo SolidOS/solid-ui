@@ -57,14 +57,15 @@ describe('resource deletion action', () => {
       const deleted = vi.fn()
       document.addEventListener('solid-resource-deleted', deleted, { once: true })
       requestResourceDeletion(options)
-      dialogs[0].closed(true)
-      dialogs[0].closed(true)
+      const dialog = dialogs[0].element as HTMLElement & { confirm: () => Promise<void> }
+      const deletion = dialog.confirm()
       requestResourceDeletion(options)
       await vi.waitFor(() => expect(recursiveDelete).toHaveBeenCalledOnce())
       expect(recursiveDelete).toHaveBeenCalledWith(options.subject)
       expect(dialogs).toHaveLength(1)
       expect(options.onPendingChange).toHaveBeenCalledWith(true)
       finishDelete()
+      await deletion
       await vi.waitFor(() => expect(options.onPendingChange).toHaveBeenLastCalledWith(false))
       expect(options.onSuccess).toHaveBeenCalledOnce()
       expect(deleted).toHaveBeenCalledOnce()
@@ -89,12 +90,17 @@ describe('resource deletion action', () => {
       const deleted = vi.fn()
       options.eventTarget.addEventListener('solid-resource-deleted', deleted)
       requestResourceDeletion(options)
-      dialogs[0].closed(true)
+      const dialog = dialogs[0].element as HTMLElement & {
+        errorMessage: string
+        confirm: () => Promise<void>
+      }
+      await dialog.confirm()
       await vi.waitFor(() => expect(options.onPendingChange).toHaveBeenLastCalledWith(false))
       expect(logError).toHaveBeenCalledWith('Failed to delete folder', failure)
       expect(options.onError).toHaveBeenCalledWith(failure)
       expect(options.onSuccess).not.toHaveBeenCalled()
       expect(deleted).not.toHaveBeenCalled()
+      expect(dialog.errorMessage).toBe('delete failed')
       requestResourceDeletion(options)
       expect(dialogs).toHaveLength(2)
     } finally {
