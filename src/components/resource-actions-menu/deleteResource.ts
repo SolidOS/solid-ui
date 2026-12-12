@@ -38,12 +38,6 @@ export function requestResourceDeletion ({
           onPendingChange?.(true)
           try {
             await logic.recursiveDelete(subject)
-            onSuccess?.()
-            eventTarget.dispatchEvent(new CustomEvent('solid-resource-deleted', {
-              detail: { resource: subject },
-              bubbles: true,
-              composed: true
-            }))
           } catch (err) {
             error(`Failed to delete ${resourceName}`, err)
             onError?.(err)
@@ -55,7 +49,17 @@ export function requestResourceDeletion ({
         }
       },
       onClose: confirmed => {
-        if (!confirmed) pendingResources.delete(subject.uri)
+        if (!confirmed) {
+          pendingResources.delete(subject.uri)
+          return
+        }
+
+        onSuccess?.()
+        eventTarget.dispatchEvent(new CustomEvent('solid-resource-deleted', {
+          detail: { resource: subject },
+          bubbles: true,
+          composed: true
+        }))
       }
     })
   } catch (err) {

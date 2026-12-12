@@ -67,6 +67,7 @@ describe('resource deletion action', () => {
       finishDelete()
       await deletion
       await vi.waitFor(() => expect(options.onPendingChange).toHaveBeenLastCalledWith(false))
+      dialogs[0].closed(true)
       expect(options.onSuccess).toHaveBeenCalledOnce()
       expect(deleted).toHaveBeenCalledOnce()
       expect(deleted.mock.calls[0][0]).toMatchObject({
