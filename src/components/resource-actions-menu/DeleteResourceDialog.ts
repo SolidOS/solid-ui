@@ -1,12 +1,13 @@
 import { customElement, DialogComponent } from '@/lib/components'
 import { html } from 'lit'
-import { property } from 'lit/decorators.js'
+import { property, state } from 'lit/decorators.js'
 
 import '@/components/button'
 import '@/components/dialog'
 import '@/components/dialog-content'
 import '@/components/dialog-footer'
 import '@/components/dialog-header'
+import '@/components/error-state'
 import '~icons/lucide/x'
 import styles from './DeleteResourceDialog.styles.css'
 
@@ -19,6 +20,15 @@ export default class DeleteResourceDialog extends DialogComponent<boolean> {
 
   @property({ type: Boolean })
   accessor isContainer = false
+
+  @property({ attribute: false })
+  accessor onConfirm: (() => Promise<void>) | undefined
+
+  @state()
+  accessor isPending = false
+
+  @state()
+  accessor errorMessage = ''
 
   private closing = false
   private restoreFocus = false
@@ -39,7 +49,7 @@ export default class DeleteResourceDialog extends DialogComponent<boolean> {
   }
 
   private closeDialog (result: boolean) {
-    if (this.closing) return
+    if (this.closing || this.isPending) return
     this.markFocusForRestoration()
     this.closing = true
     this.close(result)
@@ -59,7 +69,31 @@ export default class DeleteResourceDialog extends DialogComponent<boolean> {
 
   private cancel = () => this.closeDialog(false)
 
-  private confirm = () => this.closeDialog(true)
+  private confirm = async () => {
+    if (this.isPending) return
+    if (!this.onConfirm) {
+      this.closeDialog(true)
+      return
+    }
+
+    this.isPending = true
+    this.errorMessage = ''
+    try {
+      await this.onConfirm()
+      this.isPending = false
+      this.closeDialog(true)
+    } catch (error) {
+      this.errorMessage = error instanceof Error && error.message.trim()
+        ? error.message
+        : 'The resource could not be deleted.'
+    } finally {
+      this.isPending = false
+    }
+  }
+
+  private clearError = () => {
+    this.errorMessage = ''
+  }
 
   private get message () {
     const contents = this.isContainer ? ' and all its contents' : ''
@@ -149,13 +183,22 @@ export default class DeleteResourceDialog extends DialogComponent<boolean> {
             ${mainMessage}
             <span class="resource-delete-dialog-warning">${warning}</span>
           </p>
+          ${this.errorMessage
+            ? html`
+                <solid-ui-error-state
+                  title="Unable to delete resource"
+                  message=${this.errorMessage}
+                  @close=${this.clearError}
+                ></solid-ui-error-state>
+              `
+            : ''}
         </solid-ui-dialog-content>
         <solid-ui-dialog-footer slot="footer">
-          <solid-ui-button variant="secondary" @click=${this.cancel}>
+          <solid-ui-button variant="secondary" ?disabled=${this.isPending} @click=${this.cancel}>
             Cancel
           </solid-ui-button>
-          <solid-ui-button @click=${this.confirm}>
-            Delete
+          <solid-ui-button ?disabled=${this.isPending} @click=${this.confirm}>
+            ${this.isPending ? 'Deleting...' : this.errorMessage ? 'Retry' : 'Delete'}
           </solid-ui-button>
         </solid-ui-dialog-footer>
       </solid-ui-dialog>

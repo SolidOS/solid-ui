@@ -145,8 +145,8 @@ describe('explorer composition', () => {
     await controls.updateComplete
     const menu = controls.shadowRoot!.querySelector('solid-ui-resource-actions-menu')!
     const confirmDeletion = (event: Event) => {
-      const dialog = (event as Event & { dialog: { closed: (result: boolean) => void } }).dialog
-      dialog.closed(true)
+      const dialog = (event as Event & { dialog: { element: HTMLElement & { confirm: () => Promise<void> } } }).dialog
+      dialog.element.confirm().catch(() => {})
     }
     document.addEventListener('solid-ui:show-dialog', confirmDeletion)
     try {
@@ -166,6 +166,48 @@ describe('explorer composition', () => {
     provider.context = { ...context, session: { ...context.session, logic: otherLogic } }
     await vi.waitFor(() => expect(otherFetch).toHaveBeenCalledWith(sym(composition.subjectUri)))
     await vi.waitFor(() => expect(header.responseMetadata.canDelete).toBe(false))
+  })
+
+  it('shows an accessible error when header deletion fails', async () => {
+    const failure = new Error('Permission denied')
+    const fetchMetadataWithDelete = vi.fn().mockResolvedValue({
+      access: { canEdit: true, canManageAccess: true, isPublic: false, canDelete: true }
+    })
+    const logic = {
+      ...solidLogicSingleton,
+      resource: {
+        ...solidLogicSingleton.resource,
+        fetchMetadataWithDelete,
+        recursiveDelete: vi.fn().mockRejectedValue(failure)
+      }
+    }
+    const provider = document.createElement('solid-ui-file-explorer-provider')
+    composeExplorer(provider, {
+      ...composition,
+      context: { ...context, session: { ...context.session, logic } }
+    })
+    document.body.appendChild(provider)
+    const header = provider.querySelector('solid-ui-file-explorer-header')!
+    await vi.waitFor(() => expect(header.responseMetadata.canDelete).toBe(true))
+    await header.updateComplete
+    const controls = header.shadowRoot!.querySelector<FileExplorerHeaderControls>('solid-ui-file-explorer-header-controls')!
+    await controls.updateComplete
+    const menu = controls.shadowRoot!.querySelector('solid-ui-resource-actions-menu')!
+    const confirmDeletion = (event: Event) => {
+      const dialog = (event as Event & { dialog: { element: HTMLElement & { confirm: () => Promise<void>, errorMessage: string } } }).dialog
+      dialog.element.confirm().catch(() => {})
+      errorDialog = dialog.element
+    }
+    let errorDialog: (HTMLElement & { errorMessage: string }) | undefined
+    document.addEventListener('solid-ui:show-dialog', confirmDeletion)
+    try {
+      menu.handleDeleteClick!()
+      await vi.waitFor(async () => {
+        expect(errorDialog?.errorMessage).toContain('Permission denied')
+      })
+    } finally {
+      document.removeEventListener('solid-ui:show-dialog', confirmDeletion)
+    }
   })
 
   it('hides Delete while refreshed access is pending after logout', async () => {
