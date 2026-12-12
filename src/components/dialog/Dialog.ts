@@ -73,6 +73,7 @@ export default class Dialog extends WebComponent {
             <slot name="header">${header}</slot>
             <slot></slot>
             <slot name="footer"></slot>
+            <slot name="overlay"></slot>
         </dialog>
     `
   }
