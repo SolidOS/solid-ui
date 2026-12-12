@@ -20,6 +20,7 @@ import "./login-modal/index.esm.js";
 import "./logout-button/index.esm.js";
 import "./menu/index.esm.js";
 import "./menu-item/index.esm.js";
+import "./message-dialog/index.esm.js";
 import "./photo-capture/index.esm.js";
 import "./photo-capture-modal/index.esm.js";
 import "./rdf-form/index.esm.js";

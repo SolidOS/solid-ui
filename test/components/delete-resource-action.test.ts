@@ -67,6 +67,7 @@ describe('resource deletion action', () => {
       finishDelete()
       await deletion
       await vi.waitFor(() => expect(options.onPendingChange).toHaveBeenLastCalledWith(false))
+      dialogs[0].closed(true)
       expect(options.onSuccess).toHaveBeenCalledOnce()
       expect(deleted).toHaveBeenCalledOnce()
       expect(deleted.mock.calls[0][0]).toMatchObject({
@@ -74,8 +75,10 @@ describe('resource deletion action', () => {
         bubbles: true,
         composed: true
       })
-      requestResourceDeletion(options)
       expect(dialogs).toHaveLength(2)
+      expect(dialogs[1].element).toHaveProperty('title', 'Resource deleted')
+      requestResourceDeletion(options)
+      expect(dialogs).toHaveLength(3)
     } finally {
       dispose()
     }
@@ -103,6 +106,31 @@ describe('resource deletion action', () => {
       expect(dialog.errorMessage).toBe('delete failed')
       requestResourceDeletion(options)
       expect(dialogs).toHaveLength(2)
+    } finally {
+      dispose()
+    }
+  })
+
+  it('emits success when the dialogs root unmounts during deletion', async () => {
+    const { dialogs, recursiveDelete, options, dispose } = setup()
+    const root = document.createElement('solid-ui-dialogs-root')
+    document.body.append(root)
+    try {
+      let finishDelete: () => void = () => {}
+      recursiveDelete.mockReturnValueOnce(new Promise<void>(resolve => { finishDelete = resolve }))
+      const deleted = vi.fn()
+      options.eventTarget.addEventListener('solid-resource-deleted', deleted)
+      requestResourceDeletion(options)
+      await vi.waitFor(() => expect(dialogs).toHaveLength(1))
+      const dialog = dialogs[0].element as HTMLElement & { confirm: () => Promise<void> }
+      const deletion = dialog.confirm()
+      root.remove()
+      finishDelete()
+      await deletion
+
+      expect(options.onSuccess).toHaveBeenCalledOnce()
+      expect(deleted).toHaveBeenCalledOnce()
+      expect(dialogs).toHaveLength(1)
     } finally {
       dispose()
     }
