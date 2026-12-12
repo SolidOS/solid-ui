@@ -75,8 +75,10 @@ describe('resource deletion action', () => {
         bubbles: true,
         composed: true
       })
-      requestResourceDeletion(options)
       expect(dialogs).toHaveLength(2)
+      expect(dialogs[1].element).toHaveProperty('title', 'Resource deleted')
+      requestResourceDeletion(options)
+      expect(dialogs).toHaveLength(3)
     } finally {
       dispose()
     }

@@ -3,6 +3,7 @@ import type { SolidLogic } from 'solid-logic'
 import { error } from '@/lib/debug'
 import { showDialog } from '@/lib/dialogs'
 import DeleteResourceDialog from './DeleteResourceDialog'
+import MessageDialog from '@/components/message-dialog'
 
 interface DeleteResourceOptions {
   logic: SolidLogic['resource']
@@ -54,6 +55,12 @@ export function requestResourceDeletion ({
           return
         }
 
+        showDialog(MessageDialog, {
+          props: {
+            title: 'Resource deleted',
+            message: `Deleted "${resourceName}"${isContainer ? ' and all of its contents' : ''}.`
+          }
+        })
         onSuccess?.()
         eventTarget.dispatchEvent(new CustomEvent('solid-resource-deleted', {
           detail: { resource: subject },
