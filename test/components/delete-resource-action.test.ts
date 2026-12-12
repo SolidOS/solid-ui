@@ -68,6 +68,7 @@ describe('resource deletion action', () => {
       expect(dialogs).toHaveLength(1)
       expect(options.onPendingChange).toHaveBeenCalledWith(true)
       expect(dialog.isPending).toBe(true)
+      await vi.waitFor(() => expect(dialog.shadowRoot?.querySelector('solid-ui-spinner')).not.toBeNull())
       finishDelete()
       await deletion
       await vi.waitFor(() => expect(options.onPendingChange).toHaveBeenLastCalledWith(false))
