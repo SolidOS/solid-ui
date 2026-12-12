@@ -1,1 +1,1 @@
-export { t as default } from "../chunks/ResourceActionsMenu-DqpHi4rG.js";
+export { r as DeleteResourceDialog, t as default, n as requestResourceDeletion } from "../chunks/ResourceActionsMenu-DJetjkeh.js";

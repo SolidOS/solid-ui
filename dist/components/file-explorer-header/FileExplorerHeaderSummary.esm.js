@@ -1,11 +1,11 @@
 import { label as e } from "../../utils/label.esm.js";
 import { sym as t } from "rdflib";
 import "../../lib/components/index.esm.js";
-import { makeDraggable as n } from "../../widgets/dragAndDrop.esm.js";
 import "../../utils/index.esm.js";
+import { makeDraggable as n } from "../../widgets/dragAndDrop.esm.js";
+import "../../widgets/index.esm.js";
 import { customElement as r } from "../../lib/components/decorators.esm.js";
 import i from "../../lib/components/web-component/WebComponent.esm.js";
-import "../../widgets/index.esm.js";
 import { DEFAULT_FILE_EXPLORER_CONTEXT as a, fileExplorerContext as o } from "../../lib/file-explorer/context.esm.js";
 import "../button/index.esm.js";
 import { property as s, query as c, state as l } from "lit/decorators.js";
@@ -17,12 +17,13 @@ import "../../_virtual/~icons/lucide/arrow-left.esm.js";
 import "../../_virtual/~icons/lucide/folder.esm.js";
 import f from "./FileExplorerHeaderSummary.styles.css.esm.js";
 import { getContainerItemCount as p, isContainerSubject as m } from "../../utils/podUtils.esm.js";
+import { warn as h } from "../../lib/debug.esm.js";
 // src/components/file-explorer-header/FileExplorerHeaderSummary.ts
-var h, g, _, v, y, b, x, S, C, w, T, E, D, O, k, A, j, M, N, P, F, I, L, R, z, B, V, H, U;
-function W(e, t, n) {
-	G(e, t), t.set(e, n);
+var g, _, v, y, b, x, S, C, w, T, E, D, O, k, A, j, M, N, P, F, I, L, R, z, B, V, H, U, W;
+function G(e, t, n) {
+	ee(e, t), t.set(e, n);
 }
-function G(e, t) {
+function ee(e, t) {
 	if (t.has(e)) throw TypeError("Cannot initialize the same private elements twice on an object");
 }
 function K(e, t, n) {
@@ -36,14 +37,14 @@ function J(e, t, n) {
 	throw TypeError("Private element is not present on this object");
 }
 function Y(e, t, n) {
-	return (t = Z(t)) in e ? Object.defineProperty(e, t, {
+	return (t = X(t)) in e ? Object.defineProperty(e, t, {
 		value: n,
 		enumerable: !0,
 		configurable: !0,
 		writable: !0
 	}) : e[t] = n, e;
 }
-function X(e, t, n, r, i, a) {
+function te(e, t, n, r, i, a) {
 	function o(e, t, n) {
 		return function(r, i) {
 			return n && n(r), e[t].call(r, i);
@@ -132,7 +133,7 @@ function X(e, t, n, r, i, a) {
 	if (arguments.length >= 6) var d = a[Symbol.metadata || Symbol.for("Symbol.metadata")];
 	var f = Object.create(d ?? null), p = function(e, t, n, r) {
 		var i, a, o = [], c = function(t) {
-			return te(t) === e;
+			return ne(t) === e;
 		}, u = /* @__PURE__ */ new Map();
 		function d(e) {
 			e && o.push(s.bind(null, e));
@@ -146,7 +147,7 @@ function X(e, t, n, r, i, a) {
 					if (!0 === x || x === 3 && m !== 4 || x === 4 && m !== 3) throw Error("Attempted to decorate a public method/accessor that has the same name as a previously decorated public method/accessor. This is not currently supported by the decorators plugin. Property name was: " + h);
 					u.set(b, !(m > 2) || m);
 				}
-				l(v ? e : e.prototype, p, _, g ? "#" + h : Z(h), m, r, v ? a ||= [] : i ||= [], o, v, g, y, m === 1, v && g ? c : n);
+				l(v ? e : e.prototype, p, _, g ? "#" + h : X(h), m, r, v ? a ||= [] : i ||= [], o, v, g, y, m === 1, v && g ? c : n);
 			}
 		}
 		return d(i), d(a), o;
@@ -159,19 +160,14 @@ function X(e, t, n, r, i, a) {
 		}
 	};
 }
-function Z(e) {
-	var t = ee(e, "string");
+function X(e) {
+	var t = Z(e, "string");
 	return typeof t == "symbol" ? t : t + "";
 }
-function ee(e, t) {
-	if (typeof e != "object" || !e) return e;
-	var n;
-	if (typeof Symbol < "u" && (n = e[Symbol.toPrimitive]) !== void 0) {
-		var r = n.call(e, t || "default");
-		if (typeof r != "object") return r;
-		throw TypeError("@@toPrimitive must return a primitive value.");
-	}
-	return (t === "string" ? String : Number)(e);
+function Z(e, t) {
+	if (typeof e != "object" && typeof e != "function" || !e) return e;
+	for (var n, r, i = Z.call, a = typeof Symbol < "u" && (n = e[Symbol.toPrimitive]) != null, o = a ? 1 : 2; o--;) if ((a || typeof (n = t === "string" == !o ? e.valueOf : e.toString) == "function") && (typeof (r = a ? i.call(n, e, t || "default") : i.call(n, e)) != "object" && typeof r != "function" || !r)) return r;
+	throw TypeError(a ? "@@toPrimitive must return a primitive value." : "Cannot convert object to primitive value");
 }
 function Q(e, t, n) {
 	typeof t == "symbol" && (t = (t = t.description) === void 0 ? "" : "[" + t + "]");
@@ -183,66 +179,66 @@ function Q(e, t, n) {
 	} catch {}
 	return e;
 }
-function te(e) {
+function ne(e) {
 	if (Object(e) !== e) throw TypeError("right-hand side of 'in' should be an object, got " + (e === null ? "null" : typeof e));
 	return e;
 }
-function ne(e) {
+function re(e) {
 	return e;
 }
-D = [r("solid-ui-file-explorer-header-summary")];
+O = [r("solid-ui-file-explorer-header-summary")];
 var $;
-new (H = (v = /*#__PURE__*/ new WeakMap(), y = /*#__PURE__*/ new WeakMap(), b = /*#__PURE__*/ new WeakMap(), x = /*#__PURE__*/ new WeakMap(), S = /*#__PURE__*/ new WeakMap(), C = /*#__PURE__*/ new WeakMap(), w = /*#__PURE__*/ new WeakMap(), U = (O = d({
+new (U = (y = /*#__PURE__*/ new WeakMap(), b = /*#__PURE__*/ new WeakMap(), x = /*#__PURE__*/ new WeakMap(), S = /*#__PURE__*/ new WeakMap(), C = /*#__PURE__*/ new WeakMap(), w = /*#__PURE__*/ new WeakMap(), T = /*#__PURE__*/ new WeakMap(), W = (k = d({
 	context: o,
 	subscribe: !0
-}), A = s({ attribute: !1 }), M = s({ attribute: !1 }), P = s({ type: Boolean }), I = s({ attribute: !1 }), R = l(), B = c("h1"), "_draggableSubjectUri"), _ = class extends (h = i) {
+}), j = s({ attribute: !1 }), N = s({ attribute: !1 }), F = s({ type: Boolean }), L = s({ attribute: !1 }), z = l(), V = c("h1"), "_draggableSubjectUri"), v = class extends (g = i) {
 	constructor(...e) {
-		super(...e), Y(this, U, void T(this)), Y(this, "_paneIconGeneration", 0), W(this, v, k(this, a)), W(this, y, j(this)), W(this, b, N(this)), W(this, x, F(this, !0)), W(this, S, L(this, {
+		super(...e), Y(this, W, void E(this)), Y(this, "_paneIconGeneration", 0), G(this, y, A(this, a)), G(this, b, M(this)), G(this, x, P(this)), G(this, S, I(this, !0)), G(this, C, R(this, {
 			modified: void 0,
 			isPublic: !1
-		})), W(this, C, z(this, void 0)), W(this, w, V(this, null));
+		})), G(this, w, B(this, void 0)), G(this, T, H(this, null));
 	}
 	get fileExplorerContext() {
-		return q(v, this);
-	}
-	set fileExplorerContext(e) {
-		K(v, this, e);
-	}
-	get paneIcon() {
 		return q(y, this);
 	}
-	set paneIcon(e) {
+	set fileExplorerContext(e) {
 		K(y, this, e);
 	}
-	get onBackClick() {
+	get paneIcon() {
 		return q(b, this);
 	}
-	set onBackClick(e) {
+	set paneIcon(e) {
 		K(b, this, e);
 	}
-	get showBack() {
+	get onBackClick() {
 		return q(x, this);
 	}
-	set showBack(e) {
+	set onBackClick(e) {
 		K(x, this, e);
 	}
-	get responseMetadata() {
+	get showBack() {
 		return q(S, this);
 	}
-	set responseMetadata(e) {
+	set showBack(e) {
 		K(S, this, e);
 	}
-	get resolvedPaneIcon() {
+	get responseMetadata() {
 		return q(C, this);
 	}
-	set resolvedPaneIcon(e) {
+	set responseMetadata(e) {
 		K(C, this, e);
 	}
-	get titleHeading() {
+	get resolvedPaneIcon() {
 		return q(w, this);
 	}
-	set titleHeading(e) {
+	set resolvedPaneIcon(e) {
 		K(w, this, e);
+	}
+	get titleHeading() {
+		return q(T, this);
+	}
+	set titleHeading(e) {
+		K(T, this, e);
 	}
 	formatModifiedDate(e) {
 		if (!e) return "";
@@ -273,7 +269,7 @@ new (H = (v = /*#__PURE__*/ new WeakMap(), y = /*#__PURE__*/ new WeakMap(), b = 
 			let n = await e;
 			t === this._paneIconGeneration && (this.resolvedPaneIcon = n ?? void 0);
 		} catch (e) {
-			t === this._paneIconGeneration && (this.resolvedPaneIcon = void 0, console.warn("file-explorer-header-summary: failed to resolve pane icon", e));
+			t === this._paneIconGeneration && (this.resolvedPaneIcon = void 0, h("Failed to resolve file-explorer pane icon", e));
 		}
 	}
 	renderContainerResourceHeader(e, t) {
@@ -323,47 +319,47 @@ new (H = (v = /*#__PURE__*/ new WeakMap(), y = /*#__PURE__*/ new WeakMap(), b = 
       </div>
     `;
 	}
-}, {e: [k, j, N, F, L, z, V, T], c: [$, E]} = X(_, [
+}, {e: [A, M, P, I, R, B, H, E], c: [$, D]} = te(v, [
 	[
-		O,
+		k,
 		1,
 		"fileExplorerContext"
 	],
 	[
-		A,
+		j,
 		1,
 		"paneIcon"
 	],
 	[
-		M,
+		N,
 		1,
 		"onBackClick"
 	],
 	[
-		P,
+		F,
 		1,
 		"showBack"
 	],
 	[
-		I,
+		L,
 		1,
 		"responseMetadata"
 	],
 	[
-		R,
+		z,
 		1,
 		"resolvedPaneIcon"
 	],
 	[
-		B,
+		V,
 		1,
 		"titleHeading"
 	]
-], D, 0, void 0, h), _), g = class extends ne {
+], O, 0, void 0, g), v), _ = class extends re {
 	constructor() {
-		super($), Y(this, "styles", f), E();
+		super($), Y(this, "styles", f), D();
 	}
-}, Y(g, H, void 0), g)();
+}, Y(_, U, void 0), _)();
 export { $ as default };
 
 //# sourceMappingURL=FileExplorerHeaderSummary.esm.js.map

@@ -6,5 +6,5 @@ const e=require("../_virtual/_rolldown/runtime.cjs.js"),t=require("./ns.cjs.js")
 `}function c(e){for(;o>e;o--)i+=`</ul>
 `}return r.forEach(e=>{let r=n.anyJS(e,f(`indent`)),a=n.anyJS(e,t.sioc(`content`));if(!a)return;let o=g(a);if(r<0){c(0);let e=r>=-3?4+r:1;i+=`\n<h${e}>${o}</h${e}>\n`}else r>0?(c(r),s(r),i+=`<li>${o}</li>\n`):(c(r),i+=`<p>${o}</p>\n`)}),c(0),i+=`  </body>
 </html>
-`,i}exports.getChunks=h,exports.lightColorHash=p,exports.manageParticipation=l.manageParticipation,exports.notepad=m,exports.notepadToHTML=_,Object.defineProperty(exports,"pad_exports",{enumerable:!0,get:function(){return u}}),exports.participationObject=l.participationObject,exports.recordParticipation=l.recordParticipation,exports.renderParticipants=l.renderParticipants,exports.xmlEncode=g;
+`}exports.getChunks=h,exports.lightColorHash=p,exports.manageParticipation=l.manageParticipation,exports.notepad=m,exports.notepadToHTML=_,Object.defineProperty(exports,"pad_exports",{enumerable:!0,get:function(){return u}}),exports.participationObject=l.participationObject,exports.recordParticipation=l.recordParticipation,exports.renderParticipants=l.renderParticipants,exports.xmlEncode=g;
 //# sourceMappingURL=pad.cjs.js.map

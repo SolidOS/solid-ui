@@ -1,1 +1,1 @@
-export { n as RDFInput, t as default } from "../chunks/rdf-input-CGmNQjrB.js";
+export { n as RDFInput, t as default } from "../chunks/rdf-input-BGRntpDN.js";

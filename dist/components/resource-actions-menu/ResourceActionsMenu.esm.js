@@ -11,35 +11,36 @@ import "../../_virtual/~icons/lucide/user-round-cog.esm.js";
 import "../../_virtual/~icons/lucide/pencil.esm.js";
 import "../../_virtual/~icons/lucide/file.esm.js";
 import "../../_virtual/~icons/lucide/square-arrow-out-up-right.esm.js";
+import "../../_virtual/~icons/lucide/trash-2.esm.js";
 import a from "./ResourceActionsMenu.styles.css.esm.js";
 import { isContainerSubject as o } from "../../utils/podUtils.esm.js";
 // src/components/resource-actions-menu/ResourceActionsMenu.ts
-var s, c, l, u, d, f, p, m, h, g, _, v, y, b, x, S, C, w, T, E, D, O, k, A, j, M, N, P, F, I, L, R, z, B, V, H, U, W;
-function G(e, t, n) {
-	K(e, t), t.set(e, n);
+var s, c, l, u, d, f, p, m, h, g, _, v, y, b, x, S, C, w, T, E, D, O, k, A, j, M, N, P, F, ee, I, L, R, z, B, V, H, U, W, G, K;
+function q(e, t, n) {
+	te(e, t), t.set(e, n);
 }
-function K(e, t) {
+function te(e, t) {
 	if (t.has(e)) throw TypeError("Cannot initialize the same private elements twice on an object");
 }
-function q(e, t, n) {
-	return e.set(Y(e, t), n), n;
+function J(e, t, n) {
+	return e.set(X(e, t), n), n;
 }
-function J(e, t) {
-	return e.get(Y(e, t));
+function Y(e, t) {
+	return e.get(X(e, t));
 }
-function Y(e, t, n) {
+function X(e, t, n) {
 	if (typeof e == "function" ? e === t : e.has(t)) return arguments.length < 3 ? t : n;
 	throw TypeError("Private element is not present on this object");
 }
-function X(e, t, n) {
-	return (t = Z(t)) in e ? Object.defineProperty(e, t, {
+function Z(e, t, n) {
+	return (t = Q(t)) in e ? Object.defineProperty(e, t, {
 		value: n,
 		enumerable: !0,
 		configurable: !0,
 		writable: !0
 	}) : e[t] = n, e;
 }
-function ee(e, t, n, r, i, a) {
+function ne(e, t, n, r, i, a) {
 	function o(e, t, n) {
 		return function(r, i) {
 			return n && n(r), e[t].call(r, i);
@@ -62,13 +63,13 @@ function ee(e, t, n, r, i, a) {
 			n || Array.isArray(_) || (_ = [_]);
 			var b = {}, x = [], S = i === 3 ? "get" : i === 4 || p ? "set" : "value";
 			d ? (f || p ? b = {
-				get: Q(function() {
+				get: ie(function() {
 					return v(this);
 				}, r, "get"),
 				set: function(e) {
 					t[4](this, e);
 				}
-			} : b[S] = v, f || Q(b[S], r, i === 2 ? "" : S)) : f || (b = Object.getOwnPropertyDescriptor(e, r));
+			} : b[S] = v, f || ie(b[S], r, i === 2 ? "" : S)) : f || (b = Object.getOwnPropertyDescriptor(e, r));
 		}
 		for (var C = e, w = _.length - 1; w >= 0; w -= n ? 2 : 1) {
 			var T = _[w], E = n ? _[w - 1] : void 0, D = {}, O = {
@@ -128,7 +129,7 @@ function ee(e, t, n, r, i, a) {
 	if (arguments.length >= 6) var d = a[Symbol.metadata || Symbol.for("Symbol.metadata")];
 	var f = Object.create(d ?? null), p = function(e, t, n, r) {
 		var i, a, o = [], c = function(t) {
-			return ne(t) === e;
+			return ae(t) === e;
 		}, u = /* @__PURE__ */ new Map();
 		function d(e) {
 			e && o.push(s.bind(null, e));
@@ -142,7 +143,7 @@ function ee(e, t, n, r, i, a) {
 					if (!0 === x || x === 3 && m !== 4 || x === 4 && m !== 3) throw Error("Attempted to decorate a public method/accessor that has the same name as a previously decorated public method/accessor. This is not currently supported by the decorators plugin. Property name was: " + h);
 					u.set(b, !(m > 2) || m);
 				}
-				l(v ? e : e.prototype, p, _, g ? "#" + h : Z(h), m, r, v ? a ||= [] : i ||= [], o, v, g, y, m === 1, v && g ? c : n);
+				l(v ? e : e.prototype, p, _, g ? "#" + h : Q(h), m, r, v ? a ||= [] : i ||= [], o, v, g, y, m === 1, v && g ? c : n);
 			}
 		}
 		return d(i), d(a), o;
@@ -155,21 +156,16 @@ function ee(e, t, n, r, i, a) {
 		}
 	};
 }
-function Z(e) {
-	var t = te(e, "string");
+function Q(e) {
+	var t = re(e, "string");
 	return typeof t == "symbol" ? t : t + "";
 }
-function te(e, t) {
-	if (typeof e != "object" || !e) return e;
-	var n;
-	if (typeof Symbol < "u" && (n = e[Symbol.toPrimitive]) !== void 0) {
-		var r = n.call(e, t || "default");
-		if (typeof r != "object") return r;
-		throw TypeError("@@toPrimitive must return a primitive value.");
-	}
-	return (t === "string" ? String : Number)(e);
+function re(e, t) {
+	if (typeof e != "object" && typeof e != "function" || !e) return e;
+	for (var n, r, i = re.call, a = typeof Symbol < "u" && (n = e[Symbol.toPrimitive]) != null, o = a ? 1 : 2; o--;) if ((a || typeof (n = t === "string" == !o ? e.valueOf : e.toString) == "function") && (typeof (r = a ? i.call(n, e, t || "default") : i.call(n, e)) != "object" && typeof r != "function" || !r)) return r;
+	throw TypeError(a ? "@@toPrimitive must return a primitive value." : "Cannot convert object to primitive value");
 }
-function Q(e, t, n) {
+function ie(e, t, n) {
 	typeof t == "symbol" && (t = (t = t.description) === void 0 ? "" : "[" + t + "]");
 	try {
 		Object.defineProperty(e, "name", {
@@ -179,81 +175,87 @@ function Q(e, t, n) {
 	} catch {}
 	return e;
 }
-function ne(e) {
+function ae(e) {
 	if (Object(e) !== e) throw TypeError("right-hand side of 'in' should be an object, got " + (e === null ? "null" : typeof e));
 	return e;
 }
-function re(e) {
+function oe(e) {
 	return e;
 }
-S = [e("solid-ui-resource-actions-menu")];
+C = [e("solid-ui-resource-actions-menu")];
 var $;
-new (U = (u = /*#__PURE__*/ new WeakMap(), d = /*#__PURE__*/ new WeakMap(), f = /*#__PURE__*/ new WeakMap(), p = /*#__PURE__*/ new WeakMap(), m = /*#__PURE__*/ new WeakMap(), h = /*#__PURE__*/ new WeakMap(), g = /*#__PURE__*/ new WeakMap(), _ = /*#__PURE__*/ new WeakMap(), v = /*#__PURE__*/ new WeakMap(), y = /*#__PURE__*/ new WeakMap(), W = (C = n({ attribute: !1 }), T = n({ type: String }), D = n({ attribute: !1 }), k = n({ attribute: !1 }), j = n({ type: Boolean }), N = n({ type: Boolean }), F = n({ type: Boolean }), L = n({ type: Boolean }), z = n({
+new (G = (u = /*#__PURE__*/ new WeakMap(), d = /*#__PURE__*/ new WeakMap(), f = /*#__PURE__*/ new WeakMap(), p = /*#__PURE__*/ new WeakMap(), m = /*#__PURE__*/ new WeakMap(), h = /*#__PURE__*/ new WeakMap(), g = /*#__PURE__*/ new WeakMap(), _ = /*#__PURE__*/ new WeakMap(), v = /*#__PURE__*/ new WeakMap(), y = /*#__PURE__*/ new WeakMap(), b = /*#__PURE__*/ new WeakMap(), K = (w = n({ attribute: !1 }), E = n({ type: String }), O = n({ attribute: !1 }), A = n({ attribute: !1 }), M = n({ attribute: !1 }), P = n({ type: Boolean }), ee = n({ type: Boolean }), L = n({ type: Boolean }), z = n({ type: Boolean }), V = n({
 	type: Boolean,
 	attribute: "show-access-in-menu"
-}), V = n({ attribute: !1 }), "store"), l = class extends (s = t) {
+}), U = n({ attribute: !1 }), "store"), l = class extends (s = t) {
 	constructor(...e) {
-		super(...e), G(this, u, (b(this), w(this))), G(this, d, E(this)), G(this, f, O(this, void 0)), G(this, p, A(this, void 0)), G(this, m, M(this, !1)), G(this, h, P(this, !1)), G(this, g, I(this, !1)), G(this, _, R(this, !1)), G(this, v, B(this, !1)), G(this, y, H(this, []));
+		super(...e), q(this, u, (x(this), T(this))), q(this, d, D(this)), q(this, f, k(this, void 0)), q(this, p, j(this, void 0)), q(this, m, N(this, void 0)), q(this, h, F(this, !1)), q(this, g, I(this, !1)), q(this, _, R(this, !1)), q(this, v, B(this, !1)), q(this, y, H(this, !1)), q(this, b, W(this, []));
 	}
-	get [W]() {
-		return J(u, this);
+	get [K]() {
+		return Y(u, this);
 	}
 	set store(e) {
-		q(u, this, e);
+		J(u, this, e);
 	}
 	get subjectUri() {
-		return J(d, this);
+		return Y(d, this);
 	}
 	set subjectUri(e) {
-		q(d, this, e);
+		J(d, this, e);
 	}
 	get handleAccessClick() {
-		return J(f, this);
+		return Y(f, this);
 	}
 	set handleAccessClick(e) {
-		q(f, this, e);
+		J(f, this, e);
 	}
 	get handleEditingClick() {
-		return J(p, this);
+		return Y(p, this);
 	}
 	set handleEditingClick(e) {
-		q(p, this, e);
+		J(p, this, e);
+	}
+	get handleDeleteClick() {
+		return Y(m, this);
+	}
+	set handleDeleteClick(e) {
+		J(m, this, e);
 	}
 	get paneSupportsEditing() {
-		return J(m, this);
+		return Y(h, this);
 	}
 	set paneSupportsEditing(e) {
-		q(m, this, e);
+		J(h, this, e);
 	}
 	get canEdit() {
-		return J(h, this);
+		return Y(g, this);
 	}
 	set canEdit(e) {
-		q(h, this, e);
+		J(g, this, e);
 	}
 	get canManageAccess() {
-		return J(g, this);
+		return Y(_, this);
 	}
 	set canManageAccess(e) {
-		q(g, this, e);
+		J(_, this, e);
 	}
 	get isMobile() {
-		return J(_, this);
+		return Y(v, this);
 	}
 	set isMobile(e) {
-		q(_, this, e);
+		J(v, this, e);
 	}
 	get showAccessInMenu() {
-		return J(v, this);
+		return Y(y, this);
 	}
 	set showAccessInMenu(e) {
-		q(v, this, e);
+		J(y, this, e);
 	}
 	get menuItems() {
-		return J(y, this);
+		return Y(b, this);
 	}
 	set menuItems(e) {
-		q(y, this, e);
+		J(b, this, e);
 	}
 	render() {
 		let e = !o(this.store, this.subjectUri) && this.isMobile && this.paneSupportsEditing && this.canEdit && !!this.handleEditingClick, t = this.canManageAccess && !!this.handleAccessClick && (this.showAccessInMenu || this.isMobile), n = this.menuItems.filter((e) => typeof e.action == "function");
@@ -287,6 +289,12 @@ new (U = (u = /*#__PURE__*/ new WeakMap(), d = /*#__PURE__*/ new WeakMap(), f = 
                 Edit
               </solid-ui-menu-item>
             ` : i}
+        ${this.handleDeleteClick ? r`
+              <solid-ui-menu-item @solid-ui-select=${this.handleDeleteClick}>
+                <icon-lucide-trash-2 slot="left-icon" aria-hidden="true"></icon-lucide-trash-2>
+                Delete
+              </solid-ui-menu-item>
+            ` : i}
         ${t ? r`
               <solid-ui-menu-item @solid-ui-select=${this.handleAccessClick}>
                 <icon-lucide-user-round-cog slot="left-icon"></icon-lucide-user-round-cog>
@@ -296,62 +304,67 @@ new (U = (u = /*#__PURE__*/ new WeakMap(), d = /*#__PURE__*/ new WeakMap(), f = 
       </solid-ui-menu>
     `;
 	}
-}, {e: [w, E, O, A, M, P, I, R, B, H, b], c: [$, x]} = ee(l, [
+}, {e: [T, D, k, j, N, F, I, R, B, H, W, x], c: [$, S]} = ne(l, [
 	[
-		C,
+		w,
 		1,
 		"store"
 	],
 	[
-		T,
+		E,
 		1,
 		"subjectUri"
 	],
 	[
-		D,
+		O,
 		1,
 		"handleAccessClick"
 	],
 	[
-		k,
+		A,
 		1,
 		"handleEditingClick"
 	],
 	[
-		j,
+		M,
+		1,
+		"handleDeleteClick"
+	],
+	[
+		P,
 		1,
 		"paneSupportsEditing"
 	],
 	[
-		N,
+		ee,
 		1,
 		"canEdit"
 	],
 	[
-		F,
+		L,
 		1,
 		"canManageAccess"
 	],
 	[
-		L,
+		z,
 		1,
 		"isMobile"
 	],
 	[
-		z,
+		V,
 		1,
 		"showAccessInMenu"
 	],
 	[
-		V,
+		U,
 		1,
 		"menuItems"
 	]
-], S, 0, void 0, s), l), c = class extends re {
+], C, 0, void 0, s), l), c = class extends oe {
 	constructor() {
-		super($), X(this, "styles", a), x();
+		super($), Z(this, "styles", a), S();
 	}
-}, X(c, U, void 0), c)();
+}, Z(c, G, void 0), c)();
 export { $ as default };
 
 //# sourceMappingURL=ResourceActionsMenu.esm.js.map

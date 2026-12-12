@@ -154,14 +154,9 @@ function T(e) {
 	return typeof t == "symbol" ? t : t + "";
 }
 function E(e, t) {
-	if (typeof e != "object" || !e) return e;
-	var n;
-	if (typeof Symbol < "u" && (n = e[Symbol.toPrimitive]) !== void 0) {
-		var r = n.call(e, t || "default");
-		if (typeof r != "object") return r;
-		throw TypeError("@@toPrimitive must return a primitive value.");
-	}
-	return (t === "string" ? String : Number)(e);
+	if (typeof e != "object" && typeof e != "function" || !e) return e;
+	for (var n, r, i = E.call, a = typeof Symbol < "u" && (n = e[Symbol.toPrimitive]) != null, o = a ? 1 : 2; o--;) if ((a || typeof (n = t === "string" == !o ? e.valueOf : e.toString) == "function") && (typeof (r = a ? i.call(n, e, t || "default") : i.call(n, e)) != "object" && typeof r != "function" || !r)) return r;
+	throw TypeError(a ? "@@toPrimitive must return a primitive value." : "Cannot convert object to primitive value");
 }
 function D(e, t, n) {
 	typeof t == "symbol" && (t = (t = t.description) === void 0 ? "" : "[" + t + "]");

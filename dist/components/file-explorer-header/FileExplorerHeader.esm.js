@@ -1,46 +1,46 @@
-import { customElement as e } from "../../lib/components/decorators.esm.js";
-import t from "../../lib/components/web-component/WebComponent.esm.js";
-import { sym as n } from "rdflib";
-import { solidLogicSingleton as r } from "solid-logic";
+import { sym as e } from "rdflib";
 import "../../lib/components/index.esm.js";
-import { DEFAULT_FILE_EXPLORER_CONTEXT as i, fileExplorerContext as a } from "../../lib/file-explorer/context.esm.js";
-import { FILE_EXPLORER_BACK_EVENT as o } from "../../lib/file-explorer/events.esm.js";
-import { property as s, state as c } from "lit/decorators.js";
-import { consume as l } from "@lit/context";
-import { html as u } from "lit";
+import { customElement as t } from "../../lib/components/decorators.esm.js";
+import n from "../../lib/components/web-component/WebComponent.esm.js";
+import { DEFAULT_FILE_EXPLORER_CONTEXT as r, fileExplorerContext as i } from "../../lib/file-explorer/context.esm.js";
+import { FILE_EXPLORER_BACK_EVENT as a } from "../../lib/file-explorer/events.esm.js";
+import { property as o, state as s } from "lit/decorators.js";
+import { consume as c } from "@lit/context";
+import { html as l } from "lit";
 import "../../_virtual/~icons/lucide/share-2.esm.js";
 import "../../_virtual/~icons/lucide/pencil.esm.js";
 import "../../_virtual/~icons/lucide/ellipsis-vertical.esm.js";
-import d from "./FileExplorerHeader.styles.css.esm.js";
+import u from "./FileExplorerHeader.styles.css.esm.js";
 import "./FileExplorerHeaderSummary.esm.js";
 import "./FileExplorerHeaderControls.esm.js";
+import { warn as d } from "../../lib/debug.esm.js";
 // src/components/file-explorer-header/FileExplorerHeader.ts
-var f, p, m, h, g, _, v, y, b, x, S, C, w, T, E, D, O, k, A, j, M, N, P;
-function F(e, t, n) {
-	I(e, t), t.set(e, n);
+var f, p, m, h, g, _, v, y, b, x, S, C, w, T, E, D, O, k, A, j, M, N, P, F, I, L;
+function R(e, t, n) {
+	z(e, t), t.set(e, n);
 }
-function I(e, t) {
+function z(e, t) {
 	if (t.has(e)) throw TypeError("Cannot initialize the same private elements twice on an object");
 }
-function L(e, t, n) {
-	return e.set(z(e, t), n), n;
+function B(e, t, n) {
+	return e.set(H(e, t), n), n;
 }
-function R(e, t) {
-	return e.get(z(e, t));
+function V(e, t) {
+	return e.get(H(e, t));
 }
-function z(e, t, n) {
+function H(e, t, n) {
 	if (typeof e == "function" ? e === t : e.has(t)) return arguments.length < 3 ? t : n;
 	throw TypeError("Private element is not present on this object");
 }
-function B(e, t, n) {
-	return (t = H(t)) in e ? Object.defineProperty(e, t, {
+function U(e, t, n) {
+	return (t = G(t)) in e ? Object.defineProperty(e, t, {
 		value: n,
 		enumerable: !0,
 		configurable: !0,
 		writable: !0
 	}) : e[t] = n, e;
 }
-function V(e, t, n, r, i, a) {
+function W(e, t, n, r, i, a) {
 	function o(e, t, n) {
 		return function(r, i) {
 			return n && n(r), e[t].call(r, i);
@@ -63,13 +63,13 @@ function V(e, t, n, r, i, a) {
 			n || Array.isArray(_) || (_ = [_]);
 			var b = {}, x = [], S = i === 3 ? "get" : i === 4 || p ? "set" : "value";
 			d ? (f || p ? b = {
-				get: W(function() {
+				get: q(function() {
 					return v(this);
 				}, r, "get"),
 				set: function(e) {
 					t[4](this, e);
 				}
-			} : b[S] = v, f || W(b[S], r, i === 2 ? "" : S)) : f || (b = Object.getOwnPropertyDescriptor(e, r));
+			} : b[S] = v, f || q(b[S], r, i === 2 ? "" : S)) : f || (b = Object.getOwnPropertyDescriptor(e, r));
 		}
 		for (var C = e, w = _.length - 1; w >= 0; w -= n ? 2 : 1) {
 			var T = _[w], E = n ? _[w - 1] : void 0, D = {}, O = {
@@ -129,7 +129,7 @@ function V(e, t, n, r, i, a) {
 	if (arguments.length >= 6) var d = a[Symbol.metadata || Symbol.for("Symbol.metadata")];
 	var f = Object.create(d ?? null), p = function(e, t, n, r) {
 		var i, a, o = [], c = function(t) {
-			return G(t) === e;
+			return J(t) === e;
 		}, u = /* @__PURE__ */ new Map();
 		function d(e) {
 			e && o.push(s.bind(null, e));
@@ -143,7 +143,7 @@ function V(e, t, n, r, i, a) {
 					if (!0 === x || x === 3 && m !== 4 || x === 4 && m !== 3) throw Error("Attempted to decorate a public method/accessor that has the same name as a previously decorated public method/accessor. This is not currently supported by the decorators plugin. Property name was: " + h);
 					u.set(b, !(m > 2) || m);
 				}
-				l(v ? e : e.prototype, p, _, g ? "#" + h : H(h), m, r, v ? a ||= [] : i ||= [], o, v, g, y, m === 1, v && g ? c : n);
+				l(v ? e : e.prototype, p, _, g ? "#" + h : G(h), m, r, v ? a ||= [] : i ||= [], o, v, g, y, m === 1, v && g ? c : n);
 			}
 		}
 		return d(i), d(a), o;
@@ -156,21 +156,16 @@ function V(e, t, n, r, i, a) {
 		}
 	};
 }
-function H(e) {
-	var t = U(e, "string");
+function G(e) {
+	var t = K(e, "string");
 	return typeof t == "symbol" ? t : t + "";
 }
-function U(e, t) {
-	if (typeof e != "object" || !e) return e;
-	var n;
-	if (typeof Symbol < "u" && (n = e[Symbol.toPrimitive]) !== void 0) {
-		var r = n.call(e, t || "default");
-		if (typeof r != "object") return r;
-		throw TypeError("@@toPrimitive must return a primitive value.");
-	}
-	return (t === "string" ? String : Number)(e);
+function K(e, t) {
+	if (typeof e != "object" && typeof e != "function" || !e) return e;
+	for (var n, r, i = K.call, a = typeof Symbol < "u" && (n = e[Symbol.toPrimitive]) != null, o = a ? 1 : 2; o--;) if ((a || typeof (n = t === "string" == !o ? e.valueOf : e.toString) == "function") && (typeof (r = a ? i.call(n, e, t || "default") : i.call(n, e)) != "object" && typeof r != "function" || !r)) return r;
+	throw TypeError(a ? "@@toPrimitive must return a primitive value." : "Cannot convert object to primitive value");
 }
-function W(e, t, n) {
+function q(e, t, n) {
 	typeof t == "symbol" && (t = (t = t.description) === void 0 ? "" : "[" + t + "]");
 	try {
 		Object.defineProperty(e, "name", {
@@ -180,63 +175,72 @@ function W(e, t, n) {
 	} catch {}
 	return e;
 }
-function G(e) {
+function J(e) {
 	if (Object(e) !== e) throw TypeError("right-hand side of 'in' should be an object, got " + (e === null ? "null" : typeof e));
 	return e;
 }
-function K(e) {
+function Y(e) {
 	return e;
 }
-S = [e("solid-ui-file-explorer-header")];
-var q;
-new (N = (h = /*#__PURE__*/ new WeakMap(), g = /*#__PURE__*/ new WeakMap(), _ = /*#__PURE__*/ new WeakMap(), v = /*#__PURE__*/ new WeakMap(), y = /*#__PURE__*/ new WeakMap(), P = (C = l({
-	context: a,
+C = [t("solid-ui-file-explorer-header")];
+var X;
+new (I = (h = /*#__PURE__*/ new WeakMap(), g = /*#__PURE__*/ new WeakMap(), _ = /*#__PURE__*/ new WeakMap(), v = /*#__PURE__*/ new WeakMap(), y = /*#__PURE__*/ new WeakMap(), b = /*#__PURE__*/ new WeakMap(), L = (w = c({
+	context: i,
 	subscribe: !0
-}), T = s({ attribute: !1 }), D = s({ attribute: !1 }), k = s({ type: Boolean }), j = c(), "_loadedMetadataForUri"), m = class extends (f = t) {
+}), E = o({ attribute: !1 }), O = o({ attribute: !1 }), A = o({ attribute: !1 }), M = o({ type: Boolean }), P = s(), "_loadedMetadataForUri"), m = class extends (f = n) {
 	constructor(...e) {
-		super(...e), B(this, P, void b(this)), B(this, "_metadataGeneration", 0), F(this, h, w(this, i)), F(this, g, E(this, [])), F(this, _, O(this, void 0)), F(this, v, A(this, !0)), F(this, y, M(this, {
+		super(...e), U(this, L, void x(this)), U(this, "_loadedMetadataLogic", void 0), U(this, "_loadedMetadataStore", void 0), U(this, "_metadataGeneration", 0), U(this, "_authSession", void 0), R(this, h, T(this, r)), R(this, g, D(this, [])), R(this, _, k(this, void 0)), R(this, v, j(this)), R(this, y, N(this, !0)), R(this, b, F(this, {
 			modified: void 0,
 			isPublic: !1,
 			canEdit: !1,
 			canManageAccess: !1,
-			aclUri: void 0
-		})), B(this, "handleBack", () => {
-			this.dispatchEvent(new CustomEvent(o, {
+			aclUri: void 0,
+			canDelete: !1
+		})), U(this, "handleBack", () => {
+			this.dispatchEvent(new CustomEvent(a, {
 				bubbles: !0,
 				composed: !0,
 				detail: { subjectUri: this.fileExplorerContext.subjectUri }
 			}));
+		}), U(this, "handleAuthChange", () => {
+			this._metadataGeneration++, this._loadedMetadataForUri = void 0, this.responseMetadata = this.getDefaultResponseMetadata(), this.requestUpdate();
 		});
 	}
 	get fileExplorerContext() {
-		return R(h, this);
+		return V(h, this);
 	}
 	set fileExplorerContext(e) {
-		L(h, this, e);
+		B(h, this, e);
 	}
 	get menuItems() {
-		return R(g, this);
+		return V(g, this);
 	}
 	set menuItems(e) {
-		L(g, this, e);
+		B(g, this, e);
 	}
 	get paneIcon() {
-		return R(_, this);
+		return V(_, this);
 	}
 	set paneIcon(e) {
-		L(_, this, e);
+		B(_, this, e);
+	}
+	get logic() {
+		return V(v, this);
+	}
+	set logic(e) {
+		B(v, this, e);
 	}
 	get showBack() {
-		return R(v, this);
+		return V(y, this);
 	}
 	set showBack(e) {
-		L(v, this, e);
+		B(y, this, e);
 	}
 	get responseMetadata() {
-		return R(y, this);
+		return V(b, this);
 	}
 	set responseMetadata(e) {
-		L(y, this, e);
+		B(b, this, e);
 	}
 	getDefaultResponseMetadata() {
 		return {
@@ -244,33 +248,52 @@ new (N = (h = /*#__PURE__*/ new WeakMap(), g = /*#__PURE__*/ new WeakMap(), _ = 
 			isPublic: !1,
 			canEdit: !1,
 			canManageAccess: !1,
-			aclUri: void 0
+			aclUri: void 0,
+			canDelete: !1
 		};
 	}
-	willUpdate() {
-		let e = this.fileExplorerContext?.subjectUri;
-		if (this.fileExplorerContext?.store && e && this._loadedMetadataForUri !== e) {
-			this._loadedMetadataForUri = e;
-			let t = ++this._metadataGeneration;
-			this.responseMetadata = this.getDefaultResponseMetadata(), this.loadResponseMetadata(e, t);
+	setAuthSession(e) {
+		if (this._authSession !== e) {
+			for (let t of [
+				"login",
+				"logout",
+				"sessionChange",
+				"sessionRestore"
+			]) this._authSession?.events.off(t, this.handleAuthChange), e?.events.on(t, this.handleAuthChange);
+			this._authSession = e;
 		}
 	}
-	async loadResponseMetadata(e, t) {
+	connectedCallback() {
+		super.connectedCallback(), this.requestUpdate();
+	}
+	disconnectedCallback() {
+		this.setAuthSession(void 0), this._metadataGeneration++, this._loadedMetadataForUri = void 0, super.disconnectedCallback();
+	}
+	willUpdate() {
+		let e = this.fileExplorerContext?.subjectUri, t = this.logic, n = this.fileExplorerContext?.store;
+		if (this.setAuthSession(this.isConnected ? t?.authn.authSession : void 0), this.isConnected && (e !== this._loadedMetadataForUri || t !== this._loadedMetadataLogic || n !== this._loadedMetadataStore)) {
+			this._loadedMetadataForUri = e, this._loadedMetadataLogic = t, this._loadedMetadataStore = n;
+			let r = ++this._metadataGeneration;
+			this.responseMetadata = this.getDefaultResponseMetadata(), n && e && t && this.loadResponseMetadata(e, t, n, r);
+		}
+	}
+	async loadResponseMetadata(t, n, r, i) {
 		try {
-			let i = await r.resource.fetchMetadata(n(e));
-			t === this._metadataGeneration && this.fileExplorerContext.subjectUri === e && (this.responseMetadata = {
-				modified: i.modified,
-				isPublic: i.access.isPublic,
-				canEdit: i.access.canEdit,
-				canManageAccess: i.access.canManageAccess,
-				aclUri: i.aclUri
+			let a = await n.resource.fetchMetadataWithDelete(e(t));
+			i === this._metadataGeneration && this.fileExplorerContext.subjectUri === t && this.logic === n && this.fileExplorerContext.store === r && (this.responseMetadata = {
+				modified: a.modified,
+				isPublic: a.access.isPublic,
+				canEdit: a.access.canEdit,
+				canManageAccess: a.access.canManageAccess,
+				canDelete: a.access.canDelete,
+				aclUri: a.aclUri
 			});
-		} catch (n) {
-			t === this._metadataGeneration && this.fileExplorerContext.subjectUri === e && (this.responseMetadata = this.getDefaultResponseMetadata(), console.warn("Failed to load response metadata", n));
+		} catch (e) {
+			i === this._metadataGeneration && this.fileExplorerContext.subjectUri === t && this.logic === n && this.fileExplorerContext.store === r && (this.responseMetadata = this.getDefaultResponseMetadata(), d("Failed to load response metadata", e));
 		}
 	}
 	render() {
-		return u`
+		return l`
       <header>
         <solid-ui-file-explorer-header-summary
           .paneIcon=${this.paneIcon}
@@ -282,41 +305,48 @@ new (N = (h = /*#__PURE__*/ new WeakMap(), g = /*#__PURE__*/ new WeakMap(), _ = 
           .menuItems=${this.menuItems}
           .canEdit=${this.responseMetadata.canEdit}
           .canManageAccess=${this.responseMetadata.canManageAccess}
+          .canDelete=${this.responseMetadata.canDelete}
+          .logic=${this.logic}
         ></solid-ui-file-explorer-header-controls>
       </header>
     `;
 	}
-}, {e: [w, E, O, A, M, b], c: [q, x]} = V(m, [
+}, {e: [T, D, k, j, N, F, x], c: [X, S]} = W(m, [
 	[
-		C,
+		w,
 		1,
 		"fileExplorerContext"
 	],
 	[
-		T,
+		E,
 		1,
 		"menuItems"
 	],
 	[
-		D,
+		O,
 		1,
 		"paneIcon"
 	],
 	[
-		k,
+		A,
+		1,
+		"logic"
+	],
+	[
+		M,
 		1,
 		"showBack"
 	],
 	[
-		j,
+		P,
 		1,
 		"responseMetadata"
 	]
-], S, 0, void 0, f), m), p = class extends K {
+], C, 0, void 0, f), m), p = class extends Y {
 	constructor() {
-		super(q), B(this, "styles", d), x();
+		super(X), U(this, "styles", u), S();
 	}
-}, B(p, N, void 0), p)();
-export { q as default };
+}, U(p, I, void 0), p)();
+export { X as default };
 
 //# sourceMappingURL=FileExplorerHeader.esm.js.map

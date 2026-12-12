@@ -838,7 +838,7 @@ export default class AccessControlModal extends DialogComponent<void> {
     this.advancedExitConfirmation = undefined
     this.confirmingAdvancedExit = false
     if (confirmation) {
-      void confirmation.updateComplete.then(() => confirmation.dismiss())
+      confirmation.updateComplete.then(() => confirmation.dismiss())
     }
   }
 

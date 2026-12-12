@@ -153,7 +153,7 @@ function b(e, t) {
 }
 function x(e, t) {
 	let n, r;
-	for (n = t; n && n.nodeType === 1; n = n.parentNode) if (r = n.getAttribute("about"), r) return e.fromNT(r);
+	for (n = t; n && n.nodeType === 1; n = n.parentNode) if (r = n.getAttribute("about")) return e.fromNT(r);
 	s.log.debug("getAbout: No about found");
 }
 function S(e) {

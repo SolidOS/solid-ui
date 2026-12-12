@@ -13,14 +13,9 @@ function n(e) {
 	return typeof t == "symbol" ? t : t + "";
 }
 function r(e, t) {
-	if (typeof e != "object" || !e) return e;
-	var n;
-	if (typeof Symbol < "u" && (n = e[Symbol.toPrimitive]) !== void 0) {
-		var r = n.call(e, t || "default");
-		if (typeof r != "object") return r;
-		throw TypeError("@@toPrimitive must return a primitive value.");
-	}
-	return (t === "string" ? String : Number)(e);
+	if (typeof e != "object" && typeof e != "function" || !e) return e;
+	for (var n, i, a = r.call, o = typeof Symbol < "u" && (n = e[Symbol.toPrimitive]) != null, s = o ? 1 : 2; s--;) if ((o || typeof (n = t === "string" == !s ? e.valueOf : e.toString) == "function") && (typeof (i = o ? a.call(n, e, t || "default") : a.call(n, e)) != "object" && typeof i != "function" || !i)) return i;
+	throw TypeError(o ? "@@toPrimitive must return a primitive value." : "Cannot convert object to primitive value");
 }
 var i = class {
 	constructor(e, n) {

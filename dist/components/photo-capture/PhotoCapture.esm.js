@@ -7,8 +7,8 @@ import { showDialog as i } from "../../lib/dialogs/helpers.esm.js";
 import "../../lib/dialogs/index.esm.js";
 import a from "../photo-capture-modal/index.esm.js";
 // src/components/photo-capture/PhotoCapture.ts
-var o, s, c, l, u, d, f, p, m, h, g, _, v, y, b, x, S, C, w, T, E, D, O, k, A, j, M, N, P, ee, F, I;
-function te(e, t, n) {
+var o, s, c, l, u, d, f, p, m, h, g, _, v, y, b, x, S, C, w, T, E, D, O, k, A, j, M, N, P, F, I, L;
+function ee(e, t, n) {
 	return (t = ie(t)) in e ? Object.defineProperty(e, t, {
 		value: n,
 		enumerable: !0,
@@ -16,19 +16,19 @@ function te(e, t, n) {
 		writable: !0
 	}) : e[t] = n, e;
 }
-function L(e, t, n) {
-	ne(e, t), t.set(e, n);
+function R(e, t, n) {
+	te(e, t), t.set(e, n);
 }
-function ne(e, t) {
+function te(e, t) {
 	if (t.has(e)) throw TypeError("Cannot initialize the same private elements twice on an object");
 }
-function R(e, t, n) {
-	return e.set(B(e, t), n), n;
+function z(e, t, n) {
+	return e.set(ne(e, t), n), n;
 }
-function z(e, t) {
-	return e.get(B(e, t));
+function B(e, t) {
+	return e.get(ne(e, t));
 }
-function B(e, t, n) {
+function ne(e, t, n) {
 	if (typeof e == "function" ? e === t : e.has(t)) return arguments.length < 3 ? t : n;
 	throw TypeError("Private element is not present on this object");
 }
@@ -153,14 +153,9 @@ function ie(e) {
 	return typeof t == "symbol" ? t : t + "";
 }
 function ae(e, t) {
-	if (typeof e != "object" || !e) return e;
-	var n;
-	if (typeof Symbol < "u" && (n = e[Symbol.toPrimitive]) !== void 0) {
-		var r = n.call(e, t || "default");
-		if (typeof r != "object") return r;
-		throw TypeError("@@toPrimitive must return a primitive value.");
-	}
-	return (t === "string" ? String : Number)(e);
+	if (typeof e != "object" && typeof e != "function" || !e) return e;
+	for (var n, r, i = ae.call, a = typeof Symbol < "u" && (n = e[Symbol.toPrimitive]) != null, o = a ? 1 : 2; o--;) if ((a || typeof (n = t === "string" == !o ? e.valueOf : e.toString) == "function") && (typeof (r = a ? i.call(n, e, t || "default") : i.call(n, e)) != "object" && typeof r != "function" || !r)) return r;
+	throw TypeError(a ? "@@toPrimitive must return a primitive value." : "Cannot convert object to primitive value");
 }
 function oe(e, t, n) {
 	typeof t == "symbol" && (t = (t = t.description) === void 0 ? "" : "[" + t + "]");
@@ -178,7 +173,7 @@ function se(e) {
 }
 u = [e("solid-ui-photo-capture")];
 var ce, V = /*#__PURE__*/ new WeakMap(), H = /*#__PURE__*/ new WeakMap(), U = /*#__PURE__*/ new WeakMap(), W = /*#__PURE__*/ new WeakMap(), G = /*#__PURE__*/ new WeakMap(), K = /*#__PURE__*/ new WeakMap(), q = /*#__PURE__*/ new WeakMap(), J = /*#__PURE__*/ new WeakMap(), Y = /*#__PURE__*/ new WeakMap(), X = /*#__PURE__*/ new WeakMap(), Z = /*#__PURE__*/ new WeakMap(), Q = /*#__PURE__*/ new WeakMap(), $ = /*#__PURE__*/ new WeakMap();
-I = (d = r({
+L = (d = r({
 	type: String,
 	reflect: !0
 }), p = r({
@@ -222,87 +217,87 @@ I = (d = r({
 	type: String,
 	attribute: "file-name-prefix",
 	reflect: !0
-}), ee = r({ attribute: !1 }), "label"), s = class extends (o = t) {
+}), F = r({ attribute: !1 }), "label"), s = class extends (o = t) {
 	constructor(...e) {
-		super(...e), L(this, V, (c(this), f(this, "Take Photo"))), L(this, H, m(this, "Take a photo")), L(this, U, g(this, "Take Photo")), L(this, W, v(this, "Use Photo")), L(this, G, b(this, "Retake")), L(this, K, S(this, "Cancel")), L(this, q, w(this, "user")), L(this, J, E(this, "")), L(this, Y, O(this, "image/png")), L(this, X, A(this, void 0)), L(this, Z, M(this, !0)), L(this, Q, P(this, "")), L(this, $, F(this, void 0)), te(this, "controlElement", null);
+		super(...e), R(this, V, (c(this), f(this, "Take Photo"))), R(this, H, m(this, "Take a photo")), R(this, U, g(this, "Take Photo")), R(this, W, v(this, "Use Photo")), R(this, G, b(this, "Retake")), R(this, K, S(this, "Cancel")), R(this, q, w(this, "user")), R(this, J, E(this, "")), R(this, Y, O(this, "image/png")), R(this, X, A(this, void 0)), R(this, Z, M(this, !0)), R(this, Q, P(this, "")), R(this, $, I(this, void 0)), ee(this, "controlElement", null);
 	}
-	get [I]() {
-		return z(V, this);
+	get [L]() {
+		return B(V, this);
 	}
 	set label(e) {
-		R(V, this, e);
+		z(V, this, e);
 	}
 	get heading() {
-		return z(H, this);
+		return B(H, this);
 	}
 	set heading(e) {
-		R(H, this, e);
+		z(H, this, e);
 	}
 	get captureLabel() {
-		return z(U, this);
+		return B(U, this);
 	}
 	set captureLabel(e) {
-		R(U, this, e);
+		z(U, this, e);
 	}
 	get confirmLabel() {
-		return z(W, this);
+		return B(W, this);
 	}
 	set confirmLabel(e) {
-		R(W, this, e);
+		z(W, this, e);
 	}
 	get retakeLabel() {
-		return z(G, this);
+		return B(G, this);
 	}
 	set retakeLabel(e) {
-		R(G, this, e);
+		z(G, this, e);
 	}
 	get cancelLabel() {
-		return z(K, this);
+		return B(K, this);
 	}
 	set cancelLabel(e) {
-		R(K, this, e);
+		z(K, this, e);
 	}
 	get facingMode() {
-		return z(q, this);
+		return B(q, this);
 	}
 	set facingMode(e) {
-		R(q, this, e);
+		z(q, this, e);
 	}
 	get constraints() {
-		return z(J, this);
+		return B(J, this);
 	}
 	set constraints(e) {
-		R(J, this, e);
+		z(J, this, e);
 	}
 	get captureFormat() {
-		return z(Y, this);
+		return B(Y, this);
 	}
 	set captureFormat(e) {
-		R(Y, this, e);
+		z(Y, this, e);
 	}
 	get captureQuality() {
-		return z(X, this);
+		return B(X, this);
 	}
 	set captureQuality(e) {
-		R(X, this, e);
+		z(X, this, e);
 	}
 	get showCancelButton() {
-		return z(Z, this);
+		return B(Z, this);
 	}
 	set showCancelButton(e) {
-		R(Z, this, e);
+		z(Z, this, e);
 	}
 	get fileNamePrefix() {
-		return z(Q, this);
+		return B(Q, this);
 	}
 	set fileNamePrefix(e) {
-		R(Q, this, e);
+		z(Q, this, e);
 	}
 	get mediaConstraints() {
-		return z($, this);
+		return B($, this);
 	}
 	set mediaConstraints(e) {
-		R($, this, e);
+		z($, this, e);
 	}
 	render() {
 		return n`
@@ -331,7 +326,7 @@ I = (d = r({
 			onClose: (e) => this.controlTrait.setValue(e ?? null)
 		});
 	}
-}, {e: [f, m, g, v, b, S, w, E, O, A, M, P, F, c], c: [ce, l]} = re(s, [
+}, {e: [f, m, g, v, b, S, w, E, O, A, M, P, I, c], c: [ce, l]} = re(s, [
 	[
 		d,
 		1,
@@ -393,7 +388,7 @@ I = (d = r({
 		"fileNamePrefix"
 	],
 	[
-		ee,
+		F,
 		1,
 		"mediaConstraints"
 	]

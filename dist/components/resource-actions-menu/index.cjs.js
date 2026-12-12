@@ -1,1 +1,1 @@
-const e=require("./ResourceActionsMenu.cjs.js");module.exports=e;
+Object.defineProperties(exports,{__esModule:{value:!0},[Symbol.toStringTag]:{value:`Module`}});const e=require("./ResourceActionsMenu.cjs.js"),t=require("./DeleteResourceDialog.cjs.js"),n=require("./deleteResource.cjs.js");Object.defineProperty(exports,"DeleteResourceDialog",{enumerable:!0,get:function(){return t}}),Object.defineProperty(exports,"default",{enumerable:!0,get:function(){return e}}),exports.requestResourceDeletion=n.requestResourceDeletion;

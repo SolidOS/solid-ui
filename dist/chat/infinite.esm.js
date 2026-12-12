@@ -159,7 +159,7 @@ async function h(r, f, h, g) {
 	}, M, N, P = { messageTable: null }, F = { messageTable: null };
 	if (g.thread) {
 		let e = g.thread;
-		if (N = t.any(null, a.sioc("has_reply"), e, e.doc()), N) {
+		if (N = t.any(null, a.sioc("has_reply"), e, e.doc())) {
 			let e = t.any(N, a.dct("created"), null, N.doc());
 			e && (P.limit = new Date(e.value));
 		}

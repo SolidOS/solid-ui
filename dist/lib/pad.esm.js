@@ -296,7 +296,7 @@ function S(e, n) {
 			let e = r >= -3 ? 4 + r : 1;
 			i += `\n<h${e}>${o}</h${e}>\n`;
 		} else r > 0 ? (c(r), s(r), i += `<li>${o}</li>\n`) : (c(r), i += `<p>${o}</p>\n`);
-	}), c(0), i += "  </body>\n</html>\n", i;
+	}), c(0), i += "  </body>\n</html>\n";
 }
 export { b as getChunks, v as lightColorHash, d as manageParticipation, y as notepad, S as notepadToHTML, h as pad_exports, f as participationObject, p as recordParticipation, m as renderParticipants, x as xmlEncode };
 

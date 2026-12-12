@@ -11,6 +11,7 @@ export default class ResourceActionsMenu extends WebComponent {
     accessor subjectUri: string | undefined;
     accessor handleAccessClick: (() => void) | undefined;
     accessor handleEditingClick: (() => void) | undefined;
+    accessor handleDeleteClick: (() => void) | undefined;
     accessor paneSupportsEditing: boolean;
     accessor canEdit: boolean;
     accessor canManageAccess: boolean;

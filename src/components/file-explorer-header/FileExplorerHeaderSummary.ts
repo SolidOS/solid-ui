@@ -16,6 +16,7 @@ import '~icons/lucide/folder'
 import styles from './FileExplorerHeaderSummary.styles.css'
 import { getContainerItemCount, isContainerSubject } from '@/utils/podUtils'
 import type { FileExplorerResourceMetadata } from './types'
+import { warn } from '@/lib/debug'
 
 @customElement('solid-ui-file-explorer-header-summary')
 export default class FileExplorerHeaderSummary extends WebComponent {
@@ -98,10 +99,10 @@ export default class FileExplorerHeaderSummary extends WebComponent {
       if (generation === this._paneIconGeneration) {
         this.resolvedPaneIcon = icon ?? undefined
       }
-    } catch (error) {
+    } catch (err) {
       if (generation === this._paneIconGeneration) {
         this.resolvedPaneIcon = undefined
-        console.warn('file-explorer-header-summary: failed to resolve pane icon', error)
+        warn('Failed to resolve file-explorer pane icon', err)
       }
     }
   }

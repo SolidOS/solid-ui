@@ -1,8 +1,8 @@
 export default {
-  buildTime: '2026-12-07T22:45:28Z',
-  commit: '29e7f230b26168b977552ac4ffdf75bd06b92237',
+  buildTime: '2026-12-12T02:37:52Z',
+  commit: 'de8026b2ab2321d0a910497e1e0f3f0213c6fb3e',
   npmInfo: {
-    'solid-ui': '5.1.2-2',
+    'solid-ui': '5.1.2-3',
     npm: '10.9.9',
     node: '22.23.5',
     acorn: '8.16.0',

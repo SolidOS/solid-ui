@@ -3,6 +3,7 @@ import { provide } from '@lit/context'
 import { customElement, WebComponent } from '@/lib/components'
 import { property, state } from 'lit/decorators.js'
 import { DataBrowserContext, PaneDefinition } from 'pane-registry'
+import type { SolidLogic } from 'solid-logic'
 import { FileExplorerContext, FileExplorerEditor, fileExplorerContext } from '@/lib/file-explorer/context'
 
 @customElement('solid-ui-file-explorer-provider')
@@ -45,6 +46,11 @@ export default class FileExplorerProvider extends WebComponent {
       beginEditing: () => { this.editor?.beginEditing() },
       setDirty: (dirty) => { this.isDirty = dirty }
     }
+
+    const header = this.querySelector<HTMLElement & { logic?: SolidLogic }>(
+      ':scope > solid-ui-file-explorer-header'
+    )
+    if (header) header.logic = this.context?.session.logic
   }
 
   render () {

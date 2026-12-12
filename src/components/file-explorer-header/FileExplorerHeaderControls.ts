@@ -1,10 +1,13 @@
 import { customElement, WebComponent } from '@/lib/components'
+import type { SolidLogic } from 'solid-logic'
+import { sym } from 'rdflib'
 import { showDialog } from '@/lib/dialogs'
 import { property, state } from 'lit/decorators.js'
 import { consume } from '@lit/context'
 import { html, nothing } from 'lit'
 import '@/components/button'
 import AccessControlModal from '@/components/access-control-modal'
+import { requestResourceDeletion } from '@/components/resource-actions-menu/deleteResource'
 import '~icons/lucide/user-round-cog'
 import '~icons/lucide/pencil'
 import styles from './FileExplorerHeaderControls.styles.css'
@@ -28,11 +31,17 @@ export default class FileExplorerHeaderControls extends WebComponent {
   @property({ attribute: false })
   accessor menuItems: Array<{ label: string, action: (event: Event) => void, icon?: HTMLElement }> = []
 
+  @property({ attribute: false })
+  accessor logic: SolidLogic | undefined
+
   @property({ type: Boolean })
   accessor canEdit: boolean = false
 
   @property({ type: Boolean })
   accessor canManageAccess = false
+
+  @property({ type: Boolean })
+  accessor canDelete = false
 
   @state()
   accessor isMobile = typeof window !== 'undefined' && typeof window.matchMedia === 'function'
@@ -84,6 +93,22 @@ export default class FileExplorerHeaderControls extends WebComponent {
     })
   }
 
+  private handleDelete = () => {
+    const subjectUri = this.fileExplorerContext.subjectUri
+    const logic = this.logic
+    if (!subjectUri || !this.canDelete || !logic) return
+
+    const resourceName = subjectUri.split('/').filter(Boolean).pop() || 'this resource'
+    const isContainer = isContainerSubject(this.fileExplorerContext.store, subjectUri)
+    requestResourceDeletion({
+      logic: logic.resource,
+      subject: sym(subjectUri),
+      resourceName,
+      isContainer,
+      eventTarget: this
+    })
+  }
+
   private renderDirtyIndicator () {
     if (!this.fileExplorerContext.isDirty) return nothing
 
@@ -129,6 +154,7 @@ export default class FileExplorerHeaderControls extends WebComponent {
           .store=${this.fileExplorerContext.store}
           .handleAccessClick=${this.handleManageAccess}
           .handleEditingClick=${this.fileExplorerContext.beginEditing}
+          .handleDeleteClick=${this.canDelete ? this.handleDelete : undefined}
           .paneSupportsEditing=${this.fileExplorerContext.canEdit}
           .canEdit=${this.canEdit}
           .canManageAccess=${this.canManageAccess}

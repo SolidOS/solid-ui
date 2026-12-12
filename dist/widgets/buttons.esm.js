@@ -469,7 +469,7 @@ function he(e) {
 	let t = Z.twoLine[e.uri], n = p;
 	if (t) return t;
 	let r = n.findSuperClassesNT(e);
-	for (let e in r) if (t = Z.twoLine[n.fromNT(e).uri], t) return t;
+	for (let e in r) if (t = Z.twoLine[n.fromNT(e).uri]) return t;
 	return Z.twoLine[""];
 }
 function ge(e, t) {

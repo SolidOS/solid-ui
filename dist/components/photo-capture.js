@@ -1,1 +1,1 @@
-export { n as PhotoCapture, t as default } from "../chunks/photo-capture-C9TzKZ4H.js";
+export { n as PhotoCapture, t as default } from "../chunks/photo-capture-BrC4OOFB.js";

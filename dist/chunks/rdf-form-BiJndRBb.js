@@ -1,0 +1,332 @@
+import { b as e, g as t, i as n, o as r, r as i, u as a } from "./components-DRZUtTtE.js";
+import { a as o, i as s, o as c, r as l, s as u } from "./rdf-input-BGRntpDN.js";
+import { T as d, v as f } from "./solidLogicSingleton.esm-CLX1dflz.js";
+// src/components/rdf-form/RDFForm.ts
+var p, m, h, g, _, v, y, b, x, S, C, w, T, E, D, O, k, A, j, M;
+function N(e, t, n) {
+	P(e, t), t.set(e, n);
+}
+function P(e, t) {
+	if (t.has(e)) throw TypeError("Cannot initialize the same private elements twice on an object");
+}
+function F(e, t, n) {
+	return e.set(L(e, t), n), n;
+}
+function I(e, t) {
+	return e.get(L(e, t));
+}
+function L(e, t, n) {
+	if (typeof e == "function" ? e === t : e.has(t)) return arguments.length < 3 ? t : n;
+	throw TypeError("Private element is not present on this object");
+}
+function R(e, t, n, r, i, a) {
+	function o(e, t, n) {
+		return function(r, i) {
+			return n && n(r), e[t].call(r, i);
+		};
+	}
+	function s(e, t) {
+		for (var n = 0; n < e.length; n++) e[n].call(t);
+		return t;
+	}
+	function c(e, t, n, r) {
+		if (typeof e != "function" && (r || e !== void 0)) throw TypeError(t + " must " + (n || "be") + " a function" + (r ? "" : " or undefined"));
+		return e;
+	}
+	function l(e, t, n, r, i, a, s, l, u, d, f, p, m) {
+		function h(e) {
+			if (!m(e)) throw TypeError("Attempted to access private element on non-instance");
+		}
+		var g, _ = t[0], v = t[3], y = !l;
+		if (!y) {
+			n || Array.isArray(_) || (_ = [_]);
+			var b = {}, x = [], S = i === 3 ? "get" : i === 4 || p ? "set" : "value";
+			d ? (f || p ? b = {
+				get: V(function() {
+					return v(this);
+				}, r, "get"),
+				set: function(e) {
+					t[4](this, e);
+				}
+			} : b[S] = v, f || V(b[S], r, i === 2 ? "" : S)) : f || (b = Object.getOwnPropertyDescriptor(e, r));
+		}
+		for (var C = e, w = _.length - 1; w >= 0; w -= n ? 2 : 1) {
+			var T = _[w], E = n ? _[w - 1] : void 0, D = {}, O = {
+				kind: [
+					"field",
+					"accessor",
+					"method",
+					"getter",
+					"setter",
+					"class"
+				][i],
+				name: r,
+				metadata: a,
+				addInitializer: function(e, t) {
+					if (e.v) throw Error("attempted to call addInitializer after decoration was finished");
+					c(t, "An initializer", "be", !0), s.push(t);
+				}.bind(null, D)
+			};
+			try {
+				if (y) (g = c(T.call(E, C, O), "class decorators", "return")) && (C = g);
+				else {
+					var k, A;
+					O.static = u, O.private = d, d ? i === 2 ? k = function(e) {
+						return h(e), b.value;
+					} : (i < 4 && (k = o(b, "get", h)), i !== 3 && (A = o(b, "set", h))) : (k = function(e) {
+						return e[r];
+					}, (i < 2 || i === 4) && (A = function(e, t) {
+						e[r] = t;
+					}));
+					var j = O.access = { has: d ? m.bind() : function(e) {
+						return r in e;
+					} };
+					if (k && (j.get = k), A && (j.set = A), C = T.call(E, p ? {
+						get: b.get,
+						set: b.set
+					} : b[S], O), p) {
+						if (typeof C == "object" && C) (g = c(C.get, "accessor.get")) && (b.get = g), (g = c(C.set, "accessor.set")) && (b.set = g), (g = c(C.init, "accessor.init")) && x.push(g);
+						else if (C !== void 0) throw TypeError("accessor decorators must return an object with get, set, or init properties or void 0");
+					} else c(C, (f ? "field" : "method") + " decorators", "return") && (f ? x.push(C) : b[S] = C);
+				}
+			} finally {
+				D.v = !0;
+			}
+		}
+		return (f || p) && l.push(function(e, t) {
+			for (var n = x.length - 1; n >= 0; n--) t = x[n].call(e, t);
+			return t;
+		}), f || y || (d ? p ? l.push(o(b, "get"), o(b, "set")) : l.push(i === 2 ? b[S] : o.call.bind(b[S])) : Object.defineProperty(e, r, b)), C;
+	}
+	function u(e, t) {
+		return Object.defineProperty(e, Symbol.metadata || Symbol.for("Symbol.metadata"), {
+			configurable: !0,
+			enumerable: !0,
+			value: t
+		});
+	}
+	if (arguments.length >= 6) var d = a[Symbol.metadata || Symbol.for("Symbol.metadata")];
+	var f = Object.create(d ?? null), p = function(e, t, n, r) {
+		var i, a, o = [], c = function(t) {
+			return H(t) === e;
+		}, u = /* @__PURE__ */ new Map();
+		function d(e) {
+			e && o.push(s.bind(null, e));
+		}
+		for (var f = 0; f < t.length; f++) {
+			var p = t[f];
+			if (Array.isArray(p)) {
+				var m = p[1], h = p[2], g = p.length > 3, _ = 16 & m, v = !!(8 & m), y = (m &= 7) == 0, b = h + "/" + v;
+				if (!y && !g) {
+					var x = u.get(b);
+					if (!0 === x || x === 3 && m !== 4 || x === 4 && m !== 3) throw Error("Attempted to decorate a public method/accessor that has the same name as a previously decorated public method/accessor. This is not currently supported by the decorators plugin. Property name was: " + h);
+					u.set(b, !(m > 2) || m);
+				}
+				l(v ? e : e.prototype, p, _, g ? "#" + h : z(h), m, r, v ? a ||= [] : i ||= [], o, v, g, y, m === 1, v && g ? c : n);
+			}
+		}
+		return d(i), d(a), o;
+	}(e, t, i, f);
+	return n.length || u(e, f), {
+		e: p,
+		get c() {
+			var t = [];
+			return n.length && [u(l(e, [n], r, e.name, 5, f, t), f), s.bind(null, t, e)];
+		}
+	};
+}
+function z(e) {
+	var t = B(e, "string");
+	return typeof t == "symbol" ? t : t + "";
+}
+function B(e, t) {
+	if (typeof e != "object" && typeof e != "function" || !e) return e;
+	for (var n, r, i = B.call, a = typeof Symbol < "u" && (n = e[Symbol.toPrimitive]) != null, o = a ? 1 : 2; o--;) if ((a || typeof (n = t === "string" == !o ? e.valueOf : e.toString) == "function") && (typeof (r = a ? i.call(n, e, t || "default") : i.call(n, e)) != "object" && typeof r != "function" || !r)) return r;
+	throw TypeError(a ? "@@toPrimitive must return a primitive value." : "Cannot convert object to primitive value");
+}
+function V(e, t, n) {
+	typeof t == "symbol" && (t = (t = t.description) === void 0 ? "" : "[" + t + "]");
+	try {
+		Object.defineProperty(e, "name", {
+			configurable: !0,
+			value: n ? n + " " + t : t
+		});
+	} catch {}
+	return e;
+}
+function H(e) {
+	if (Object(e) !== e) throw TypeError("right-hand side of 'in' should be an object, got " + (e === null ? "null" : typeof e));
+	return e;
+}
+var U = {
+	fromAttribute(e) {
+		if (!e) return null;
+		try {
+			return new URL(e);
+		} catch {
+			return null;
+		}
+	},
+	toAttribute(e) {
+		return e || null;
+	}
+}, W = (e) => e?.href ?? "";
+_ = [t("solid-ui-rdf-form")];
+var G, K = /*#__PURE__*/ new WeakMap(), q = /*#__PURE__*/ new WeakMap(), J = /*#__PURE__*/ new WeakMap(), Y = /*#__PURE__*/ new WeakMap(), X = /*#__PURE__*/ new WeakMap(), Z = /*#__PURE__*/ new WeakMap(), Q = /*#__PURE__*/ new WeakMap();
+M = (v = e({
+	context: s,
+	subscribe: !0
+}), b = n({ attribute: !1 }), S = i(), w = i(), E = i(), O = n({ converter: U }), A = n({ converter: U }), "storeContext"), m = class extends (p = r) {
+	constructor(...e) {
+		super(...e), N(this, K, (h(this), y(this, l))), N(this, q, x(this, null)), N(this, J, C(this, !0)), N(this, Y, T(this, 0)), N(this, X, D(this, !1)), N(this, Z, k(this, null)), N(this, Q, j(this, null));
+	}
+	get [M]() {
+		return I(K, this);
+	}
+	set storeContext(e) {
+		F(K, this, e);
+	}
+	get passedInStore() {
+		return I(q, this);
+	}
+	set passedInStore(e) {
+		F(q, this, e);
+	}
+	get currentStore() {
+		return this.passedInStore ?? this.storeContext.store;
+	}
+	get entireDataIsReadonly() {
+		return I(J, this);
+	}
+	set entireDataIsReadonly(e) {
+		F(J, this, e);
+	}
+	get _loadVersion() {
+		return I(Y, this);
+	}
+	set _loadVersion(e) {
+		F(Y, this, e);
+	}
+	get _documentsLoaded() {
+		return I(X, this);
+	}
+	set _documentsLoaded(e) {
+		F(X, this, e);
+	}
+	get formUrl() {
+		return I(Z, this);
+	}
+	set formUrl(e) {
+		F(Z, this, e);
+	}
+	get subjectUrl() {
+		return I(Q, this);
+	}
+	set subjectUrl(e) {
+		F(Q, this, e);
+	}
+	render() {
+		if (!this._documentsLoaded) return a``;
+		let e = this.currentStore, t = W(this.subjectUrl);
+		t && e.updater?.editable(t) !== void 0 && e.updater?.editable(t) !== !1 && (this.entireDataIsReadonly = !1);
+		let n = c(this.currentStore, W(this.formUrl));
+		if (!n) throw Error("No ui:Form found in " + W(this.formUrl));
+		let r = d(W(this.formUrl)), i = e.each(n, f.ui("parts"), null, r), o = (u(e, i) || []).flatMap((e) => e && typeof e == "object" && "elements" in e && Array.isArray(e.elements) ? e.elements : [e]).map((t) => {
+			let n = e.each(t, f.rdf("type"), null, r)[0], i = n ? n.value || String(n) : t.value || String(t), a = i.lastIndexOf("#");
+			return {
+				value: t,
+				fieldValue: a >= 0 ? i.slice(a + 1) : i
+			};
+		});
+		return a`
+      <form>
+        ${o.map((e) => {
+			switch (e.fieldValue) {
+				case "PhoneField":
+				case "EmailField":
+				case "ColorField":
+				case "DateField":
+				case "DateTimeField":
+				case "TimeField":
+				case "NumericField":
+				case "IntegerField":
+				case "DecimalField":
+				case "FloatField":
+				case "TextField":
+				case "SingleLineTextField":
+				case "NamedNodeURIField": return a` <solid-ui-rdf-input 
+                  .formSubject=${d(e.value)} 
+                  .dataSubject=${d(t)}
+                  .storeVersion=${this._loadVersion}
+                  .readonly=${this.entireDataIsReadonly}
+                ></solid-ui-rdf-input>
+                <br>`;
+				case "MultiLineTextField": return a`<input .rdf=${e}></input>`;
+				case "BooleanField": return a`<input .rdf=${e}></input>`;
+				case "TristateField": return a`<input .rdf=${e}></input>`;
+				case "Classifier": return a`<input .rdf=${e}></input>`;
+				case "Choice": return a`<input .rdf=${e}></input>`;
+				case "Multiple": return a`<input .rdf=${e}></input>`;
+				case "Options": return a`<input .rdf=${e}></input>`;
+				case "AutocompleteField": return a`<input .rdf=${e}></input>`;
+				case "Comment":
+				case "Heading": return a`<input .rdf=${e}></input>`;
+				default: return a`<div>Unknown part type: ${e}</div>`;
+			}
+		})}
+      </form>
+    `;
+	}
+	willUpdate(e) {
+		super.willUpdate(e), (e.has("formUrl") || e.has("subjectUrl") || e.has("passedInStore")) && this.loadDocumentsIfNeeded();
+	}
+	async loadDocumentsIfNeeded() {
+		let e = this.currentStore, t = W(this.formUrl), n = W(this.subjectUrl);
+		if (t && n) try {
+			await o(e, t), await o(e, n), this._loadVersion += 1, this._documentsLoaded = !0;
+		} catch (e) {
+			console.error("Failed to load RDF documents", e);
+		}
+	}
+}, {e: [y, x, C, T, D, k, j, h], c: [G, g]} = R(m, [
+	[
+		v,
+		1,
+		"storeContext"
+	],
+	[
+		b,
+		1,
+		"passedInStore"
+	],
+	[
+		S,
+		1,
+		"entireDataIsReadonly"
+	],
+	[
+		w,
+		1,
+		"_loadVersion"
+	],
+	[
+		E,
+		1,
+		"_documentsLoaded"
+	],
+	[
+		O,
+		1,
+		"formUrl"
+	],
+	[
+		A,
+		1,
+		"subjectUrl"
+	]
+], _, 0, void 0, p), g();
+// src/components/rdf-form/index.ts
+var $ = G;
+export { G as n, $ as t };
+
+//# sourceMappingURL=rdf-form-BiJndRBb.js.map

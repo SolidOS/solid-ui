@@ -73,7 +73,7 @@ function s(s, c, l, u, d, f, p) {
 	k.size = g.anyJS(d, e.ui("size"), null, _) || void 0;
 	let A = g.any(u, x, void 0, f);
 	if (A) k.currentObject = A, k.currentName = g.any(k.currentObject, S, null, f);
-	else if (A = g.any(d, e.ui("default")), A) k.currentObject = A, k.currentName = g.any(k.currentObject, S, null, f);
+	else if (A = g.any(d, e.ui("default"))) k.currentObject = A, k.currentName = g.any(k.currentObject, S, null, f);
 	else if (D && !O) return v.style.display = "none", v;
 	return y.appendChild(r(s, x, d)), a(s, u, {
 		editable: O,

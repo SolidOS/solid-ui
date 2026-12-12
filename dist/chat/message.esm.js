@@ -148,7 +148,7 @@ function H(t, n, r, a, o) {
 	};
 	function v() {
 		function e() {
-			return u = $rdf.sym(i.dir().uri + "Image_" + Date.now() + ".png"), u;
+			return u = $rdf.sym(i.dir().uri + "Image_" + Date.now() + ".png");
 		}
 		async function n(e) {
 			e && await f(e.uri);

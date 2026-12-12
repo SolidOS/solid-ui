@@ -1,4 +1,5 @@
 import { WebComponent } from '../../lib/components';
+import { SolidLogic } from 'solid-logic';
 export default class FileExplorerHeaderControls extends WebComponent {
     static styles: import('lit').CSSResult;
     private mobileMediaQuery;
@@ -10,13 +11,16 @@ export default class FileExplorerHeaderControls extends WebComponent {
         action: (event: Event) => void;
         icon?: HTMLElement;
     }>;
+    accessor logic: SolidLogic | undefined;
     accessor canEdit: boolean;
     accessor canManageAccess: boolean;
+    accessor canDelete: boolean;
     accessor isMobile: boolean;
     connectedCallback(): void;
     disconnectedCallback(): void;
     private getEditTooltip;
     private handleManageAccess;
+    private handleDelete;
     private renderDirtyIndicator;
     render(): import('lit-html').TemplateResult<1>;
 }

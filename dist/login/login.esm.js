@@ -285,7 +285,7 @@ function q(e, t, r) {
 	}
 	function u(e) {
 		let t = p.store.any(e, y.space("uriPrefix")), n;
-		return n = t ? t.value : e.uri.split("#")[0], n.slice(-1) !== "/" && (m(`${a}: No / at end of uriPrefix ${n}`), n = `${n}/`), n += `${a}/id${(/* @__PURE__ */ new Date()).getTime()}/`, n;
+		return n = t ? t.value : e.uri.split("#")[0], n.slice(-1) !== "/" && (m(`${a}: No / at end of uriPrefix ${n}`), n = `${n}/`), n += `${a}/id${(/* @__PURE__ */ new Date()).getTime()}/`;
 	}
 	function d(t) {
 		async function a(r) {
@@ -297,7 +297,7 @@ function q(e, t, r) {
 		}
 		let o = t.me, c = t.preferencesFile, d = null, f = p.store.each(o, y.space("workspace"), void 0, c), m = p.store.each(o, y.space("storage"));
 		f.length === 0 && m && (l(`You don't seem to have any workspaces. You have ${m.length} storage spaces.`, "white"), m.map(function(e) {
-			return f = f.concat(p.store.each(e, y.ldp("contains"))), f;
+			return f = f.concat(p.store.each(e, y.ldp("contains")));
 		}).filter((e) => e.id ? ["public", "private"].includes(e.id().toLowerCase()) : "")), f.length === 1 && (l(`Workspace used: ${f[0].uri}`, "white"), d = u(f[0]));
 		let h = e.createElement("table");
 		h.setAttribute("style", "border-collapse:separate; border-spacing: 0.5em;"), s.appendChild(h), s.appendChild(e.createElement("hr"));
