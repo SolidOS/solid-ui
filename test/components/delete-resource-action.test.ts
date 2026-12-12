@@ -57,13 +57,17 @@ describe('resource deletion action', () => {
       const deleted = vi.fn()
       document.addEventListener('solid-resource-deleted', deleted, { once: true })
       requestResourceDeletion(options)
-      const dialog = dialogs[0].element as HTMLElement & { confirm: () => Promise<void> }
+      const dialog = dialogs[0].element as HTMLElement & {
+        confirm: () => Promise<void>
+        isPending: boolean
+      }
       const deletion = dialog.confirm()
       requestResourceDeletion(options)
       await vi.waitFor(() => expect(recursiveDelete).toHaveBeenCalledOnce())
       expect(recursiveDelete).toHaveBeenCalledWith(options.subject)
       expect(dialogs).toHaveLength(1)
       expect(options.onPendingChange).toHaveBeenCalledWith(true)
+      expect(dialog.isPending).toBe(true)
       finishDelete()
       await deletion
       await vi.waitFor(() => expect(options.onPendingChange).toHaveBeenLastCalledWith(false))
@@ -75,10 +79,9 @@ describe('resource deletion action', () => {
         bubbles: true,
         composed: true
       })
-      expect(dialogs).toHaveLength(2)
-      expect(dialogs[1].element).toHaveProperty('title', 'Resource deleted')
+      expect(dialogs).toHaveLength(1)
       requestResourceDeletion(options)
-      expect(dialogs).toHaveLength(3)
+      expect(dialogs).toHaveLength(2)
     } finally {
       dispose()
     }

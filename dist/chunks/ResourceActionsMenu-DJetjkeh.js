@@ -11,28 +11,27 @@ import "./dialog-footer-mU2QWxJM.js";
 import "./error-state-BQqSPDGx.js";
 import "./menu-item-BE51V0be.js";
 import "./menu-BW_6ksMN.js";
-import { t as f } from "./message-dialog-CyDr0VtX.js";
 // ~icons/lucide/pencil
-var p = class extends HTMLElement {
+var f = class extends HTMLElement {
 	constructor() {
 		super(), this.attachShadow({ mode: "open" }).innerHTML = "<style>:host { display: inline-flex; }</style><svg viewBox=\"0 0 24 24\" width=\"100%\" height=\"100%\" ><path fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"2\" d=\"M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497zM15 5l4 4\"/></svg>";
 	}
 };
-customElements.get("icon-lucide-pencil") || customElements.define("icon-lucide-pencil", p);
+customElements.get("icon-lucide-pencil") || customElements.define("icon-lucide-pencil", f);
 // ~icons/lucide/ellipsis-vertical
-var m = class extends HTMLElement {
+var p = class extends HTMLElement {
 	constructor() {
 		super(), this.attachShadow({ mode: "open" }).innerHTML = "<style>:host { display: inline-flex; }</style><svg viewBox=\"0 0 24 24\" width=\"100%\" height=\"100%\" ><g fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"2\"><circle cx=\"12\" cy=\"12\" r=\"1\"/><circle cx=\"12\" cy=\"5\" r=\"1\"/><circle cx=\"12\" cy=\"19\" r=\"1\"/></g></svg>";
 	}
 };
-customElements.get("icon-lucide-ellipsis-vertical") || customElements.define("icon-lucide-ellipsis-vertical", m);
+customElements.get("icon-lucide-ellipsis-vertical") || customElements.define("icon-lucide-ellipsis-vertical", p);
 // src/utils/podUtils.ts
-function h(e, n) {
+function m(e, n) {
 	if (!e || !n) return !1;
 	let r = e.sym(n), i = e.findTypeURIs(r);
 	return !!(i[t.ldp("Container").uri] || i[t.ldp("BasicContainer").uri] || r.uri.endsWith("/"));
 }
-function g(n, r) {
+function h(n, r) {
 	if (!n || !r) return 0;
 	let i = n.sym(r), a = /* @__PURE__ */ new Set();
 	for (let r of n.each(i, t.ldp("contains"))) if (r.termType === "NamedNode") {
@@ -42,32 +41,32 @@ function g(n, r) {
 	return a.size;
 }
 // src/components/resource-actions-menu/DeleteResourceDialog.styles.css
-var _ = c`:host{display:block;& solid-ui-dialog-footer{flex-wrap:wrap;justify-content:flex-end}& solid-ui-dialog-content p{overflow-wrap:anywhere;white-space:pre-line}& .resource-delete-dialog-warning{text-align:center;font-weight:600;display:block}& solid-ui-button{min-width:24px;min-height:24px}& solid-ui-button:focus-within{outline-offset:1px;border-radius:4px;outline:1px solid}}`, v, y, b, x, S, C, w, T, E, D, O, k, A, j, ee, te, ne, re, ie, ae, oe, se, ce;
+var g = c`:host{display:block;& solid-ui-dialog-footer{flex-wrap:wrap;justify-content:flex-end}& solid-ui-dialog-content p{overflow-wrap:anywhere;white-space:pre-line}& .resource-delete-dialog-warning{text-align:center;font-weight:600;display:block}& solid-ui-button{min-width:24px;min-height:24px}& solid-ui-button:focus-within{outline-offset:1px;border-radius:4px;outline:1px solid}}`, _, v, y, b, x, S, C, w, T, E, D, O, k, A, j, ee, te, ne, re, ie, ae, oe, se;
 function M(e, t, n) {
-	le(e, t), t.set(e, n);
+	ce(e, t), t.set(e, n);
 }
-function le(e, t) {
+function ce(e, t) {
 	if (t.has(e)) throw TypeError("Cannot initialize the same private elements twice on an object");
 }
 function N(e, t, n) {
-	return e.set(ue(e, t), n), n;
+	return e.set(le(e, t), n), n;
 }
 function P(e, t) {
-	return e.get(ue(e, t));
+	return e.get(le(e, t));
 }
-function ue(e, t, n) {
+function le(e, t, n) {
 	if (typeof e == "function" ? e === t : e.has(t)) return arguments.length < 3 ? t : n;
 	throw TypeError("Private element is not present on this object");
 }
 function F(e, t, n) {
-	return (t = fe(t)) in e ? Object.defineProperty(e, t, {
+	return (t = de(t)) in e ? Object.defineProperty(e, t, {
 		value: n,
 		enumerable: !0,
 		configurable: !0,
 		writable: !0
 	}) : e[t] = n, e;
 }
-function de(e, t, n, r, i, a) {
+function ue(e, t, n, r, i, a) {
 	function o(e, t, n) {
 		return function(r, i) {
 			return n && n(r), e[t].call(r, i);
@@ -90,13 +89,13 @@ function de(e, t, n, r, i, a) {
 			n || Array.isArray(_) || (_ = [_]);
 			var b = {}, x = [], S = i === 3 ? "get" : i === 4 || p ? "set" : "value";
 			d ? (f || p ? b = {
-				get: me(function() {
+				get: pe(function() {
 					return v(this);
 				}, r, "get"),
 				set: function(e) {
 					t[4](this, e);
 				}
-			} : b[S] = v, f || me(b[S], r, i === 2 ? "" : S)) : f || (b = Object.getOwnPropertyDescriptor(e, r));
+			} : b[S] = v, f || pe(b[S], r, i === 2 ? "" : S)) : f || (b = Object.getOwnPropertyDescriptor(e, r));
 		}
 		for (var C = e, w = _.length - 1; w >= 0; w -= n ? 2 : 1) {
 			var T = _[w], E = n ? _[w - 1] : void 0, D = {}, O = {
@@ -156,7 +155,7 @@ function de(e, t, n, r, i, a) {
 	if (arguments.length >= 6) var d = a[Symbol.metadata || Symbol.for("Symbol.metadata")];
 	var f = Object.create(d ?? null), p = function(e, t, n, r) {
 		var i, a, o = [], c = function(t) {
-			return he(t) === e;
+			return me(t) === e;
 		}, u = /* @__PURE__ */ new Map();
 		function d(e) {
 			e && o.push(s.bind(null, e));
@@ -170,7 +169,7 @@ function de(e, t, n, r, i, a) {
 					if (!0 === x || x === 3 && m !== 4 || x === 4 && m !== 3) throw Error("Attempted to decorate a public method/accessor that has the same name as a previously decorated public method/accessor. This is not currently supported by the decorators plugin. Property name was: " + h);
 					u.set(b, !(m > 2) || m);
 				}
-				l(v ? e : e.prototype, p, _, g ? "#" + h : fe(h), m, r, v ? a ||= [] : i ||= [], o, v, g, y, m === 1, v && g ? c : n);
+				l(v ? e : e.prototype, p, _, g ? "#" + h : de(h), m, r, v ? a ||= [] : i ||= [], o, v, g, y, m === 1, v && g ? c : n);
 			}
 		}
 		return d(i), d(a), o;
@@ -183,16 +182,16 @@ function de(e, t, n, r, i, a) {
 		}
 	};
 }
-function fe(e) {
-	var t = pe(e, "string");
+function de(e) {
+	var t = fe(e, "string");
 	return typeof t == "symbol" ? t : t + "";
 }
-function pe(e, t) {
+function fe(e, t) {
 	if (typeof e != "object" && typeof e != "function" || !e) return e;
-	for (var n, r, i = pe.call, a = typeof Symbol < "u" && (n = e[Symbol.toPrimitive]) != null, o = a ? 1 : 2; o--;) if ((a || typeof (n = t === "string" == !o ? e.valueOf : e.toString) == "function") && (typeof (r = a ? i.call(n, e, t || "default") : i.call(n, e)) != "object" && typeof r != "function" || !r)) return r;
+	for (var n, r, i = fe.call, a = typeof Symbol < "u" && (n = e[Symbol.toPrimitive]) != null, o = a ? 1 : 2; o--;) if ((a || typeof (n = t === "string" == !o ? e.valueOf : e.toString) == "function") && (typeof (r = a ? i.call(n, e, t || "default") : i.call(n, e)) != "object" && typeof r != "function" || !r)) return r;
 	throw TypeError(a ? "@@toPrimitive must return a primitive value." : "Cannot convert object to primitive value");
 }
-function me(e, t, n) {
+function pe(e, t, n) {
 	typeof t == "symbol" && (t = (t = t.description) === void 0 ? "" : "[" + t + "]");
 	try {
 		Object.defineProperty(e, "name", {
@@ -202,48 +201,48 @@ function me(e, t, n) {
 	} catch {}
 	return e;
 }
-function he(e) {
+function me(e) {
 	if (Object(e) !== e) throw TypeError("right-hand side of 'in' should be an object, got " + (e === null ? "null" : typeof e));
 	return e;
 }
-function ge(e) {
+function he(e) {
 	return e;
 }
-O = [a("resource-delete-dialog")];
+D = [a("resource-delete-dialog")];
 var I;
-new (se = (x = /*#__PURE__*/ new WeakMap(), S = /*#__PURE__*/ new WeakMap(), C = /*#__PURE__*/ new WeakMap(), w = /*#__PURE__*/ new WeakMap(), T = /*#__PURE__*/ new WeakMap(), ce = (k = o({ type: String }), j = o({ type: Boolean }), te = o({ attribute: !1 }), re = l(), ae = l(), "resourceName"), b = class extends (v = r) {
-	get [ce]() {
-		return P(x, this);
+new (oe = (b = /*#__PURE__*/ new WeakMap(), x = /*#__PURE__*/ new WeakMap(), S = /*#__PURE__*/ new WeakMap(), C = /*#__PURE__*/ new WeakMap(), w = /*#__PURE__*/ new WeakMap(), se = (O = o({ type: String }), A = o({ type: Boolean }), ee = o({ attribute: !1 }), ne = l(), ie = l(), "resourceName"), y = class extends (_ = r) {
+	get [se]() {
+		return P(b, this);
 	}
 	set resourceName(e) {
-		N(x, this, e);
+		N(b, this, e);
 	}
 	get isContainer() {
-		return P(S, this);
+		return P(x, this);
 	}
 	set isContainer(e) {
-		N(S, this, e);
+		N(x, this, e);
 	}
 	get onConfirm() {
-		return P(C, this);
+		return P(S, this);
 	}
 	set onConfirm(e) {
-		N(C, this, e);
+		N(S, this, e);
 	}
 	get isPending() {
-		return P(w, this);
+		return P(C, this);
 	}
 	set isPending(e) {
-		N(w, this, e);
+		N(C, this, e);
 	}
 	get errorMessage() {
-		return P(T, this);
+		return P(w, this);
 	}
 	set errorMessage(e) {
-		N(T, this, e);
+		N(w, this, e);
 	}
 	constructor() {
-		super(), M(this, x, (E(this), A(this, "this resource"))), M(this, S, ee(this, !1)), M(this, C, ne(this)), M(this, w, ie(this, !1)), M(this, T, oe(this, "")), F(this, "closing", !1), F(this, "restoreFocus", !1), F(this, "opener", void 0), F(this, "handleFocusIn", (e) => {
+		super(), M(this, b, (T(this), k(this, "this resource"))), M(this, x, j(this, !1)), M(this, S, te(this)), M(this, C, re(this, !1)), M(this, w, ae(this, "")), F(this, "closing", !1), F(this, "restoreFocus", !1), F(this, "opener", void 0), F(this, "handleFocusIn", (e) => {
 			e.composedPath().includes(this) && (this.restoreFocus = !0);
 		}), F(this, "cancel", () => this.closeDialog(!1)), F(this, "confirm", async () => {
 			if (!this.isPending) {
@@ -352,42 +351,42 @@ new (se = (x = /*#__PURE__*/ new WeakMap(), S = /*#__PURE__*/ new WeakMap(), C =
       </solid-ui-dialog>
     `;
 	}
-}, {e: [A, ee, ne, ie, oe, E], c: [I, D]} = de(b, [
+}, {e: [k, j, te, re, ae, T], c: [I, E]} = ue(y, [
 	[
-		k,
+		O,
 		1,
 		"resourceName"
 	],
 	[
-		j,
+		A,
 		1,
 		"isContainer"
 	],
 	[
-		te,
+		ee,
 		1,
 		"onConfirm"
 	],
 	[
-		re,
+		ne,
 		1,
 		"isPending"
 	],
 	[
-		ae,
+		ie,
 		1,
 		"errorMessage"
 	]
-], O, 0, void 0, v), b), y = class extends ge {
+], D, 0, void 0, _), y), v = class extends he {
 	constructor() {
-		super(I), F(this, "styles", _), D();
+		super(I), F(this, "styles", g), E();
 	}
-}, F(y, se, void 0), y)();
+}, F(v, oe, void 0), v)();
 // src/components/resource-actions-menu/deleteResource.ts
-var _e = /* @__PURE__ */ new WeakMap();
-function ve({ logic: e, subject: t, resourceName: r, isContainer: i, eventTarget: a, onPendingChange: o, onSuccess: s, onError: c }) {
-	let l = _e.get(e);
-	if (l || (l = /* @__PURE__ */ new Set(), _e.set(e, l)), l.has(t.uri)) return;
+var ge = /* @__PURE__ */ new WeakMap();
+function _e({ logic: e, subject: t, resourceName: r, isContainer: i, eventTarget: a, onPendingChange: o, onSuccess: s, onError: c }) {
+	let l = ge.get(e);
+	if (l || (l = /* @__PURE__ */ new Set(), ge.set(e, l)), l.has(t.uri)) return;
 	l.add(t.uri);
 	let u = l;
 	try {
@@ -411,10 +410,7 @@ function ve({ logic: e, subject: t, resourceName: r, isContainer: i, eventTarget
 				}
 			},
 			onClose: (e) => {
-				e ? d(f, { props: {
-					title: "Resource deleted",
-					message: `Deleted "${r}"${i ? " and all of its contents" : ""}.`
-				} }) : u.delete(t.uri);
+				e || u.delete(t.uri);
 			}
 		});
 	} catch (e) {
@@ -422,53 +418,53 @@ function ve({ logic: e, subject: t, resourceName: r, isContainer: i, eventTarget
 	}
 }
 // ~icons/lucide/user-round-cog
-var ye = class extends HTMLElement {
+var ve = class extends HTMLElement {
 	constructor() {
 		super(), this.attachShadow({ mode: "open" }).innerHTML = "<style>:host { display: inline-flex; }</style><svg viewBox=\"0 0 24 24\" width=\"100%\" height=\"100%\" ><g fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"2\"><path d=\"m14.305 19.53l.923-.382m0-2.296l-.923-.383m2.547-1.241l-.383-.923m.383 6.467l-.383.924m2.679-6.468l.383-.923m-.001 7.391l-.382-.924M2 21a8 8 0 0 1 10.434-7.62m8.338 3.472l.924-.383m-.924 2.679l.924.383\"/><circle cx=\"10\" cy=\"8\" r=\"5\"/><circle cx=\"18\" cy=\"18\" r=\"3\"/></g></svg>";
 	}
 };
-customElements.get("icon-lucide-user-round-cog") || customElements.define("icon-lucide-user-round-cog", ye);
+customElements.get("icon-lucide-user-round-cog") || customElements.define("icon-lucide-user-round-cog", ve);
 // ~icons/lucide/file
-var be = class extends HTMLElement {
+var ye = class extends HTMLElement {
 	constructor() {
 		super(), this.attachShadow({ mode: "open" }).innerHTML = "<style>:host { display: inline-flex; }</style><svg viewBox=\"0 0 24 24\" width=\"100%\" height=\"100%\" ><g fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"2\"><path d=\"M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z\"/><path d=\"M14 2v5a1 1 0 0 0 1 1h5\"/></g></svg>";
 	}
 };
-customElements.get("icon-lucide-file") || customElements.define("icon-lucide-file", be);
+customElements.get("icon-lucide-file") || customElements.define("icon-lucide-file", ye);
 // ~icons/lucide/trash-2
-var xe = class extends HTMLElement {
+var be = class extends HTMLElement {
 	constructor() {
 		super(), this.attachShadow({ mode: "open" }).innerHTML = "<style>:host { display: inline-flex; }</style><svg viewBox=\"0 0 24 24\" width=\"100%\" height=\"100%\" ><path fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"2\" d=\"M10 11v6m4-6v6m5-11v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6M3 6h18M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2\"/></svg>";
 	}
 };
-customElements.get("icon-lucide-trash-2") || customElements.define("icon-lucide-trash-2", xe);
+customElements.get("icon-lucide-trash-2") || customElements.define("icon-lucide-trash-2", be);
 // src/components/resource-actions-menu/ResourceActionsMenu.styles.css
-var Se = c`:host{& .file-explorer-header-more-button{width:var(--solid-ui-clickable-area,42px);height:var(--solid-ui-clickable-area,42px);padding:0}& .ellipsisIcon{width:16px;height:16px}}`, Ce, L, R, z, B, V, H, U, W, G, K, q, J, Y, we, Te, Ee, De, Oe, ke, Ae, je, Me, Ne, Pe, Fe, Ie, Le, Re, ze, Be, Ve, He, Ue, We, Ge, Ke, qe, Je, Ye, Xe;
+var xe = c`:host{& .file-explorer-header-more-button{width:var(--solid-ui-clickable-area,42px);height:var(--solid-ui-clickable-area,42px);padding:0}& .ellipsisIcon{width:16px;height:16px}}`, Se, L, R, z, B, V, H, U, W, G, K, q, J, Y, Ce, we, Te, Ee, De, Oe, ke, Ae, je, Me, Ne, Pe, Fe, Ie, Le, Re, ze, Be, Ve, He, Ue, We, Ge, Ke, qe, Je, Ye;
 function X(e, t, n) {
-	Ze(e, t), t.set(e, n);
+	Xe(e, t), t.set(e, n);
 }
-function Ze(e, t) {
+function Xe(e, t) {
 	if (t.has(e)) throw TypeError("Cannot initialize the same private elements twice on an object");
 }
 function Z(e, t, n) {
-	return e.set(Qe(e, t), n), n;
+	return e.set(Ze(e, t), n), n;
 }
 function Q(e, t) {
-	return e.get(Qe(e, t));
+	return e.get(Ze(e, t));
 }
-function Qe(e, t, n) {
+function Ze(e, t, n) {
 	if (typeof e == "function" ? e === t : e.has(t)) return arguments.length < 3 ? t : n;
 	throw TypeError("Private element is not present on this object");
 }
-function $e(e, t, n) {
-	return (t = tt(t)) in e ? Object.defineProperty(e, t, {
+function Qe(e, t, n) {
+	return (t = et(t)) in e ? Object.defineProperty(e, t, {
 		value: n,
 		enumerable: !0,
 		configurable: !0,
 		writable: !0
 	}) : e[t] = n, e;
 }
-function et(e, t, n, r, i, a) {
+function $e(e, t, n, r, i, a) {
 	function o(e, t, n) {
 		return function(r, i) {
 			return n && n(r), e[t].call(r, i);
@@ -491,13 +487,13 @@ function et(e, t, n, r, i, a) {
 			n || Array.isArray(_) || (_ = [_]);
 			var b = {}, x = [], S = i === 3 ? "get" : i === 4 || p ? "set" : "value";
 			d ? (f || p ? b = {
-				get: rt(function() {
+				get: nt(function() {
 					return v(this);
 				}, r, "get"),
 				set: function(e) {
 					t[4](this, e);
 				}
-			} : b[S] = v, f || rt(b[S], r, i === 2 ? "" : S)) : f || (b = Object.getOwnPropertyDescriptor(e, r));
+			} : b[S] = v, f || nt(b[S], r, i === 2 ? "" : S)) : f || (b = Object.getOwnPropertyDescriptor(e, r));
 		}
 		for (var C = e, w = _.length - 1; w >= 0; w -= n ? 2 : 1) {
 			var T = _[w], E = n ? _[w - 1] : void 0, D = {}, O = {
@@ -557,7 +553,7 @@ function et(e, t, n, r, i, a) {
 	if (arguments.length >= 6) var d = a[Symbol.metadata || Symbol.for("Symbol.metadata")];
 	var f = Object.create(d ?? null), p = function(e, t, n, r) {
 		var i, a, o = [], c = function(t) {
-			return it(t) === e;
+			return rt(t) === e;
 		}, u = /* @__PURE__ */ new Map();
 		function d(e) {
 			e && o.push(s.bind(null, e));
@@ -571,7 +567,7 @@ function et(e, t, n, r, i, a) {
 					if (!0 === x || x === 3 && m !== 4 || x === 4 && m !== 3) throw Error("Attempted to decorate a public method/accessor that has the same name as a previously decorated public method/accessor. This is not currently supported by the decorators plugin. Property name was: " + h);
 					u.set(b, !(m > 2) || m);
 				}
-				l(v ? e : e.prototype, p, _, g ? "#" + h : tt(h), m, r, v ? a ||= [] : i ||= [], o, v, g, y, m === 1, v && g ? c : n);
+				l(v ? e : e.prototype, p, _, g ? "#" + h : et(h), m, r, v ? a ||= [] : i ||= [], o, v, g, y, m === 1, v && g ? c : n);
 			}
 		}
 		return d(i), d(a), o;
@@ -584,16 +580,16 @@ function et(e, t, n, r, i, a) {
 		}
 	};
 }
-function tt(e) {
-	var t = nt(e, "string");
+function et(e) {
+	var t = tt(e, "string");
 	return typeof t == "symbol" ? t : t + "";
 }
-function nt(e, t) {
+function tt(e, t) {
 	if (typeof e != "object" && typeof e != "function" || !e) return e;
-	for (var n, r, i = nt.call, a = typeof Symbol < "u" && (n = e[Symbol.toPrimitive]) != null, o = a ? 1 : 2; o--;) if ((a || typeof (n = t === "string" == !o ? e.valueOf : e.toString) == "function") && (typeof (r = a ? i.call(n, e, t || "default") : i.call(n, e)) != "object" && typeof r != "function" || !r)) return r;
+	for (var n, r, i = tt.call, a = typeof Symbol < "u" && (n = e[Symbol.toPrimitive]) != null, o = a ? 1 : 2; o--;) if ((a || typeof (n = t === "string" == !o ? e.valueOf : e.toString) == "function") && (typeof (r = a ? i.call(n, e, t || "default") : i.call(n, e)) != "object" && typeof r != "function" || !r)) return r;
 	throw TypeError(a ? "@@toPrimitive must return a primitive value." : "Cannot convert object to primitive value");
 }
-function rt(e, t, n) {
+function nt(e, t, n) {
 	typeof t == "symbol" && (t = (t = t.description) === void 0 ? "" : "[" + t + "]");
 	try {
 		Object.defineProperty(e, "name", {
@@ -603,23 +599,23 @@ function rt(e, t, n) {
 	} catch {}
 	return e;
 }
-function it(e) {
+function rt(e) {
 	if (Object(e) !== e) throw TypeError("right-hand side of 'in' should be an object, got " + (e === null ? "null" : typeof e));
 	return e;
 }
-function at(e) {
+function it(e) {
 	return e;
 }
-Ee = [a("solid-ui-resource-actions-menu")];
+Te = [a("solid-ui-resource-actions-menu")];
 var $;
-new (Ye = (z = /*#__PURE__*/ new WeakMap(), B = /*#__PURE__*/ new WeakMap(), V = /*#__PURE__*/ new WeakMap(), H = /*#__PURE__*/ new WeakMap(), U = /*#__PURE__*/ new WeakMap(), W = /*#__PURE__*/ new WeakMap(), G = /*#__PURE__*/ new WeakMap(), K = /*#__PURE__*/ new WeakMap(), q = /*#__PURE__*/ new WeakMap(), J = /*#__PURE__*/ new WeakMap(), Y = /*#__PURE__*/ new WeakMap(), Xe = (De = o({ attribute: !1 }), ke = o({ type: String }), je = o({ attribute: !1 }), Ne = o({ attribute: !1 }), Fe = o({ attribute: !1 }), Le = o({ type: Boolean }), ze = o({ type: Boolean }), Ve = o({ type: Boolean }), Ue = o({ type: Boolean }), Ge = o({
+new (Je = (z = /*#__PURE__*/ new WeakMap(), B = /*#__PURE__*/ new WeakMap(), V = /*#__PURE__*/ new WeakMap(), H = /*#__PURE__*/ new WeakMap(), U = /*#__PURE__*/ new WeakMap(), W = /*#__PURE__*/ new WeakMap(), G = /*#__PURE__*/ new WeakMap(), K = /*#__PURE__*/ new WeakMap(), q = /*#__PURE__*/ new WeakMap(), J = /*#__PURE__*/ new WeakMap(), Y = /*#__PURE__*/ new WeakMap(), Ye = (Ee = o({ attribute: !1 }), Oe = o({ type: String }), Ae = o({ attribute: !1 }), Me = o({ attribute: !1 }), Pe = o({ attribute: !1 }), Ie = o({ type: Boolean }), Re = o({ type: Boolean }), Be = o({ type: Boolean }), He = o({ type: Boolean }), We = o({
 	type: Boolean,
 	attribute: "show-access-in-menu"
-}), qe = o({ attribute: !1 }), "store"), R = class extends (Ce = s) {
+}), Ke = o({ attribute: !1 }), "store"), R = class extends (Se = s) {
 	constructor(...e) {
-		super(...e), X(this, z, (we(this), Oe(this))), X(this, B, Ae(this)), X(this, V, Me(this, void 0)), X(this, H, Pe(this, void 0)), X(this, U, Ie(this, void 0)), X(this, W, Re(this, !1)), X(this, G, Be(this, !1)), X(this, K, He(this, !1)), X(this, q, We(this, !1)), X(this, J, Ke(this, !1)), X(this, Y, Je(this, []));
+		super(...e), X(this, z, (Ce(this), De(this))), X(this, B, ke(this)), X(this, V, je(this, void 0)), X(this, H, Ne(this, void 0)), X(this, U, Fe(this, void 0)), X(this, W, Le(this, !1)), X(this, G, ze(this, !1)), X(this, K, Ve(this, !1)), X(this, q, Ue(this, !1)), X(this, J, Ge(this, !1)), X(this, Y, qe(this, []));
 	}
-	get [Xe]() {
+	get [Ye]() {
 		return Q(z, this);
 	}
 	set store(e) {
@@ -686,7 +682,7 @@ new (Ye = (z = /*#__PURE__*/ new WeakMap(), B = /*#__PURE__*/ new WeakMap(), V =
 		Z(Y, this, e);
 	}
 	render() {
-		let e = !h(this.store, this.subjectUri) && this.isMobile && this.paneSupportsEditing && this.canEdit && !!this.handleEditingClick, t = this.canManageAccess && !!this.handleAccessClick && (this.showAccessInMenu || this.isMobile), n = this.menuItems.filter((e) => typeof e.action == "function");
+		let e = !m(this.store, this.subjectUri) && this.isMobile && this.paneSupportsEditing && this.canEdit && !!this.handleEditingClick, t = this.canManageAccess && !!this.handleAccessClick && (this.showAccessInMenu || this.isMobile), n = this.menuItems.filter((e) => typeof e.action == "function");
 		return u`
       <solid-ui-menu>
         <solid-ui-button
@@ -732,67 +728,67 @@ new (Ye = (z = /*#__PURE__*/ new WeakMap(), B = /*#__PURE__*/ new WeakMap(), V =
       </solid-ui-menu>
     `;
 	}
-}, {e: [Oe, Ae, Me, Pe, Ie, Re, Be, He, We, Ke, Je, we], c: [$, Te]} = et(R, [
+}, {e: [De, ke, je, Ne, Fe, Le, ze, Ve, Ue, Ge, qe, Ce], c: [$, we]} = $e(R, [
 	[
-		De,
+		Ee,
 		1,
 		"store"
 	],
 	[
-		ke,
+		Oe,
 		1,
 		"subjectUri"
 	],
 	[
-		je,
+		Ae,
 		1,
 		"handleAccessClick"
 	],
 	[
-		Ne,
+		Me,
 		1,
 		"handleEditingClick"
 	],
 	[
-		Fe,
+		Pe,
 		1,
 		"handleDeleteClick"
 	],
 	[
-		Le,
+		Ie,
 		1,
 		"paneSupportsEditing"
 	],
 	[
-		ze,
+		Re,
 		1,
 		"canEdit"
 	],
 	[
-		Ve,
+		Be,
 		1,
 		"canManageAccess"
 	],
 	[
-		Ue,
+		He,
 		1,
 		"isMobile"
 	],
 	[
-		Ge,
+		We,
 		1,
 		"showAccessInMenu"
 	],
 	[
-		qe,
+		Ke,
 		1,
 		"menuItems"
 	]
-], Ee, 0, void 0, Ce), R), L = class extends at {
+], Te, 0, void 0, Se), R), L = class extends it {
 	constructor() {
-		super($), $e(this, "styles", Se), Te();
+		super($), Qe(this, "styles", xe), we();
 	}
-}, $e(L, Ye, void 0), L)();
-export { h as a, g as i, ve as n, I as r, $ as t };
+}, Qe(L, Je, void 0), L)();
+export { m as a, h as i, _e as n, I as r, $ as t };
 
-//# sourceMappingURL=ResourceActionsMenu-i9dI1oei.js.map
+//# sourceMappingURL=ResourceActionsMenu-DJetjkeh.js.map
