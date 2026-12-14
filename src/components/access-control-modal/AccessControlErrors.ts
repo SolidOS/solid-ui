@@ -11,6 +11,9 @@ import type { AccessSaveError } from './types'
 export default class AccessControlErrors extends WebComponent {
   static styles = styles
 
+  @property({ reflect: true })
+  accessor layout: 'desktop' | 'mobile' = 'desktop'
+
   @property({ attribute: false })
   accessor errors: AccessSaveError[] = []
 

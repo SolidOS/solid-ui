@@ -18,6 +18,9 @@ import { getMixedPermissionsMessage } from './accessGrantDrafts'
 export default class AccessControlSharedAccess extends WebComponent {
   static styles = styles
 
+  @property({ reflect: true })
+  accessor layout: 'desktop' | 'mobile' = 'desktop'
+
   @property({ attribute: false })
   accessor accessGrantViewModels: AccessGrantViewModel[] = []
 
