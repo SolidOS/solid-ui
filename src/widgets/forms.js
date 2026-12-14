@@ -24,6 +24,7 @@ import { store } from 'solid-logic'
 import * as utils from '../utils'
 import { IconicMultiSelect } from './multiSelect'
 import * as widgets from '../widgets'
+import '../components/error-state'
 export { basicField, fieldLabel, fieldStore, renderNameValuePair } from './forms/basic' // Note default export
 
 export { field, mostSpecificClassURI, fieldFunction } from './forms/fieldFunction'
@@ -33,6 +34,14 @@ const checkMarkCharacter = '\u2713'
 const cancelCharacter = '\u2715'
 const dashCharacter = '-'
 const kb = store
+
+function errorStateBlock (dom, title, message) {
+  const errorState = dom.createElement('solid-ui-error-state')
+  errorState.title = title
+  errorState.message = String(message)
+  errorState.addEventListener('close', () => errorState.remove())
+  return errorState
+}
 
 field[ns.ui('AutocompleteField').uri] = autocompleteField
 
@@ -301,12 +310,11 @@ field[ns.ui('Multiple').uri] = function (
             if (ok) {
               body.removeChild(subField)
             } else {
-              body.appendChild(
-                errorMessageBlock(
-                  dom,
-                  'Multiple: delete failed: ' + message
-                )
-              )
+              body.appendChild(errorStateBlock(
+                dom,
+                'Unable to remove item',
+                'The item could not be removed from the remote store: ' + message
+              ))
             }
           })
         }
