@@ -59,5 +59,4 @@ describe('message dialog', () => {
     await root.updateComplete
     expect(document.activeElement).toBe(trigger)
   })
-
 })
