@@ -98,38 +98,16 @@ exports[`autocompleteField > clicking on row of greenn table then accecpt button
         <div
           class="hoverControl"
         >
-          <solid-ui-button
+          <img
             aria-label="Remove this Q6881511"
             class="hoverControlHide"
             data-testid="delete-button"
-            style="margin: 0.2em; width: 20px; height: 20px; color: var(--solid-ui-color-gray-300, #D1D5DC); float: right;"
+            role="button"
+            src="https://solidos.github.io/solid-ui/src/icons/noun_2188_red.svg"
+            style="margin: 0.2em; width: 1em; height: 1em; float: right;"
+            tabindex="0"
             title="Remove this Q6881511"
-            variant="ghost"
-          >
-            <icon-lucide-trash-2
-              aria-hidden="true"
-              slot="icon"
-            >
-              #shadow-root
-                <style>
-                  :host { display: inline-flex; }
-                </style>
-                <svg
-                  height="100%"
-                  viewBox="0 0 24 24"
-                  width="100%"
-                >
-                  <path
-                    d="M10 11v6m4-6v6m5-11v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6M3 6h18M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"
-                    fill="none"
-                    stroke="currentColor"
-                    stroke-linecap="round"
-                    stroke-linejoin="round"
-                    stroke-width="2"
-                  />
-                </svg>
-            </icon-lucide-trash-2>
-          </solid-ui-button>
+          />
         </div>
       </div>
     </div>
@@ -214,38 +192,16 @@ exports[`autocompleteField > creates a autocomplete field 1`] = `
         <div
           class="hoverControl"
         >
-          <solid-ui-button
+          <img
             aria-label="Remove this Q6881511"
             class="hoverControlHide"
             data-testid="delete-button"
-            style="margin: 0.2em; width: 20px; height: 20px; color: var(--solid-ui-color-gray-300, #D1D5DC); float: right;"
+            role="button"
+            src="https://solidos.github.io/solid-ui/src/icons/noun_2188_red.svg"
+            style="margin: 0.2em; width: 1em; height: 1em; float: right;"
+            tabindex="0"
             title="Remove this Q6881511"
-            variant="ghost"
-          >
-            <icon-lucide-trash-2
-              aria-hidden="true"
-              slot="icon"
-            >
-              #shadow-root
-                <style>
-                  :host { display: inline-flex; }
-                </style>
-                <svg
-                  height="100%"
-                  viewBox="0 0 24 24"
-                  width="100%"
-                >
-                  <path
-                    d="M10 11v6m4-6v6m5-11v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6M3 6h18M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"
-                    fill="none"
-                    stroke="currentColor"
-                    stroke-linecap="round"
-                    stroke-linejoin="round"
-                    stroke-width="2"
-                  />
-                </svg>
-            </icon-lucide-trash-2>
-          </solid-ui-button>
+          />
         </div>
       </div>
     </div>
@@ -365,38 +321,16 @@ exports[`autocompleteField > typing more search term till unique selects the who
         <div
           class="hoverControl"
         >
-          <solid-ui-button
+          <img
             aria-label="Remove this Q6881511"
             class="hoverControlHide"
             data-testid="delete-button"
-            style="margin: 0.2em; width: 20px; height: 20px; color: var(--solid-ui-color-gray-300, #D1D5DC); float: right;"
+            role="button"
+            src="https://solidos.github.io/solid-ui/src/icons/noun_2188_red.svg"
+            style="margin: 0.2em; width: 1em; height: 1em; float: right;"
+            tabindex="0"
             title="Remove this Q6881511"
-            variant="ghost"
-          >
-            <icon-lucide-trash-2
-              aria-hidden="true"
-              slot="icon"
-            >
-              #shadow-root
-                <style>
-                  :host { display: inline-flex; }
-                </style>
-                <svg
-                  height="100%"
-                  viewBox="0 0 24 24"
-                  width="100%"
-                >
-                  <path
-                    d="M10 11v6m4-6v6m5-11v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6M3 6h18M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"
-                    fill="none"
-                    stroke="currentColor"
-                    stroke-linecap="round"
-                    stroke-linejoin="round"
-                    stroke-width="2"
-                  />
-                </svg>
-            </icon-lucide-trash-2>
-          </solid-ui-button>
+          />
         </div>
       </div>
     </div>
