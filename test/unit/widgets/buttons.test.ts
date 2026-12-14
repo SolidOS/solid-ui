@@ -483,21 +483,16 @@ describe('deleteButtonWithCheck', () => {
     expect(deleteFunction).not.toHaveBeenCalled()
   })
 
-  it.each(['Enter', ' '])('opens confirmation with the %s key', async key => {
-    const container = document.body.appendChild(document.createElement('div'))
-    const host = document.body.appendChild(document.createElement('div'))
-    const remove = deleteButtonWithCheck(document, container, 'friend', vi.fn(), host)
-    await (remove as HTMLElement & { updateComplete: Promise<unknown> }).updateComplete
-    const button = remove.shadowRoot?.querySelector<HTMLButtonElement>('button')
-    expect(button).toBeTruthy()
-    button!.focus()
-    userEvent.keyboard(key === 'Enter' ? '{Enter}' : '{space}')
+  it.each(['Enter', ' '])('opens confirmation with the %s key', key => {
+    dom.body.appendChild(element)
+    const host = dom.body.appendChild(dom.createElement('div'))
+    const remove = deleteButtonWithCheck(dom, element, 'friend', vi.fn(), host)
+    remove.focus()
+    remove.dispatchEvent(new window.KeyboardEvent('keydown', { key, bubbles: true }))
 
     const cancel = Array.from(host.querySelectorAll('button'))
       .find(button => button.textContent === 'Cancel')!
-    expect(document.activeElement).toBe(cancel)
-    container.remove()
-    host.remove()
+    expect(dom.activeElement).toBe(cancel)
   })
 
   it.each(['first', 'last'])('focuses a surviving control after deleting the %s row', position => {
