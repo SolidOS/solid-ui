@@ -538,8 +538,18 @@ export function deleteButtonWithCheck (
   confirmationContainer?: HTMLElement
 ) {
   function createPopup () {
-    const focusableSelector = 'button:not([disabled]), a[href], input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])'
+    const focusableSelector = 'button:not([disabled]), solid-ui-button:not([disabled]), a[href], input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])'
     const focusScopes: { element: HTMLElement, index: number }[] = []
+    function focusControl (control: HTMLElement) {
+      if (control.matches('solid-ui-button')) {
+        const button = control.shadowRoot?.querySelector<HTMLButtonElement>('button')
+        if (button) {
+          button.focus()
+          return
+        }
+      }
+      control.focus()
+    }
     if (confirmationContainer) {
       for (let ancestor: HTMLElement | null = container; ancestor; ancestor = ancestor.parentElement) {
         const controls = Array.from(ancestor.querySelectorAll<HTMLElement>(focusableSelector))
@@ -549,15 +559,14 @@ export function deleteButtonWithCheck (
     function restoreFocus () {
       if (!confirmationContainer) return
       if (deleteButton.isConnected) {
-        const button = deleteButton.shadowRoot?.querySelector<HTMLButtonElement>('button')
-        if (button) button.focus()
+        focusControl(deleteButton)
         return
       }
       for (const scope of focusScopes) {
         if (!scope.element.isConnected) continue
         const controls = scope.element.querySelectorAll<HTMLElement>(focusableSelector)
         if (controls.length) {
-          controls[Math.min(Math.max(scope.index, 0), controls.length - 1)].focus()
+          focusControl(controls[Math.min(Math.max(scope.index, 0), controls.length - 1)])
           return
         }
       }
