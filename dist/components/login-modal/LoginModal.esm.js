@@ -1,11 +1,11 @@
-import { DEFAULT_AUTH_CONTEXT as e, authContext as t } from "../../lib/auth/context.esm.js";
-import { customElement as n } from "../../lib/components/decorators.esm.js";
-import r from "../../lib/components/web-component/WebComponent.esm.js";
+import { customElement as e } from "../../lib/components/decorators.esm.js";
+import t from "../../lib/components/web-component/WebComponent.esm.js";
 import "../../lib/components/index.esm.js";
-import { html as i, nothing as a } from "lit";
-import { consume as o } from "@lit/context";
-import { property as s, query as c, state as l } from "lit/decorators.js";
+import { html as n, nothing as r } from "lit";
+import { consume as i } from "@lit/context";
+import { property as a, query as o, state as s } from "lit/decorators.js";
 import "../../lib/auth/index.esm.js";
+import { DEFAULT_AUTH_CONTEXT as c, authContext as l } from "../../lib/auth/context.esm.js";
 import { getSuggestedIssuers as u } from "solid-logic";
 import "../../_virtual/~icons/lucide/chevron-down.esm.js";
 import "../dialog/index.esm.js";
@@ -183,17 +183,17 @@ function J(e) {
 function Y(e) {
 	return e;
 }
-C = [n("solid-ui-login-modal")];
+C = [e("solid-ui-login-modal")];
 var X;
-new (I = (h = /*#__PURE__*/ new WeakMap(), g = /*#__PURE__*/ new WeakMap(), _ = /*#__PURE__*/ new WeakMap(), v = /*#__PURE__*/ new WeakMap(), y = /*#__PURE__*/ new WeakMap(), b = /*#__PURE__*/ new WeakMap(), L = (w = s({
+new (I = (h = /*#__PURE__*/ new WeakMap(), g = /*#__PURE__*/ new WeakMap(), _ = /*#__PURE__*/ new WeakMap(), v = /*#__PURE__*/ new WeakMap(), y = /*#__PURE__*/ new WeakMap(), b = /*#__PURE__*/ new WeakMap(), L = (w = a({
 	type: String,
 	reflect: !0
-}), E = l(), O = l(), A = l(), M = o({
-	context: t,
+}), E = s(), O = s(), A = s(), M = i({
+	context: l,
 	subscribe: !0
-}), P = c("solid-ui-dialog"), "issuerUrl"), m = class extends (f = r) {
-	constructor(...t) {
-		super(...t), R(this, h, (x(this), T(this, ""))), R(this, g, D(this, "")), R(this, _, k(this, !1)), R(this, v, j(this, !1)), R(this, y, N(this, e)), R(this, b, F(this, null));
+}), P = o("solid-ui-dialog"), "issuerUrl"), m = class extends (f = t) {
+	constructor(...e) {
+		super(...e), R(this, h, (x(this), T(this, ""))), R(this, g, D(this, "")), R(this, _, k(this, !1)), R(this, v, j(this, !1)), R(this, y, N(this, c)), R(this, b, F(this, null));
 	}
 	get [L]() {
 		return V(h, this);
@@ -236,15 +236,15 @@ new (I = (h = /*#__PURE__*/ new WeakMap(), g = /*#__PURE__*/ new WeakMap(), _ = 
 	}
 	render() {
 		let e = u();
-		return i`
+		return n`
         <solid-ui-dialog title="Select an identity provider">
             <form @submit=${this.onSubmit}>
                 <solid-ui-dialog-content>
                     <solid-ui-combobox label="Solid Identity Provider" .value=${this.issuerInputValue} @input=${this.onIssuerInputChange}>
-                        ${e.map((e) => i`<solid-ui-combobox-option value="${e.uri}">${e.name}</solid-ui-combobox-option>`)}
+                        ${e.map((e) => n`<solid-ui-combobox-option value="${e.uri}">${e.name}</solid-ui-combobox-option>`)}
                     </solid-ui-combobox>
 
-                    ${this.failed ? i`<p class="error-message">Something went wrong</p>` : a}
+                    ${this.failed ? n`<p class="error-message">Something went wrong</p>` : r}
                 </solid-ui-dialog-content>
 
                 <solid-ui-dialog-footer>

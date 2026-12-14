@@ -1,7 +1,7 @@
-import { DEFAULT_AUTH_CONTEXT as e, authContext as t } from "../../lib/auth/context.esm.js";
-import { customElement as n } from "../../lib/components/decorators.esm.js";
-import r from "../../lib/components/web-component/WebComponent.esm.js";
+import { customElement as e } from "../../lib/components/decorators.esm.js";
+import t from "../../lib/components/web-component/WebComponent.esm.js";
 import "../../lib/components/index.esm.js";
+import { DEFAULT_AUTH_CONTEXT as n, authContext as r } from "../../lib/auth/context.esm.js";
 import { consume as i } from "@lit/context";
 import { html as a } from "lit";
 import "../../lib/auth/index.esm.js";
@@ -173,14 +173,14 @@ function D(e) {
 function O(e) {
 	return e;
 }
-f = [n("solid-ui-guard")];
+f = [e("solid-ui-guard")];
 var k;
 new (h = (l = /*#__PURE__*/ new WeakMap(), g = (p = i({
-	context: t,
+	context: r,
 	subscribe: !0
-}), "auth"), c = class extends (o = r) {
-	constructor(...t) {
-		super(...t), _(this, l, (u(this), m(this, e))), S(this, "unsubscribeSessionUpdated", void 0);
+}), "auth"), c = class extends (o = t) {
+	constructor(...e) {
+		super(...e), _(this, l, (u(this), m(this, n))), S(this, "unsubscribeSessionUpdated", void 0);
 	}
 	get [g]() {
 		return b(l, this);

@@ -1,9 +1,9 @@
 import { customElement as e } from "../../lib/components/decorators.esm.js";
 import t from "../../lib/components/web-component/WebComponent.esm.js";
 import "../../lib/components/index.esm.js";
-import { showDialog as n } from "../../lib/dialogs/helpers.esm.js";
-import { sym as r } from "rdflib";
+import { sym as n } from "rdflib";
 import "../../lib/dialogs/index.esm.js";
+import { showDialog as r } from "../../lib/dialogs/helpers.esm.js";
 import { property as i, state as a } from "lit/decorators.js";
 import { consume as o } from "@lit/context";
 import { html as s, nothing as c } from "lit";
@@ -195,18 +195,18 @@ new (H = (v = /*#__PURE__*/ new WeakMap(), y = /*#__PURE__*/ new WeakMap(), b = 
 			this.isMobile = e.matches;
 		}), W(this, v, k(this, f)), W(this, y, j(this, [])), W(this, b, N(this)), W(this, x, F(this, !1)), W(this, S, L(this, !1)), W(this, C, z(this, !1)), W(this, w, V(this, typeof window < "u" && typeof window.matchMedia == "function" && window.matchMedia("(max-width: 768px)").matches)), Y(this, "handleManageAccess", () => {
 			let e = this.fileExplorerContext.subjectUri;
-			e && n(l, { props: {
+			e && r(l, { props: {
 				subjectUri: e,
 				layout: this.fileExplorerContext.layout === "mobile" || this.isMobile ? "mobile" : "desktop"
 			} });
 		}), Y(this, "handleDelete", () => {
 			let e = this.fileExplorerContext.subjectUri, t = this.logic;
 			if (!e || !this.canDelete || !t) return;
-			let n = e.split("/").filter(Boolean).pop() || "this resource", i = m(this.fileExplorerContext.store, e);
+			let r = e.split("/").filter(Boolean).pop() || "this resource", i = m(this.fileExplorerContext.store, e);
 			u({
 				logic: t.resource,
-				subject: r(e),
-				resourceName: n,
+				subject: n(e),
+				resourceName: r,
 				isContainer: i,
 				eventTarget: this
 			});

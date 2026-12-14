@@ -1,1 +1,1 @@
-export { n as SignupButton, t as default } from "../chunks/signup-button-CFqd5BDh.js";
+export { n as SignupButton, t as default } from "../chunks/signup-button-BKVB5q-q.js";

@@ -195,7 +195,17 @@ function re(e, t, n, r, a) {
 }
 function V(e, t, n, r, i) {
 	function a() {
-		let n = "button:not([disabled]), a[href], input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex=\"-1\"])", a = [];
+		let n = "button:not([disabled]), solid-ui-button:not([disabled]), a[href], input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex=\"-1\"])", a = [];
+		function o(e) {
+			if (e.matches("solid-ui-button")) {
+				let t = e.shadowRoot?.querySelector("button");
+				if (t) {
+					t.focus();
+					return;
+				}
+			}
+			e.focus();
+		}
 		if (i) for (let e = t; e; e = e.parentElement) {
 			let t = Array.from(e.querySelectorAll(n));
 			a.push({
@@ -203,27 +213,27 @@ function V(e, t, n, r, i) {
 				index: t.indexOf(c)
 			});
 		}
-		function o() {
+		function s() {
 			if (!i) return;
 			if (c.isConnected) {
-				c.focus();
+				o(c);
 				return;
 			}
 			for (let e of a) {
 				if (!e.element.isConnected) continue;
 				let t = e.element.querySelectorAll(n);
 				if (t.length) {
-					t[Math.min(Math.max(e.index, 0), t.length - 1)].focus();
+					o(t[Math.min(Math.max(e.index, 0), t.length - 1)]);
 					return;
 				}
 			}
 			let e = a.find((e) => e.element.isConnected);
 			e && (e.element.tabIndex = -1, e.element.focus());
 		}
-		let s = e.createElement("div");
-		i ? (i.querySelector(":scope > [data-delete-confirmation]")?.remove(), s.setAttribute("data-delete-confirmation", ""), s.setAttribute("role", "dialog"), s.setAttribute("aria-label", l), i.appendChild(s)) : (t.insertBefore(s, c), s.style.position = "relative");
-		let u = re(e, s, l, r, o);
-		s.appendChild(u), i && (u.style.position = "static", u.style.top = "", Array.from(u.querySelectorAll("button")).find((e) => e.textContent === "Cancel")?.focus());
+		let u = e.createElement("div");
+		i ? (i.querySelector(":scope > [data-delete-confirmation]")?.remove(), u.setAttribute("data-delete-confirmation", ""), u.setAttribute("role", "dialog"), u.setAttribute("aria-label", l), i.appendChild(u)) : (t.insertBefore(u, c), u.style.position = "relative");
+		let d = re(e, u, l, r, s);
+		u.appendChild(d), i && (d.style.position = "static", d.style.top = "", Array.from(d.querySelectorAll("button")).find((e) => e.textContent === "Cancel")?.focus());
 	}
 	let o = w + "noun_2188_red.svg", c = e.createElement("img");
 	c.setAttribute("src", o), c.tabIndex = 0, c.setAttribute("role", "button"), c.setAttribute("style", s.smallButtonStyle), c.style.float = "right";
@@ -263,9 +273,12 @@ function ie(e, t, n, r, i, c) {
 		let f = e.createElement("input");
 		f.setAttribute("type", "text"), f.setAttribute("size", "100"), f.setAttribute("maxLength", "2048"), f.setAttribute("style", s.textInputStyle), f.select(), u.appendChild(f), n.appendChild(u);
 		function p() {
-			u.parentNode.removeChild(u), t(f.value.trim());
+			let e = f.value.trim();
+			e ? (u.remove(), t(e)) : (f.setCustomValidity(`Enter ${d.replace(/:\s*$/, "").trim()}.`), f.reportValidity());
 		}
-		f.addEventListener("keyup", function(e) {
+		f.addEventListener("input", function() {
+			f.setCustomValidity("");
+		}, !1), f.addEventListener("keyup", function(e) {
 			e.keyCode === 13 && p();
 		}, !1), u.appendChild(e.createElement("br")), u.appendChild(U(e, function(e) {
 			u.parentNode.removeChild(u), t(null);

@@ -1,12 +1,12 @@
-import { DEFAULT_AUTH_CONTEXT as e, authContext as t } from "../../lib/auth/context.esm.js";
-import { customElement as n } from "../../lib/components/decorators.esm.js";
-import r from "../../lib/components/web-component/WebComponent.esm.js";
-import { consume as i } from "@lit/context";
-import { html as a, nothing as o } from "lit";
-import { property as s } from "lit/decorators.js";
+import { customElement as e } from "../../lib/components/decorators.esm.js";
+import t from "../../lib/components/web-component/WebComponent.esm.js";
+import { consume as n } from "@lit/context";
+import { html as r, nothing as i } from "lit";
+import { property as a } from "lit/decorators.js";
 import "../../lib/components/index.esm.js";
 import "../../lib/auth/index.esm.js";
 import "../avatar/index.esm.js";
+import { DEFAULT_AUTH_CONTEXT as o, authContext as s } from "../../lib/auth/context.esm.js";
 import "../button/index.esm.js";
 import "../login-button/index.esm.js";
 import "../logout-button/index.esm.js";
@@ -187,14 +187,14 @@ function N(e) {
 function P(e) {
 	return e;
 }
-g = [n("solid-ui-account")];
+g = [e("solid-ui-account")];
 var F;
-new (x = (f = /*#__PURE__*/ new WeakMap(), p = /*#__PURE__*/ new WeakMap(), S = (_ = s({ type: Array }), y = i({
-	context: t,
+new (x = (f = /*#__PURE__*/ new WeakMap(), p = /*#__PURE__*/ new WeakMap(), S = (_ = a({ type: Array }), y = n({
+	context: s,
 	subscribe: !0
-}), "menuItems"), d = class extends (l = r) {
-	constructor(...t) {
-		super(...t), C(this, f, (m(this), v(this, []))), C(this, p, b(this, e)), O(this, "unsubscribeSessionUpdated", void 0);
+}), "menuItems"), d = class extends (l = t) {
+	constructor(...e) {
+		super(...e), C(this, f, (m(this), v(this, []))), C(this, p, b(this, o)), O(this, "unsubscribeSessionUpdated", void 0);
 	}
 	get [S]() {
 		return E(f, this);
@@ -215,15 +215,15 @@ new (x = (f = /*#__PURE__*/ new WeakMap(), p = /*#__PURE__*/ new WeakMap(), S = 
 		super.disconnectedCallback(), this.unsubscribeSessionUpdated?.();
 	}
 	render() {
-		return this.auth.initialized ? this.auth.account ? a`
+		return this.auth.initialized ? this.auth.account ? r`
         <solid-ui-menu placement="bottom-end">
             <button type="button" slot="trigger">
                 <solid-ui-avatar></solid-ui-avatar>
                 <icon-lucide-chevron-down slot="right-icon"></icon-lucide-chevron-down>
             </button>
 
-            ${this.menuItems.map((e) => a`
-                <solid-ui-menu-item .href=${e.href ?? o} ?selected=${e.selected} @solid-ui-select=${() => e.onSelected?.()}>
+            ${this.menuItems.map((e) => r`
+                <solid-ui-menu-item .href=${e.href ?? i} ?selected=${e.selected} @solid-ui-select=${() => e.onSelected?.()}>
                     ${e.label}
                 </solid-ui-menu-item>
             `)}
@@ -234,7 +234,7 @@ new (x = (f = /*#__PURE__*/ new WeakMap(), p = /*#__PURE__*/ new WeakMap(), S = 
                 </solid-ui-menu-item>
             </solid-ui-logout-button>
         </solid-ui-menu>
-    ` : a`
+    ` : r`
         <solid-ui-login-button>
             <solid-ui-button slot="trigger">
                 <icon-lucide-user slot="left-icon"></icon-lucide-user>
@@ -247,7 +247,7 @@ new (x = (f = /*#__PURE__*/ new WeakMap(), p = /*#__PURE__*/ new WeakMap(), S = 
                 Sign Up
             </solid-ui-button>
         </solid-ui-signup-button>
-      ` : a`
+      ` : r`
         <icon-svg-spinners-180-ring></icon-svg-spinners-180-ring>
       `;
 	}

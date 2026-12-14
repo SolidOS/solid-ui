@@ -1,5 +1,5 @@
-import "../../lib/components/index.esm.js";
 import { customElement as e } from "../../lib/components/decorators.esm.js";
+import "../../lib/components/index.esm.js";
 import { consume as t } from "@lit/context";
 import { html as n, nothing as r } from "lit";
 import { property as i, query as a } from "lit/decorators.js";

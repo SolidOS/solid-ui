@@ -148,7 +148,7 @@ export declare function deleteButtonWithCheck(dom: HTMLDocument, container: HTML
 export declare function button(dom: HTMLDocument, iconURI: string | undefined, text: string, handler?: (_event: any) => void, options?: ButtonWidgetOptions): HTMLButtonElement;
 export declare function cancelButton(dom: HTMLDocument, handler: (_event?: any) => void): HTMLButtonElement;
 export declare function continueButton(dom: HTMLDocument, handler: (_event: any) => void): HTMLButtonElement;
-export declare function askName(dom: HTMLDocument, kb: IndexedFormula, container: HTMLDivElement, predicate?: NamedNode, theClass?: NamedNode, noun?: string): Promise<unknown>;
+export declare function askName(dom: HTMLDocument, kb: IndexedFormula, container: HTMLDivElement, predicate?: NamedNode, theClass?: NamedNode, noun?: string): Promise<string | null>;
 /**
  * A TR to represent a draggable person, etc in a list
  *

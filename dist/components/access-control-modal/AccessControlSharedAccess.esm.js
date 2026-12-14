@@ -1,7 +1,7 @@
 import { findImage as e } from "../../widgets/buttons.esm.js";
-import "../../lib/components/index.esm.js";
 import { customElement as t } from "../../lib/components/decorators.esm.js";
 import n from "../../lib/components/web-component/WebComponent.esm.js";
+import "../../lib/components/index.esm.js";
 import { html as r, nothing as i } from "lit";
 import { property as a, state as o } from "lit/decorators.js";
 import { ACCESS_ROLES as s } from "solid-logic";

@@ -536,8 +536,18 @@ export function deleteButtonWithCheck (
   confirmationContainer?: HTMLElement
 ) {
   function createPopup () {
-    const focusableSelector = 'button:not([disabled]), a[href], input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])'
+    const focusableSelector = 'button:not([disabled]), solid-ui-button:not([disabled]), a[href], input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])'
     const focusScopes: { element: HTMLElement, index: number }[] = []
+    function focusControl (control: HTMLElement) {
+      if (control.matches('solid-ui-button')) {
+        const button = control.shadowRoot?.querySelector<HTMLButtonElement>('button')
+        if (button) {
+          button.focus()
+          return
+        }
+      }
+      control.focus()
+    }
     if (confirmationContainer) {
       for (let ancestor: HTMLElement | null = container; ancestor; ancestor = ancestor.parentElement) {
         const controls = Array.from(ancestor.querySelectorAll<HTMLElement>(focusableSelector))
@@ -547,14 +557,14 @@ export function deleteButtonWithCheck (
     function restoreFocus () {
       if (!confirmationContainer) return
       if (deleteButton.isConnected) {
-        deleteButton.focus()
+        focusControl(deleteButton)
         return
       }
       for (const scope of focusScopes) {
         if (!scope.element.isConnected) continue
         const controls = scope.element.querySelectorAll<HTMLElement>(focusableSelector)
         if (controls.length) {
-          controls[Math.min(Math.max(scope.index, 0), controls.length - 1)].focus()
+          focusControl(controls[Math.min(Math.max(scope.index, 0), controls.length - 1)])
           return
         }
       }
@@ -728,14 +738,14 @@ export function askName (
   predicate?: NamedNode,
   theClass?: NamedNode,
   noun?: string) {
-  return new Promise(function (resolve, _reject) {
+  return new Promise<string | null>(function (resolve, _reject) {
     const form = dom.createElement('div') // form is broken as HTML behaviour can resurface on js error
     // classLabel = utils.label(ns.vcard('Individual'))
     predicate = predicate || ns.foaf('name') // eg 'name' in user's language
     noun = noun || (theClass ? utils.label(theClass) : '  ') // eg 'folder' in users's language
     const prompt = noun + ' ' + utils.label(predicate) + ': '
     form.appendChild(dom.createElement('p')).textContent = prompt
-    const namefield = dom.createElement('input')
+    const namefield = dom.createElement('input') as HTMLInputElement
     namefield.setAttribute('type', 'text')
     namefield.setAttribute('size', '100')
     namefield.setAttribute('maxLength', '2048') // No arbitrary limits
@@ -747,9 +757,19 @@ export function askName (
     // namefield.focus()
 
     function gotName () {
-      ((form as HTMLElement).parentNode as HTMLElement).removeChild(form)
-      resolve(namefield.value.trim())
+      const value = namefield.value.trim()
+      if (!value) {
+        namefield.setCustomValidity(`Enter ${prompt.replace(/:\s*$/, '').trim()}.`)
+        namefield.reportValidity()
+        return
+      }
+      form.remove()
+      resolve(value)
     }
+
+    namefield.addEventListener('input', function () {
+      namefield.setCustomValidity('')
+    }, false)
 
     namefield.addEventListener('keyup', function (e) {
       if (e.keyCode === 13) {

@@ -17,8 +17,13 @@ import { store as k } from "solid-logic";
 import { labelWithOntology as A, syncTableToArrayReOrdered as ee } from "../utils/index.esm.js";
 import { IconicMultiSelect as j } from "./multiSelect.esm.js";
 import "./index.esm.js";
+import "../components/error-state/index.esm.js";
 // src/widgets/forms.js
 var M = "✓", N = "✕", P = "-", F = k;
+function te(e, t, n) {
+	let r = e.createElement("solid-ui-error-state");
+	return r.title = t, r.message = String(n), r.addEventListener("close", () => r.remove()), r;
+}
 l[D.ui("AutocompleteField").uri] = x;
 function I(e, t, n, r, i, a, o) {
 	let s = a.children;
@@ -105,7 +110,7 @@ l[D.ui("Form").uri] = l[D.ui("Group").uri] = function(e, t, n, r, i, a, o) {
 			} else if (v.holds(a, A, n, s)) {
 				let t = [O.st(a, A, n, s)];
 				v.updater.update(t, [], function(t, n, r) {
-					n ? F.removeChild(h) : F.appendChild(g(e, "Multiple: delete failed: " + r));
+					n ? F.removeChild(h) : F.appendChild(te(e, "Unable to remove item", "The item could not be removed from the remote store: " + r));
 				});
 			}
 		}
@@ -269,7 +274,7 @@ l[D.ui("BooleanField").uri] = function(e, t, n, r, i, a, o) {
 	function S(t) {
 		let n = [], r;
 		n = u.each(void 0, D.rdf("type"), y, d);
-		for (let e in ie(u, y, t)) n.push(u.fromNT(e));
+		for (let e in ae(u, y, t)) n.push(u.fromNT(e));
 		if (y.sameTerm(D.rdfs("Class"))) for (f in e()) n.push(u.sym(f));
 		else if (y.sameTerm(D.rdf("Property"))) {
 			for (f in r = a(u), r.op) n.push(u.fromNT(f));
@@ -374,7 +379,7 @@ function H(e, t, n) {
 	}
 	return [];
 }
-function te(e) {
+function ne(e) {
 	let t = k;
 	T("formsFor: subject=" + e);
 	let n = t.findTypeURIs(e), r;
@@ -401,7 +406,7 @@ function W(e) {
 		return e[1];
 	});
 }
-function ne(e, t, n, r, i, a, o, s) {
+function re(e, t, n, r, i, a, o, s) {
 	let l = e.createElement("button");
 	return l.setAttribute("type", "button"), l.innerHTML = "New " + c(i), l.addEventListener("click", function(c) {
 		l.parentNode.appendChild(G(e, t, n, r, i, a, o, s));
@@ -527,7 +532,7 @@ function q(e, t, n, r, i, a, o, s) {
 	}
 	return f && v.addEventListener("change", _, !1), v;
 }
-function re(e, t, n, r, i, a, o, s) {
+function ie(e, t, n, r, i, a, o, s) {
 	T("Select list length now " + i.length);
 	let l = 0, u = {}, d = t.updater.editable(o.uri);
 	for (let e = 0; e < i.length; e++) {
@@ -747,7 +752,7 @@ function $(e, t) {
 	for (; n < t.length; n++) if (t[n] === e) return !0;
 	return !1;
 }
-function ie(e, t, n) {
+function ae(e, t, n) {
 	let r, i, a, o, s, c, l, u, d, f, p, m = {};
 	m[t.toNT()] = !0;
 	let h = {}, g = e.transitiveClosure(m, e.rdfFactory.namedNode("http://www.w3.org/2000/01/rdf-schema#subClassOf"), !0);
@@ -761,6 +766,6 @@ function ie(e, t, n) {
 	}
 	return h;
 }
-export { B as appendForm, _ as basicField, X as buildCheckboxForm, z as editFormButton, l as field, u as fieldFunction, v as fieldLabel, s as fieldParams, y as fieldStore, H as findClosest, te as formsFor, K as makeDescription, J as makeSelectForCategory, Q as makeSelectForChoice, q as makeSelectForClassifierOptions, Y as makeSelectForNestedCategory, re as makeSelectForOptions, d as mostSpecificClassURI, ne as newButton, Z as newThing, G as promptForNew, V as propertiesForClass, b as renderNameValuePair, W as sortByLabel, U as sortBySequence };
+export { B as appendForm, _ as basicField, X as buildCheckboxForm, z as editFormButton, l as field, u as fieldFunction, v as fieldLabel, s as fieldParams, y as fieldStore, H as findClosest, ne as formsFor, K as makeDescription, J as makeSelectForCategory, Q as makeSelectForChoice, q as makeSelectForClassifierOptions, Y as makeSelectForNestedCategory, ie as makeSelectForOptions, d as mostSpecificClassURI, re as newButton, Z as newThing, G as promptForNew, V as propertiesForClass, b as renderNameValuePair, W as sortByLabel, U as sortBySequence };
 
 //# sourceMappingURL=forms.esm.js.map

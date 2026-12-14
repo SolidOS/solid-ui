@@ -808,16 +808,19 @@ export function selectWorkspace (
       const cell = row.appendChild(dom.createElement('td'))
       cell.setAttribute('colspan', '3')
       cell.style.padding = '0.5em'
-      const newBase = encodeURI(
-        await widgets.askName(
-          dom,
-          solidLogicSingleton.store,
-          cell,
-          ns.solid('URL'),
-          ns.space('Workspace'),
-          'Workspace'
-        )
+      const workspaceName = await widgets.askName(
+        dom,
+        solidLogicSingleton.store,
+        cell,
+        ns.solid('URL'),
+        ns.space('Workspace'),
+        'Workspace'
       )
+      if (!workspaceName) {
+        row.remove()
+        return
+      }
+      const newBase = encodeURI(workspaceName)
       const newWs = widgets.newThing(context.preferencesFile)
       const newData = [
         st(context.me, ns.space('workspace'), newWs, context.preferencesFile),
@@ -850,19 +853,19 @@ export function selectWorkspace (
     ) // Only trust preference file here
 
     // A workspace in a storage in the public profile:
-    const storages = solidLogicSingleton.store.each(id, ns.space('storage')) // @@ No provenance requirement at the moment
+    const storages = solidLogicSingleton.store.each(id, ns.space('storage')) as NamedNode[] // @@ No provenance requirement at the moment
     if (w.length === 0 && storages) {
       say(
         `You don't seem to have any workspaces. You have ${storages.length} storage spaces.`,
         'white'
       )
-      storages
-        .map(function (s: any) {
-          w = w.concat(solidLogicSingleton.store.each(s, ns.ldp('contains')))
-          return w
-        })
-        .filter((file) => {
-          return file.id ? ['public', 'private'].includes(file.id().toLowerCase()) : ''
+      w = storages
+        .flatMap(storage => solidLogicSingleton.store.each(storage, ns.ldp('contains')))
+        .filter(file => {
+          const fileId = file.termType === 'NamedNode'
+            ? new URL(file.value).pathname.replace(/\/+$/, '').split('/').pop() || ''
+            : ''
+          return ['public', 'private'].includes(fileId.toLowerCase())
         })
     }
 

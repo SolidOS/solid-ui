@@ -5,8 +5,8 @@ import t from "../../lib/components/dialog-component/DialogComponent.esm.js";
 import { html as n, nothing as r } from "lit";
 import { property as i, state as a } from "lit/decorators.js";
 import { label as o } from "../../utils/label.esm.js";
-import { showDialog as s } from "../../lib/dialogs/helpers.esm.js";
-import { error as c } from "../../lib/debug.esm.js";
+import { error as s } from "../../lib/debug.esm.js";
+import { showDialog as c } from "../../lib/dialogs/helpers.esm.js";
 import { Authenticated as l, Public as u, solidLogicSingleton as d } from "solid-logic";
 import { sym as f } from "rdflib";
 import "../../_virtual/~icons/lucide/circle-x.esm.js";
@@ -401,9 +401,9 @@ new (et = (ae = /*#__PURE__*/ new WeakMap(), oe = /*#__PURE__*/ new WeakMap(), k
 	}
 	updated(e) {
 		super.updated(e), e.has("subjectUri") && (this.invalidateAdvancedExitConfirmation(), this.advancedSharingOpen = !1, this.loadAccessContext().catch((e) => {
-			c("Failed to load access control context", e);
+			s("Failed to load access control context", e);
 		})), e.has("accessGrants") && this.refreshAccessGrantLabels().catch((e) => {
-			c("Failed to refresh access grant labels", e);
+			s("Failed to refresh access grant labels", e);
 		}), e.has("accessContext") && !e.has("subjectUri") && this.refreshContainerScopeState();
 	}
 	refreshContainerScopeState() {
@@ -438,7 +438,7 @@ new (et = (ae = /*#__PURE__*/ new WeakMap(), oe = /*#__PURE__*/ new WeakMap(), k
 			this.accessContext = n, this.accessContextSubjectUri = t, this.accessGrants?.length || (this.accessGrants = this.accessContext.authorizations), this.refreshContainerScopeState(), this.protectedTarget = d.acl.isProtectedResource(t), this.protectedTarget && this.refreshScopedAccessGrantDrafts();
 		} catch (n) {
 			if (e !== this.accessContextRequestVersion || this.subjectUri !== t) return;
-			this.accessContextError = n instanceof Error && n.message.trim() ? n.message : "Unable to load access settings for this resource.", c("Failed to load access control context", n);
+			this.accessContextError = n instanceof Error && n.message.trim() ? n.message : "Unable to load access settings for this resource.", s("Failed to load access control context", n);
 		} finally {
 			e === this.accessContextRequestVersion && this.subjectUri === t && (this.accessContextLoading = !1);
 		}
@@ -641,7 +641,7 @@ new (et = (ae = /*#__PURE__*/ new WeakMap(), oe = /*#__PURE__*/ new WeakMap(), k
 					targetUri: this.subjectUri,
 					label: "Custom sharing",
 					message: e instanceof Error ? e.message : "Unable to reset sharing."
-				}], c("Failed to reset access control", e);
+				}], s("Failed to reset access control", e);
 			} finally {
 				this.submitting = !1;
 			}
@@ -651,7 +651,7 @@ new (et = (ae = /*#__PURE__*/ new WeakMap(), oe = /*#__PURE__*/ new WeakMap(), k
 		if (!(!this.canMutate() || this.submitting || this.confirmingAdvancedExit)) {
 			if (!e.detail.open && this.advancedSharingOpen && this.hasUnsavedChanges()) {
 				this.confirmingAdvancedExit = !0;
-				let e = this.accessControlLifecycleVersion, t = this.subjectUri, n = s(p, { onClose: (r) => {
+				let e = this.accessControlLifecycleVersion, t = this.subjectUri, n = c(p, { onClose: (r) => {
 					if (this.advancedExitConfirmation === n && e === this.accessControlLifecycleVersion && t === this.subjectUri && this.isConnected) {
 						if (this.advancedExitConfirmation = void 0, this.confirmingAdvancedExit = !1, r === "discard") this.finishAdvancedExit(r);
 						else if (r === "save") {
@@ -716,15 +716,15 @@ new (et = (ae = /*#__PURE__*/ new WeakMap(), oe = /*#__PURE__*/ new WeakMap(), k
 			let e = te(this.getSharedAccessViewModels());
 			if (e) return this.setInputError(e), !1;
 		}
-		let o = x(this.accessGrantDrafts), s = this.getGeneralAccessChanges();
-		if (!this.pendingAccessGrants.length && !o.length && !s.length || !this.subjectUri) return !1;
+		let o = x(this.accessGrantDrafts), c = this.getGeneralAccessChanges();
+		if (!this.pendingAccessGrants.length && !o.length && !c.length || !this.subjectUri) return !1;
 		let l = this.subjectUri, u = this.accessControlLifecycleVersion, f = () => this.subjectUri === l && this.accessControlLifecycleVersion === u && (!n || this.isConnected);
 		if (!this.hasOwnerAccess) return this.setOwnerValidationError(), !1;
 		this.submitting = !0, this.errors = this.errors.filter((e) => e.action === "input"), this.successfulChangesRefreshed = !0;
 		try {
 			let n = D({
 				pendingAccessGrants: this.pendingAccessGrants,
-				generalAccessChanges: s,
+				generalAccessChanges: c,
 				changedAccessGrants: o
 			}), r = await E(l, n, { containerScope: e });
 			if (!f()) return !1;
@@ -744,9 +744,9 @@ new (et = (ae = /*#__PURE__*/ new WeakMap(), oe = /*#__PURE__*/ new WeakMap(), k
 						targetUri: l,
 						label: "Shared with list",
 						message: e instanceof Error ? e.message : "Unable to refresh the access list."
-					}], c("Failed to refresh access grants after save errors", e);
+					}], s("Failed to refresh access grants after save errors", e);
 				}
-				return c("Failed to save some access changes", r), !1;
+				return s("Failed to save some access changes", r), !1;
 			}
 			if (this.principalInputValue = "", this.pendingAccessGrants = [], !t) try {
 				let e = await d.acl.findAccessGrants(l);
@@ -763,7 +763,7 @@ new (et = (ae = /*#__PURE__*/ new WeakMap(), oe = /*#__PURE__*/ new WeakMap(), k
 					targetUri: l,
 					label: "Shared with list",
 					message: e instanceof Error ? e.message : "Unable to refresh the access list."
-				}], c("Failed to refresh access grants after saving without closing", e)), !1;
+				}], s("Failed to refresh access grants after saving without closing", e)), !1;
 			}
 			return t && this.close(), !0;
 		} catch (e) {
@@ -940,13 +940,13 @@ new (et = (ae = /*#__PURE__*/ new WeakMap(), oe = /*#__PURE__*/ new WeakMap(), k
 				label: "Access target",
 				targetUri: this.principalInputValue.trim(),
 				message: "We could not verify this access target. Check the value and try again."
-			}), c("Failed to commit pending access grants", t), !1) : (c("Ignored stale access-target validation error", t), !1);
+			}), s("Failed to commit pending access grants", t), !1) : (s("Ignored stale access-target validation error", t), !1);
 		}
 	}
 	async queuePendingPrincipal(e, t = this.addAccessRoleValue, n, r, i, a) {
-		let o = this.pendingPrincipalVersion, s = this.subjectUri, l = r ?? this.principalInputValue.trim(), u = await this.createPendingAccessGrant(e, t, n, i, a);
-		if (o !== this.pendingPrincipalVersion || s !== this.subjectUri) return !1;
-		if ("error" in u) return this.principalInputValue.trim() === l && this.setInputError(u.error), c("Failed to add access grant:", u.error.message), !1;
+		let o = this.pendingPrincipalVersion, c = this.subjectUri, l = r ?? this.principalInputValue.trim(), u = await this.createPendingAccessGrant(e, t, n, i, a);
+		if (o !== this.pendingPrincipalVersion || c !== this.subjectUri) return !1;
+		if ("error" in u) return this.principalInputValue.trim() === l && this.setInputError(u.error), s("Failed to add access grant:", u.error.message), !1;
 		let d = ee(this.accessGrantDrafts, this.pendingAccessGrants, u.grant, this.isContainer() && !this.protectedTarget && this.advancedSharingOpen, `split:${++this.stagedGrantSequence}`);
 		return "error" in d ? (this.setInputError(d.error), !1) : (this.accessGrantDrafts = d.drafts, this.pendingAccessGrants = d.pending, this.principalInputValue.trim() === l && (this.clearInputError(), this.principalInputValue = ""), !0);
 	}

@@ -1,7 +1,7 @@
-import { authContext as e } from "../../lib/auth/context.esm.js";
-import { customElement as t } from "../../lib/components/decorators.esm.js";
-import n from "../../lib/components/web-component/WebComponent.esm.js";
+import { customElement as e } from "../../lib/components/decorators.esm.js";
+import t from "../../lib/components/web-component/WebComponent.esm.js";
 import "../../lib/components/index.esm.js";
+import { authContext as n } from "../../lib/auth/context.esm.js";
 import r from "../../lib/auth/SolidAuth.esm.js";
 import { provide as i } from "@lit/context";
 import { html as a } from "lit";
@@ -165,12 +165,12 @@ function E(e) {
 	if (Object(e) !== e) throw TypeError("right-hand side of 'in' should be an object, got " + (e === null ? "null" : typeof e));
 	return e;
 }
-d = [t("solid-ui-provider")];
+d = [e("solid-ui-provider")];
 var D, O = /*#__PURE__*/ new WeakMap(), k = /*#__PURE__*/ new WeakMap();
 g = (f = o({
 	type: String,
 	reflect: !0
-}), m = i({ context: e }), "signupUrl"), c = class extends (s = n) {
+}), m = i({ context: n }), "signupUrl"), c = class extends (s = t) {
 	constructor(...e) {
 		super(...e), _(this, O, (l(this), p(this))), _(this, k, h(this, new r()));
 	}

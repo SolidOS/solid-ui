@@ -1,6 +1,6 @@
 export default {
-  buildTime: '2026-12-14T01:43:01Z',
-  commit: '0bbaeba4831a4c0ecbd2938e3782593ce49b94e9',
+  buildTime: '2026-12-14T20:48:04Z',
+  commit: 'e417cbb5513da56fc5a1c8cc2d83ed7f68202fda',
   npmInfo: {
     'solid-ui': '5.1.2-6',
     npm: '10.9.9',

@@ -289,16 +289,22 @@ function q(e, t, r) {
 	}
 	function d(t) {
 		async function a(r) {
-			let i = h.appendChild(e.createElement("tr")).appendChild(e.createElement("td"));
-			i.setAttribute("colspan", "3"), i.style.padding = "0.5em";
-			let a = encodeURI(await S(e, p.store, i, y.solid("URL"), y.space("Workspace"), "Workspace")), o = E(t.preferencesFile), s = [n(t.me, y.space("workspace"), o, t.preferencesFile), n(o, y.space("uriPrefix"), a, t.preferencesFile)];
+			let i = h.appendChild(e.createElement("tr")), a = i.appendChild(e.createElement("td"));
+			a.setAttribute("colspan", "3"), a.style.padding = "0.5em";
+			let o = await S(e, p.store, a, y.solid("URL"), y.space("Workspace"), "Workspace");
+			if (!o) {
+				i.remove();
+				return;
+			}
+			let s = encodeURI(o), c = E(t.preferencesFile), l = [n(t.me, y.space("workspace"), c, t.preferencesFile), n(c, y.space("uriPrefix"), s, t.preferencesFile)];
 			if (!p.store.updater) throw Error("store has no updater");
-			await p.store.updater.update([], s);
+			await p.store.updater.update([], l);
 		}
 		let o = t.me, c = t.preferencesFile, d = null, f = p.store.each(o, y.space("workspace"), void 0, c), m = p.store.each(o, y.space("storage"));
-		f.length === 0 && m && (l(`You don't seem to have any workspaces. You have ${m.length} storage spaces.`, "white"), m.map(function(e) {
-			return f = f.concat(p.store.each(e, y.ldp("contains")));
-		}).filter((e) => e.id ? ["public", "private"].includes(e.id().toLowerCase()) : "")), f.length === 1 && (l(`Workspace used: ${f[0].uri}`, "white"), d = u(f[0]));
+		f.length === 0 && m && (l(`You don't seem to have any workspaces. You have ${m.length} storage spaces.`, "white"), f = m.flatMap((e) => p.store.each(e, y.ldp("contains"))).filter((e) => {
+			let t = e.termType === "NamedNode" && new URL(e.value).pathname.replace(/\/+$/, "").split("/").pop() || "";
+			return ["public", "private"].includes(t.toLowerCase());
+		})), f.length === 1 && (l(`Workspace used: ${f[0].uri}`, "white"), d = u(f[0]));
 		let h = e.createElement("table");
 		h.setAttribute("style", "border-collapse:separate; border-spacing: 0.5em;"), s.appendChild(h), s.appendChild(e.createElement("hr"));
 		let _ = s.appendChild(e.createElement("p"));

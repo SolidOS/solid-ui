@@ -3,8 +3,8 @@ import { html as n } from "lit/html.js";
 import r from "../../lib/ns.esm.js";
 import { label as i } from "../../utils/label.esm.js";
 import "../../lib/components/index.esm.js";
-import { generateId as a } from "../../lib/components/ids.esm.js";
-import { customElement as o } from "../../lib/components/decorators.esm.js";
+import { customElement as a } from "../../lib/components/decorators.esm.js";
+import { generateId as o } from "../../lib/components/ids.esm.js";
 import s from "../../lib/components/web-component/WebComponent.esm.js";
 import { Literal as c, st as l } from "rdflib";
 import "../../utils/index.esm.js";
@@ -178,7 +178,7 @@ function U(e) {
 	if (Object(e) !== e) throw TypeError("right-hand side of 'in' should be an object, got " + (e === null ? "null" : typeof e));
 	return e;
 }
-y = [o("solid-ui-rdf-input")];
+y = [a("solid-ui-rdf-input")];
 var W, G = /*#__PURE__*/ new WeakMap(), K = /*#__PURE__*/ new WeakMap(), q = /*#__PURE__*/ new WeakMap(), J = /*#__PURE__*/ new WeakMap(), Y = /*#__PURE__*/ new WeakMap(), X = /*#__PURE__*/ new WeakMap();
 M = (b = m({
 	context: p,
@@ -230,7 +230,7 @@ M = (b = m({
 		I(X, this, e);
 	}
 	constructor() {
-		super(), P(this, G, (_(this), x(this, f))), P(this, K, C(this, null)), P(this, q, T(this, null)), P(this, J, D(this, 0)), P(this, Y, k(this, null)), N(this, "_updateInFlight", !1), N(this, "_pendingUpdateValue", null), P(this, X, j(this, !0)), this.id = a();
+		super(), P(this, G, (_(this), x(this, f))), P(this, K, C(this, null)), P(this, q, T(this, null)), P(this, J, D(this, 0)), P(this, Y, k(this, null)), N(this, "_updateInFlight", !1), N(this, "_pendingUpdateValue", null), P(this, X, j(this, !0)), this.id = o();
 	}
 	render() {
 		let e = this.getDocument(this.formSubject), t = this.getFormProperty(this.formSubject, r.ui("property"), e), i = this.getInputLabel(this.formSubject, t, e), a = this.getReadOnly(this.readonly, this.formSubject, e), o = this.formSubject ? u(this.storeContext.store, this.formSubject) : void 0, s = o ? d[o] ?? {} : {}, c = s.type ?? "text", l = this.getSelectedTerm(this.dataSubject, t, this.formSubject, s), f = a ? "" : this.defaultInputValue(s), p = this._updateInFlight || this._pendingUpdateValue !== null ? this.localInputValue ?? "" : this.termToInputValue(l);

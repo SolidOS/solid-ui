@@ -1,10 +1,10 @@
-import { DEFAULT_AUTH_CONTEXT as e, authContext as t } from "../../lib/auth/context.esm.js";
-import { customElement as n } from "../../lib/components/decorators.esm.js";
-import r from "../../lib/components/web-component/WebComponent.esm.js";
+import { customElement as e } from "../../lib/components/decorators.esm.js";
+import t from "../../lib/components/web-component/WebComponent.esm.js";
 import "../../lib/components/index.esm.js";
-import { consume as i } from "@lit/context";
-import { html as a } from "lit";
+import { consume as n } from "@lit/context";
+import { html as r } from "lit";
 import "../../lib/auth/index.esm.js";
+import { DEFAULT_AUTH_CONTEXT as i, authContext as a } from "../../lib/auth/context.esm.js";
 import "../button/index.esm.js";
 // src/components/login-button/LoginButton.ts
 var o, s, c, l, u, d, f, p;
@@ -163,14 +163,14 @@ function C(e) {
 	if (Object(e) !== e) throw TypeError("right-hand side of 'in' should be an object, got " + (e === null ? "null" : typeof e));
 	return e;
 }
-u = [n("solid-ui-login-button")];
+u = [e("solid-ui-login-button")];
 var w, T = /*#__PURE__*/ new WeakMap();
-p = (d = i({
-	context: t,
+p = (d = n({
+	context: a,
 	subscribe: !0
-}), "auth"), s = class extends (o = r) {
-	constructor(...t) {
-		super(...t), m(this, T, (c(this), f(this, e)));
+}), "auth"), s = class extends (o = t) {
+	constructor(...e) {
+		super(...e), m(this, T, (c(this), f(this, i)));
 	}
 	get [p]() {
 		return _(T, this);
@@ -179,7 +179,7 @@ p = (d = i({
 		g(T, this, e);
 	}
 	render() {
-		return a`
+		return r`
       <slot name="trigger" @click=${this.onClick}>
         <solid-ui-button>
             <slot>

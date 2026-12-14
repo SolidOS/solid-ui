@@ -1,11 +1,11 @@
 import { v as e } from "./chunks/solidLogicSingleton.esm-CLX1dflz.js";
-import { a as t, c as n, n as r, o as i, s as a, t as o } from "./chunks/auth-DOlgonVZ.js";
+import { a as t, c as n, n as r, o as i, s as a, t as o } from "./chunks/auth-DLibuEEb.js";
 import { l as s, m as c, t as l } from "./chunks/style-CKfB4jkJ.js";
-import { S as u, _ as d, a as f, b as p, c as m, d as h, f as g, g as _, h as v, i as y, l as b, m as x, n as S, o as C, p as w, r as T, s as E, t as D, u as O, v as k, x as A, y as j } from "./chunks/src-Bb1THI7N.js";
-import { a as M, b as N, t as P } from "./chunks/widgets-BuKkKHhb.js";
-import { _ as F, a as I, g as L, h as R, m as z, n as B, o as V, t as H, v as U, y as W } from "./chunks/components-DRZUtTtE.js";
-import { n as G, t as K } from "./chunks/dialogs-Cppl_spv.js";
+import { S as u, _ as d, a as f, b as p, c as m, d as h, f as g, g as _, h as v, i as y, l as b, m as x, n as S, o as C, p as w, r as T, s as E, t as D, u as O, v as k, x as A, y as j } from "./chunks/src-Eud3_OBx.js";
+import { a as M, b as N, t as P } from "./chunks/widgets-Dq62HtpS.js";
+import { S as F, a as I, b as L, g as R, h as z, m as B, n as V, o as H, t as U, x as W } from "./chunks/components-BFtAUEOV.js";
+import { n as G, t as K } from "./chunks/dialogs-CPtzO49U.js";
 import { t as q } from "./chunks/show-dialog-DBCaJRII.js";
-import { n as J, t as Y } from "./chunks/context-nK9GBm4_.js";
+import { n as J, t as Y } from "./chunks/context-DGDKPPkB.js";
 import { i as X, n as Z, r as Q, t as $ } from "./chunks/events-CPcHcK_r.js";
-export { n as Account, R as CloseDialogEvent, S as CodeEditor, t as DEFAULT_AUTH_CONTEXT, F as DEFAULT_DIALOG_CONTEXT, Y as DEFAULT_FILE_EXPLORER_CONTEXT, o as DEFAULT_SIGNUP_URL, G as Dialog, I as DialogComponent, z as DialogTrait, $ as FILE_EXPLORER_BACK_EVENT, Z as FILE_EXPLORER_MANAGE_ACCESS_EVENT, Q as FILE_EXPLORER_OPEN_PANE_EVENT, H as FormControlComponent, B as FormControlTrait, a as NoopAuth, q as ShowDialogEvent, r as SolidAuth, V as WebComponent, p as acl, A as aclControl, i as authContext, y as composeExplorer, j as create, E as createTypes, L as customElement, U as dialogContext, D as dom, J as fileExplorerContext, W as generateId, f as getPreferredPane, C as getRelevantPanes, N as icons, w as infiniteMessageArea, m as initFooter, b as initHeader, X as isExplorerEvent, M as language, c as log, u as login, k as matrix, d as media, _ as messageArea, e as ns, x as pad, v as participation, g as preferences, T as preparePaneMenuItems, K as showDialog, l as style, h as table, O as tabs, s as utils, P as widgets };
+export { n as Account, W as CloseDialogEvent, S as CodeEditor, t as DEFAULT_AUTH_CONTEXT, B as DEFAULT_DIALOG_CONTEXT, Y as DEFAULT_FILE_EXPLORER_CONTEXT, o as DEFAULT_SIGNUP_URL, G as Dialog, I as DialogComponent, L as DialogTrait, $ as FILE_EXPLORER_BACK_EVENT, Z as FILE_EXPLORER_MANAGE_ACCESS_EVENT, Q as FILE_EXPLORER_OPEN_PANE_EVENT, U as FormControlComponent, V as FormControlTrait, a as NoopAuth, q as ShowDialogEvent, r as SolidAuth, H as WebComponent, p as acl, A as aclControl, i as authContext, y as composeExplorer, j as create, E as createTypes, F as customElement, z as dialogContext, D as dom, J as fileExplorerContext, R as generateId, f as getPreferredPane, C as getRelevantPanes, N as icons, w as infiniteMessageArea, m as initFooter, b as initHeader, X as isExplorerEvent, M as language, c as log, u as login, k as matrix, d as media, _ as messageArea, e as ns, x as pad, v as participation, g as preferences, T as preparePaneMenuItems, K as showDialog, l as style, h as table, O as tabs, s as utils, P as widgets };
