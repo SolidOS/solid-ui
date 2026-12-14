@@ -545,6 +545,7 @@ new (et = (ae = /*#__PURE__*/ new WeakMap(), oe = /*#__PURE__*/ new WeakMap(), k
           <solid-ui-dialog-content>
             ${this.renderAccessContextState()}
             <solid-ui-access-control-add-access
+              .layout=${this.layout}
               .disabled=${!this.canMutate()}
               .principalInputValue=${this.principalInputValue}
               .addAccessRoleValue=${this.addAccessRoleValue}
@@ -560,6 +561,7 @@ new (et = (ae = /*#__PURE__*/ new WeakMap(), oe = /*#__PURE__*/ new WeakMap(), k
               @advanced-sharing-changed=${this.onAdvancedSharingChanged}
             ></solid-ui-access-control-add-access>
             <solid-ui-access-control-shared-access
+              .layout=${this.layout}
               .disabled=${!this.canMutate()}
               .accessGrantViewModels=${this.getSharedAccessViewModels()}
               .showContainerScope=${this.shouldShowContainerScope()}
@@ -586,6 +588,7 @@ new (et = (ae = /*#__PURE__*/ new WeakMap(), oe = /*#__PURE__*/ new WeakMap(), k
             ></solid-ui-access-control-general-access>
             ${this.renderSharingInformation()}
             <solid-ui-access-control-errors
+              .layout=${this.layout}
               .errors=${this.saveErrors}
               .successfulChangesRefreshed=${this.successfulChangesRefreshed}
               @close=${this.onErrorsClose}

@@ -2,6 +2,7 @@ import { WebComponent } from '../../lib/components';
 import { AccessGrantViewModel } from './types';
 export default class AccessControlSharedAccess extends WebComponent {
     static styles: import('lit').CSSResult;
+    accessor layout: 'desktop' | 'mobile';
     accessor accessGrantViewModels: AccessGrantViewModel[];
     accessor disabled: boolean;
     accessor showContainerScope: boolean;

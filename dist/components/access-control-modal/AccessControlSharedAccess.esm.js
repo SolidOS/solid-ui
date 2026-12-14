@@ -13,32 +13,32 @@ import "../../_virtual/~icons/lucide/globe.esm.js";
 import l from "./AccessControlSharedAccess.styles.css.esm.js";
 import { getMixedPermissionsMessage as u } from "./accessGrantDrafts.esm.js";
 // src/components/access-control-modal/AccessControlSharedAccess.ts
-var d, f, p, m, h, g, _, v, y, b, x, S, C, w, T, E, D, O, k, A, j, M, N;
-function P(e, t, n) {
-	F(e, t), t.set(e, n);
+var d, f, p, m, h, g, _, v, y, b, x, S, C, w, T, E, D, O, k, A, j, M, N, P, F, I;
+function L(e, t, n) {
+	R(e, t), t.set(e, n);
 }
-function F(e, t) {
+function R(e, t) {
 	if (t.has(e)) throw TypeError("Cannot initialize the same private elements twice on an object");
 }
-function I(e, t, n) {
-	return e.set(R(e, t), n), n;
+function z(e, t, n) {
+	return e.set(V(e, t), n), n;
 }
-function L(e, t) {
-	return e.get(R(e, t));
+function B(e, t) {
+	return e.get(V(e, t));
 }
-function R(e, t, n) {
+function V(e, t, n) {
 	if (typeof e == "function" ? e === t : e.has(t)) return arguments.length < 3 ? t : n;
 	throw TypeError("Private element is not present on this object");
 }
-function z(e, t, n) {
-	return (t = V(t)) in e ? Object.defineProperty(e, t, {
+function H(e, t, n) {
+	return (t = W(t)) in e ? Object.defineProperty(e, t, {
 		value: n,
 		enumerable: !0,
 		configurable: !0,
 		writable: !0
 	}) : e[t] = n, e;
 }
-function B(e, t, n, r, i, a) {
+function U(e, t, n, r, i, a) {
 	function o(e, t, n) {
 		return function(r, i) {
 			return n && n(r), e[t].call(r, i);
@@ -61,13 +61,13 @@ function B(e, t, n, r, i, a) {
 			n || Array.isArray(_) || (_ = [_]);
 			var b = {}, x = [], S = i === 3 ? "get" : i === 4 || p ? "set" : "value";
 			d ? (f || p ? b = {
-				get: U(function() {
+				get: K(function() {
 					return v(this);
 				}, r, "get"),
 				set: function(e) {
 					t[4](this, e);
 				}
-			} : b[S] = v, f || U(b[S], r, i === 2 ? "" : S)) : f || (b = Object.getOwnPropertyDescriptor(e, r));
+			} : b[S] = v, f || K(b[S], r, i === 2 ? "" : S)) : f || (b = Object.getOwnPropertyDescriptor(e, r));
 		}
 		for (var C = e, w = _.length - 1; w >= 0; w -= n ? 2 : 1) {
 			var T = _[w], E = n ? _[w - 1] : void 0, D = {}, O = {
@@ -127,7 +127,7 @@ function B(e, t, n, r, i, a) {
 	if (arguments.length >= 6) var d = a[Symbol.metadata || Symbol.for("Symbol.metadata")];
 	var f = Object.create(d ?? null), p = function(e, t, n, r) {
 		var i, a, o = [], c = function(t) {
-			return W(t) === e;
+			return q(t) === e;
 		}, u = /* @__PURE__ */ new Map();
 		function d(e) {
 			e && o.push(s.bind(null, e));
@@ -141,7 +141,7 @@ function B(e, t, n, r, i, a) {
 					if (!0 === x || x === 3 && m !== 4 || x === 4 && m !== 3) throw Error("Attempted to decorate a public method/accessor that has the same name as a previously decorated public method/accessor. This is not currently supported by the decorators plugin. Property name was: " + h);
 					u.set(b, !(m > 2) || m);
 				}
-				l(v ? e : e.prototype, p, _, g ? "#" + h : V(h), m, r, v ? a ||= [] : i ||= [], o, v, g, y, m === 1, v && g ? c : n);
+				l(v ? e : e.prototype, p, _, g ? "#" + h : W(h), m, r, v ? a ||= [] : i ||= [], o, v, g, y, m === 1, v && g ? c : n);
 			}
 		}
 		return d(i), d(a), o;
@@ -154,16 +154,16 @@ function B(e, t, n, r, i, a) {
 		}
 	};
 }
-function V(e) {
-	var t = H(e, "string");
+function W(e) {
+	var t = G(e, "string");
 	return typeof t == "symbol" ? t : t + "";
 }
-function H(e, t) {
+function G(e, t) {
 	if (typeof e != "object" && typeof e != "function" || !e) return e;
-	for (var n, r, i = H.call, a = typeof Symbol < "u" && (n = e[Symbol.toPrimitive]) != null, o = a ? 1 : 2; o--;) if ((a || typeof (n = t === "string" == !o ? e.valueOf : e.toString) == "function") && (typeof (r = a ? i.call(n, e, t || "default") : i.call(n, e)) != "object" && typeof r != "function" || !r)) return r;
+	for (var n, r, i = G.call, a = typeof Symbol < "u" && (n = e[Symbol.toPrimitive]) != null, o = a ? 1 : 2; o--;) if ((a || typeof (n = t === "string" == !o ? e.valueOf : e.toString) == "function") && (typeof (r = a ? i.call(n, e, t || "default") : i.call(n, e)) != "object" && typeof r != "function" || !r)) return r;
 	throw TypeError(a ? "@@toPrimitive must return a primitive value." : "Cannot convert object to primitive value");
 }
-function U(e, t, n) {
+function K(e, t, n) {
 	typeof t == "symbol" && (t = (t = t.description) === void 0 ? "" : "[" + t + "]");
 	try {
 		Object.defineProperty(e, "name", {
@@ -173,48 +173,54 @@ function U(e, t, n) {
 	} catch {}
 	return e;
 }
-function W(e) {
+function q(e) {
 	if (Object(e) !== e) throw TypeError("right-hand side of 'in' should be an object, got " + (e === null ? "null" : typeof e));
 	return e;
 }
-function G(e) {
+function J(e) {
 	return e;
 }
-x = [t("solid-ui-access-control-shared-access")];
-var K;
-new (M = (m = /*#__PURE__*/ new WeakMap(), h = /*#__PURE__*/ new WeakMap(), g = /*#__PURE__*/ new WeakMap(), _ = /*#__PURE__*/ new WeakMap(), v = /*#__PURE__*/ new WeakMap(), N = (S = a({ attribute: !1 }), w = a({ type: Boolean }), E = a({ type: Boolean }), O = a({ type: Boolean }), A = o(), "accessGrantViewModels"), p = class extends (d = n) {
+S = [t("solid-ui-access-control-shared-access")];
+var Y;
+new (F = (m = /*#__PURE__*/ new WeakMap(), h = /*#__PURE__*/ new WeakMap(), g = /*#__PURE__*/ new WeakMap(), _ = /*#__PURE__*/ new WeakMap(), v = /*#__PURE__*/ new WeakMap(), y = /*#__PURE__*/ new WeakMap(), I = (C = a({ reflect: !0 }), T = a({ attribute: !1 }), D = a({ type: Boolean }), k = a({ type: Boolean }), j = a({ type: Boolean }), N = o(), "layout"), p = class extends (d = n) {
 	constructor(...e) {
-		super(...e), P(this, m, (y(this), C(this, []))), P(this, h, T(this, !1)), P(this, g, D(this, !1)), P(this, _, k(this, !1)), P(this, v, j(this, ""));
+		super(...e), L(this, m, (b(this), w(this, "desktop"))), L(this, h, E(this, [])), L(this, g, O(this, !1)), L(this, _, A(this, !1)), L(this, v, M(this, !1)), L(this, y, P(this, ""));
 	}
-	get [N]() {
-		return L(m, this);
+	get [I]() {
+		return B(m, this);
+	}
+	set layout(e) {
+		z(m, this, e);
+	}
+	get accessGrantViewModels() {
+		return B(h, this);
 	}
 	set accessGrantViewModels(e) {
-		I(m, this, e);
+		z(h, this, e);
 	}
 	get disabled() {
-		return L(h, this);
+		return B(g, this);
 	}
 	set disabled(e) {
-		I(h, this, e);
+		z(g, this, e);
 	}
 	get showContainerScope() {
-		return L(g, this);
+		return B(_, this);
 	}
 	set showContainerScope(e) {
-		I(g, this, e);
+		z(_, this, e);
 	}
 	get advancedSharingOpen() {
-		return L(_, this);
+		return B(v, this);
 	}
 	set advancedSharingOpen(e) {
-		I(_, this, e);
+		z(v, this, e);
 	}
 	get searchValue() {
-		return L(v, this);
+		return B(y, this);
 	}
 	set searchValue(e) {
-		I(v, this, e);
+		z(y, this, e);
 	}
 	onSearchInput(e) {
 		let t = e.currentTarget;
@@ -386,37 +392,42 @@ new (M = (m = /*#__PURE__*/ new WeakMap(), h = /*#__PURE__*/ new WeakMap(), g = 
       </section>
     `;
 	}
-}, {e: [C, T, D, k, j, y], c: [K, b]} = B(p, [
+}, {e: [w, E, O, A, M, P, b], c: [Y, x]} = U(p, [
 	[
-		S,
+		C,
+		1,
+		"layout"
+	],
+	[
+		T,
 		1,
 		"accessGrantViewModels"
 	],
 	[
-		w,
+		D,
 		1,
 		"disabled"
 	],
 	[
-		E,
+		k,
 		1,
 		"showContainerScope"
 	],
 	[
-		O,
+		j,
 		1,
 		"advancedSharingOpen"
 	],
 	[
-		A,
+		N,
 		1,
 		"searchValue"
 	]
-], x, 0, void 0, d), p), f = class extends G {
+], S, 0, void 0, d), p), f = class extends J {
 	constructor() {
-		super(K), z(this, "styles", l), b();
+		super(Y), H(this, "styles", l), x();
 	}
-}, z(f, M, void 0), f)();
-export { K as default };
+}, H(f, F, void 0), f)();
+export { Y as default };
 
 //# sourceMappingURL=AccessControlSharedAccess.esm.js.map

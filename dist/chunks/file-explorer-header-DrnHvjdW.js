@@ -7,7 +7,7 @@ import { t as h } from "./query-CsLxrTqt.js";
 import { u as g } from "./style-CKfB4jkJ.js";
 import { S as _ } from "./widgets-Dq62HtpS.js";
 import "./button-BB5ag2jR.js";
-import { t as v } from "./access-control-modal-Dy2jkj6D.js";
+import { t as v } from "./access-control-modal-DuHKHHP1.js";
 import { i as y } from "./square-arrow-out-up-right-Btefs1T1.js";
 import { t as b } from "./dialogs-CPtzO49U.js";
 // ~icons/lucide/share-2
@@ -1037,4 +1037,4 @@ new (At = (Y = /*#__PURE__*/ new WeakMap(), ut = /*#__PURE__*/ new WeakMap(), dt
 var Vt = Bt;
 export { Bt as n, Vt as t };
 
-//# sourceMappingURL=file-explorer-header-BRi3Rall.js.map
+//# sourceMappingURL=file-explorer-header-DrnHvjdW.js.map

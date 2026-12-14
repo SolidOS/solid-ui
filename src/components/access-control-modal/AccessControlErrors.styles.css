@@ -50,3 +50,14 @@
     }
   }
 }
+
+:host([layout='mobile']) {
+  .access-control-save-errors {
+    gap: 10px;
+
+    li {
+      gap: 6px;
+      font-size: var(--solid-ui-font-size-xs, .75rem);
+    }
+  }
+}

@@ -49,7 +49,7 @@ var E = class extends HTMLElement {
 };
 customElements.get("icon-lucide-globe") || customElements.define("icon-lucide-globe", E);
 // src/components/access-control-modal/AccessControlSharedAccess.styles.css
-var D = a`:host{& h2{color:var(--solid-ui-color-gray-900,#101828);font-size:var(--solid-ui-font-size-md,1rem);font-weight:600}& .access-grants-header,& .access-grants-list{align-self:stretch;padding:0 10px}& .access-grants-header{justify-content:space-between;align-items:center;gap:15px;display:flex;& .access-grants-search-input{width:var(--access-role-select-width,129px);min-width:var(--access-role-select-width,129px);--solid-ui-input-border-color:transparent;color:var(--solid-ui-color-zinc-500,#71717b);font-size:var(--solid-ui-font-size-sm,.875rem);flex:none;font-weight:500}}& .access-grants-list{align-items:flex-start;gap:20px;display:flex;& ul{box-sizing:border-box;border:1px solid var(--solid-ui-color-gray-200,#e5e7eb);border-radius:10px;flex-direction:column;flex:1 0 0;align-items:flex-start;gap:15px;height:195px;min-height:0;padding:15px;display:flex;overflow:hidden auto}& li{flex:none;align-items:center;gap:10px;width:100%;display:flex;& .access-grants-image{aspect-ratio:1;width:30px;height:30px;color:var(--solid-ui-color-white,#fff);text-align:center;font-size:var(--solid-ui-font-size-xs,.75rem);border-radius:999px;flex:0 0 30px;justify-content:center;align-items:center;font-weight:500;display:flex;overflow:hidden;& img{object-fit:cover;border-radius:999px;width:100%;height:100%;display:flex}& span{justify-content:center;align-items:center;width:100%;height:100%;line-height:1;display:flex}}& .access-grants-image--agentGroup{background:var(--solid-ui-color-blue-900,#083575)}& .access-grants-image--agent,& .access-grants-image--agentClass{background:var(--solid-ui-color-lavender-300,#e6dcff)}& .access-grants-image--origin{background:var(--solid-ui-color-green-700,#15803d)}& .access-grants-image--unknown{background:var(--solid-ui-color-gray-300,#d1d5db)}& h3{min-width:0;color:var(--solid-ui-color-gray-800,#1e2939);font-size:var(--solid-ui-font-size-xs,.75rem);flex:auto;font-weight:600}& span{text-align:right;flex:none;margin-left:auto}& .access-grants-role{font-size:var(--solid-ui-font-size-xs,.75rem);flex:none;margin-left:auto}& .access-grants-role--owner{font-size:var(--solid-ui-font-size-xs,.75rem)}& .access-grants-role--editable{max-width:100%}& .access-scope-select--compact{--solid-ui-input-border-color:transparent;width:170px;min-width:170px;max-width:100%;font-size:var(--solid-ui-font-size-xs,.75rem);flex:0 0 170px}}}& .access-role-select--compact{--solid-ui-input-border-color:transparent;flex:0 0 110px;width:110px;min-width:110px;max-width:100%;margin-top:0}& .access-grants-list li .access-role-select--compact{flex:0 0 110px;width:110px;min-width:110px}& .access-scope-select--compact{margin-top:0}& .access-scope-control{display:contents}@media (width<=768px){& .access-grants-header,& .access-grants-list{padding:0 6px}& .access-grants-list{& ul{gap:12px;height:195px;padding:12px 10px}& li{grid-template-columns:34px minmax(0,1fr);grid-template-areas:\"image name\"\"image role\"\"image scope\";align-items:center;gap:2px 8px;display:grid;& .access-grants-image{flex-basis:34px;grid-area:image;align-self:start;width:34px;height:34px}& h3{grid-area:name;align-self:end}& .access-scope-control{grid-area:scope/2;align-items:center;min-width:0;display:flex}& .access-scope-select--compact{flex:0 auto;width:100%;min-width:0}& .access-grants-role{flex:auto;grid-area:role;justify-self:start;width:100%;min-width:0;margin-left:0}}}}}`;
+var D = a`:host{& h2{color:var(--solid-ui-color-gray-900,#101828);font-size:var(--solid-ui-font-size-md,1rem);font-weight:600}& .access-grants-header,& .access-grants-list{align-self:stretch;padding:0 10px}& .access-grants-header{justify-content:space-between;align-items:center;gap:15px;display:flex;& .access-grants-search-input{width:var(--access-role-select-width,129px);min-width:var(--access-role-select-width,129px);--solid-ui-input-border-color:transparent;color:var(--solid-ui-color-zinc-500,#71717b);font-size:var(--solid-ui-font-size-sm,.875rem);flex:none;font-weight:500}}& .access-grants-list{align-items:flex-start;gap:20px;display:flex;& ul{box-sizing:border-box;border:1px solid var(--solid-ui-color-gray-200,#e5e7eb);border-radius:10px;flex-direction:column;flex:1 0 0;align-items:flex-start;gap:15px;height:195px;min-height:0;padding:15px;display:flex;overflow:hidden auto}& li{flex:none;align-items:center;gap:10px;width:100%;display:flex;& .access-grants-image{aspect-ratio:1;width:30px;height:30px;color:var(--solid-ui-color-white,#fff);text-align:center;font-size:var(--solid-ui-font-size-xs,.75rem);border-radius:999px;flex:0 0 30px;justify-content:center;align-items:center;font-weight:500;display:flex;overflow:hidden;& img{object-fit:cover;border-radius:999px;width:100%;height:100%;display:flex}& span{justify-content:center;align-items:center;width:100%;height:100%;line-height:1;display:flex}}& .access-grants-image--agentGroup{background:var(--solid-ui-color-blue-900,#083575)}& .access-grants-image--agent,& .access-grants-image--agentClass{background:var(--solid-ui-color-lavender-300,#e6dcff)}& .access-grants-image--origin{background:var(--solid-ui-color-green-700,#15803d)}& .access-grants-image--unknown{background:var(--solid-ui-color-gray-300,#d1d5db)}& h3{min-width:0;color:var(--solid-ui-color-gray-800,#1e2939);font-size:var(--solid-ui-font-size-xs,.75rem);flex:auto;font-weight:600}& span{text-align:right;flex:none;margin-left:auto}& .access-grants-role{font-size:var(--solid-ui-font-size-xs,.75rem);flex:none;margin-left:auto}& .access-grants-role--owner{font-size:var(--solid-ui-font-size-xs,.75rem)}& .access-grants-role--editable{max-width:100%}& .access-scope-select--compact{--solid-ui-input-border-color:transparent;width:170px;min-width:170px;max-width:100%;font-size:var(--solid-ui-font-size-xs,.75rem);flex:0 0 170px}}}& .access-role-select--compact{--solid-ui-input-border-color:transparent;flex:0 0 110px;width:110px;min-width:110px;max-width:100%;margin-top:0}& .access-grants-list li .access-role-select--compact{flex:0 0 110px;width:110px;min-width:110px}& .access-scope-select--compact{margin-top:0}& .access-scope-control{display:contents}@media (width<=768px){& .access-grants-header,& .access-grants-list{padding:0 6px}& .access-grants-list{& ul{gap:12px;height:195px;padding:12px 10px}& li{grid-template-columns:34px minmax(0,1fr);grid-template-areas:\"image name\"\"image role\"\"image scope\";align-items:center;gap:2px 8px;display:grid;& .access-grants-image{flex-basis:34px;grid-area:image;align-self:start;width:34px;height:34px}& h3{grid-area:name;align-self:end}& .access-scope-control{grid-area:scope/2;align-items:center;min-width:0;display:flex}& .access-scope-select--compact{flex:0 auto;width:100%;min-width:0}& .access-grants-role{flex:auto;grid-area:role;justify-self:start;width:100%;min-width:0;margin-left:0}}}}}:host([layout=mobile]){& .access-grants-header,& .access-grants-list{padding:0 6px}& .access-grants-list{& ul{gap:12px;height:195px;padding:12px 10px}& li{grid-template-columns:34px minmax(0,1fr);grid-template-areas:\"image name\"\"image role\"\"image scope\";align-items:center;gap:2px 8px;display:grid;& .access-grants-image{flex-basis:34px;grid-area:image;align-self:start;width:34px;height:34px}& h3{grid-area:name;align-self:end}& .access-scope-control{grid-area:scope/2;align-items:center;min-width:0;display:flex}& .access-scope-select--compact{flex:0 auto;width:100%;min-width:0}& .access-grants-role{flex:auto;grid-area:role;justify-self:start;width:100%;min-width:0;margin-left:0}}}}`;
 // src/components/access-control-modal/accessGrantDrafts.ts
 function O(e) {
 	return {
@@ -340,32 +340,32 @@ function fe(e, t, n, r, i) {
 	};
 }
 // src/components/access-control-modal/AccessControlSharedAccess.ts
-var pe, me, he, ge, _e, ve, ye, be, xe, Se, Ce, we, Te, Ee, De, Oe, ke, Ae, je, Me, Ne, Pe, Fe;
+var pe, me, he, ge, _e, ve, ye, be, xe, Se, Ce, we, Te, Ee, De, Oe, ke, Ae, je, Me, Ne, Pe, Fe, Ie, Le, Re;
 function F(e, t, n) {
-	Ie(e, t), t.set(e, n);
+	ze(e, t), t.set(e, n);
 }
-function Ie(e, t) {
+function ze(e, t) {
 	if (t.has(e)) throw TypeError("Cannot initialize the same private elements twice on an object");
 }
 function I(e, t, n) {
-	return e.set(Le(e, t), n), n;
+	return e.set(Be(e, t), n), n;
 }
 function L(e, t) {
-	return e.get(Le(e, t));
+	return e.get(Be(e, t));
 }
-function Le(e, t, n) {
+function Be(e, t, n) {
 	if (typeof e == "function" ? e === t : e.has(t)) return arguments.length < 3 ? t : n;
 	throw TypeError("Private element is not present on this object");
 }
-function Re(e, t, n) {
-	return (t = Be(t)) in e ? Object.defineProperty(e, t, {
+function Ve(e, t, n) {
+	return (t = Ue(t)) in e ? Object.defineProperty(e, t, {
 		value: n,
 		enumerable: !0,
 		configurable: !0,
 		writable: !0
 	}) : e[t] = n, e;
 }
-function ze(e, t, n, r, i, a) {
+function He(e, t, n, r, i, a) {
 	function o(e, t, n) {
 		return function(r, i) {
 			return n && n(r), e[t].call(r, i);
@@ -388,13 +388,13 @@ function ze(e, t, n, r, i, a) {
 			n || Array.isArray(_) || (_ = [_]);
 			var b = {}, x = [], S = i === 3 ? "get" : i === 4 || p ? "set" : "value";
 			d ? (f || p ? b = {
-				get: He(function() {
+				get: Ge(function() {
 					return v(this);
 				}, r, "get"),
 				set: function(e) {
 					t[4](this, e);
 				}
-			} : b[S] = v, f || He(b[S], r, i === 2 ? "" : S)) : f || (b = Object.getOwnPropertyDescriptor(e, r));
+			} : b[S] = v, f || Ge(b[S], r, i === 2 ? "" : S)) : f || (b = Object.getOwnPropertyDescriptor(e, r));
 		}
 		for (var C = e, w = _.length - 1; w >= 0; w -= n ? 2 : 1) {
 			var T = _[w], E = n ? _[w - 1] : void 0, D = {}, O = {
@@ -454,7 +454,7 @@ function ze(e, t, n, r, i, a) {
 	if (arguments.length >= 6) var d = a[Symbol.metadata || Symbol.for("Symbol.metadata")];
 	var f = Object.create(d ?? null), p = function(e, t, n, r) {
 		var i, a, o = [], c = function(t) {
-			return Ue(t) === e;
+			return Ke(t) === e;
 		}, u = /* @__PURE__ */ new Map();
 		function d(e) {
 			e && o.push(s.bind(null, e));
@@ -468,7 +468,7 @@ function ze(e, t, n, r, i, a) {
 					if (!0 === x || x === 3 && m !== 4 || x === 4 && m !== 3) throw Error("Attempted to decorate a public method/accessor that has the same name as a previously decorated public method/accessor. This is not currently supported by the decorators plugin. Property name was: " + h);
 					u.set(b, !(m > 2) || m);
 				}
-				l(v ? e : e.prototype, p, _, g ? "#" + h : Be(h), m, r, v ? a ||= [] : i ||= [], o, v, g, y, m === 1, v && g ? c : n);
+				l(v ? e : e.prototype, p, _, g ? "#" + h : Ue(h), m, r, v ? a ||= [] : i ||= [], o, v, g, y, m === 1, v && g ? c : n);
 			}
 		}
 		return d(i), d(a), o;
@@ -481,16 +481,16 @@ function ze(e, t, n, r, i, a) {
 		}
 	};
 }
-function Be(e) {
-	var t = Ve(e, "string");
+function Ue(e) {
+	var t = We(e, "string");
 	return typeof t == "symbol" ? t : t + "";
 }
-function Ve(e, t) {
+function We(e, t) {
 	if (typeof e != "object" && typeof e != "function" || !e) return e;
-	for (var n, r, i = Ve.call, a = typeof Symbol < "u" && (n = e[Symbol.toPrimitive]) != null, o = a ? 1 : 2; o--;) if ((a || typeof (n = t === "string" == !o ? e.valueOf : e.toString) == "function") && (typeof (r = a ? i.call(n, e, t || "default") : i.call(n, e)) != "object" && typeof r != "function" || !r)) return r;
+	for (var n, r, i = We.call, a = typeof Symbol < "u" && (n = e[Symbol.toPrimitive]) != null, o = a ? 1 : 2; o--;) if ((a || typeof (n = t === "string" == !o ? e.valueOf : e.toString) == "function") && (typeof (r = a ? i.call(n, e, t || "default") : i.call(n, e)) != "object" && typeof r != "function" || !r)) return r;
 	throw TypeError(a ? "@@toPrimitive must return a primitive value." : "Cannot convert object to primitive value");
 }
-function He(e, t, n) {
+function Ge(e, t, n) {
 	typeof t == "symbol" && (t = (t = t.description) === void 0 ? "" : "[" + t + "]");
 	try {
 		Object.defineProperty(e, "name", {
@@ -500,48 +500,54 @@ function He(e, t, n) {
 	} catch {}
 	return e;
 }
-function Ue(e) {
+function Ke(e) {
 	if (Object(e) !== e) throw TypeError("right-hand side of 'in' should be an object, got " + (e === null ? "null" : typeof e));
 	return e;
 }
-function We(e) {
+function qe(e) {
 	return e;
 }
-Ce = [e("solid-ui-access-control-shared-access")];
-var Ge;
-new (Pe = (ge = /*#__PURE__*/ new WeakMap(), _e = /*#__PURE__*/ new WeakMap(), ve = /*#__PURE__*/ new WeakMap(), ye = /*#__PURE__*/ new WeakMap(), be = /*#__PURE__*/ new WeakMap(), Fe = (we = r({ attribute: !1 }), Ee = r({ type: Boolean }), Oe = r({ type: Boolean }), Ae = r({ type: Boolean }), Me = o(), "accessGrantViewModels"), he = class extends (pe = i) {
+we = [e("solid-ui-access-control-shared-access")];
+var Je;
+new (Le = (ge = /*#__PURE__*/ new WeakMap(), _e = /*#__PURE__*/ new WeakMap(), ve = /*#__PURE__*/ new WeakMap(), ye = /*#__PURE__*/ new WeakMap(), be = /*#__PURE__*/ new WeakMap(), xe = /*#__PURE__*/ new WeakMap(), Re = (Te = r({ reflect: !0 }), De = r({ attribute: !1 }), ke = r({ type: Boolean }), je = r({ type: Boolean }), Ne = r({ type: Boolean }), Fe = o(), "layout"), he = class extends (pe = i) {
 	constructor(...e) {
-		super(...e), F(this, ge, (xe(this), Te(this, []))), F(this, _e, De(this, !1)), F(this, ve, ke(this, !1)), F(this, ye, je(this, !1)), F(this, be, Ne(this, ""));
+		super(...e), F(this, ge, (Se(this), Ee(this, "desktop"))), F(this, _e, Oe(this, [])), F(this, ve, Ae(this, !1)), F(this, ye, Me(this, !1)), F(this, be, Pe(this, !1)), F(this, xe, Ie(this, ""));
 	}
-	get [Fe]() {
+	get [Re]() {
 		return L(ge, this);
 	}
-	set accessGrantViewModels(e) {
+	set layout(e) {
 		I(ge, this, e);
 	}
-	get disabled() {
+	get accessGrantViewModels() {
 		return L(_e, this);
 	}
-	set disabled(e) {
+	set accessGrantViewModels(e) {
 		I(_e, this, e);
 	}
-	get showContainerScope() {
+	get disabled() {
 		return L(ve, this);
 	}
-	set showContainerScope(e) {
+	set disabled(e) {
 		I(ve, this, e);
 	}
-	get advancedSharingOpen() {
+	get showContainerScope() {
 		return L(ye, this);
 	}
-	set advancedSharingOpen(e) {
+	set showContainerScope(e) {
 		I(ye, this, e);
 	}
-	get searchValue() {
+	get advancedSharingOpen() {
 		return L(be, this);
 	}
-	set searchValue(e) {
+	set advancedSharingOpen(e) {
 		I(be, this, e);
+	}
+	get searchValue() {
+		return L(xe, this);
+	}
+	set searchValue(e) {
+		I(xe, this, e);
 	}
 	onSearchInput(e) {
 		let t = e.currentTarget;
@@ -713,85 +719,90 @@ new (Pe = (ge = /*#__PURE__*/ new WeakMap(), _e = /*#__PURE__*/ new WeakMap(), v
       </section>
     `;
 	}
-}, {e: [Te, De, ke, je, Ne, xe], c: [Ge, Se]} = ze(he, [
+}, {e: [Ee, Oe, Ae, Me, Pe, Ie, Se], c: [Je, Ce]} = He(he, [
 	[
-		we,
+		Te,
+		1,
+		"layout"
+	],
+	[
+		De,
 		1,
 		"accessGrantViewModels"
 	],
 	[
-		Ee,
+		ke,
 		1,
 		"disabled"
 	],
 	[
-		Oe,
+		je,
 		1,
 		"showContainerScope"
 	],
 	[
-		Ae,
+		Ne,
 		1,
 		"advancedSharingOpen"
 	],
 	[
-		Me,
+		Fe,
 		1,
 		"searchValue"
 	]
-], Ce, 0, void 0, pe), he), me = class extends We {
+], we, 0, void 0, pe), he), me = class extends qe {
 	constructor() {
-		super(Ge), Re(this, "styles", D), Se();
+		super(Je), Ve(this, "styles", D), Ce();
 	}
-}, Re(me, Pe, void 0), me)();
+}, Ve(me, Le, void 0), me)();
 // ~icons/lucide/link
-var Ke = class extends HTMLElement {
+var Ye = class extends HTMLElement {
 	constructor() {
 		super(), this.attachShadow({ mode: "open" }).innerHTML = "<style>:host { display: inline-flex; }</style><svg viewBox=\"0 0 24 24\" width=\"100%\" height=\"100%\" ><g fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"2\"><path d=\"M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71\"/><path d=\"M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71\"/></g></svg>";
 	}
 };
-customElements.get("icon-lucide-link") || customElements.define("icon-lucide-link", Ke);
+customElements.get("icon-lucide-link") || customElements.define("icon-lucide-link", Ye);
 // ~icons/lucide/globe-lock
-var qe = class extends HTMLElement {
+var Xe = class extends HTMLElement {
 	constructor() {
 		super(), this.attachShadow({ mode: "open" }).innerHTML = "<style>:host { display: inline-flex; }</style><svg viewBox=\"0 0 24 24\" width=\"100%\" height=\"100%\" ><g fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"2\"><path d=\"M15.686 15A14.5 14.5 0 0 1 12 22a14.5 14.5 0 0 1 0-20a10 10 0 1 0 9.542 13M2 12h8.5M20 6V4a2 2 0 1 0-4 0v2\"/><rect width=\"8\" height=\"5\" x=\"14\" y=\"6\" rx=\"1\"/></g></svg>";
 	}
 };
-customElements.get("icon-lucide-globe-lock") || customElements.define("icon-lucide-globe-lock", qe);
+customElements.get("icon-lucide-globe-lock") || customElements.define("icon-lucide-globe-lock", Xe);
 // ~icons/lucide/info
-var Je = class extends HTMLElement {
+var Ze = class extends HTMLElement {
 	constructor() {
 		super(), this.attachShadow({ mode: "open" }).innerHTML = "<style>:host { display: inline-flex; }</style><svg viewBox=\"0 0 24 24\" width=\"100%\" height=\"100%\" ><g fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"2\"><circle cx=\"12\" cy=\"12\" r=\"10\"/><path d=\"M12 16v-4m0-4h.01\"/></g></svg>";
 	}
 };
-customElements.get("icon-lucide-info") || customElements.define("icon-lucide-info", Je);
+customElements.get("icon-lucide-info") || customElements.define("icon-lucide-info", Ze);
 // src/components/access-control-modal/AccessControlGeneralAccess.styles.css
-var Ye = a`:host{& h2{color:var(--solid-ui-color-gray-900,#101828);font-size:var(--solid-ui-font-size-md,1rem);font-weight:600}& .access-grants-general{flex-direction:column;align-self:stretch;align-items:flex-start;gap:10px;padding:0 10px;display:flex;& solid-ui-combobox{--solid-ui-input-border-color:var(--solid-ui-color-slate-200,#e2e8f0)}& .access-grants-general-header{flex-direction:row;justify-content:space-between;align-self:stretch;align-items:center;gap:15px;display:flex;& .access-grants-copy-link-button-label{font-size:var(--solid-ui-font-size-xs,.75rem);font-weight:500}& .access-grants-copy-link-button icon-lucide-link{aspect-ratio:1;width:12px;height:12px}}& .access-grants-general-share{grid-template-columns:minmax(0,1fr) 150px 120px;align-self:stretch;align-items:start;gap:10px;display:grid;& .access-grants-general-share-content{flex-direction:row;grid-area:1/1;align-items:flex-start;gap:10px;display:flex;& .access-grants-general-share-icon{aspect-ratio:1;background:var(--solid-ui-color-violet-50,#f5f3ff);border-radius:50px;justify-content:center;align-items:center;width:30px;height:30px;padding:5px;display:flex}& .access-grants-general-share-icon-inner{aspect-ratio:1;flex-shrink:0;justify-content:center;align-items:center;width:20px;height:20px;padding:1.25px;display:flex;& .access-grants-general-share-icon-image{aspect-ratio:1;flex-shrink:0;width:17.5px;height:17.5px}}& .access-grants-general-share-text{flex:auto;min-width:0;& .access-grants-general-share-text-title{color:var(--solid-ui-color-gray-900,#101828);font-size:var(--solid-ui-font-size-xs,.75rem);align-items:center;gap:4px;font-weight:600;display:flex;& .access-grants-general-info-button{width:42px;height:42px;color:var(--solid-ui-color-gray-600,#4a5565);cursor:pointer;background:0 0;border:0;border-radius:50%;flex:0 0 42px;justify-content:center;align-items:center;padding:13px;display:inline-flex;&:hover,&:focus-visible{color:var(--solid-ui-color-gray-900,#101828);background:var(--solid-ui-color-slate-100,#f1f5f9)}& icon-lucide-info{width:16px;height:16px}}}}}& .access-grants-general-share-entries{flex-direction:column;grid-area:1/2/auto/4;gap:4px;display:flex}& .access-grants-general-share-entry{justify-content:flex-end;align-items:center;gap:10px;display:flex}& .access-scope-select{width:150px;min-width:150px;font-size:var(--solid-ui-font-size-xs,.75rem);font-weight:500}}}& .access-role-select--general{width:120px;min-width:120px;font-size:var(--solid-ui-font-size-xs,.75rem);flex:0 0 120px;font-weight:500}& .access-role-readonly{box-sizing:border-box;width:120px;min-width:120px;min-height:36px;color:var(--solid-ui-color-gray-600,#4a5565);font-size:var(--solid-ui-font-size-xs,.75rem);align-items:center;font-weight:500;display:inline-flex}& .access-role-select--compact{--solid-ui-input-border-color:transparent;max-width:100%;margin-top:0;display:block}& .access-grants-general-info-dialog{box-sizing:border-box;border:1px solid var(--solid-ui-color-slate-200,#e2e8f0);width:min(320px,100vw - 32px);max-width:min(320px,100vw - 32px);max-height:calc(100vh - 24px);color:var(--solid-ui-color-gray-700,#364153);font-size:var(--solid-ui-font-size-xs,.75rem);border-radius:6px;align-items:flex-start;gap:8px;margin:0;padding:16px;position:fixed;top:0;left:0;overflow:auto;&[open]{display:flex}& p{flex:1;margin:0}& .access-grants-general-info-dialog-close{width:42px;height:42px;color:var(--solid-ui-color-gray-900,#101828);cursor:pointer;background:0 0;border:0;border-radius:50%;flex:0 0 42px;justify-content:center;align-items:center;margin:-8px -8px 0 0;padding:13px;display:inline-flex;&:hover,&:focus-visible{background:var(--solid-ui-color-slate-100,#f1f5f9)}& icon-lucide-x{width:16px;height:16px}}}@media (width<=768px){& .access-grants-general{padding:0;& .access-grants-general-share{flex-direction:column;gap:8px;display:flex;& .access-grants-general-share-content{flex:none;width:100%}& .access-grants-general-share-entries{width:100%}& .access-grants-general-share-entry{flex-wrap:wrap;justify-content:flex-start}& .access-scope-select,& .access-role-select--general{flex:140px;width:auto;min-width:0}}}}}:host([layout=mobile]){& .access-grants-general{padding:0;& .access-grants-general-share{flex-direction:column;gap:8px;display:flex;& .access-grants-general-share-content{flex:none;width:100%}& .access-grants-general-share-entries{width:100%}& .access-grants-general-share-entry{flex-wrap:wrap;justify-content:flex-start}& .access-scope-select,& .access-role-select--general{flex:140px;width:auto;min-width:0}}}}`, Xe, Ze, Qe, $e, et, tt, nt, R, z, rt, it, at, ot, st, ct, lt, ut, dt, ft, pt, mt, ht, gt, _t, vt, yt, bt, xt, St, Ct, wt, Tt, Et, Dt, Ot, kt, At, jt, Mt, Nt, Pt, Ft, It, Lt, Rt, zt, Bt, Vt, Ht, Ut;
+var Qe = a`:host{& h2{color:var(--solid-ui-color-gray-900,#101828);font-size:var(--solid-ui-font-size-md,1rem);font-weight:600}& .access-grants-general{flex-direction:column;align-self:stretch;align-items:flex-start;gap:10px;padding:0 10px;display:flex;& solid-ui-combobox{--solid-ui-input-border-color:var(--solid-ui-color-slate-200,#e2e8f0)}& .access-grants-general-header{flex-direction:row;justify-content:space-between;align-self:stretch;align-items:center;gap:15px;display:flex;& .access-grants-copy-link-button-label{font-size:var(--solid-ui-font-size-xs,.75rem);font-weight:500}& .access-grants-copy-link-button icon-lucide-link{aspect-ratio:1;width:12px;height:12px}}& .access-grants-general-share{grid-template-columns:minmax(0,1fr) 150px 120px;align-self:stretch;align-items:start;gap:10px;display:grid;& .access-grants-general-share-content{flex-direction:row;grid-area:1/1;align-items:flex-start;gap:10px;display:flex;& .access-grants-general-share-icon{aspect-ratio:1;background:var(--solid-ui-color-violet-50,#f5f3ff);border-radius:50px;justify-content:center;align-items:center;width:30px;height:30px;padding:5px;display:flex}& .access-grants-general-share-icon-inner{aspect-ratio:1;flex-shrink:0;justify-content:center;align-items:center;width:20px;height:20px;padding:1.25px;display:flex;& .access-grants-general-share-icon-image{aspect-ratio:1;flex-shrink:0;width:17.5px;height:17.5px}}& .access-grants-general-share-text{flex:auto;min-width:0;& .access-grants-general-share-text-title{color:var(--solid-ui-color-gray-900,#101828);font-size:var(--solid-ui-font-size-xs,.75rem);align-items:center;gap:4px;font-weight:600;display:flex;& .access-grants-general-info-button{width:42px;height:42px;color:var(--solid-ui-color-gray-600,#4a5565);cursor:pointer;background:0 0;border:0;border-radius:50%;flex:0 0 42px;justify-content:center;align-items:center;padding:13px;display:inline-flex;&:hover,&:focus-visible{color:var(--solid-ui-color-gray-900,#101828);background:var(--solid-ui-color-slate-100,#f1f5f9)}& icon-lucide-info{width:16px;height:16px}}}}}& .access-grants-general-share-entries{flex-direction:column;grid-area:1/2/auto/4;gap:4px;display:flex}& .access-grants-general-share-entry{justify-content:flex-end;align-items:center;gap:10px;display:flex}& .access-scope-select{width:150px;min-width:150px;font-size:var(--solid-ui-font-size-xs,.75rem);font-weight:500}}}& .access-role-select--general{width:120px;min-width:120px;font-size:var(--solid-ui-font-size-xs,.75rem);flex:0 0 120px;font-weight:500}& .access-role-readonly{box-sizing:border-box;width:120px;min-width:120px;min-height:36px;color:var(--solid-ui-color-gray-600,#4a5565);font-size:var(--solid-ui-font-size-xs,.75rem);align-items:center;font-weight:500;display:inline-flex}& .access-role-select--compact{--solid-ui-input-border-color:transparent;max-width:100%;margin-top:0;display:block}& .access-grants-general-info-dialog{box-sizing:border-box;border:1px solid var(--solid-ui-color-slate-200,#e2e8f0);width:min(320px,100vw - 32px);max-width:min(320px,100vw - 32px);max-height:calc(100vh - 24px);color:var(--solid-ui-color-gray-700,#364153);font-size:var(--solid-ui-font-size-xs,.75rem);border-radius:6px;align-items:flex-start;gap:8px;margin:0;padding:16px;position:fixed;top:0;left:0;overflow:auto;&[open]{display:flex}& p{flex:1;margin:0}& .access-grants-general-info-dialog-close{width:42px;height:42px;color:var(--solid-ui-color-gray-900,#101828);cursor:pointer;background:0 0;border:0;border-radius:50%;flex:0 0 42px;justify-content:center;align-items:center;margin:-8px -8px 0 0;padding:13px;display:inline-flex;&:hover,&:focus-visible{background:var(--solid-ui-color-slate-100,#f1f5f9)}& icon-lucide-x{width:16px;height:16px}}}@media (width<=768px){& .access-grants-general{padding:0;& .access-grants-general-share{flex-direction:column;gap:8px;display:flex;& .access-grants-general-share-content{flex:none;width:100%}& .access-grants-general-share-entries{width:100%}& .access-grants-general-share-entry{flex-wrap:wrap;justify-content:flex-start}& .access-scope-select,& .access-role-select--general{flex:140px;width:auto;min-width:0}}}}}:host([layout=mobile]){& .access-grants-general{padding:0;& .access-grants-general-share{flex-direction:column;gap:8px;display:flex;& .access-grants-general-share-content{flex:none;width:100%}& .access-grants-general-share-entries{width:100%}& .access-grants-general-share-entry{flex-wrap:wrap;justify-content:flex-start}& .access-scope-select,& .access-role-select--general{flex:140px;width:auto;min-width:0}}}}`, $e, et, tt, nt, rt, it, R, z, at, ot, st, ct, lt, ut, dt, ft, pt, mt, ht, gt, _t, vt, yt, bt, xt, St, Ct, wt, Tt, Et, Dt, Ot, kt, At, jt, Mt, Nt, Pt, Ft, It, Lt, Rt, zt, Bt, Vt, Ht, Ut, Wt, Gt, Kt;
 function B(e, t, n) {
-	Wt(e, t), t.set(e, n);
+	qt(e, t), t.set(e, n);
 }
-function Wt(e, t) {
+function qt(e, t) {
 	if (t.has(e)) throw TypeError("Cannot initialize the same private elements twice on an object");
 }
 function V(e, t, n) {
-	return e.set(Gt(e, t), n), n;
+	return e.set(Jt(e, t), n), n;
 }
 function H(e, t) {
-	return e.get(Gt(e, t));
+	return e.get(Jt(e, t));
 }
-function Gt(e, t, n) {
+function Jt(e, t, n) {
 	if (typeof e == "function" ? e === t : e.has(t)) return arguments.length < 3 ? t : n;
 	throw TypeError("Private element is not present on this object");
 }
-function Kt(e, t, n) {
-	return (t = Jt(t)) in e ? Object.defineProperty(e, t, {
+function Yt(e, t, n) {
+	return (t = Zt(t)) in e ? Object.defineProperty(e, t, {
 		value: n,
 		enumerable: !0,
 		configurable: !0,
 		writable: !0
 	}) : e[t] = n, e;
 }
-function qt(e, t, n, r, i, a) {
+function Xt(e, t, n, r, i, a) {
 	function o(e, t, n) {
 		return function(r, i) {
 			return n && n(r), e[t].call(r, i);
@@ -814,13 +825,13 @@ function qt(e, t, n, r, i, a) {
 			n || Array.isArray(_) || (_ = [_]);
 			var b = {}, x = [], S = i === 3 ? "get" : i === 4 || p ? "set" : "value";
 			d ? (f || p ? b = {
-				get: Xt(function() {
+				get: $t(function() {
 					return v(this);
 				}, r, "get"),
 				set: function(e) {
 					t[4](this, e);
 				}
-			} : b[S] = v, f || Xt(b[S], r, i === 2 ? "" : S)) : f || (b = Object.getOwnPropertyDescriptor(e, r));
+			} : b[S] = v, f || $t(b[S], r, i === 2 ? "" : S)) : f || (b = Object.getOwnPropertyDescriptor(e, r));
 		}
 		for (var C = e, w = _.length - 1; w >= 0; w -= n ? 2 : 1) {
 			var T = _[w], E = n ? _[w - 1] : void 0, D = {}, O = {
@@ -880,7 +891,7 @@ function qt(e, t, n, r, i, a) {
 	if (arguments.length >= 6) var d = a[Symbol.metadata || Symbol.for("Symbol.metadata")];
 	var f = Object.create(d ?? null), p = function(e, t, n, r) {
 		var i, a, o = [], c = function(t) {
-			return Zt(t) === e;
+			return en(t) === e;
 		}, u = /* @__PURE__ */ new Map();
 		function d(e) {
 			e && o.push(s.bind(null, e));
@@ -894,7 +905,7 @@ function qt(e, t, n, r, i, a) {
 					if (!0 === x || x === 3 && m !== 4 || x === 4 && m !== 3) throw Error("Attempted to decorate a public method/accessor that has the same name as a previously decorated public method/accessor. This is not currently supported by the decorators plugin. Property name was: " + h);
 					u.set(b, !(m > 2) || m);
 				}
-				l(v ? e : e.prototype, p, _, g ? "#" + h : Jt(h), m, r, v ? a ||= [] : i ||= [], o, v, g, y, m === 1, v && g ? c : n);
+				l(v ? e : e.prototype, p, _, g ? "#" + h : Zt(h), m, r, v ? a ||= [] : i ||= [], o, v, g, y, m === 1, v && g ? c : n);
 			}
 		}
 		return d(i), d(a), o;
@@ -907,16 +918,16 @@ function qt(e, t, n, r, i, a) {
 		}
 	};
 }
-function Jt(e) {
-	var t = Yt(e, "string");
+function Zt(e) {
+	var t = Qt(e, "string");
 	return typeof t == "symbol" ? t : t + "";
 }
-function Yt(e, t) {
+function Qt(e, t) {
 	if (typeof e != "object" && typeof e != "function" || !e) return e;
-	for (var n, r, i = Yt.call, a = typeof Symbol < "u" && (n = e[Symbol.toPrimitive]) != null, o = a ? 1 : 2; o--;) if ((a || typeof (n = t === "string" == !o ? e.valueOf : e.toString) == "function") && (typeof (r = a ? i.call(n, e, t || "default") : i.call(n, e)) != "object" && typeof r != "function" || !r)) return r;
+	for (var n, r, i = Qt.call, a = typeof Symbol < "u" && (n = e[Symbol.toPrimitive]) != null, o = a ? 1 : 2; o--;) if ((a || typeof (n = t === "string" == !o ? e.valueOf : e.toString) == "function") && (typeof (r = a ? i.call(n, e, t || "default") : i.call(n, e)) != "object" && typeof r != "function" || !r)) return r;
 	throw TypeError(a ? "@@toPrimitive must return a primitive value." : "Cannot convert object to primitive value");
 }
-function Xt(e, t, n) {
+function $t(e, t, n) {
 	typeof t == "symbol" && (t = (t = t.description) === void 0 ? "" : "[" + t + "]");
 	try {
 		Object.defineProperty(e, "name", {
@@ -926,105 +937,105 @@ function Xt(e, t, n) {
 	} catch {}
 	return e;
 }
-function Zt(e) {
+function en(e) {
 	if (Object(e) !== e) throw TypeError("right-hand side of 'in' should be an object, got " + (e === null ? "null" : typeof e));
 	return e;
 }
-function Qt(e) {
+function tn(e) {
 	return e;
 }
-function $t(e) {
+function nn(e) {
 	return e === "folder" ? "Folder Only" : e === "contents" ? "Contents Only" : "Folder and Contents";
 }
-pt = [e("solid-ui-access-control-general-access")];
-var en;
-new (Ht = ($e = /*#__PURE__*/ new WeakMap(), et = /*#__PURE__*/ new WeakMap(), tt = /*#__PURE__*/ new WeakMap(), nt = /*#__PURE__*/ new WeakMap(), R = /*#__PURE__*/ new WeakMap(), z = /*#__PURE__*/ new WeakMap(), rt = /*#__PURE__*/ new WeakMap(), it = /*#__PURE__*/ new WeakMap(), at = /*#__PURE__*/ new WeakMap(), ot = /*#__PURE__*/ new WeakMap(), st = /*#__PURE__*/ new WeakMap(), ct = /*#__PURE__*/ new WeakMap(), lt = /*#__PURE__*/ new WeakMap(), ut = /*#__PURE__*/ new WeakMap(), Ut = (mt = r({ attribute: !1 }), gt = r({ attribute: !1 }), vt = r({ attribute: !1 }), bt = r({ type: Boolean }), St = r({ type: Boolean }), wt = r({ type: Boolean }), Et = r({ reflect: !0 }), Ot = r({ attribute: !1 }), At = r({ attribute: !1 }), Mt = r({ attribute: !1 }), Pt = r({ attribute: !1 }), It = o(), Rt = o(), Bt = y(".access-grants-general-info-dialog"), "subjectUri"), Qe = class extends (Xe = i) {
+gt = [e("solid-ui-access-control-general-access")];
+var rn;
+new (Gt = (nt = /*#__PURE__*/ new WeakMap(), rt = /*#__PURE__*/ new WeakMap(), it = /*#__PURE__*/ new WeakMap(), R = /*#__PURE__*/ new WeakMap(), z = /*#__PURE__*/ new WeakMap(), at = /*#__PURE__*/ new WeakMap(), ot = /*#__PURE__*/ new WeakMap(), st = /*#__PURE__*/ new WeakMap(), ct = /*#__PURE__*/ new WeakMap(), lt = /*#__PURE__*/ new WeakMap(), ut = /*#__PURE__*/ new WeakMap(), dt = /*#__PURE__*/ new WeakMap(), ft = /*#__PURE__*/ new WeakMap(), pt = /*#__PURE__*/ new WeakMap(), Kt = (_t = r({ attribute: !1 }), yt = r({ attribute: !1 }), xt = r({ attribute: !1 }), Ct = r({ type: Boolean }), Tt = r({ type: Boolean }), Dt = r({ type: Boolean }), kt = r({ reflect: !0 }), jt = r({ attribute: !1 }), Nt = r({ attribute: !1 }), Ft = r({ attribute: !1 }), Lt = r({ attribute: !1 }), zt = o(), Vt = o(), Ut = y(".access-grants-general-info-dialog"), "subjectUri"), tt = class extends ($e = i) {
 	constructor(...e) {
-		super(...e), B(this, $e, (dt(this), ht(this, void 0))), B(this, et, _t(this, "No Access")), B(this, tt, yt(this, "No Access")), B(this, nt, xt(this, !1)), B(this, R, Ct(this, !1)), B(this, z, Tt(this, !1)), B(this, rt, Dt(this, "desktop")), B(this, it, kt(this, "folder+contents")), B(this, at, jt(this, "folder+contents")), B(this, ot, Nt(this, [])), B(this, st, Ft(this, [])), B(this, ct, Lt(this, "")), B(this, lt, zt(this, "general-access-info-authenticated")), Kt(this, "informationAnchor", void 0), B(this, ut, Vt(this, null));
+		super(...e), B(this, nt, (mt(this), vt(this, void 0))), B(this, rt, bt(this, "No Access")), B(this, it, St(this, "No Access")), B(this, R, wt(this, !1)), B(this, z, Et(this, !1)), B(this, at, Ot(this, !1)), B(this, ot, At(this, "desktop")), B(this, st, Mt(this, "folder+contents")), B(this, ct, Pt(this, "folder+contents")), B(this, lt, It(this, [])), B(this, ut, Rt(this, [])), B(this, dt, Bt(this, "")), B(this, ft, Ht(this, "general-access-info-authenticated")), Yt(this, "informationAnchor", void 0), B(this, pt, Wt(this, null));
 	}
-	get [Ut]() {
-		return H($e, this);
-	}
-	set subjectUri(e) {
-		V($e, this, e);
-	}
-	get authenticatedAccessRoleValue() {
-		return H(et, this);
-	}
-	set authenticatedAccessRoleValue(e) {
-		V(et, this, e);
-	}
-	get publicAccessRoleValue() {
-		return H(tt, this);
-	}
-	set publicAccessRoleValue(e) {
-		V(tt, this, e);
-	}
-	get disabled() {
+	get [Kt]() {
 		return H(nt, this);
 	}
-	set disabled(e) {
+	set subjectUri(e) {
 		V(nt, this, e);
 	}
-	get showContainerScope() {
-		return H(R, this);
-	}
-	set showContainerScope(e) {
-		V(R, this, e);
-	}
-	get advancedSharingOpen() {
-		return H(z, this);
-	}
-	set advancedSharingOpen(e) {
-		V(z, this, e);
-	}
-	get layout() {
+	get authenticatedAccessRoleValue() {
 		return H(rt, this);
 	}
-	set layout(e) {
+	set authenticatedAccessRoleValue(e) {
 		V(rt, this, e);
 	}
-	get authenticatedAccessScope() {
+	get publicAccessRoleValue() {
 		return H(it, this);
 	}
-	set authenticatedAccessScope(e) {
+	set publicAccessRoleValue(e) {
 		V(it, this, e);
 	}
-	get publicAccessScope() {
+	get disabled() {
+		return H(R, this);
+	}
+	set disabled(e) {
+		V(R, this, e);
+	}
+	get showContainerScope() {
+		return H(z, this);
+	}
+	set showContainerScope(e) {
+		V(z, this, e);
+	}
+	get advancedSharingOpen() {
 		return H(at, this);
 	}
-	set publicAccessScope(e) {
+	set advancedSharingOpen(e) {
 		V(at, this, e);
 	}
-	get authenticatedAccessEntries() {
+	get layout() {
 		return H(ot, this);
 	}
-	set authenticatedAccessEntries(e) {
+	set layout(e) {
 		V(ot, this, e);
 	}
-	get publicAccessEntries() {
+	get authenticatedAccessScope() {
 		return H(st, this);
 	}
-	set publicAccessEntries(e) {
+	set authenticatedAccessScope(e) {
 		V(st, this, e);
 	}
-	get informationMessage() {
+	get publicAccessScope() {
 		return H(ct, this);
 	}
-	set informationMessage(e) {
+	set publicAccessScope(e) {
 		V(ct, this, e);
 	}
-	get informationTriggerId() {
+	get authenticatedAccessEntries() {
 		return H(lt, this);
 	}
-	set informationTriggerId(e) {
+	set authenticatedAccessEntries(e) {
 		V(lt, this, e);
 	}
-	get informationDialog() {
+	get publicAccessEntries() {
 		return H(ut, this);
 	}
-	set informationDialog(e) {
+	set publicAccessEntries(e) {
 		V(ut, this, e);
+	}
+	get informationMessage() {
+		return H(dt, this);
+	}
+	set informationMessage(e) {
+		V(dt, this, e);
+	}
+	get informationTriggerId() {
+		return H(ft, this);
+	}
+	set informationTriggerId(e) {
+		V(ft, this, e);
+	}
+	get informationDialog() {
+		return H(pt, this);
+	}
+	set informationDialog(e) {
+		V(pt, this, e);
 	}
 	onAuthenticatedRoleChange(e, t) {
 		this.dispatchGeneralRoleChange("authenticated-role-changed", "authenticated", e, t, g);
@@ -1092,7 +1103,7 @@ new (Ht = ($e = /*#__PURE__*/ new WeakMap(), et = /*#__PURE__*/ new WeakMap(), t
 		return s`
       <solid-ui-combobox
         class="access-role-select access-role-select--compact access-role-select--general access-grants-role access-grants-role--editable access-role-select--authenticated"
-        label=${`Access role for logged-in users (${$t(n)})`}
+        label=${`Access role for logged-in users (${nn(n)})`}
         .srOnlyLabel=${!0}
         .disabled=${this.disabled}
         .value=${t}
@@ -1119,7 +1130,7 @@ new (Ht = ($e = /*#__PURE__*/ new WeakMap(), et = /*#__PURE__*/ new WeakMap(), t
 		return s`
       <solid-ui-combobox
         class="access-role-select access-role-select--compact access-role-select--general access-grants-role access-grants-role--editable access-role-select--public"
-        label=${`Access role for anyone with the link (${$t(n)})`}
+        label=${`Access role for anyone with the link (${nn(n)})`}
         .srOnlyLabel=${!0}
         .disabled=${this.disabled}
         .value=${t}
@@ -1156,7 +1167,7 @@ new (Ht = ($e = /*#__PURE__*/ new WeakMap(), et = /*#__PURE__*/ new WeakMap(), t
 		return this.showContainerScope ? s`
         <solid-ui-combobox
           class="access-scope-select access-scope-select--compact"
-          label=${`Access scope for ${e === "authenticated" ? "logged-in users" : "anyone with the link"} (${$t(r)})`}
+          label=${`Access scope for ${e === "authenticated" ? "logged-in users" : "anyone with the link"} (${nn(r)})`}
           .srOnlyLabel=${!0}
           .disabled=${this.disabled || (e === "authenticated" ? this.authenticatedAccessEntries : this.publicAccessEntries).some((e) => e.role === "Mixed permissions")}
           .value=${r}
@@ -1269,109 +1280,109 @@ new (Ht = ($e = /*#__PURE__*/ new WeakMap(), et = /*#__PURE__*/ new WeakMap(), t
       </section>
     `;
 	}
-}, {e: [ht, _t, yt, xt, Ct, Tt, Dt, kt, jt, Nt, Ft, Lt, zt, Vt, dt], c: [en, ft]} = qt(Qe, [
+}, {e: [vt, bt, St, wt, Et, Ot, At, Mt, Pt, It, Rt, Bt, Ht, Wt, mt], c: [rn, ht]} = Xt(tt, [
 	[
-		mt,
+		_t,
 		1,
 		"subjectUri"
 	],
 	[
-		gt,
+		yt,
 		1,
 		"authenticatedAccessRoleValue"
 	],
 	[
-		vt,
+		xt,
 		1,
 		"publicAccessRoleValue"
 	],
 	[
-		bt,
+		Ct,
 		1,
 		"disabled"
 	],
 	[
-		St,
+		Tt,
 		1,
 		"showContainerScope"
 	],
 	[
-		wt,
+		Dt,
 		1,
 		"advancedSharingOpen"
 	],
 	[
-		Et,
+		kt,
 		1,
 		"layout"
 	],
 	[
-		Ot,
+		jt,
 		1,
 		"authenticatedAccessScope"
 	],
 	[
-		At,
+		Nt,
 		1,
 		"publicAccessScope"
 	],
 	[
-		Mt,
+		Ft,
 		1,
 		"authenticatedAccessEntries"
 	],
 	[
-		Pt,
+		Lt,
 		1,
 		"publicAccessEntries"
 	],
 	[
-		It,
+		zt,
 		1,
 		"informationMessage"
 	],
 	[
-		Rt,
+		Vt,
 		1,
 		"informationTriggerId"
 	],
 	[
-		Bt,
+		Ut,
 		1,
 		"informationDialog"
 	]
-], pt, 0, void 0, Xe), Qe), Ze = class extends Qt {
+], gt, 0, void 0, $e), tt), et = class extends tn {
 	constructor() {
-		super(en), Kt(this, "styles", Ye), ft();
+		super(rn), Yt(this, "styles", Qe), ht();
 	}
-}, Kt(Ze, Ht, void 0), Ze)();
+}, Yt(et, Gt, void 0), et)();
 // src/components/access-control-modal/AccessControlErrors.styles.css
-var tn = a`:host{contain:inline-size;width:100%;display:block;& solid-ui-error-state{contain:inline-size;width:100%;max-width:100%}& .access-control-save-errors{box-sizing:border-box;gap:8px;width:100%;margin:0;padding-left:0;list-style:none;display:grid;& li{min-width:0;color:var(--solid-ui-color-red-600,#be2e48);font-size:var(--solid-ui-font-size-sm,.875rem);gap:4px;line-height:1.4;display:grid}& .access-control-save-error-detail{overflow-wrap:anywhere;min-width:0;font-weight:500}& .access-control-save-error-message{overflow-wrap:anywhere;min-width:0}}@media (width<=768px){& .access-control-save-errors{gap:10px;& li{font-size:var(--solid-ui-font-size-xs,.75rem);gap:6px}}}}`, nn, rn, an, on, sn, cn, ln, un, dn, fn, pn, mn, hn, gn;
-function _n(e, t, n) {
-	vn(e, t), t.set(e, n);
+var an = a`:host{contain:inline-size;width:100%;display:block;& solid-ui-error-state{contain:inline-size;width:100%;max-width:100%}& .access-control-save-errors{box-sizing:border-box;gap:8px;width:100%;margin:0;padding-left:0;list-style:none;display:grid;& li{min-width:0;color:var(--solid-ui-color-red-600,#be2e48);font-size:var(--solid-ui-font-size-sm,.875rem);gap:4px;line-height:1.4;display:grid}& .access-control-save-error-detail{overflow-wrap:anywhere;min-width:0;font-weight:500}& .access-control-save-error-message{overflow-wrap:anywhere;min-width:0}}@media (width<=768px){& .access-control-save-errors{gap:10px;& li{font-size:var(--solid-ui-font-size-xs,.75rem);gap:6px}}}}:host([layout=mobile]){& .access-control-save-errors{gap:10px;& li{font-size:var(--solid-ui-font-size-xs,.75rem);gap:6px}}}`, on, sn, cn, ln, un, dn, fn, pn, mn, hn, gn, _n, vn, yn, bn, xn, Sn;
+function Cn(e, t, n) {
+	wn(e, t), t.set(e, n);
 }
-function vn(e, t) {
+function wn(e, t) {
 	if (t.has(e)) throw TypeError("Cannot initialize the same private elements twice on an object");
 }
-function yn(e, t, n) {
-	return e.set(xn(e, t), n), n;
+function Tn(e, t, n) {
+	return e.set(Dn(e, t), n), n;
 }
-function bn(e, t) {
-	return e.get(xn(e, t));
+function En(e, t) {
+	return e.get(Dn(e, t));
 }
-function xn(e, t, n) {
+function Dn(e, t, n) {
 	if (typeof e == "function" ? e === t : e.has(t)) return arguments.length < 3 ? t : n;
 	throw TypeError("Private element is not present on this object");
 }
-function Sn(e, t, n) {
-	return (t = wn(t)) in e ? Object.defineProperty(e, t, {
+function On(e, t, n) {
+	return (t = An(t)) in e ? Object.defineProperty(e, t, {
 		value: n,
 		enumerable: !0,
 		configurable: !0,
 		writable: !0
 	}) : e[t] = n, e;
 }
-function Cn(e, t, n, r, i, a) {
+function kn(e, t, n, r, i, a) {
 	function o(e, t, n) {
 		return function(r, i) {
 			return n && n(r), e[t].call(r, i);
@@ -1394,13 +1405,13 @@ function Cn(e, t, n, r, i, a) {
 			n || Array.isArray(_) || (_ = [_]);
 			var b = {}, x = [], S = i === 3 ? "get" : i === 4 || p ? "set" : "value";
 			d ? (f || p ? b = {
-				get: En(function() {
+				get: Mn(function() {
 					return v(this);
 				}, r, "get"),
 				set: function(e) {
 					t[4](this, e);
 				}
-			} : b[S] = v, f || En(b[S], r, i === 2 ? "" : S)) : f || (b = Object.getOwnPropertyDescriptor(e, r));
+			} : b[S] = v, f || Mn(b[S], r, i === 2 ? "" : S)) : f || (b = Object.getOwnPropertyDescriptor(e, r));
 		}
 		for (var C = e, w = _.length - 1; w >= 0; w -= n ? 2 : 1) {
 			var T = _[w], E = n ? _[w - 1] : void 0, D = {}, O = {
@@ -1460,7 +1471,7 @@ function Cn(e, t, n, r, i, a) {
 	if (arguments.length >= 6) var d = a[Symbol.metadata || Symbol.for("Symbol.metadata")];
 	var f = Object.create(d ?? null), p = function(e, t, n, r) {
 		var i, a, o = [], c = function(t) {
-			return Dn(t) === e;
+			return Nn(t) === e;
 		}, u = /* @__PURE__ */ new Map();
 		function d(e) {
 			e && o.push(s.bind(null, e));
@@ -1474,7 +1485,7 @@ function Cn(e, t, n, r, i, a) {
 					if (!0 === x || x === 3 && m !== 4 || x === 4 && m !== 3) throw Error("Attempted to decorate a public method/accessor that has the same name as a previously decorated public method/accessor. This is not currently supported by the decorators plugin. Property name was: " + h);
 					u.set(b, !(m > 2) || m);
 				}
-				l(v ? e : e.prototype, p, _, g ? "#" + h : wn(h), m, r, v ? a ||= [] : i ||= [], o, v, g, y, m === 1, v && g ? c : n);
+				l(v ? e : e.prototype, p, _, g ? "#" + h : An(h), m, r, v ? a ||= [] : i ||= [], o, v, g, y, m === 1, v && g ? c : n);
 			}
 		}
 		return d(i), d(a), o;
@@ -1487,16 +1498,16 @@ function Cn(e, t, n, r, i, a) {
 		}
 	};
 }
-function wn(e) {
-	var t = Tn(e, "string");
+function An(e) {
+	var t = jn(e, "string");
 	return typeof t == "symbol" ? t : t + "";
 }
-function Tn(e, t) {
+function jn(e, t) {
 	if (typeof e != "object" && typeof e != "function" || !e) return e;
-	for (var n, r, i = Tn.call, a = typeof Symbol < "u" && (n = e[Symbol.toPrimitive]) != null, o = a ? 1 : 2; o--;) if ((a || typeof (n = t === "string" == !o ? e.valueOf : e.toString) == "function") && (typeof (r = a ? i.call(n, e, t || "default") : i.call(n, e)) != "object" && typeof r != "function" || !r)) return r;
+	for (var n, r, i = jn.call, a = typeof Symbol < "u" && (n = e[Symbol.toPrimitive]) != null, o = a ? 1 : 2; o--;) if ((a || typeof (n = t === "string" == !o ? e.valueOf : e.toString) == "function") && (typeof (r = a ? i.call(n, e, t || "default") : i.call(n, e)) != "object" && typeof r != "function" || !r)) return r;
 	throw TypeError(a ? "@@toPrimitive must return a primitive value." : "Cannot convert object to primitive value");
 }
-function En(e, t, n) {
+function Mn(e, t, n) {
 	typeof t == "symbol" && (t = (t = t.description) === void 0 ? "" : "[" + t + "]");
 	try {
 		Object.defineProperty(e, "name", {
@@ -1506,30 +1517,36 @@ function En(e, t, n) {
 	} catch {}
 	return e;
 }
-function Dn(e) {
+function Nn(e) {
 	if (Object(e) !== e) throw TypeError("right-hand side of 'in' should be an object, got " + (e === null ? "null" : typeof e));
 	return e;
 }
-function On(e) {
+function Pn(e) {
 	return e;
 }
-un = [e("solid-ui-access-control-errors")];
-var kn;
-new (hn = (on = /*#__PURE__*/ new WeakMap(), sn = /*#__PURE__*/ new WeakMap(), gn = (dn = r({ attribute: !1 }), pn = r({ attribute: !1 }), "errors"), an = class extends (nn = i) {
+mn = [e("solid-ui-access-control-errors")];
+var Fn;
+new (xn = (ln = /*#__PURE__*/ new WeakMap(), un = /*#__PURE__*/ new WeakMap(), dn = /*#__PURE__*/ new WeakMap(), Sn = (hn = r({ reflect: !0 }), _n = r({ attribute: !1 }), yn = r({ attribute: !1 }), "layout"), cn = class extends (on = i) {
 	constructor(...e) {
-		super(...e), _n(this, on, (cn(this), fn(this, []))), _n(this, sn, mn(this, !0));
+		super(...e), Cn(this, ln, (fn(this), gn(this, "desktop"))), Cn(this, un, vn(this, [])), Cn(this, dn, bn(this, !0));
 	}
-	get [gn]() {
-		return bn(on, this);
+	get [Sn]() {
+		return En(ln, this);
+	}
+	set layout(e) {
+		Tn(ln, this, e);
+	}
+	get errors() {
+		return En(un, this);
 	}
 	set errors(e) {
-		yn(on, this, e);
+		Tn(un, this, e);
 	}
 	get successfulChangesRefreshed() {
-		return bn(sn, this);
+		return En(dn, this);
 	}
 	set successfulChangesRefreshed(e) {
-		yn(sn, this, e);
+		Tn(dn, this, e);
 	}
 	onClose(e) {
 		e.stopPropagation(), this.dispatchEvent(new CustomEvent("close", {
@@ -1569,30 +1586,38 @@ new (hn = (on = /*#__PURE__*/ new WeakMap(), sn = /*#__PURE__*/ new WeakMap(), g
       </solid-ui-error-state>
     `;
 	}
-}, {e: [fn, mn, cn], c: [kn, ln]} = Cn(an, [[
-	dn,
-	1,
-	"errors"
-], [
-	pn,
-	1,
-	"successfulChangesRefreshed"
-]], un, 0, void 0, nn), an), rn = class extends On {
+}, {e: [gn, vn, bn, fn], c: [Fn, pn]} = kn(cn, [
+	[
+		hn,
+		1,
+		"layout"
+	],
+	[
+		_n,
+		1,
+		"errors"
+	],
+	[
+		yn,
+		1,
+		"successfulChangesRefreshed"
+	]
+], mn, 0, void 0, on), cn), sn = class extends Pn {
 	constructor() {
-		super(kn), Sn(this, "styles", tn), ln();
+		super(Fn), On(this, "styles", an), pn();
 	}
-}, Sn(rn, hn, void 0), rn)();
+}, On(sn, xn, void 0), sn)();
 // src/components/access-control-modal/AdvancedSharingExitConfirmation.styles.css
-var An = a`:host{& .access-control-mode-confirmation-content{box-sizing:border-box;border-radius:5px;width:100%;max-width:540px;padding:15px;& p{margin:0;line-height:1.5}}& .access-control-mode-actions{justify-content:flex-end;gap:15px;width:100%;display:flex}}`, jn, Mn, Nn, Pn, Fn, In;
-function Ln(e, t, n) {
-	return (t = zn(t)) in e ? Object.defineProperty(e, t, {
+var In = a`:host{& .access-control-mode-confirmation-content{box-sizing:border-box;border-radius:5px;width:100%;max-width:540px;padding:15px;& p{margin:0;line-height:1.5}}& .access-control-mode-actions{justify-content:flex-end;gap:15px;width:100%;display:flex}}`, Ln, Rn, zn, Bn, Vn, Hn;
+function Un(e, t, n) {
+	return (t = Gn(t)) in e ? Object.defineProperty(e, t, {
 		value: n,
 		enumerable: !0,
 		configurable: !0,
 		writable: !0
 	}) : e[t] = n, e;
 }
-function Rn(e, t, n, r, i, a) {
+function Wn(e, t, n, r, i, a) {
 	function o(e, t, n) {
 		return function(r, i) {
 			return n && n(r), e[t].call(r, i);
@@ -1615,13 +1640,13 @@ function Rn(e, t, n, r, i, a) {
 			n || Array.isArray(_) || (_ = [_]);
 			var b = {}, x = [], S = i === 3 ? "get" : i === 4 || p ? "set" : "value";
 			d ? (f || p ? b = {
-				get: Vn(function() {
+				get: qn(function() {
 					return v(this);
 				}, r, "get"),
 				set: function(e) {
 					t[4](this, e);
 				}
-			} : b[S] = v, f || Vn(b[S], r, i === 2 ? "" : S)) : f || (b = Object.getOwnPropertyDescriptor(e, r));
+			} : b[S] = v, f || qn(b[S], r, i === 2 ? "" : S)) : f || (b = Object.getOwnPropertyDescriptor(e, r));
 		}
 		for (var C = e, w = _.length - 1; w >= 0; w -= n ? 2 : 1) {
 			var T = _[w], E = n ? _[w - 1] : void 0, D = {}, O = {
@@ -1681,7 +1706,7 @@ function Rn(e, t, n, r, i, a) {
 	if (arguments.length >= 6) var d = a[Symbol.metadata || Symbol.for("Symbol.metadata")];
 	var f = Object.create(d ?? null), p = function(e, t, n, r) {
 		var i, a, o = [], c = function(t) {
-			return Hn(t) === e;
+			return Jn(t) === e;
 		}, u = /* @__PURE__ */ new Map();
 		function d(e) {
 			e && o.push(s.bind(null, e));
@@ -1695,7 +1720,7 @@ function Rn(e, t, n, r, i, a) {
 					if (!0 === x || x === 3 && m !== 4 || x === 4 && m !== 3) throw Error("Attempted to decorate a public method/accessor that has the same name as a previously decorated public method/accessor. This is not currently supported by the decorators plugin. Property name was: " + h);
 					u.set(b, !(m > 2) || m);
 				}
-				l(v ? e : e.prototype, p, _, g ? "#" + h : zn(h), m, r, v ? a ||= [] : i ||= [], o, v, g, y, m === 1, v && g ? c : n);
+				l(v ? e : e.prototype, p, _, g ? "#" + h : Gn(h), m, r, v ? a ||= [] : i ||= [], o, v, g, y, m === 1, v && g ? c : n);
 			}
 		}
 		return d(i), d(a), o;
@@ -1708,16 +1733,16 @@ function Rn(e, t, n, r, i, a) {
 		}
 	};
 }
-function zn(e) {
-	var t = Bn(e, "string");
+function Gn(e) {
+	var t = Kn(e, "string");
 	return typeof t == "symbol" ? t : t + "";
 }
-function Bn(e, t) {
+function Kn(e, t) {
 	if (typeof e != "object" && typeof e != "function" || !e) return e;
-	for (var n, r, i = Bn.call, a = typeof Symbol < "u" && (n = e[Symbol.toPrimitive]) != null, o = a ? 1 : 2; o--;) if ((a || typeof (n = t === "string" == !o ? e.valueOf : e.toString) == "function") && (typeof (r = a ? i.call(n, e, t || "default") : i.call(n, e)) != "object" && typeof r != "function" || !r)) return r;
+	for (var n, r, i = Kn.call, a = typeof Symbol < "u" && (n = e[Symbol.toPrimitive]) != null, o = a ? 1 : 2; o--;) if ((a || typeof (n = t === "string" == !o ? e.valueOf : e.toString) == "function") && (typeof (r = a ? i.call(n, e, t || "default") : i.call(n, e)) != "object" && typeof r != "function" || !r)) return r;
 	throw TypeError(a ? "@@toPrimitive must return a primitive value." : "Cannot convert object to primitive value");
 }
-function Vn(e, t, n) {
+function qn(e, t, n) {
 	typeof t == "symbol" && (t = (t = t.description) === void 0 ? "" : "[" + t + "]");
 	try {
 		Object.defineProperty(e, "name", {
@@ -1727,16 +1752,16 @@ function Vn(e, t, n) {
 	} catch {}
 	return e;
 }
-function Hn(e) {
+function Jn(e) {
 	if (Object(e) !== e) throw TypeError("right-hand side of 'in' should be an object, got " + (e === null ? "null" : typeof e));
 	return e;
 }
-function Un(e) {
+function Yn(e) {
 	return e;
 }
-Fn = [e("solid-ui-advanced-sharing-exit-confirmation")];
-var Wn;
-new (In = (Nn = class extends (jn = t) {
+Vn = [e("solid-ui-advanced-sharing-exit-confirmation")];
+var Xn;
+new (Hn = (zn = class extends (Ln = t) {
 	dismiss() {
 		this.close();
 	}
@@ -1763,59 +1788,59 @@ new (In = (Nn = class extends (jn = t) {
       </solid-ui-dialog>
     `;
 	}
-}, [Wn, Pn] = Rn(Nn, [], Fn, 0, void 0, jn).c, Nn), Mn = class extends Un {
+}, [Xn, Bn] = Wn(zn, [], Vn, 0, void 0, Ln).c, zn), Rn = class extends Yn {
 	constructor() {
-		super(Wn), Ln(this, "styles", An), Pn();
+		super(Xn), Un(this, "styles", In), Bn();
 	}
-}, Ln(Mn, In, void 0), Mn)();
+}, Un(Rn, Hn, void 0), Rn)();
 // src/components/access-control-modal/AccessControlModal.styles.css
-var Gn = a`:host{& .access-control-sharing-state,& .access-control-contents-prompt{box-sizing:border-box;min-width:0;max-width:100%;font-size:var(--solid-ui-font-size-sm,.875rem);margin-bottom:16px;padding:10px;& p{overflow-wrap:anywhere;min-width:0;max-width:100%;color:var(--solid-ui-color-gray-600,#4a5565);margin:0;line-height:1.5}}& .access-control-sharing-state-panel,& .access-control-contents-prompt{box-sizing:border-box;min-width:0;max-width:100%;font-size:var(--solid-ui-font-size-sm,.875rem);border:1px solid var(--solid-ui-color-slate-200,#e2e8f0);background:var(--solid-ui-color-white,#fff);border-radius:5px;padding:10px 15px}& .access-control-sharing-state-panel{grid-template-columns:auto minmax(0,1fr);gap:10px;display:grid;& .access-control-sharing-state-icon{width:16px;height:16px;color:var(--solid-ui-color-gray-600,#4a5565);margin-top:2px}& .access-control-sharing-state-message{gap:10px;min-width:0;display:grid}& p{overflow-wrap:anywhere;min-width:0;max-width:100%}& .access-control-sharing-state-emphasis{font-weight:600}& .access-control-sharing-state-custom-row{flex-wrap:wrap;align-items:center;gap:8px;display:flex;& p{flex:auto}& solid-ui-button{--solid-ui-font-size-md:var(--solid-ui-font-size-sm,.875rem);flex:none}}}& .access-control-sharing-guidance{justify-content:space-between;align-items:center;gap:12px;min-width:0;display:flex;& p{overflow-wrap:anywhere;min-width:0;max-width:100%}& solid-ui-button{--solid-ui-font-size-md:var(--solid-ui-font-size-sm,.875rem);flex:none}}& .access-control-sharing-state-actions{flex-direction:column;justify-content:flex-end;align-items:flex-end;gap:8px;min-width:0;margin-top:10px;display:flex;& solid-ui-button{--solid-ui-font-size-md:var(--solid-ui-font-size-sm,.875rem);max-width:100%}}@media (width<=420px){& .access-control-sharing-guidance{flex-direction:column;align-items:flex-start;gap:8px;& solid-ui-button{align-self:flex-end}}}& .access-control-contents-prompt{& .access-control-contents-prompt-actions{flex-wrap:wrap;gap:8px;min-width:0;margin-top:10px;display:flex}& solid-ui-button{--solid-ui-font-size-md:var(--solid-ui-font-size-sm,.875rem);flex:0 auto;max-width:100%}}& .access-control-contents-prompt h2{margin-bottom:4px}& .access-control-footer-actions{justify-content:flex-end;align-items:center;gap:15px;width:100%;display:flex;&>solid-ui-button{min-width:132px}}@media (width<=380px){& .access-control-footer-actions{gap:8px;&>solid-ui-button{flex:1 1 0;min-width:0}}}}:host([layout=mobile]){& .access-control-sharing-guidance{flex-direction:column;align-items:flex-start;gap:8px;& solid-ui-button{align-self:flex-end}}& .access-control-footer-actions{gap:8px;&>solid-ui-button{flex:1 1 0;min-width:0}}}`, Kn = class extends HTMLElement {
+var Zn = a`:host{& .access-control-sharing-state,& .access-control-contents-prompt{box-sizing:border-box;min-width:0;max-width:100%;font-size:var(--solid-ui-font-size-sm,.875rem);margin-bottom:16px;padding:10px;& p{overflow-wrap:anywhere;min-width:0;max-width:100%;color:var(--solid-ui-color-gray-600,#4a5565);margin:0;line-height:1.5}}& .access-control-sharing-state-panel,& .access-control-contents-prompt{box-sizing:border-box;min-width:0;max-width:100%;font-size:var(--solid-ui-font-size-sm,.875rem);border:1px solid var(--solid-ui-color-slate-200,#e2e8f0);background:var(--solid-ui-color-white,#fff);border-radius:5px;padding:10px 15px}& .access-control-sharing-state-panel{grid-template-columns:auto minmax(0,1fr);gap:10px;display:grid;& .access-control-sharing-state-icon{width:16px;height:16px;color:var(--solid-ui-color-gray-600,#4a5565);margin-top:2px}& .access-control-sharing-state-message{gap:10px;min-width:0;display:grid}& p{overflow-wrap:anywhere;min-width:0;max-width:100%}& .access-control-sharing-state-emphasis{font-weight:600}& .access-control-sharing-state-custom-row{flex-wrap:wrap;align-items:center;gap:8px;display:flex;& p{flex:auto}& solid-ui-button{--solid-ui-font-size-md:var(--solid-ui-font-size-sm,.875rem);flex:none}}}& .access-control-sharing-guidance{justify-content:space-between;align-items:center;gap:12px;min-width:0;display:flex;& p{overflow-wrap:anywhere;min-width:0;max-width:100%}& solid-ui-button{--solid-ui-font-size-md:var(--solid-ui-font-size-sm,.875rem);flex:none}}& .access-control-sharing-state-actions{flex-direction:column;justify-content:flex-end;align-items:flex-end;gap:8px;min-width:0;margin-top:10px;display:flex;& solid-ui-button{--solid-ui-font-size-md:var(--solid-ui-font-size-sm,.875rem);max-width:100%}}@media (width<=420px){& .access-control-sharing-guidance{flex-direction:column;align-items:flex-start;gap:8px;& solid-ui-button{align-self:flex-end}}}& .access-control-contents-prompt{& .access-control-contents-prompt-actions{flex-wrap:wrap;gap:8px;min-width:0;margin-top:10px;display:flex}& solid-ui-button{--solid-ui-font-size-md:var(--solid-ui-font-size-sm,.875rem);flex:0 auto;max-width:100%}}& .access-control-contents-prompt h2{margin-bottom:4px}& .access-control-footer-actions{justify-content:flex-end;align-items:center;gap:15px;width:100%;display:flex;&>solid-ui-button{min-width:132px}}@media (width<=380px){& .access-control-footer-actions{gap:8px;&>solid-ui-button{flex:1 1 0;min-width:0}}}}:host([layout=mobile]){& .access-control-sharing-guidance{flex-direction:column;align-items:flex-start;gap:8px;& solid-ui-button{align-self:flex-end}}& .access-control-footer-actions{gap:8px;&>solid-ui-button{flex:1 1 0;min-width:0}}}`, Qn = class extends HTMLElement {
 	constructor() {
 		super(), this.attachShadow({ mode: "open" }).innerHTML = "<style>:host { display: inline-flex; }</style><svg viewBox=\"0 0 24 24\" width=\"100%\" height=\"100%\" ><g fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"2\"><path d=\"M15 13a3 3 0 1 0-6 0\"/><path d=\"M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H19a1 1 0 0 1 1 1v18a1 1 0 0 1-1 1H6.5a1 1 0 0 1 0-5H20\"/><circle cx=\"12\" cy=\"8\" r=\"2\"/></g></svg>";
 	}
 };
-customElements.get("icon-lucide-book-user") || customElements.define("icon-lucide-book-user", Kn);
+customElements.get("icon-lucide-book-user") || customElements.define("icon-lucide-book-user", Qn);
 // ~icons/lucide/user-round
-var qn = class extends HTMLElement {
+var $n = class extends HTMLElement {
 	constructor() {
 		super(), this.attachShadow({ mode: "open" }).innerHTML = "<style>:host { display: inline-flex; }</style><svg viewBox=\"0 0 24 24\" width=\"100%\" height=\"100%\" ><g fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"2\"><circle cx=\"12\" cy=\"8\" r=\"5\"/><path d=\"M20 21a8 8 0 0 0-16 0\"/></g></svg>";
 	}
 };
-customElements.get("icon-lucide-user-round") || customElements.define("icon-lucide-user-round", qn);
+customElements.get("icon-lucide-user-round") || customElements.define("icon-lucide-user-round", $n);
 // ~icons/lucide/users
-var Jn = class extends HTMLElement {
+var er = class extends HTMLElement {
 	constructor() {
 		super(), this.attachShadow({ mode: "open" }).innerHTML = "<style>:host { display: inline-flex; }</style><svg viewBox=\"0 0 24 24\" width=\"100%\" height=\"100%\" ><g fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"2\"><path d=\"M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2M16 3.128a4 4 0 0 1 0 7.744M22 21v-2a4 4 0 0 0-3-3.87\"/><circle cx=\"9\" cy=\"7\" r=\"4\"/></g></svg>";
 	}
 };
-customElements.get("icon-lucide-users") || customElements.define("icon-lucide-users", Jn);
+customElements.get("icon-lucide-users") || customElements.define("icon-lucide-users", er);
 // src/components/access-control-modal/AccessControlAddAccess.styles.css
-var Yn = a`:host{& .access-grants-form{font-size:var(--solid-ui-font-size-sm,.875rem);--access-role-select-width:129px;flex-direction:column;align-self:stretch;align-items:flex-start;gap:10px;padding:10px;display:flex;& p{color:var(--solid-ui-color-gray-600,#4a5565);line-height:1.5}& .access-grants-form-heading{justify-content:space-between;align-items:center;gap:12px;width:100%;display:flex}& .access-control-advanced-toggle{min-height:42px;color:var(--solid-ui-color-gray-600,#4a5565);cursor:pointer;font:inherit;background:0 0;border:0;flex:none;align-items:center;gap:8px;padding:8px 0;display:inline-flex;&:focus-visible{outline:var(--focus-indicator-width,2px) solid var(--solid-ui-color-primary,#7c4dff);outline-offset:2px}}& .access-control-switch-track{background:var(--solid-ui-color-gray-300,#d1d5dc);border-radius:999px;align-items:center;width:28px;height:16px;padding:2px;transition:background-color .12s;display:inline-flex}& .access-control-switch-thumb{background:var(--solid-ui-color-white,#fff);border-radius:50%;width:12px;height:12px;transition:transform .12s}& .access-control-advanced-toggle[aria-checked=true]{& .access-control-switch-track{background:var(--solid-ui-color-primary,#6d28d9)}& .access-control-switch-thumb{transform:translate(12px)}}& .access-grants-form-main{align-self:stretch;align-items:flex-start;gap:10px;display:flex;& .access-grants-input{border:1px solid var(--solid-ui-color-slate-200,#e2e8f0);background:var(--solid-ui-color-white,#fff);border-radius:5px;flex-direction:column;flex:auto;align-items:flex-start;gap:12px;min-width:0;padding:10px 15px;display:flex;& solid-ui-combobox{--solid-ui-input-border-color:var(--solid-ui-color-slate-200,#e2e8f0);--solid-ui-combobox-option-icon-size:13px;width:100%}& .access-principal-error{color:var(--solid-ui-color-red-700,#b42318);font-size:var(--solid-ui-font-size-xs,.75rem);margin:0;line-height:1.4}}}& .access-grants-pending{flex-wrap:wrap;align-items:center;gap:8px;min-height:42px;display:flex}& .access-grants-pending-item{border:1px solid var(--solid-ui-color-gray-300,#d1d5dc);background:var(--solid-ui-color-gray-50,#f9fafb);max-width:100%;color:var(--solid-ui-color-gray-700,#374151);border-radius:5px;align-items:center;gap:6px;padding:5px 10px;display:flex}& .access-grants-pending-item-label{text-overflow:ellipsis;white-space:nowrap;min-width:0;color:var(--solid-ui-color-gray-500,#6a7282);font-size:var(--solid-ui-font-size-xs,.75rem);line-height:1;overflow:hidden}& .access-grants-pending-item-remove{color:var(--solid-ui-color-gray-300,#d1d5dc);cursor:pointer;background:0 0;border:none;border-radius:999px;justify-content:center;align-items:center;padding:0;display:inline-flex;& icon-lucide-circle-x{width:14px;height:14px}}}& .access-role-select{max-width:100%;width:var(--access-role-select-width);--solid-ui-input-border-color:var(--solid-ui-color-slate-200,#e2e8f0);flex:none;margin-top:25px;display:block}& .access-role-select--top{margin-top:0}}@media (width<=768px){.access-grants-form-main{flex-direction:column}.access-grants-form-main .access-grants-input,.access-grants-form-main .access-role-select--top{box-sizing:border-box;width:100%}.access-grants-form-main .access-role-select--top{margin-top:0}}`, Xn, Zn, Qn, $n, er, tr, nr, rr, ir, ar, or, sr, cr, lr, ur, dr, fr, pr, mr, hr, gr, _r, vr, yr, br, xr, Sr, Cr, wr, Tr, Er, Dr, Or, kr, Ar;
+var tr = a`:host{& .access-grants-form{font-size:var(--solid-ui-font-size-sm,.875rem);--access-role-select-width:129px;flex-direction:column;align-self:stretch;align-items:flex-start;gap:10px;padding:10px;display:flex;& p{color:var(--solid-ui-color-gray-600,#4a5565);line-height:1.5}& .access-grants-form-heading{justify-content:space-between;align-items:center;gap:12px;width:100%;display:flex}& .access-control-advanced-toggle{min-height:42px;color:var(--solid-ui-color-gray-600,#4a5565);cursor:pointer;font:inherit;background:0 0;border:0;flex:none;align-items:center;gap:8px;padding:8px 0;display:inline-flex;&:focus-visible{outline:var(--focus-indicator-width,2px) solid var(--solid-ui-color-primary,#7c4dff);outline-offset:2px}}& .access-control-switch-track{background:var(--solid-ui-color-gray-300,#d1d5dc);border-radius:999px;align-items:center;width:28px;height:16px;padding:2px;transition:background-color .12s;display:inline-flex}& .access-control-switch-thumb{background:var(--solid-ui-color-white,#fff);border-radius:50%;width:12px;height:12px;transition:transform .12s}& .access-control-advanced-toggle[aria-checked=true]{& .access-control-switch-track{background:var(--solid-ui-color-primary,#6d28d9)}& .access-control-switch-thumb{transform:translate(12px)}}& .access-grants-form-main{align-self:stretch;align-items:flex-start;gap:10px;display:flex;& .access-grants-input{border:1px solid var(--solid-ui-color-slate-200,#e2e8f0);background:var(--solid-ui-color-white,#fff);border-radius:5px;flex-direction:column;flex:auto;align-items:flex-start;gap:12px;min-width:0;padding:10px 15px;display:flex;& solid-ui-combobox{--solid-ui-input-border-color:var(--solid-ui-color-slate-200,#e2e8f0);--solid-ui-combobox-option-icon-size:13px;width:100%}& .access-principal-error{color:var(--solid-ui-color-red-700,#b42318);font-size:var(--solid-ui-font-size-xs,.75rem);margin:0;line-height:1.4}}}& .access-grants-pending{flex-wrap:wrap;align-items:center;gap:8px;min-height:42px;display:flex}& .access-grants-pending-item{border:1px solid var(--solid-ui-color-gray-300,#d1d5dc);background:var(--solid-ui-color-gray-50,#f9fafb);max-width:100%;color:var(--solid-ui-color-gray-700,#374151);border-radius:5px;align-items:center;gap:6px;padding:5px 10px;display:flex}& .access-grants-pending-item-label{text-overflow:ellipsis;white-space:nowrap;min-width:0;color:var(--solid-ui-color-gray-500,#6a7282);font-size:var(--solid-ui-font-size-xs,.75rem);line-height:1;overflow:hidden}& .access-grants-pending-item-remove{color:var(--solid-ui-color-gray-300,#d1d5dc);cursor:pointer;background:0 0;border:none;border-radius:999px;justify-content:center;align-items:center;padding:0;display:inline-flex;& icon-lucide-circle-x{width:14px;height:14px}}}& .access-role-select{max-width:100%;width:var(--access-role-select-width);--solid-ui-input-border-color:var(--solid-ui-color-slate-200,#e2e8f0);flex:none;margin-top:25px;display:block}& .access-role-select--top{margin-top:0}}@media (width<=768px){.access-grants-form-main{flex-direction:column}.access-grants-form-main .access-grants-input,.access-grants-form-main .access-role-select--top{box-sizing:border-box;width:100%}.access-grants-form-main .access-role-select--top{margin-top:0}}:host([layout=mobile]){& .access-grants-form-main{flex-direction:column}& .access-grants-form-main .access-grants-input,& .access-grants-form-main .access-role-select--top{box-sizing:border-box;width:100%}& .access-grants-form-main .access-role-select--top{margin-top:0}}`, nr, rr, ir, ar, or, sr, cr, lr, ur, dr, fr, pr, mr, hr, gr, _r, vr, yr, br, xr, Sr, Cr, wr, Tr, Er, Dr, Or, kr, Ar, jr, Mr, Nr, Pr, Fr, Ir, Lr, Rr, zr;
 function U(e, t, n) {
-	jr(e, t), t.set(e, n);
+	Br(e, t), t.set(e, n);
 }
-function jr(e, t) {
+function Br(e, t) {
 	if (t.has(e)) throw TypeError("Cannot initialize the same private elements twice on an object");
 }
 function W(e, t, n) {
-	return e.set(Mr(e, t), n), n;
+	return e.set(Vr(e, t), n), n;
 }
 function G(e, t) {
-	return e.get(Mr(e, t));
+	return e.get(Vr(e, t));
 }
-function Mr(e, t, n) {
+function Vr(e, t, n) {
 	if (typeof e == "function" ? e === t : e.has(t)) return arguments.length < 3 ? t : n;
 	throw TypeError("Private element is not present on this object");
 }
-function Nr(e, t, n) {
-	return (t = Fr(t)) in e ? Object.defineProperty(e, t, {
+function Hr(e, t, n) {
+	return (t = Wr(t)) in e ? Object.defineProperty(e, t, {
 		value: n,
 		enumerable: !0,
 		configurable: !0,
 		writable: !0
 	}) : e[t] = n, e;
 }
-function Pr(e, t, n, r, i, a) {
+function Ur(e, t, n, r, i, a) {
 	function o(e, t, n) {
 		return function(r, i) {
 			return n && n(r), e[t].call(r, i);
@@ -1838,13 +1863,13 @@ function Pr(e, t, n, r, i, a) {
 			n || Array.isArray(_) || (_ = [_]);
 			var b = {}, x = [], S = i === 3 ? "get" : i === 4 || p ? "set" : "value";
 			d ? (f || p ? b = {
-				get: Lr(function() {
+				get: Kr(function() {
 					return v(this);
 				}, r, "get"),
 				set: function(e) {
 					t[4](this, e);
 				}
-			} : b[S] = v, f || Lr(b[S], r, i === 2 ? "" : S)) : f || (b = Object.getOwnPropertyDescriptor(e, r));
+			} : b[S] = v, f || Kr(b[S], r, i === 2 ? "" : S)) : f || (b = Object.getOwnPropertyDescriptor(e, r));
 		}
 		for (var C = e, w = _.length - 1; w >= 0; w -= n ? 2 : 1) {
 			var T = _[w], E = n ? _[w - 1] : void 0, D = {}, O = {
@@ -1904,7 +1929,7 @@ function Pr(e, t, n, r, i, a) {
 	if (arguments.length >= 6) var d = a[Symbol.metadata || Symbol.for("Symbol.metadata")];
 	var f = Object.create(d ?? null), p = function(e, t, n, r) {
 		var i, a, o = [], c = function(t) {
-			return Rr(t) === e;
+			return qr(t) === e;
 		}, u = /* @__PURE__ */ new Map();
 		function d(e) {
 			e && o.push(s.bind(null, e));
@@ -1918,7 +1943,7 @@ function Pr(e, t, n, r, i, a) {
 					if (!0 === x || x === 3 && m !== 4 || x === 4 && m !== 3) throw Error("Attempted to decorate a public method/accessor that has the same name as a previously decorated public method/accessor. This is not currently supported by the decorators plugin. Property name was: " + h);
 					u.set(b, !(m > 2) || m);
 				}
-				l(v ? e : e.prototype, p, _, g ? "#" + h : Fr(h), m, r, v ? a ||= [] : i ||= [], o, v, g, y, m === 1, v && g ? c : n);
+				l(v ? e : e.prototype, p, _, g ? "#" + h : Wr(h), m, r, v ? a ||= [] : i ||= [], o, v, g, y, m === 1, v && g ? c : n);
 			}
 		}
 		return d(i), d(a), o;
@@ -1931,16 +1956,16 @@ function Pr(e, t, n, r, i, a) {
 		}
 	};
 }
-function Fr(e) {
-	var t = Ir(e, "string");
+function Wr(e) {
+	var t = Gr(e, "string");
 	return typeof t == "symbol" ? t : t + "";
 }
-function Ir(e, t) {
+function Gr(e, t) {
 	if (typeof e != "object" && typeof e != "function" || !e) return e;
-	for (var n, r, i = Ir.call, a = typeof Symbol < "u" && (n = e[Symbol.toPrimitive]) != null, o = a ? 1 : 2; o--;) if ((a || typeof (n = t === "string" == !o ? e.valueOf : e.toString) == "function") && (typeof (r = a ? i.call(n, e, t || "default") : i.call(n, e)) != "object" && typeof r != "function" || !r)) return r;
+	for (var n, r, i = Gr.call, a = typeof Symbol < "u" && (n = e[Symbol.toPrimitive]) != null, o = a ? 1 : 2; o--;) if ((a || typeof (n = t === "string" == !o ? e.valueOf : e.toString) == "function") && (typeof (r = a ? i.call(n, e, t || "default") : i.call(n, e)) != "object" && typeof r != "function" || !r)) return r;
 	throw TypeError(a ? "@@toPrimitive must return a primitive value." : "Cannot convert object to primitive value");
 }
-function Lr(e, t, n) {
+function Kr(e, t, n) {
 	typeof t == "symbol" && (t = (t = t.description) === void 0 ? "" : "[" + t + "]");
 	try {
 		Object.defineProperty(e, "name", {
@@ -1950,77 +1975,83 @@ function Lr(e, t, n) {
 	} catch {}
 	return e;
 }
-function Rr(e) {
+function qr(e) {
 	if (Object(e) !== e) throw TypeError("right-hand side of 'in' should be an object, got " + (e === null ? "null" : typeof e));
 	return e;
 }
-function zr(e) {
+function Jr(e) {
 	return e;
 }
-function Br(e) {
+function Yr(e) {
 	if (e.sources.includes("contacts") || e.sources.includes("groups")) return s`<icon-lucide-book-user></icon-lucide-book-user>`;
 	if (e.sources.includes("friends")) return s`<icon-lucide-users></icon-lucide-users>`;
 	if (e.sources.includes("catalog")) return s`<icon-lucide-user-round></icon-lucide-user-round>`;
 }
-ur = [e("solid-ui-access-control-add-access")];
-var Vr;
-new (kr = ($n = /*#__PURE__*/ new WeakMap(), er = /*#__PURE__*/ new WeakMap(), tr = /*#__PURE__*/ new WeakMap(), nr = /*#__PURE__*/ new WeakMap(), rr = /*#__PURE__*/ new WeakMap(), ir = /*#__PURE__*/ new WeakMap(), ar = /*#__PURE__*/ new WeakMap(), or = /*#__PURE__*/ new WeakMap(), sr = /*#__PURE__*/ new WeakMap(), Ar = (dr = r({ attribute: !1 }), pr = r({ attribute: !1 }), hr = r({ attribute: !1 }), _r = r({ attribute: !1 }), yr = r({ type: Boolean }), xr = r({ attribute: !1 }), Cr = r({ type: Boolean }), Tr = r({ type: Boolean }), Dr = y(".access-role-select--top"), "principalInputValue"), Qn = class extends (Xn = i) {
+_r = [e("solid-ui-access-control-add-access")];
+var Xr;
+new (Rr = (ar = /*#__PURE__*/ new WeakMap(), or = /*#__PURE__*/ new WeakMap(), sr = /*#__PURE__*/ new WeakMap(), cr = /*#__PURE__*/ new WeakMap(), lr = /*#__PURE__*/ new WeakMap(), ur = /*#__PURE__*/ new WeakMap(), dr = /*#__PURE__*/ new WeakMap(), fr = /*#__PURE__*/ new WeakMap(), pr = /*#__PURE__*/ new WeakMap(), mr = /*#__PURE__*/ new WeakMap(), zr = (vr = r({ reflect: !0 }), br = r({ attribute: !1 }), Sr = r({ attribute: !1 }), wr = r({ attribute: !1 }), Er = r({ attribute: !1 }), Or = r({ type: Boolean }), Ar = r({ attribute: !1 }), Mr = r({ type: Boolean }), Pr = r({ type: Boolean }), Ir = y(".access-role-select--top"), "layout"), ir = class extends (nr = i) {
 	constructor(...e) {
-		super(...e), U(this, $n, (cr(this), fr(this, ""))), U(this, er, mr(this, "No Access")), U(this, tr, gr(this, [])), U(this, nr, vr(this, "")), U(this, rr, br(this, !1)), U(this, ir, Sr(this, null)), U(this, ar, wr(this, !1)), U(this, or, Er(this, !1)), U(this, sr, Or(this, null));
+		super(...e), U(this, ar, (hr(this), yr(this, "desktop"))), U(this, or, xr(this, "")), U(this, sr, Cr(this, "No Access")), U(this, cr, Tr(this, [])), U(this, lr, Dr(this, "")), U(this, ur, kr(this, !1)), U(this, dr, jr(this, null)), U(this, fr, Nr(this, !1)), U(this, pr, Fr(this, !1)), U(this, mr, Lr(this, null));
 	}
-	get [Ar]() {
-		return G($n, this);
-	}
-	set principalInputValue(e) {
-		W($n, this, e);
-	}
-	get addAccessRoleValue() {
-		return G(er, this);
-	}
-	set addAccessRoleValue(e) {
-		W(er, this, e);
-	}
-	get pendingAccessGrants() {
-		return G(tr, this);
-	}
-	set pendingAccessGrants(e) {
-		W(tr, this, e);
-	}
-	get inputError() {
-		return G(nr, this);
-	}
-	set inputError(e) {
-		W(nr, this, e);
-	}
-	get disabled() {
-		return G(rr, this);
-	}
-	set disabled(e) {
-		W(rr, this, e);
-	}
-	get asyncOptionsProvider() {
-		return G(ir, this);
-	}
-	set asyncOptionsProvider(e) {
-		W(ir, this, e);
-	}
-	get showAdvancedToggle() {
+	get [zr]() {
 		return G(ar, this);
 	}
-	set showAdvancedToggle(e) {
+	set layout(e) {
 		W(ar, this, e);
 	}
-	get advancedSharingOpen() {
+	get principalInputValue() {
 		return G(or, this);
 	}
-	set advancedSharingOpen(e) {
+	set principalInputValue(e) {
 		W(or, this, e);
 	}
-	get roleCombobox() {
+	get addAccessRoleValue() {
 		return G(sr, this);
 	}
-	set roleCombobox(e) {
+	set addAccessRoleValue(e) {
 		W(sr, this, e);
+	}
+	get pendingAccessGrants() {
+		return G(cr, this);
+	}
+	set pendingAccessGrants(e) {
+		W(cr, this, e);
+	}
+	get inputError() {
+		return G(lr, this);
+	}
+	set inputError(e) {
+		W(lr, this, e);
+	}
+	get disabled() {
+		return G(ur, this);
+	}
+	set disabled(e) {
+		W(ur, this, e);
+	}
+	get asyncOptionsProvider() {
+		return G(dr, this);
+	}
+	set asyncOptionsProvider(e) {
+		W(dr, this, e);
+	}
+	get showAdvancedToggle() {
+		return G(fr, this);
+	}
+	set showAdvancedToggle(e) {
+		W(fr, this, e);
+	}
+	get advancedSharingOpen() {
+		return G(pr, this);
+	}
+	set advancedSharingOpen(e) {
+		W(pr, this, e);
+	}
+	get roleCombobox() {
+		return G(mr, this);
+	}
+	set roleCombobox(e) {
+		W(mr, this, e);
 	}
 	focusAdvancedToggle() {
 		this.renderRoot.querySelector(".access-control-advanced-toggle")?.focus();
@@ -2157,59 +2188,64 @@ new (kr = ($n = /*#__PURE__*/ new WeakMap(), er = /*#__PURE__*/ new WeakMap(), t
       </div>
     ` : n;
 	}
-}, {e: [fr, mr, gr, vr, br, Sr, wr, Er, Or, cr], c: [Vr, lr]} = Pr(Qn, [
+}, {e: [yr, xr, Cr, Tr, Dr, kr, jr, Nr, Fr, Lr, hr], c: [Xr, gr]} = Ur(ir, [
 	[
-		dr,
+		vr,
+		1,
+		"layout"
+	],
+	[
+		br,
 		1,
 		"principalInputValue"
 	],
 	[
-		pr,
+		Sr,
 		1,
 		"addAccessRoleValue"
 	],
 	[
-		hr,
+		wr,
 		1,
 		"pendingAccessGrants"
 	],
 	[
-		_r,
+		Er,
 		1,
 		"inputError"
 	],
 	[
-		yr,
+		Or,
 		1,
 		"disabled"
 	],
 	[
-		xr,
+		Ar,
 		1,
 		"asyncOptionsProvider"
 	],
 	[
-		Cr,
+		Mr,
 		1,
 		"showAdvancedToggle"
 	],
 	[
-		Tr,
+		Pr,
 		1,
 		"advancedSharingOpen"
 	],
 	[
-		Dr,
+		Ir,
 		1,
 		"roleCombobox"
 	]
-], ur, 0, void 0, Xn), Qn), Zn = class extends zr {
+], _r, 0, void 0, nr), ir), rr = class extends Jr {
 	constructor() {
-		super(Vr), Nr(this, "styles", Yn), lr();
+		super(Xr), Hr(this, "styles", tr), gr();
 	}
-}, Nr(Zn, kr, void 0), Zn)();
+}, Hr(rr, Rr, void 0), rr)();
 // src/components/access-control-modal/helpers.ts
-function Hr(e) {
+function Zr(e) {
 	try {
 		let t = new URL(e);
 		return (t.protocol === "http:" || t.protocol === "https:") && !!t.hostname;
@@ -2217,21 +2253,21 @@ function Hr(e) {
 		return !1;
 	}
 }
-function Ur(e) {
-	if (!Hr(e)) return !1;
+function Qr(e) {
+	if (!Zr(e)) return !1;
 	let t = new URL(e);
 	return t.pathname === "/" && !t.search && !t.hash && !t.username && !t.password;
 }
-function Wr(e) {
+function $r(e) {
 	let t = e.trim();
-	if (t && !Hr(t)) try {
+	if (t && !Zr(t)) try {
 		let e = new URL(`https://${t}`), n = e.protocol === "http:" || e.protocol === "https:", r = e.pathname === "/" && !e.search && !e.hash, i = e.hostname.includes(".") || e.hostname.includes(":");
 		return n && r && i && !e.username && !e.password ? e.origin : void 0;
 	} catch {
 		return;
 	}
 }
-function Gr(e, t) {
+function ei(e, t) {
 	let n = /* @__PURE__ */ new Map();
 	for (let r of e) {
 		let e = t(r);
@@ -2239,26 +2275,26 @@ function Gr(e, t) {
 	}
 	return [...n.values()];
 }
-function Kr(e) {
-	return Gr(e, (e) => e.value);
+function ti(e) {
+	return ei(e, (e) => e.value);
 }
 // src/components/access-control-modal/accessTargetResolver.ts
-var qr = [
+var ni = [
 	"contacts",
 	"friends",
 	"groups"
 ];
-async function Jr(e) {
-	let t = Wr(e);
+async function ri(e) {
+	let t = $r(e);
 	return t ? {
 		kind: "origin",
 		subjectValue: t
-	} : Ur(e) ? {
+	} : Qr(e) ? {
 		kind: "origin",
 		subjectValue: new URL(e).origin
 	} : await _.acl.classifyAccessControlSubject(e);
 }
-async function Yr(e, t) {
+async function ii(e, t) {
 	if (!e || e.kind === "origin") return e?.subjectValue;
 	let n = d(e.subjectValue);
 	await _.store.fetcher.load(n.doc());
@@ -2266,10 +2302,10 @@ async function Yr(e, t) {
 	if (!r || r === e.subjectValue) throw Error("The access target has no usable display label.");
 	return r;
 }
-async function Xr(e, t) {
-	let n = await Jr(e);
+async function ai(e, t) {
+	let n = await ri(e);
 	if (!n) return;
-	let r = await Yr(n, t);
+	let r = await ii(n, t);
 	if (r) return {
 		subjectType: n.kind,
 		subjectValue: n.subjectValue,
@@ -2277,40 +2313,40 @@ async function Xr(e, t) {
 		targetKind: n.kind === "origin" ? "origin" : void 0
 	};
 }
-async function Zr(e) {
-	let t = await Xr(e);
+async function oi(e) {
+	let t = await ai(e);
 	return t ? {
 		label: t.label,
 		value: e
 	} : void 0;
 }
-function Qr(e, t) {
+function si(e, t) {
 	return {
 		label: t,
 		value: e.uri,
 		subjectType: e.subjectType,
-		icon: Br(e)
+		icon: Yr(e)
 	};
 }
-async function $r(e) {
-	let t = Wr(e);
+async function ci(e) {
+	let t = $r(e);
 	if (t) return [{
 		label: `Use origin ${t}`,
 		value: t,
 		targetKind: "origin",
 		icon: s`<icon-lucide-globe></icon-lucide-globe>`
 	}];
-	if (!Hr(e)) return [];
-	if (Ur(e)) return [{
+	if (!Zr(e)) return [];
+	if (Qr(e)) return [{
 		label: `Use origin ${new URL(e).origin}`,
 		value: new URL(e).origin,
 		targetKind: "origin",
 		icon: s`<icon-lucide-globe></icon-lucide-globe>`
 	}];
-	let n = await Zr(e);
-	return Kr(n ? [n] : []);
+	let n = await oi(e);
+	return ti(n ? [n] : []);
 }
-async function ei(e) {
+async function li(e) {
 	try {
 		let t = _.authn.currentUser();
 		if (!t) return [];
@@ -2318,7 +2354,7 @@ async function ei(e) {
 		let n = _.store;
 		return n.each(t, v.acl("trustedApp")).flatMap((t) => {
 			let r = n.any(t, v.acl("origin"));
-			if (!r || !Ur(r.value)) return [];
+			if (!r || !Qr(r.value)) return [];
 			let i = new URL(r.value).origin;
 			return e && !`${i} trusted app`.toLowerCase().includes(e.toLowerCase()) ? [] : [{
 				label: `Trusted app: ${i}`,
@@ -2331,19 +2367,19 @@ async function ei(e) {
 		return [];
 	}
 }
-function ti(e) {
+function ui(e) {
 	return e.length ? e : [{
 		label: "Type at least 2 characters to search",
 		value: "",
 		selectable: !1
 	}];
 }
-var ni = b(async (e) => {
-	let t = e.trim(), n = await $r(t), r = await ei(t);
-	if (t.length < 2) return Gr([
+var di = b(async (e) => {
+	let t = e.trim(), n = await ci(t), r = await li(t);
+	if (t.length < 2) return ei([
 		...n,
 		...r,
-		...ti(n)
+		...ui(n)
 	], (e) => {
 		let t = e;
 		return typeof t.value == "string" ? `${t.value}:${t.targetKind ?? "default"}` : void 0;
@@ -2352,7 +2388,7 @@ var ni = b(async (e) => {
 	try {
 		i = await _.directory.search({
 			query: t,
-			sources: qr
+			sources: ni
 		});
 	} catch (e) {
 		if (!n.length && !r.length) throw e;
@@ -2360,8 +2396,8 @@ var ni = b(async (e) => {
 	let a = i.map((e) => ({
 		entry: e,
 		label: e.label
-	})).filter((e) => e !== void 0).map(({ entry: e, label: t }) => Qr(e, t));
-	return Gr([
+	})).filter((e) => e !== void 0).map(({ entry: e, label: t }) => si(e, t));
+	return ei([
 		...n,
 		...r,
 		...a
@@ -2371,7 +2407,7 @@ var ni = b(async (e) => {
 	});
 });
 // src/components/access-control-modal/applyAccessChanges.ts
-async function ri(e, t, n = {}) {
+async function fi(e, t, n = {}) {
 	let r = [], i = new URL(e).pathname.endsWith("/"), a = n.containerScope ?? (i ? "folder+contents" : "file"), o = _.acl, s = {
 		file: o.planGrant,
 		container: o.planGrantContainer,
@@ -2383,12 +2419,12 @@ async function ri(e, t, n = {}) {
 		contents: o.planRevokeContainerContents,
 		"folder+contents": o.planRevoke
 	}, l = [...t].sort((e, t) => Number(K(t.role)) - Number(K(e.role)) || Number(q(e)) - Number(q(t))), u = /* @__PURE__ */ new Map();
-	for (let t of l) if (i && q(t) && ii(t, l)) try {
-		let n = ai(t.scope ?? a);
+	for (let t of l) if (i && q(t) && pi(t, l)) try {
+		let n = mi(t.scope ?? a);
 		u.set(t, { plan: await o.planChangeContainerAccess(e, t.subject, {
 			previousScope: t.previousScope,
 			scope: n === "container" ? "folder" : n === "file" ? t.previousScope : n,
-			modes: si(oi(t.subject, t.role)),
+			modes: gi(hi(t.subject, t.role)),
 			authorizationIds: t.authorizationIds
 		}) });
 	} catch (e) {
@@ -2397,21 +2433,21 @@ async function ri(e, t, n = {}) {
 	let d = [...u.values()].some((e) => e.error !== void 0), f = /* @__PURE__ */ new Set();
 	for (let t of l) {
 		if (f.has(t)) continue;
-		let { subject: n, role: m, scope: h, previousScope: g } = t, _ = ai(i ? h ?? a : "file"), v = i ? p(t, l, f) : void 0;
+		let { subject: n, role: m, scope: h, previousScope: g } = t, _ = mi(i ? h ?? a : "file"), v = i ? p(t, l, f) : void 0;
 		v && f.add(v);
 		try {
 			let r = u.get(t);
 			if (r?.error) throw r.error;
 			if (d && (!K(m) || q(t))) throw Error("Access change was not applied because a replacement Control grant failed.");
-			let a = m === "No Access" || m === "Mixed permissions" ? void 0 : oi(n, m), l = r?.plan ?? (v && g && h && v.previousScope && v.scope ? await o.planSwapContainerAccess(e, n, [{
+			let a = m === "No Access" || m === "Mixed permissions" ? void 0 : hi(n, m), l = r?.plan ?? (v && g && h && v.previousScope && v.scope ? await o.planSwapContainerAccess(e, n, [{
 				previousScope: g,
 				scope: h,
-				modes: si(a),
+				modes: gi(a),
 				authorizationIds: t.authorizationIds
 			}, {
 				previousScope: v.previousScope,
 				scope: v.scope,
-				modes: si(oi(n, v.role)),
+				modes: gi(hi(n, v.role)),
 				authorizationIds: v.authorizationIds
 			}]) : i && g ? await o.planChangeContainerAccess(e, n, {
 				previousScope: g,
@@ -2419,7 +2455,7 @@ async function ri(e, t, n = {}) {
 				modes: a,
 				revoke: m === "No Access",
 				authorizationIds: t.authorizationIds
-			}) : m === "No Access" ? await c[_](e, n) : await s[_](e, n, si(a)));
+			}) : m === "No Access" ? await c[_](e, n) : await s[_](e, n, gi(a)));
 			await o.applyPlan(l);
 		} catch (e) {
 			(K(m) || v && K(v.role)) && (d = !0);
@@ -2428,7 +2464,7 @@ async function ri(e, t, n = {}) {
 				targetUri: n.subject.iri,
 				label: n.label,
 				role: n.role,
-				scope: ai(i ? n.scope ?? a : "file"),
+				scope: mi(i ? n.scope ?? a : "file"),
 				message: e instanceof Error ? e.message : "Unable to apply access change."
 			});
 		}
@@ -2444,13 +2480,13 @@ function K(e) {
 function q(e) {
 	return !K(e.role) || !e.previousScope || !e.scope ? !1 : e.previousScope === "folder+contents" ? e.scope === "folder" || e.scope === "contents" : e.previousScope === "folder" && e.scope === "contents" || e.previousScope === "contents" && e.scope === "folder";
 }
-function ii(e, t) {
+function pi(e, t) {
 	return t.some((t) => t !== e && q(t) && t.subject.type === e.subject.type && t.subject.iri !== e.subject.iri && t.previousScope === e.scope && t.scope === e.previousScope);
 }
-function ai(e) {
+function mi(e) {
 	return e === "folder" ? "container" : e;
 }
-function oi(e, t) {
+function hi(e, t) {
 	if (t === "Mixed permissions") throw Error("Choose an access role before adding access.");
 	if (e.type === "agentClass" && e.iri === p.iri) {
 		let e = h.find((e) => e === t);
@@ -2459,12 +2495,12 @@ function oi(e, t) {
 	}
 	return _.acl.modesFromRole(t);
 }
-function si(e) {
+function gi(e) {
 	if (!e) throw Error("Choose an access role before adding access.");
 	return e;
 }
 // src/components/access-control-modal/buildAccessChanges.ts
-function ci({ pendingAccessGrants: e, generalAccessChanges: t, changedAccessGrants: n }) {
+function _i({ pendingAccessGrants: e, generalAccessChanges: t, changedAccessGrants: n }) {
 	let r = n.flatMap(({ authorizations: e, subjects: t, role: n, scope: r, initialScope: i, initialRole: a }) => t.map((o) => ({
 		subject: o,
 		role: n,
@@ -2514,32 +2550,32 @@ function ci({ pendingAccessGrants: e, generalAccessChanges: t, changedAccessGran
 	});
 }
 // src/components/access-control-modal/AccessControlModal.ts
-var li, ui, di, fi, pi, mi, hi, gi, _i, vi, yi, bi, xi, Si, Ci, wi, Ti, Ei, Di, Oi, ki, Ai, ji, Mi, J, Ni, Pi, Fi, Ii, Li, Ri, zi, Bi, Vi, Hi, Ui, Wi, Gi, Ki, qi, Ji, Yi, Xi, Zi, Qi, $i, ea, ta, na, ra, ia, aa, oa, sa, ca, la, ua, da, fa, pa, ma, ha, ga, _a, va, ya, ba, xa, Sa, Ca, wa, Ta, Ea, Da;
+var vi, yi, bi, xi, Si, Ci, wi, Ti, Ei, Di, Oi, ki, Ai, ji, Mi, Ni, Pi, Fi, J, Ii, Li, Ri, zi, Bi, Vi, Hi, Ui, Wi, Gi, Ki, qi, Ji, Yi, Xi, Zi, Qi, $i, ea, ta, na, ra, ia, aa, oa, sa, ca, la, ua, da, fa, pa, ma, ha, ga, _a, va, ya, ba, xa, Sa, Ca, wa, Ta, Ea, Da, Oa, ka, Aa, ja, Ma, Na, Pa, Fa, Ia;
 function Y(e, t, n) {
-	Oa(e, t), t.set(e, n);
+	La(e, t), t.set(e, n);
 }
-function Oa(e, t) {
+function La(e, t) {
 	if (t.has(e)) throw TypeError("Cannot initialize the same private elements twice on an object");
 }
 function X(e, t, n) {
-	return e.set(ka(e, t), n), n;
+	return e.set(Ra(e, t), n), n;
 }
 function Z(e, t) {
-	return e.get(ka(e, t));
+	return e.get(Ra(e, t));
 }
-function ka(e, t, n) {
+function Ra(e, t, n) {
 	if (typeof e == "function" ? e === t : e.has(t)) return arguments.length < 3 ? t : n;
 	throw TypeError("Private element is not present on this object");
 }
 function Q(e, t, n) {
-	return (t = ja(t)) in e ? Object.defineProperty(e, t, {
+	return (t = Ba(t)) in e ? Object.defineProperty(e, t, {
 		value: n,
 		enumerable: !0,
 		configurable: !0,
 		writable: !0
 	}) : e[t] = n, e;
 }
-function Aa(e, t, n, r, i, a) {
+function za(e, t, n, r, i, a) {
 	function o(e, t, n) {
 		return function(r, i) {
 			return n && n(r), e[t].call(r, i);
@@ -2562,13 +2598,13 @@ function Aa(e, t, n, r, i, a) {
 			n || Array.isArray(_) || (_ = [_]);
 			var b = {}, x = [], S = i === 3 ? "get" : i === 4 || p ? "set" : "value";
 			d ? (f || p ? b = {
-				get: Na(function() {
+				get: Ha(function() {
 					return v(this);
 				}, r, "get"),
 				set: function(e) {
 					t[4](this, e);
 				}
-			} : b[S] = v, f || Na(b[S], r, i === 2 ? "" : S)) : f || (b = Object.getOwnPropertyDescriptor(e, r));
+			} : b[S] = v, f || Ha(b[S], r, i === 2 ? "" : S)) : f || (b = Object.getOwnPropertyDescriptor(e, r));
 		}
 		for (var C = e, w = _.length - 1; w >= 0; w -= n ? 2 : 1) {
 			var T = _[w], E = n ? _[w - 1] : void 0, D = {}, O = {
@@ -2628,7 +2664,7 @@ function Aa(e, t, n, r, i, a) {
 	if (arguments.length >= 6) var d = a[Symbol.metadata || Symbol.for("Symbol.metadata")];
 	var f = Object.create(d ?? null), p = function(e, t, n, r) {
 		var i, a, o = [], c = function(t) {
-			return Pa(t) === e;
+			return Ua(t) === e;
 		}, u = /* @__PURE__ */ new Map();
 		function d(e) {
 			e && o.push(s.bind(null, e));
@@ -2642,7 +2678,7 @@ function Aa(e, t, n, r, i, a) {
 					if (!0 === x || x === 3 && m !== 4 || x === 4 && m !== 3) throw Error("Attempted to decorate a public method/accessor that has the same name as a previously decorated public method/accessor. This is not currently supported by the decorators plugin. Property name was: " + h);
 					u.set(b, !(m > 2) || m);
 				}
-				l(v ? e : e.prototype, p, _, g ? "#" + h : ja(h), m, r, v ? a ||= [] : i ||= [], o, v, g, y, m === 1, v && g ? c : n);
+				l(v ? e : e.prototype, p, _, g ? "#" + h : Ba(h), m, r, v ? a ||= [] : i ||= [], o, v, g, y, m === 1, v && g ? c : n);
 			}
 		}
 		return d(i), d(a), o;
@@ -2655,16 +2691,16 @@ function Aa(e, t, n, r, i, a) {
 		}
 	};
 }
-function ja(e) {
-	var t = Ma(e, "string");
+function Ba(e) {
+	var t = Va(e, "string");
 	return typeof t == "symbol" ? t : t + "";
 }
-function Ma(e, t) {
+function Va(e, t) {
 	if (typeof e != "object" && typeof e != "function" || !e) return e;
-	for (var n, r, i = Ma.call, a = typeof Symbol < "u" && (n = e[Symbol.toPrimitive]) != null, o = a ? 1 : 2; o--;) if ((a || typeof (n = t === "string" == !o ? e.valueOf : e.toString) == "function") && (typeof (r = a ? i.call(n, e, t || "default") : i.call(n, e)) != "object" && typeof r != "function" || !r)) return r;
+	for (var n, r, i = Va.call, a = typeof Symbol < "u" && (n = e[Symbol.toPrimitive]) != null, o = a ? 1 : 2; o--;) if ((a || typeof (n = t === "string" == !o ? e.valueOf : e.toString) == "function") && (typeof (r = a ? i.call(n, e, t || "default") : i.call(n, e)) != "object" && typeof r != "function" || !r)) return r;
 	throw TypeError(a ? "@@toPrimitive must return a primitive value." : "Cannot convert object to primitive value");
 }
-function Na(e, t, n) {
+function Ha(e, t, n) {
 	typeof t == "symbol" && (t = (t = t.description) === void 0 ? "" : "[" + t + "]");
 	try {
 		Object.defineProperty(e, "name", {
@@ -2674,156 +2710,156 @@ function Na(e, t, n) {
 	} catch {}
 	return e;
 }
-function Pa(e) {
+function Ua(e) {
 	if (Object(e) !== e) throw TypeError("right-hand side of 'in' should be an object, got " + (e === null ? "null" : typeof e));
 	return e;
 }
-function Fa(e) {
+function Wa(e) {
 	return e;
 }
 function $(e) {
 	return e === "Owner" || e === "Admin";
 }
-function Ia(e) {
+function Ga(e) {
 	return !e.condition?.length && $(M(e));
 }
-Fi = [e("solid-ui-access-control-modal")];
-var La;
-new (Ea = (fi = /*#__PURE__*/ new WeakMap(), pi = /*#__PURE__*/ new WeakMap(), mi = /*#__PURE__*/ new WeakMap(), hi = /*#__PURE__*/ new WeakMap(), gi = /*#__PURE__*/ new WeakMap(), _i = /*#__PURE__*/ new WeakMap(), vi = /*#__PURE__*/ new WeakMap(), yi = /*#__PURE__*/ new WeakMap(), bi = /*#__PURE__*/ new WeakMap(), xi = /*#__PURE__*/ new WeakMap(), Si = /*#__PURE__*/ new WeakMap(), Ci = /*#__PURE__*/ new WeakMap(), wi = /*#__PURE__*/ new WeakMap(), Ti = /*#__PURE__*/ new WeakMap(), Ei = /*#__PURE__*/ new WeakMap(), Di = /*#__PURE__*/ new WeakMap(), Oi = /*#__PURE__*/ new WeakMap(), ki = /*#__PURE__*/ new WeakMap(), Ai = /*#__PURE__*/ new WeakMap(), ji = /*#__PURE__*/ new WeakMap(), Mi = /*#__PURE__*/ new WeakMap(), J = /*#__PURE__*/ new WeakMap(), Da = (Ii = r({ attribute: !1 }), Ri = r({ attribute: !1 }), Bi = r({ reflect: !0 }), Hi = o(), Wi = o(), Ki = o(), Ji = o(), Xi = o(), Qi = o(), ea = o(), na = o(), ia = o(), oa = o(), ca = o(), ua = o(), fa = o(), ma = o(), ga = o(), va = o(), ba = o(), Sa = o(), wa = o(), "subjectUri"), di = class extends (li = t) {
+Wi = [e("solid-ui-access-control-modal")];
+var Ka;
+new (Fa = (xi = /*#__PURE__*/ new WeakMap(), Si = /*#__PURE__*/ new WeakMap(), Ci = /*#__PURE__*/ new WeakMap(), wi = /*#__PURE__*/ new WeakMap(), Ti = /*#__PURE__*/ new WeakMap(), Ei = /*#__PURE__*/ new WeakMap(), Di = /*#__PURE__*/ new WeakMap(), Oi = /*#__PURE__*/ new WeakMap(), ki = /*#__PURE__*/ new WeakMap(), Ai = /*#__PURE__*/ new WeakMap(), ji = /*#__PURE__*/ new WeakMap(), Mi = /*#__PURE__*/ new WeakMap(), Ni = /*#__PURE__*/ new WeakMap(), Pi = /*#__PURE__*/ new WeakMap(), Fi = /*#__PURE__*/ new WeakMap(), J = /*#__PURE__*/ new WeakMap(), Ii = /*#__PURE__*/ new WeakMap(), Li = /*#__PURE__*/ new WeakMap(), Ri = /*#__PURE__*/ new WeakMap(), zi = /*#__PURE__*/ new WeakMap(), Bi = /*#__PURE__*/ new WeakMap(), Vi = /*#__PURE__*/ new WeakMap(), Ia = (Gi = r({ attribute: !1 }), qi = r({ attribute: !1 }), Yi = r({ reflect: !0 }), Zi = o(), $i = o(), ta = o(), ra = o(), aa = o(), sa = o(), la = o(), da = o(), pa = o(), ha = o(), _a = o(), ya = o(), xa = o(), Ca = o(), Ta = o(), Da = o(), ka = o(), ja = o(), Na = o(), "subjectUri"), bi = class extends (vi = t) {
 	constructor(...e) {
-		super(...e), Y(this, fi, (Ni(this), Li(this, void 0))), Y(this, pi, zi(this, void 0)), Y(this, mi, Vi(this, "desktop")), Y(this, hi, Ui(this, "")), Y(this, gi, Gi(this, "No Access")), Y(this, _i, qi(this, "No Access")), Y(this, vi, Yi(this, "No Access")), Y(this, yi, Zi(this, !1)), Y(this, bi, $i(this, [])), Y(this, xi, ta(this, [])), Y(this, Si, ra(this, [])), Y(this, Ci, aa(this, !0)), Y(this, wi, sa(this)), Y(this, Ti, la(this, !1)), Y(this, Ei, da(this, "")), Y(this, Di, pa(this, "folder+contents")), Y(this, Oi, ha(this, !1)), Y(this, ki, _a(this, "folder+contents")), Y(this, Ai, ya(this, "folder+contents")), Y(this, ji, xa(this, [])), Y(this, Mi, Ca(this, [])), Q(this, "authenticatedAccessEntriesInitial", []), Q(this, "publicAccessEntriesInitial", []), Q(this, "confirmingAdvancedExit", !1), Q(this, "advancedExitConfirmation", void 0), Q(this, "accessControlLifecycleVersion", 0), Y(this, J, Ta(this, !1)), Q(this, "accessGrantLabelRequestVersion", 0), Q(this, "accessContextRequestVersion", 0), Q(this, "accessContextSubjectUri", void 0), Q(this, "stagedGrantSequence", 0), Q(this, "pendingPrincipalVersion", 0);
+		super(...e), Y(this, xi, (Hi(this), Ki(this, void 0))), Y(this, Si, Ji(this, void 0)), Y(this, Ci, Xi(this, "desktop")), Y(this, wi, Qi(this, "")), Y(this, Ti, ea(this, "No Access")), Y(this, Ei, na(this, "No Access")), Y(this, Di, ia(this, "No Access")), Y(this, Oi, oa(this, !1)), Y(this, ki, ca(this, [])), Y(this, Ai, ua(this, [])), Y(this, ji, fa(this, [])), Y(this, Mi, ma(this, !0)), Y(this, Ni, ga(this)), Y(this, Pi, va(this, !1)), Y(this, Fi, ba(this, "")), Y(this, J, Sa(this, "folder+contents")), Y(this, Ii, wa(this, !1)), Y(this, Li, Ea(this, "folder+contents")), Y(this, Ri, Oa(this, "folder+contents")), Y(this, zi, Aa(this, [])), Y(this, Bi, Ma(this, [])), Q(this, "authenticatedAccessEntriesInitial", []), Q(this, "publicAccessEntriesInitial", []), Q(this, "confirmingAdvancedExit", !1), Q(this, "advancedExitConfirmation", void 0), Q(this, "accessControlLifecycleVersion", 0), Y(this, Vi, Pa(this, !1)), Q(this, "accessGrantLabelRequestVersion", 0), Q(this, "accessContextRequestVersion", 0), Q(this, "accessContextSubjectUri", void 0), Q(this, "stagedGrantSequence", 0), Q(this, "pendingPrincipalVersion", 0);
 	}
-	get [Da]() {
-		return Z(fi, this);
-	}
-	set subjectUri(e) {
-		X(fi, this, e);
-	}
-	get accessGrants() {
-		return Z(pi, this);
-	}
-	set accessGrants(e) {
-		X(pi, this, e);
-	}
-	get layout() {
-		return Z(mi, this);
-	}
-	set layout(e) {
-		X(mi, this, e);
-	}
-	get principalInputValue() {
-		return Z(hi, this);
-	}
-	set principalInputValue(e) {
-		X(hi, this, e);
-	}
-	get addAccessRoleValue() {
-		return Z(gi, this);
-	}
-	set addAccessRoleValue(e) {
-		X(gi, this, e);
-	}
-	get authenticatedAccessRoleValue() {
-		return Z(_i, this);
-	}
-	set authenticatedAccessRoleValue(e) {
-		X(_i, this, e);
-	}
-	get publicAccessRoleValue() {
-		return Z(vi, this);
-	}
-	set publicAccessRoleValue(e) {
-		X(vi, this, e);
-	}
-	get submitting() {
-		return Z(yi, this);
-	}
-	set submitting(e) {
-		X(yi, this, e);
-	}
-	get pendingAccessGrants() {
-		return Z(bi, this);
-	}
-	set pendingAccessGrants(e) {
-		X(bi, this, e);
-	}
-	get accessGrantDrafts() {
+	get [Ia]() {
 		return Z(xi, this);
 	}
-	set accessGrantDrafts(e) {
+	set subjectUri(e) {
 		X(xi, this, e);
 	}
-	get errors() {
+	get accessGrants() {
 		return Z(Si, this);
 	}
-	set errors(e) {
+	set accessGrants(e) {
 		X(Si, this, e);
 	}
-	get successfulChangesRefreshed() {
+	get layout() {
 		return Z(Ci, this);
 	}
-	set successfulChangesRefreshed(e) {
+	set layout(e) {
 		X(Ci, this, e);
 	}
-	get accessContext() {
+	get principalInputValue() {
 		return Z(wi, this);
 	}
-	set accessContext(e) {
+	set principalInputValue(e) {
 		X(wi, this, e);
 	}
-	get accessContextLoading() {
+	get addAccessRoleValue() {
 		return Z(Ti, this);
 	}
-	set accessContextLoading(e) {
+	set addAccessRoleValue(e) {
 		X(Ti, this, e);
 	}
-	get accessContextError() {
+	get authenticatedAccessRoleValue() {
 		return Z(Ei, this);
 	}
-	set accessContextError(e) {
+	set authenticatedAccessRoleValue(e) {
 		X(Ei, this, e);
 	}
-	get containerScope() {
+	get publicAccessRoleValue() {
 		return Z(Di, this);
 	}
-	set containerScope(e) {
+	set publicAccessRoleValue(e) {
 		X(Di, this, e);
 	}
-	get advancedSharingOpen() {
+	get submitting() {
 		return Z(Oi, this);
 	}
-	set advancedSharingOpen(e) {
+	set submitting(e) {
 		X(Oi, this, e);
 	}
-	get authenticatedAccessScope() {
+	get pendingAccessGrants() {
 		return Z(ki, this);
 	}
-	set authenticatedAccessScope(e) {
+	set pendingAccessGrants(e) {
 		X(ki, this, e);
 	}
-	get publicAccessScope() {
+	get accessGrantDrafts() {
 		return Z(Ai, this);
 	}
-	set publicAccessScope(e) {
+	set accessGrantDrafts(e) {
 		X(Ai, this, e);
 	}
-	get authenticatedAccessEntries() {
+	get errors() {
 		return Z(ji, this);
 	}
-	set authenticatedAccessEntries(e) {
+	set errors(e) {
 		X(ji, this, e);
 	}
-	get publicAccessEntries() {
+	get successfulChangesRefreshed() {
 		return Z(Mi, this);
 	}
-	set publicAccessEntries(e) {
+	set successfulChangesRefreshed(e) {
 		X(Mi, this, e);
 	}
-	get protectedTarget() {
+	get accessContext() {
+		return Z(Ni, this);
+	}
+	set accessContext(e) {
+		X(Ni, this, e);
+	}
+	get accessContextLoading() {
+		return Z(Pi, this);
+	}
+	set accessContextLoading(e) {
+		X(Pi, this, e);
+	}
+	get accessContextError() {
+		return Z(Fi, this);
+	}
+	set accessContextError(e) {
+		X(Fi, this, e);
+	}
+	get containerScope() {
 		return Z(J, this);
 	}
-	set protectedTarget(e) {
+	set containerScope(e) {
 		X(J, this, e);
+	}
+	get advancedSharingOpen() {
+		return Z(Ii, this);
+	}
+	set advancedSharingOpen(e) {
+		X(Ii, this, e);
+	}
+	get authenticatedAccessScope() {
+		return Z(Li, this);
+	}
+	set authenticatedAccessScope(e) {
+		X(Li, this, e);
+	}
+	get publicAccessScope() {
+		return Z(Ri, this);
+	}
+	set publicAccessScope(e) {
+		X(Ri, this, e);
+	}
+	get authenticatedAccessEntries() {
+		return Z(zi, this);
+	}
+	set authenticatedAccessEntries(e) {
+		X(zi, this, e);
+	}
+	get publicAccessEntries() {
+		return Z(Bi, this);
+	}
+	set publicAccessEntries(e) {
+		X(Bi, this, e);
+	}
+	get protectedTarget() {
+		return Z(Vi, this);
+	}
+	set protectedTarget(e) {
+		X(Vi, this, e);
 	}
 	close() {
 		this.pendingPrincipalVersion++, this.invalidateAdvancedExitConfirmation(), super.close();
@@ -2843,8 +2879,8 @@ new (Ea = (fi = /*#__PURE__*/ new WeakMap(), pi = /*#__PURE__*/ new WeakMap(), m
 	get hasOwnerAccess() {
 		let e = (e) => e.initialRole !== "No Access" && e.subjects.every((t) => this.accessGrantDrafts.some((n) => n !== e && n.initialRole === "No Access" && n.role !== "No Access" && n.subjects.some((e) => e.type === t.type && e.iri === t.iri) && P(n.scope, e.scope)) || this.pendingAccessGrants.some((n) => n.subjectType === t.type && n.subjectValue === t.iri && P(e.scope, n.scope))), t = (e) => e.subjects.every((t) => this.pendingAccessGrants.some((n) => n.subjectType === t.type && n.subjectValue === t.iri && P(e.scope, n.scope))), n = (e) => {
 			let t = this.authenticatedAccessEntriesInitial.find((t) => t.id === e.id);
-			return t?.scope === e.scope && t.role === e.role && e.authorizations?.some(Ia) === !0;
-		}, r = (n) => n.subjects.length > 0 && !t(n) && !e(n) && (n.role === n.initialRole && n.authorizations?.length ? n.authorizations.some(Ia) : $(n.role));
+			return t?.scope === e.scope && t.role === e.role && e.authorizations?.some(Ga) === !0;
+		}, r = (n) => n.subjects.length > 0 && !t(n) && !e(n) && (n.role === n.initialRole && n.authorizations?.length ? n.authorizations.some(Ga) : $(n.role));
 		if (!this.isContainer()) return this.accessGrantDrafts.some(r) || this.pendingAccessGrants.some(({ role: e }) => $(e)) || (this.authenticatedAccessEntries.length ? this.authenticatedAccessEntries.some((e) => n(e) || $(e.role)) : $(this.authenticatedAccessRoleValue));
 		let i = {
 			folder: !1,
@@ -2855,11 +2891,11 @@ new (Ea = (fi = /*#__PURE__*/ new WeakMap(), pi = /*#__PURE__*/ new WeakMap(), m
 		for (let n of this.accessGrantDrafts) {
 			if (t(n) || e(n)) continue;
 			let r = n.authorizations ?? [];
-			if (r.length && n.role === n.initialRole) for (let e of r) Ia(e) && a(M(e), n.scope, n.subjects.length > 0);
+			if (r.length && n.role === n.initialRole) for (let e of r) Ga(e) && a(M(e), n.scope, n.subjects.length > 0);
 			else a(n.role, n.scope, n.subjects.length > 0);
 		}
 		for (let e of this.pendingAccessGrants) a(e.role, e.scope);
-		if (this.authenticatedAccessEntries.length) for (let e of this.authenticatedAccessEntries) if (n(e)) for (let t of e.authorizations ?? []) Ia(t) && a(M(t), e.scope);
+		if (this.authenticatedAccessEntries.length) for (let e of this.authenticatedAccessEntries) if (n(e)) for (let t of e.authorizations ?? []) Ga(t) && a(M(t), e.scope);
 		else a(e.role, e.scope);
 		else a(this.authenticatedAccessRoleValue, this.authenticatedAccessScope);
 		return i.folder && i.contents;
@@ -3030,6 +3066,7 @@ new (Ea = (fi = /*#__PURE__*/ new WeakMap(), pi = /*#__PURE__*/ new WeakMap(), m
           <solid-ui-dialog-content>
             ${this.renderAccessContextState()}
             <solid-ui-access-control-add-access
+              .layout=${this.layout}
               .disabled=${!this.canMutate()}
               .principalInputValue=${this.principalInputValue}
               .addAccessRoleValue=${this.addAccessRoleValue}
@@ -3037,7 +3074,7 @@ new (Ea = (fi = /*#__PURE__*/ new WeakMap(), pi = /*#__PURE__*/ new WeakMap(), m
               .showAdvancedToggle=${this.isContainer() && !this.protectedTarget}
               .advancedSharingOpen=${this.advancedSharingOpen}
               .inputError=${this.inputError}
-              .asyncOptionsProvider=${ni}
+              .asyncOptionsProvider=${di}
               @target-input=${this.onPrincipalInput}
               @target-selected=${this.onPrincipalSelect}
               @role-changed=${this.onAddAccessRoleInput}
@@ -3045,6 +3082,7 @@ new (Ea = (fi = /*#__PURE__*/ new WeakMap(), pi = /*#__PURE__*/ new WeakMap(), m
               @advanced-sharing-changed=${this.onAdvancedSharingChanged}
             ></solid-ui-access-control-add-access>
             <solid-ui-access-control-shared-access
+              .layout=${this.layout}
               .disabled=${!this.canMutate()}
               .accessGrantViewModels=${this.getSharedAccessViewModels()}
               .showContainerScope=${this.shouldShowContainerScope()}
@@ -3071,6 +3109,7 @@ new (Ea = (fi = /*#__PURE__*/ new WeakMap(), pi = /*#__PURE__*/ new WeakMap(), m
             ></solid-ui-access-control-general-access>
             ${this.renderSharingInformation()}
             <solid-ui-access-control-errors
+              .layout=${this.layout}
               .errors=${this.saveErrors}
               .successfulChangesRefreshed=${this.successfulChangesRefreshed}
               @close=${this.onErrorsClose}
@@ -3136,7 +3175,7 @@ new (Ea = (fi = /*#__PURE__*/ new WeakMap(), pi = /*#__PURE__*/ new WeakMap(), m
 		if (!(!this.canMutate() || this.submitting || this.confirmingAdvancedExit)) {
 			if (!e.detail.open && this.advancedSharingOpen && this.hasUnsavedChanges()) {
 				this.confirmingAdvancedExit = !0;
-				let e = this.accessControlLifecycleVersion, t = this.subjectUri, n = c(Wn, { onClose: (r) => {
+				let e = this.accessControlLifecycleVersion, t = this.subjectUri, n = c(Xn, { onClose: (r) => {
 					if (this.advancedExitConfirmation === n && e === this.accessControlLifecycleVersion && t === this.subjectUri && this.isConnected) {
 						if (this.advancedExitConfirmation = void 0, this.confirmingAdvancedExit = !1, r === "discard") this.finishAdvancedExit(r);
 						else if (r === "save") {
@@ -3207,7 +3246,7 @@ new (Ea = (fi = /*#__PURE__*/ new WeakMap(), pi = /*#__PURE__*/ new WeakMap(), m
 		if (!this.hasOwnerAccess) return this.setOwnerValidationError(), !1;
 		this.submitting = !0, this.errors = this.errors.filter((e) => e.action === "input"), this.successfulChangesRefreshed = !0;
 		try {
-			let n = await ri(c, ci({
+			let n = await fi(c, _i({
 				pendingAccessGrants: this.pendingAccessGrants,
 				generalAccessChanges: s,
 				changedAccessGrants: o
@@ -3442,7 +3481,7 @@ new (Ea = (fi = /*#__PURE__*/ new WeakMap(), pi = /*#__PURE__*/ new WeakMap(), m
 				subjectValue: a,
 				label: n?.trim() || a,
 				targetKind: void 0
-			} : await Xr(a, n);
+			} : await ai(a, n);
 			return o ? { grant: {
 				subjectType: o.subjectType,
 				subjectValue: o.subjectValue,
@@ -3465,124 +3504,124 @@ new (Ea = (fi = /*#__PURE__*/ new WeakMap(), pi = /*#__PURE__*/ new WeakMap(), m
 			} };
 		}
 	}
-}, {e: [Li, zi, Vi, Ui, Gi, qi, Yi, Zi, $i, ta, ra, aa, sa, la, da, pa, ha, _a, ya, xa, Ca, Ta, Ni], c: [La, Pi]} = Aa(di, [
+}, {e: [Ki, Ji, Xi, Qi, ea, na, ia, oa, ca, ua, fa, ma, ga, va, ba, Sa, wa, Ea, Oa, Aa, Ma, Pa, Hi], c: [Ka, Ui]} = za(bi, [
 	[
-		Ii,
+		Gi,
 		1,
 		"subjectUri"
 	],
 	[
-		Ri,
+		qi,
 		1,
 		"accessGrants"
 	],
 	[
-		Bi,
+		Yi,
 		1,
 		"layout"
 	],
 	[
-		Hi,
+		Zi,
 		1,
 		"principalInputValue"
 	],
 	[
-		Wi,
+		$i,
 		1,
 		"addAccessRoleValue"
 	],
 	[
-		Ki,
+		ta,
 		1,
 		"authenticatedAccessRoleValue"
 	],
 	[
-		Ji,
+		ra,
 		1,
 		"publicAccessRoleValue"
 	],
 	[
-		Xi,
+		aa,
 		1,
 		"submitting"
 	],
 	[
-		Qi,
+		sa,
 		1,
 		"pendingAccessGrants"
 	],
 	[
-		ea,
+		la,
 		1,
 		"accessGrantDrafts"
 	],
 	[
-		na,
+		da,
 		1,
 		"errors"
 	],
 	[
-		ia,
+		pa,
 		1,
 		"successfulChangesRefreshed"
 	],
 	[
-		oa,
+		ha,
 		1,
 		"accessContext"
 	],
 	[
-		ca,
+		_a,
 		1,
 		"accessContextLoading"
 	],
 	[
-		ua,
+		ya,
 		1,
 		"accessContextError"
 	],
 	[
-		fa,
+		xa,
 		1,
 		"containerScope"
 	],
 	[
-		ma,
+		Ca,
 		1,
 		"advancedSharingOpen"
 	],
 	[
-		ga,
+		Ta,
 		1,
 		"authenticatedAccessScope"
 	],
 	[
-		va,
+		Da,
 		1,
 		"publicAccessScope"
 	],
 	[
-		ba,
+		ka,
 		1,
 		"authenticatedAccessEntries"
 	],
 	[
-		Sa,
+		ja,
 		1,
 		"publicAccessEntries"
 	],
 	[
-		wa,
+		Na,
 		1,
 		"protectedTarget"
 	]
-], Fi, 0, void 0, li), di), ui = class extends Fa {
+], Wi, 0, void 0, vi), bi), yi = class extends Wa {
 	constructor() {
-		super(La), Q(this, "styles", Gn), Pi();
+		super(Ka), Q(this, "styles", Zn), Ui();
 	}
-}, Q(ui, Ea, void 0), ui)();
+}, Q(yi, Fa, void 0), yi)();
 // src/components/access-control-modal/index.ts
-var Ra = La;
-export { La as n, Ra as t };
+var qa = Ka;
+export { Ka as n, qa as t };
 
-//# sourceMappingURL=access-control-modal-Dy2jkj6D.js.map
+//# sourceMappingURL=access-control-modal-DuHKHHP1.js.map

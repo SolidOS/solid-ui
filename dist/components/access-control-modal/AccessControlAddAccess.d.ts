@@ -6,6 +6,7 @@ import { PendingAccessGrant } from './types';
 export declare function directoryEntryOptionIcon(entry: DirectoryEntry): import('lit-html').TemplateResult<1> | undefined;
 export default class AccessControlAddAccess extends WebComponent {
     static styles: import('lit').CSSResult;
+    accessor layout: 'desktop' | 'mobile';
     accessor principalInputValue: string;
     accessor addAccessRoleValue: AccessRole;
     accessor pendingAccessGrants: PendingAccessGrant[];

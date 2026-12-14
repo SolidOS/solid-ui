@@ -35,6 +35,7 @@ require("../../lib/components/index.cjs.js"),require("../../lib/dialogs/index.cj
           <solid-ui-dialog-content>
             ${this.renderAccessContextState()}
             <solid-ui-access-control-add-access
+              .layout=${this.layout}
               .disabled=${!this.canMutate()}
               .principalInputValue=${this.principalInputValue}
               .addAccessRoleValue=${this.addAccessRoleValue}
@@ -50,6 +51,7 @@ require("../../lib/components/index.cjs.js"),require("../../lib/dialogs/index.cj
               @advanced-sharing-changed=${this.onAdvancedSharingChanged}
             ></solid-ui-access-control-add-access>
             <solid-ui-access-control-shared-access
+              .layout=${this.layout}
               .disabled=${!this.canMutate()}
               .accessGrantViewModels=${this.getSharedAccessViewModels()}
               .showContainerScope=${this.shouldShowContainerScope()}
@@ -76,6 +78,7 @@ require("../../lib/components/index.cjs.js"),require("../../lib/dialogs/index.cj
             ></solid-ui-access-control-general-access>
             ${this.renderSharingInformation()}
             <solid-ui-access-control-errors
+              .layout=${this.layout}
               .errors=${this.saveErrors}
               .successfulChangesRefreshed=${this.successfulChangesRefreshed}
               @close=${this.onErrorsClose}
