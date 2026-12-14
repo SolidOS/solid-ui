@@ -808,16 +808,19 @@ export function selectWorkspace (
       const cell = row.appendChild(dom.createElement('td'))
       cell.setAttribute('colspan', '3')
       cell.style.padding = '0.5em'
-      const newBase = encodeURI(
-        await widgets.askName(
-          dom,
-          solidLogicSingleton.store,
-          cell,
-          ns.solid('URL'),
-          ns.space('Workspace'),
-          'Workspace'
-        )
+      const workspaceName = await widgets.askName(
+        dom,
+        solidLogicSingleton.store,
+        cell,
+        ns.solid('URL'),
+        ns.space('Workspace'),
+        'Workspace'
       )
+      if (!workspaceName) {
+        row.remove()
+        return
+      }
+      const newBase = encodeURI(workspaceName)
       const newWs = widgets.newThing(context.preferencesFile)
       const newData = [
         st(context.me, ns.space('workspace'), newWs, context.preferencesFile),

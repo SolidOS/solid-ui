@@ -13,6 +13,8 @@ import newPersonIconDataURI from '../lib/newperson'
 import { errorMessageBlock } from './error'
 import { addClickListenerToElement, createImageDiv, wrapDivInATR } from './widgetHelpers'
 import { linkIcon, createLinkForURI } from './buttons/iconLinks'
+import '../components/button/Button'
+import '~icons/lucide/trash-2'
 
 /**
  * UI Widgets such as buttons
@@ -547,7 +549,8 @@ export function deleteButtonWithCheck (
     function restoreFocus () {
       if (!confirmationContainer) return
       if (deleteButton.isConnected) {
-        deleteButton.focus()
+        const button = deleteButton.shadowRoot?.querySelector<HTMLButtonElement>('button')
+        if (button) button.focus()
         return
       }
       for (const scope of focusScopes) {
@@ -584,13 +587,14 @@ export function deleteButtonWithCheck (
         .find(button => button.textContent === 'Cancel')?.focus()
     }
   }
-  const minusIconURI = iconBase + 'noun_2188_red.svg' // white minus in red #cc0000 circle
-  const deleteButton = dom.createElement('img')
-  deleteButton.setAttribute('src', minusIconURI)
-  deleteButton.tabIndex = 0
-  deleteButton.setAttribute('role', 'button')
+  const deleteButton = dom.createElement('solid-ui-button')
+  deleteButton.setAttribute('variant', 'ghost')
+  deleteButton.setAttribute('style', style.trashButtonStyle)
+  const deleteIcon = dom.createElement('icon-lucide-trash-2')
+  deleteIcon.setAttribute('slot', 'icon')
+  deleteIcon.setAttribute('aria-hidden', 'true')
+  deleteButton.appendChild(deleteIcon)
 
-  deleteButton.setAttribute('style', style.smallButtonStyle) // @@tsc - would set deleteButton.style
   deleteButton.style.float = 'right' // Historically this has alwaus floated right
 
   const prompt = 'Remove this ' + noun
@@ -600,12 +604,6 @@ export function deleteButtonWithCheck (
   deleteButton.classList.add('hoverControlHide')
 
   deleteButton.addEventListener('click', createPopup)
-  deleteButton.addEventListener('keydown', event => {
-    if (event.key === 'Enter' || event.key === ' ') {
-      event.preventDefault()
-      deleteButton.click()
-    }
-  })
 
   container.classList.add('hoverControl')
   container.appendChild(deleteButton)
@@ -728,14 +726,14 @@ export function askName (
   predicate?: NamedNode,
   theClass?: NamedNode,
   noun?: string) {
-  return new Promise(function (resolve, _reject) {
+  return new Promise<string | null>(function (resolve, _reject) {
     const form = dom.createElement('div') // form is broken as HTML behaviour can resurface on js error
     // classLabel = utils.label(ns.vcard('Individual'))
     predicate = predicate || ns.foaf('name') // eg 'name' in user's language
     noun = noun || (theClass ? utils.label(theClass) : '  ') // eg 'folder' in users's language
     const prompt = noun + ' ' + utils.label(predicate) + ': '
     form.appendChild(dom.createElement('p')).textContent = prompt
-    const namefield = dom.createElement('input')
+    const namefield = dom.createElement('input') as HTMLInputElement
     namefield.setAttribute('type', 'text')
     namefield.setAttribute('size', '100')
     namefield.setAttribute('maxLength', '2048') // No arbitrary limits
@@ -747,9 +745,19 @@ export function askName (
     // namefield.focus()
 
     function gotName () {
-      ((form as HTMLElement).parentNode as HTMLElement).removeChild(form)
-      resolve(namefield.value.trim())
+      const value = namefield.value.trim()
+      if (!value) {
+        namefield.setCustomValidity(`Enter ${prompt.replace(/:\s*$/, '').trim()}.`)
+        namefield.reportValidity()
+        return
+      }
+      form.remove()
+      resolve(value)
     }
+
+    namefield.addEventListener('input', function () {
+      namefield.setCustomValidity('')
+    }, false)
 
     namefield.addEventListener('keyup', function (e) {
       if (e.keyCode === 13) {
