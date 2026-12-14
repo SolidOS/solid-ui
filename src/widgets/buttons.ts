@@ -13,8 +13,6 @@ import newPersonIconDataURI from '../lib/newperson'
 import { errorMessageBlock } from './error'
 import { addClickListenerToElement, createImageDiv, wrapDivInATR } from './widgetHelpers'
 import { linkIcon, createLinkForURI } from './buttons/iconLinks'
-import '../components/button/Button'
-import '~icons/lucide/trash-2'
 
 /**
  * UI Widgets such as buttons
@@ -596,14 +594,13 @@ export function deleteButtonWithCheck (
         .find(button => button.textContent === 'Cancel')?.focus()
     }
   }
-  const deleteButton = dom.createElement('solid-ui-button')
-  deleteButton.setAttribute('variant', 'ghost')
-  deleteButton.setAttribute('style', style.trashButtonStyle)
-  const deleteIcon = dom.createElement('icon-lucide-trash-2')
-  deleteIcon.setAttribute('slot', 'icon')
-  deleteIcon.setAttribute('aria-hidden', 'true')
-  deleteButton.appendChild(deleteIcon)
+  const minusIconURI = iconBase + 'noun_2188_red.svg' // white minus in red #cc0000 circle
+  const deleteButton = dom.createElement('img')
+  deleteButton.setAttribute('src', minusIconURI)
+  deleteButton.tabIndex = 0
+  deleteButton.setAttribute('role', 'button')
 
+  deleteButton.setAttribute('style', style.smallButtonStyle) // @@tsc - would set deleteButton.style
   deleteButton.style.float = 'right' // Historically this has alwaus floated right
 
   const prompt = 'Remove this ' + noun
@@ -613,6 +610,12 @@ export function deleteButtonWithCheck (
   deleteButton.classList.add('hoverControlHide')
 
   deleteButton.addEventListener('click', createPopup)
+  deleteButton.addEventListener('keydown', event => {
+    if (event.key === 'Enter' || event.key === ' ') {
+      event.preventDefault()
+      deleteButton.click()
+    }
+  })
 
   container.classList.add('hoverControl')
   container.appendChild(deleteButton)
