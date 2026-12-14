@@ -853,19 +853,17 @@ export function selectWorkspace (
     ) // Only trust preference file here
 
     // A workspace in a storage in the public profile:
-    const storages = solidLogicSingleton.store.each(id, ns.space('storage')) // @@ No provenance requirement at the moment
+    const storages = solidLogicSingleton.store.each(id, ns.space('storage')) as NamedNode[] // @@ No provenance requirement at the moment
     if (w.length === 0 && storages) {
       say(
         `You don't seem to have any workspaces. You have ${storages.length} storage spaces.`,
         'white'
       )
-      storages
-        .map(function (s: any) {
-          w = w.concat(solidLogicSingleton.store.each(s, ns.ldp('contains')))
-          return w
-        })
-        .filter((file) => {
-          return file.id ? ['public', 'private'].includes(file.id().toLowerCase()) : ''
+      w = storages
+        .flatMap(storage => solidLogicSingleton.store.each(storage, ns.ldp('contains')))
+        .filter(file => {
+          const fileId = file.termType === 'NamedNode' ? file.value : ''
+          return ['public', 'private'].includes(fileId.toLowerCase())
         })
     }
 
