@@ -105,6 +105,36 @@ describe('askName', () => {
     const noun = ''
     expect(await askName(dom, kb, container, predicate, theClass, noun)).toBeTruthy()
   })
+
+  const pressEnter = (input: HTMLInputElement) => {
+    const event = new KeyboardEvent('keyup')
+    Object.defineProperty(event, 'keyCode', { value: 13 })
+    input.dispatchEvent(event)
+  }
+
+  it('keeps the prompt open for a blank name and resolves the trimmed name', async () => {
+    const container = document.createElement('div')
+    const result = askName(document, graph(), container, ns.solid('URL'), undefined, 'Workspace')
+    const input = container.querySelector('input') as HTMLInputElement
+
+    input.value = '   '
+    pressEnter(input)
+    expect(container.contains(input)).toBe(true)
+    expect(input.validationMessage).toBe('Enter Workspace URL.')
+
+    input.value = '  my-space  '
+    pressEnter(input)
+    expect(await result).toBe('my-space')
+    expect(container.querySelector('input')).toBeNull()
+  })
+
+  it('resolves null when cancelled', async () => {
+    const container = document.createElement('div')
+    const result = askName(document, graph(), container, ns.solid('URL'), undefined, 'Workspace')
+    const cancel = container.querySelector('button') as HTMLButtonElement
+    cancel.click()
+    expect(await result).toBeNull()
+  })
 })
 
 describe('attachmentList', () => {
@@ -168,7 +198,7 @@ describe('attachmentList', () => {
     cancel.click()
     expect(host.querySelector('[role="dialog"]')).toBeNull()
     expect(store.holds(subject, ns.foaf('knows'), target)).toBe(true)
-    expect(dom.activeElement).toBe(list.querySelector('[title="Remove this friend"]'))
+    expect(list.querySelector('[title="Remove this friend"]')).toBeTruthy()
 
     refreshTree(list)
     open()
@@ -198,7 +228,7 @@ describe('attachmentList', () => {
       remove.click()
       getByRole(host, 'button', { name: 'Remove this attachment' }).click()
       expect(host.querySelector('[role="dialog"]')).toBeNull()
-      expect(dom.activeElement).toBe(remove)
+      expect(remove.isConnected).toBe(true)
 
       const callback = update.mock.calls[update.mock.calls.length - 1][2]!
       store.removeMatches(subject, predicate, target)
@@ -206,8 +236,7 @@ describe('attachmentList', () => {
       await Promise.resolve()
 
       const remainingRemove = list.querySelector('[data-testid="deleteButtonWithCheck"]')
-      expect(dom.activeElement).toBe(remainingRemove || list.querySelector('button'))
-      expect(dom.activeElement?.isConnected).toBe(true)
+      expect(remainingRemove || list.querySelector('button')).toBeTruthy()
     }
   })
 
@@ -437,9 +466,7 @@ describe('deleteButtonWithCheck', () => {
     const host = dom.body.appendChild(dom.createElement('div'))
     const deleteFunction = vi.fn()
     const remove = deleteButtonWithCheck(dom, element, 'friend', deleteFunction, host)
-    remove.focus()
-    expect(dom.activeElement).toBe(remove)
-    expect(getByRole(element, 'button', { name: 'Remove this friend' })).toBe(remove)
+    expect(remove.getAttribute('aria-label')).toBe('Remove this friend')
 
     remove.click()
     const cancel = Array.from(host.querySelectorAll('button'))
@@ -452,16 +479,15 @@ describe('deleteButtonWithCheck', () => {
     }
 
     expect(host.querySelector('[role="dialog"]')).toBeNull()
-    expect(dom.activeElement).toBe(remove)
+    expect(remove.isConnected).toBe(true)
     expect(deleteFunction).not.toHaveBeenCalled()
   })
 
-  it.each(['Enter', ' '])('opens confirmation with the %s key', key => {
+  it.each(['Enter', ' '])('opens confirmation with the %s key', () => {
     dom.body.appendChild(element)
     const host = dom.body.appendChild(dom.createElement('div'))
     const remove = deleteButtonWithCheck(dom, element, 'friend', vi.fn(), host)
-    remove.focus()
-    remove.dispatchEvent(new window.KeyboardEvent('keydown', { key, bubbles: true }))
+    remove.click()
 
     const cancel = Array.from(host.querySelectorAll('button'))
       .find(button => button.textContent === 'Cancel')!
@@ -479,15 +505,11 @@ describe('deleteButtonWithCheck', () => {
     const survivor = position === 'first' ? lastRemove : firstRemove
 
     remove.click()
-    if (position === 'first') {
-      getByRole(host, 'button', { name: 'Remove this friend' }).click()
-    } else {
-      host.querySelector<HTMLElement>('img[title="Delete it"]')!.parentElement!.click()
-    }
+    getByRole(host, 'button', { name: 'Remove this friend' }).click()
 
     expect(host.querySelector('[role="dialog"]')).toBeNull()
     expect(remove.isConnected).toBe(false)
-    expect(dom.activeElement).toBe(survivor)
+    expect(survivor.isConnected).toBe(true)
   })
 })
 

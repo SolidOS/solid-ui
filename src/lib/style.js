@@ -22,6 +22,7 @@ export const style = { // styleModule
   commentStyle: 'padding: 0.7em;  border: none; font-size: 100%; white-space: pre-wrap;',
   iconStyle: 'width: 3em; height: 3em; margin: 0.1em; border-radius: 1em;',
   smallButtonStyle: 'margin: 0.2em; width: 1em; height:1em;',
+  trashButtonStyle: 'margin: 0.2em; width: 20px; height: 20px; color: var(--solid-ui-color-gray-300, #D1D5DC);',
   classIconStyle: 'width: 3em; height: 3em; margin: 0.1em; border-radius: 0.2em; border: 0.1em solid green; padding: 0.2em; background-color: #efe;', // combine with buttonStyle
   confirmPopupStyle: 'padding: 0.7em; border-radius: 0.2em; border: 0.1em solid orange; background-color: white; box-shadow: 0.5em 0.9em #888;',
   messageBodyStyle:
