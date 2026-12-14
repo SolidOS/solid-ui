@@ -614,6 +614,7 @@ export default class AccessControlModal extends DialogComponent<void> {
           <solid-ui-dialog-content>
             ${this.renderAccessContextState()}
             <solid-ui-access-control-add-access
+              .layout=${this.layout}
               .disabled=${!this.canMutate()}
               .principalInputValue=${this.principalInputValue}
               .addAccessRoleValue=${this.addAccessRoleValue}
@@ -629,6 +630,7 @@ export default class AccessControlModal extends DialogComponent<void> {
               @advanced-sharing-changed=${this.onAdvancedSharingChanged}
             ></solid-ui-access-control-add-access>
             <solid-ui-access-control-shared-access
+              .layout=${this.layout}
               .disabled=${!this.canMutate()}
               .accessGrantViewModels=${this.getSharedAccessViewModels()}
               .showContainerScope=${this.shouldShowContainerScope()}
@@ -655,6 +657,7 @@ export default class AccessControlModal extends DialogComponent<void> {
             ></solid-ui-access-control-general-access>
             ${this.renderSharingInformation()}
             <solid-ui-access-control-errors
+              .layout=${this.layout}
               .errors=${this.saveErrors}
               .successfulChangesRefreshed=${this.successfulChangesRefreshed}
               @close=${this.onErrorsClose}

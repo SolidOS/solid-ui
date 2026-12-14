@@ -36,6 +36,9 @@ export function directoryEntryOptionIcon (entry: DirectoryEntry) {
 export default class AccessControlAddAccess extends WebComponent {
   static styles = styles
 
+  @property({ reflect: true })
+  accessor layout: 'desktop' | 'mobile' = 'desktop'
+
   @property({ attribute: false })
   accessor principalInputValue = ''
 
