@@ -862,7 +862,9 @@ export function selectWorkspace (
       w = storages
         .flatMap(storage => solidLogicSingleton.store.each(storage, ns.ldp('contains')))
         .filter(file => {
-          const fileId = file.termType === 'NamedNode' ? file.value : ''
+          const fileId = file.termType === 'NamedNode'
+            ? new URL(file.value).pathname.replace(/\/+$/, '').split('/').pop() || ''
+            : ''
           return ['public', 'private'].includes(fileId.toLowerCase())
         })
     }
