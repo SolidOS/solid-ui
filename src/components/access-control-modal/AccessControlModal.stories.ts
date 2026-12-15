@@ -1,6 +1,6 @@
 import { html } from 'lit'
 import { showDialog } from '@/lib/dialogs'
-import type { ACLContext, Authorization } from 'solid-logic'
+import { solidLogicSingleton, type ACLContext, type Authorization } from 'solid-logic'
 
 import AccessControlModal from './AccessControlModal'
 
@@ -43,6 +43,23 @@ const resourceAccessGrants = [
   }
 ] as Authorization[]
 
+const previewSubjectUri = 'https://example.com/resource.ttl'
+const previewAccessContext = {
+  resource: previewSubjectUri,
+  defaultACLResource: previewSubjectUri,
+  effectiveACLResource: previewSubjectUri,
+  inherited: false,
+  authorizations: resourceAccessGrants,
+  conditions: [],
+  dataset: {}
+} as unknown as ACLContext
+
+const previewPlan = {
+  target: `${previewSubjectUri}.acl`,
+  deletes: [],
+  inserts: []
+} as Parameters<typeof solidLogicSingleton.acl.applyPlan>[0]
+
 const meta = {
   title: 'Solid/Access Control Modal',
   args: {
@@ -58,29 +75,20 @@ const meta = {
     return html`
       <solid-ui-button
         @click=${() => {
-          const modal = showDialog(AccessControlModal, {
+          solidLogicSingleton.acl.findEffectiveAcl = async () => previewAccessContext
+          solidLogicSingleton.acl.findAccessGrants = async () => resourceAccessGrants
+          solidLogicSingleton.acl.isProtectedResource = () => false
+          solidLogicSingleton.acl.planGrant = async () => previewPlan
+          solidLogicSingleton.acl.planRevoke = async () => previewPlan
+          solidLogicSingleton.acl.applyPlan = async () => new Response(null, { status: 200 })
+
+          showDialog(AccessControlModal, {
             props: {
               accessGrants: resourceAccessGrants,
+              subjectUri: previewSubjectUri,
               layout
             }
           })
-          const previewState = modal as unknown as {
-            accessContext: ACLContext
-            accessContextLoading: boolean
-            accessContextSubjectUri: undefined
-          }
-          previewState.accessContext = {
-            resource: 'https://example.com/resource.ttl',
-            defaultACLResource: 'https://example.com/resource.ttl',
-            effectiveACLResource: 'https://example.com/resource.ttl',
-            inherited: false,
-            authorizations: resourceAccessGrants,
-            conditions: [],
-            dataset: {}
-          } as unknown as ACLContext
-          previewState.accessContextLoading = false
-          previewState.accessContextSubjectUri = undefined
-          modal.requestUpdate()
         }}
       >
         Open Access Control
