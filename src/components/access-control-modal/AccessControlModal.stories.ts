@@ -35,7 +35,7 @@ const resourceAccessGrants = [
     condition: [],
     agent: [],
     agentGroup: [],
-    agentClass: ['http://www.w3.org/ns/auth/acl#Agent'],
+    agentClass: ['http://xmlns.com/foaf/0.1/Agent'],
     origin: [],
     mode: [],
     accessTo: [],
