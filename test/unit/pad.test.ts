@@ -31,7 +31,7 @@ describe('lightColorHash', () => {
 describe('notepad', () => {
   const PAD = RdfLib.Namespace('http://www.w3.org/ns/pim/pad#')
 
-  function setupExistingPadFixture () {
+  function setupExistingPadFixture (includeSecondLine = false) {
     const id = Date.now().toString() + Math.random().toString().slice(2)
     const padDoc = new RdfLib.NamedNode(`https://pad.example/${id}.ttl`)
     const subject = new RdfLib.NamedNode(`https://pad.example/${id}.ttl#pad`)
@@ -42,13 +42,23 @@ describe('notepad', () => {
     store.add(chunk, PAD('next'), subject, padDoc)
     store.add(chunk, ns.sioc('content'), 'initial', padDoc)
     store.add(chunk, ns.dc('author'), me, padDoc)
+    const secondChunk = includeSecondLine
+      ? new RdfLib.NamedNode(`${padDoc.uri}#line2`)
+      : undefined
+    if (secondChunk) {
+      store.removeMatches(chunk, PAD('next'), null, padDoc)
+      store.add(chunk, PAD('next'), secondChunk, padDoc)
+      store.add(secondChunk, PAD('next'), subject, padDoc)
+      store.add(secondChunk, ns.sioc('content'), '', padDoc)
+      store.add(secondChunk, ns.dc('author'), me, padDoc)
+    }
 
     const table = notepad(dom, padDoc, subject, me, { exists: true })
     const part = table.querySelector('input') as any
     if (!part) {
       throw new Error('Expected notepad to render an input part')
     }
-    return { padDoc, subject, chunk, me, part, table }
+    return { padDoc, subject, chunk, secondChunk, me, part, table }
   }
 
   function setRemoteContent (chunk: RdfLib.NamedNode, padDoc: RdfLib.NamedNode, text: string) {
@@ -56,10 +66,12 @@ describe('notepad', () => {
     store.add(chunk, ns.sioc('content'), text, padDoc)
   }
 
-  function cleanupFixture ({ padDoc, subject, chunk }: { padDoc: RdfLib.NamedNode, subject: RdfLib.NamedNode, chunk: RdfLib.NamedNode }) {
+  function cleanupFixture ({ padDoc, subject, chunk, secondChunk }: { padDoc: RdfLib.NamedNode, subject: RdfLib.NamedNode, chunk: RdfLib.NamedNode, secondChunk?: RdfLib.NamedNode }) {
     store.removeMatches(subject, null, null, padDoc)
     store.removeMatches(chunk, null, null, padDoc)
+    if (secondChunk) store.removeMatches(secondChunk, null, null, padDoc)
     store.removeMatches(null, null, chunk, padDoc)
+    if (secondChunk) store.removeMatches(null, null, secondChunk, padDoc)
   }
 
   beforeEach(() => stubUpdater((_del, _ins, cb) => cb?.(null, true, '', { status: 200 } as Response)))
@@ -257,6 +269,58 @@ describe('notepad', () => {
       .mockResolvedValue({ added: [], removed: [], deleted: false })
 
     table.reloadAndSync()
+    await Promise.resolve()
+
+    expect(refresh).toHaveBeenCalledWith(padDoc.uri)
+    refresh.mockRestore()
+    cleanupFixture(fixture)
+  })
+
+  it('drains a reload queued while deleting a line', async () => {
+    let completeDelete: ((uri: any, ok: boolean, message: string, response?: Response) => void) | undefined
+    stubUpdater((_del, _ins, cb) => {
+      completeDelete = cb
+    })
+    const fixture = setupExistingPadFixture(true)
+    const { table, padDoc } = fixture
+    const part = table.querySelectorAll('input')[1] as any
+    const { solidLogicSingleton } = await import('solid-logic')
+    const refresh = vi.spyOn(solidLogicSingleton.resource, 'refreshResource')
+      .mockResolvedValue({ added: [], removed: [], deleted: false })
+
+    part.value = ''
+    const deleteEvent = new window.Event('keydown')
+    Object.defineProperty(deleteEvent, 'keyCode', { value: 8 })
+    part.dispatchEvent(deleteEvent)
+    table.reloadAndSync()
+    expect(refresh).not.toHaveBeenCalled()
+
+    completeDelete?.(null, true, '', { status: 200 } as Response)
+    await Promise.resolve()
+    expect(refresh).toHaveBeenCalledWith(padDoc.uri)
+
+    refresh.mockRestore()
+    cleanupFixture(fixture)
+  })
+
+  it('drains a reload queued before a terminal deletion failure', async () => {
+    let completeDelete: ((uri: any, ok: boolean, message: string, response?: Response) => void) | undefined
+    stubUpdater((_del, _ins, cb) => {
+      completeDelete = cb
+    })
+    const fixture = setupExistingPadFixture(true)
+    const { table, padDoc } = fixture
+    const part = table.querySelectorAll('input')[1] as any
+    const { solidLogicSingleton } = await import('solid-logic')
+    const refresh = vi.spyOn(solidLogicSingleton.resource, 'refreshResource')
+      .mockResolvedValue({ added: [], removed: [], deleted: false })
+
+    part.value = ''
+    const deleteEvent = new window.Event('keydown')
+    Object.defineProperty(deleteEvent, 'keyCode', { value: 8 })
+    part.dispatchEvent(deleteEvent)
+    table.reloadAndSync()
+    completeDelete?.(null, false, 'permanent failure', { status: 400 } as Response)
     await Promise.resolve()
 
     expect(refresh).toHaveBeenCalledWith(padDoc.uri)

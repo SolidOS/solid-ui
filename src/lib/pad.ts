@@ -203,6 +203,7 @@ export function notepad (
             // @@ TODO IMPORTANT FOCUS ISN'T A PROPERTY ON A CHILDNODE
             before.firstChild.focus()
           }
+          flushQueuedReload()
         }
       } else if (response && (response as any).status === 409) {
         // Conflict
@@ -224,6 +225,9 @@ export function notepad (
         complain(
           'Error ' + res + ' saving changes: ' + String(errorMessage)
         ) // upstream,
+        part.state = 0
+        part.pendingInput = false
+        flushQueuedReload()
         // updater.requestDownstreamAction(padDoc, reloadAndSync);
       }
     })
@@ -693,6 +697,9 @@ export function notepad (
         reachable.add(current.value)
         ;[PAD('next'), ns.sioc('content'), ns.dc('author'), PAD('indent')].forEach(predicate => {
           const statements = kb.statementsMatching(current, predicate, undefined, padDoc)
+          if (predicate.sameTerm(PAD('next')) && statements.length > 1) {
+            throw new Error('Ambiguous next pointers cannot be repaired automatically. Please edit the RDF in the Source pane.')
+          }
           deletions.push(...statements.slice(1))
         })
         current = kb.the(current, PAD('next')) as NamedNode | null
@@ -700,17 +707,7 @@ export function notepad (
       if (deletions.length === 0) {
         throw new Error('No safe automatic repair was found. Please edit the RDF in the Source pane.')
       }
-      const response = await store.fetcher._fetch(padDoc.uri)
-      if (!response.ok) throw new Error(`Could not back up the source document (HTTP ${response.status})`)
-      const backupUri = `${padDoc.uri}.repair-backup-${Date.now()}`
-      const backup = await store.fetcher._fetch(backupUri, {
-        method: 'PUT',
-        body: await response.text(),
-        headers: {
-          'Content-Type': response.headers.get('content-type') || 'text/turtle'
-        }
-      })
-      if (!backup.ok) throw new Error(`Could not back up the source document (HTTP ${backup.status})`)
+      // Do not write a sibling backup: its inherited ACL could expose this document.
       if (!updater) throw new Error('No updater is available for Pad repair')
       updater.update(deletions, [], (_uri, ok, errorMessage) => {
         if (!ok) {
@@ -830,6 +827,7 @@ export function notepad (
       complain('CONSISTENCY CHECK FAILED')
       showConsistencyError(consistencyIssues())
     } else {
+      table.querySelector('solid-ui-error-state')?.remove()
       refreshTree(table)
     }
   }
