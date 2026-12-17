@@ -12,7 +12,7 @@ import '@/components/spinner'
 import '~icons/lucide/x'
 import styles from './DeleteResourceDialog.styles.css'
 
-@customElement('resource-delete-dialog')
+@customElement('solid-ui-resource-delete-dialog')
 export default class DeleteResourceDialog extends DialogComponent<boolean> {
   static styles = styles
 
