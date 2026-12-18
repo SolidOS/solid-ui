@@ -77,6 +77,7 @@ describe('notepad', () => {
   beforeEach(() => stubUpdater((_del, _ins, cb) => cb?.(null, true, '', { status: 200 } as Response)))
   afterEach(() => {
     restoreUpdater()
+    vi.restoreAllMocks()
     vi.useRealTimers()
   })
 
@@ -215,6 +216,90 @@ describe('notepad', () => {
     store.removeMatches(subject, null, null, padDoc)
     store.removeMatches(chunk, null, null, padDoc)
     store.removeMatches(null, null, chunk, padDoc)
+  })
+
+  it('keeps an empty content value when a line is cleared', () => {
+    vi.useFakeTimers()
+    const update = stubUpdater((_del, _ins, cb) => cb?.(null, true, '', { status: 200 } as Response))
+    const { padDoc, subject, chunk, part } = setupExistingPadFixture()
+
+    part.value = ''
+    part.dispatchEvent(new window.Event('input', { bubbles: true }))
+    vi.advanceTimersByTime(400)
+
+    const insertions = update.mock.calls[0][1]
+    expect(insertions).toHaveLength(1)
+    expect(insertions[0].predicate.sameTerm(ns.sioc('content'))).toBe(true)
+    expect(insertions[0].object.value).toBe('')
+
+    store.removeMatches(subject, null, null, padDoc)
+    store.removeMatches(chunk, null, null, padDoc)
+    store.removeMatches(null, null, chunk, padDoc)
+  })
+
+  it('replaces the server-matched content when saving a Pad line over RDF PATCH', async () => {
+    vi.useFakeTimers()
+    const fixture = setupExistingPadFixture(true)
+    const { padDoc, chunk, secondChunk, part } = fixture
+    vi.spyOn(store.updater, 'editable').mockReturnValue('SPARQL')
+    vi.spyOn(store.fetcher, 'getHeader').mockReturnValue(['text/n3, application/sparql-update'])
+    const patch = vi.spyOn(store.fetcher, 'webOperation').mockResolvedValue(new Response(null, { status: 204 }))
+
+    part.value = 'replacement "quoted"'
+    part.dispatchEvent(new window.Event('input', { bubbles: true }))
+    await vi.advanceTimersByTimeAsync(400)
+
+    const match = `${chunk.toNT()} ${ns.sioc('content').toNT()} ?previous .`
+    expect(patch).toHaveBeenCalledOnce()
+    expect(patch).toHaveBeenCalledWith('PATCH', padDoc, {
+      contentType: 'text/n3',
+      data: expect.stringContaining(`solid:where { ${match} };\n  solid:deletes { ${match} };`)
+    })
+    expect(store.each(chunk, ns.sioc('content'), null, padDoc).map(term => term.value)).toEqual([part.value])
+    expect(store.anyValue(secondChunk!, ns.sioc('content'), null, padDoc)).toBe('')
+    cleanupFixture(fixture)
+  })
+
+  it('retains a rejected edit when refreshing does not reveal a different saved value', async () => {
+    vi.useFakeTimers()
+    const fixture = setupExistingPadFixture()
+    const { part, table } = fixture
+    vi.spyOn(store.updater, 'editable').mockReturnValue('N3PATCH')
+    vi.spyOn(store.fetcher, 'webOperation').mockRejectedValue(
+      Object.assign(new Error('conflict'), { response: new Response(null, { status: 409 }) })
+    )
+    const { solidLogicSingleton } = await import('solid-logic')
+    const refresh = vi.spyOn(solidLogicSingleton.resource, 'refreshResource')
+      .mockResolvedValue({ added: [], removed: [], deleted: false })
+
+    part.value = 'unsaved draft'
+    part.dispatchEvent(new window.Event('input', { bubbles: true }))
+    await vi.advanceTimersByTimeAsync(400)
+    expect(refresh).toHaveBeenCalledWith(fixture.padDoc.uri)
+    expect(part.value).toBe('unsaved draft')
+
+    setRemoteContent(fixture.chunk, fixture.padDoc, 'saved remotely')
+    table.syncFromStore()
+    expect(part.value).toBe('saved remotely')
+    cleanupFixture(fixture)
+  })
+
+  it('gives Pad rows inserted in the same millisecond different subjects', () => {
+    vi.useFakeTimers()
+    const update = stubUpdater(() => {})
+    const fixture = setupExistingPadFixture(true)
+
+    for (const input of fixture.table.querySelectorAll('input')) {
+      input.dispatchEvent(new window.KeyboardEvent('keydown', { key: 'Enter', keyCode: 13 }))
+    }
+
+    const insertedSubjects = update.mock.calls.map(([, inserts]) =>
+      inserts.find(statement => statement.predicate.sameTerm(ns.dc('author')))?.subject.value
+    )
+    expect(insertedSubjects).toHaveLength(2)
+    expect(insertedSubjects).not.toContain(undefined)
+    expect(new Set(insertedSubjects).size).toBe(2)
+    cleanupFixture(fixture)
   })
 
   it('does not overwrite a line with unsaved typing when a remote refresh syncs', () => {

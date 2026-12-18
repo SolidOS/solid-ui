@@ -5,7 +5,7 @@
 /** @module pad
  */
 import ns from './ns'
-import { Namespace, NamedNode, st, IndexedFormula } from 'rdflib'
+import { Namespace, NamedNode, literal, st, IndexedFormula, type FetchError } from 'rdflib'
 import { newThing, errorMessageBlock } from '../widgets'
 import { beep } from '../utils'
 import { log } from './debug'
@@ -37,11 +37,12 @@ class NotepadElement extends HTMLElement {
  * @ignore
  */
 class NotepadPart extends HTMLElement {
-  subject?: NamedNode | string
+  subject?: NamedNode
   value?: string
   state?: Number
   lastSent?: String
   pendingInput?: boolean
+  conflictBase?: string
 }
 
 // A line with typing not yet saved must not be overwritten by a remote refresh.
@@ -346,77 +347,37 @@ export function notepad (
     })
 
     const updateStore = function (part: NotepadPart) {
-      const chunk: any = part.subject
-      setPartStyle(part, undefined, true)
-      const currentContent = kb.statementsMatching(
-        chunk,
-        ns.sioc('content'),
-        undefined,
-        padDoc
-      )
-      const old = (currentContent[0]?.object as any)?.value
-      const del = currentContent
-      let ins
-      if (part.value) {
-        ins = [st(chunk, ns.sioc('content'), part.value as any, padDoc)]
-      }
+      const chunk = part.subject
       const newOne = part.value
-
-      // DEBUGGING ONLY
-      if (part.lastSent) {
-        if (old !== part.lastSent) {
-          // Non-fatal: log a warning instead of throwing, to avoid crashing the pad UI.
-          console.warn(
-            'Out of order, last sent expected \'' +
-              old +
-              '\' but found \'' +
-              part.lastSent +
-              '\''
-          )
-        }
+      if (!chunk || newOne === undefined || !updater || !kb.fetcher) {
+        throw new Error('Cannot save pad line without its subject, text and store')
+      }
+      const fetcher = kb.fetcher
+      const content = ns.sioc('content')
+      setPartStyle(part, undefined, true)
+      const currentContent = kb.statementsMatching(chunk, content, undefined, padDoc)
+      const old = currentContent[0]?.object.value
+      const replacement = st(chunk, content, literal(newOne), padDoc)
+      if (part.lastSent && old !== part.lastSent) {
+        log(`Pad line changed since the last save: ${chunk.uri}`)
       }
       part.lastSent = newOne
 
-      /* console.log(
-        ' Patch proposed to ' +
-        chunk.uri.slice(-4) +
-        " '" +
-        old +
-        "' -> '" +
-        newOne +
-        "' "
-      ) */
-      if (!updater) {
-        throw new Error('no updater')
-      }
-
-      updater.update(del, ins, function (uri, ok, errorBody, xhr) {
+      const completeUpdate = function (ok: boolean, errorBody?: string, status?: number) {
         if (!ok) {
-          // alert("clash " + errorBody);
-          log(
-            '    patch FAILED ' +
-              (xhr as any).status +
-              ' for \'' +
-              old +
-              '\' -> \'' +
-              newOne +
-              '\': ' +
-              errorBody
-          )
-          if ((xhr as any).status === 409) {
-            // Conflict -  @@ we assume someone else
+          log(`Pad line save failed (${status ?? 'network error'}): ${errorBody}`)
+          part.lastSent = undefined
+          if (status === 409 || status === 412) {
+            part.conflictBase = old
             setPartStyle(part, 'color: black;  background-color: #fdd;')
-            part.state = 0 // Needs downstream refresh
-            beep(0.5, 512) // Ooops clash with other person
-            setTimeout(function () {
-              updater.requestDownstreamAction(padDoc, reloadAndSync)
-            }, 1000)
+            part.state = 0
+            beep(0.5, 512)
+            reloadQueued = true
+            flushQueuedReload()
           } else {
             setPartStyle(part, 'color: black;  background-color: #fdd;') // failed pink
-            const status = (xhr as any)?.status
             if (!status || status === 502 || status === 503) {
               // Transient server error – retry after a short delay
-              part.lastSent = undefined
               part.state = 0
               part.pendingInput = true
               setTimeout(() => {
@@ -433,10 +394,11 @@ export function notepad (
                 true
               )
               beep(1.0, 128) // Other
-              // @@@   Do something more serious with other errors eg auth, etc
+              flushQueuedReload()
             }
           }
         } else {
+          delete part.conflictBase
           clearStatus(true) // upstream
           setPartStyle(part) // synced
           log('    Patch ok \'' + old + '\' -> \'' + newOne + '\' ')
@@ -456,6 +418,57 @@ export function notepad (
             flushQueuedReload()
           }
         }
+      }
+
+      const save = async () => {
+        let protocol = updater.editable(padDoc)
+        if (protocol === undefined) {
+          await fetcher.load(padDoc)
+          protocol = updater.editable(padDoc)
+        }
+        if (protocol === 'DAV' || protocol === 'LOCALFILE') {
+          updater.update(currentContent, [replacement], (_uri, ok, message, response) => {
+            const status = response && ('status' in response ? response.status : (response as FetchError).response?.status)
+            completeUpdate(ok, message, status)
+          })
+          return
+        }
+        if (protocol !== 'N3PATCH' && protocol !== 'SPARQL') {
+          completeUpdate(false, 'The Pad server does not support editing this document.', 405)
+          return
+        }
+
+        // Match the stored value on the server, not the value this tab last saw.
+        const current = `${chunk.toNT()} ${content.toNT()} ?previous .`
+        const next = replacement.toNT()
+        const acceptsN3 = fetcher.getHeader(padDoc, 'accept-patch')?.some(
+          value => value.split(',').some(type => type.trim() === 'text/n3')
+        )
+        const useN3 = protocol === 'N3PATCH' || acceptsN3 === true
+        const data = useN3
+          ? `@prefix solid: <http://www.w3.org/ns/solid/terms#>.
+_:patch a solid:InsertDeletePatch;
+  solid:where { ${current} };
+  solid:deletes { ${current} };
+  solid:inserts { ${next} }.`
+          : `DELETE { ${current} } INSERT { ${next} } WHERE { ${current} }`
+        await fetcher.webOperation('PATCH', padDoc, {
+          contentType: useN3 ? 'text/n3' : 'application/sparql-update',
+          data
+        })
+        return useN3
+      }
+
+      save().then(useN3 => {
+        if (useN3 === undefined) return
+        kb.removeMatches(chunk, content, undefined, padDoc)
+        kb.add(replacement.subject, replacement.predicate, replacement.object, padDoc)
+        // SPARQL can report success even if the row was deleted and WHERE matched nothing.
+        if (!useN3) reloadQueued = true
+        completeUpdate(true)
+      }, (error: FetchError) => {
+        const status = error.response?.status ?? error.status
+        completeUpdate(false, error.message, typeof status === 'number' ? status : undefined)
       })
     }
 
@@ -783,13 +796,14 @@ export function notepad (
       // which may be selected by the user
       if (row && manif[chunk.uri]) {
         const part = row.firstChild
-        if (!hasUnsavedLocalEdit(part)) {
+        if (!hasUnsavedLocalEdit(part) && part.conflictBase !== text) {
           if (text !== part.value) {
             part.value = text
           }
           setPartStyle(part)
           part.state = 0 // Clear the state machine
           delete part.lastSent // DEBUG ONLY
+          delete part.conflictBase
         }
         row = row.nextSibling
       } else {
