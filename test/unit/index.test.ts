@@ -55,6 +55,7 @@ describe('Index', () => {
       'participation',
       'preferences',
       'preparePaneMenuItems',
+      'resolvePaneIcon',
       'showDialog',
       'style',
       'table',
