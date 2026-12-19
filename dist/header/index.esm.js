@@ -108,7 +108,7 @@ function y(e) {
 function b(e, t) {
 	let n = null;
 	try {
-		if (n = i(t), !n) return o;
+		if (!(n = i(t))) return o;
 	} catch {
 		return o;
 	}

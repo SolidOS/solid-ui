@@ -59,126 +59,119 @@ async function B(e, t, i, c, l) {
 	V.id = C.uri, V.created = x.any(C, w.dct("created")).value, V.content = E.value, V.maker = h.uri, B?.value ? j(h).then((e) => {
 		e || p("message is signed but " + h.uri + " is missing publicKey"), e?.match(/[0-9A-Fa-f]{6}/g) ? B?.value && !A(B?.value, V, e) && p("invalid signature\n" + V.id) : p("invalid publicKey hex string\n" + h.uri + "\n" + e);
 	}) : (u = !0, p(C.uri + " is unsigned"));
-	let H = await s(t), ee = !t.sameTerm(H), U = x.the(H, w.dct("created"), null, H.doc()) || x.the(t, w.dct("created"), null, t.doc()), W = M.createElement("tr");
-	u && W.setAttribute("style", "background-color: red"), W.AJAR_date = U.value, W.AJAR_subject = t;
-	let G = M.createElement("td");
-	if (W.appendChild(G), c.authorDateOnLeft) R(G, h, v(U.value), t);
+	let H = await s(t), U = !t.sameTerm(H), W = x.the(H, w.dct("created"), null, H.doc()) || x.the(t, w.dct("created"), null, t.doc()), G = M.createElement("tr");
+	u && G.setAttribute("style", "background-color: red"), G.AJAR_date = W.value, G.AJAR_subject = t;
+	let K = M.createElement("td");
+	if (G.appendChild(K), c.authorDateOnLeft) R(K, h, v(W.value), t);
 	else {
 		let e = M.createElement("img");
-		e.setAttribute("style", "max-height: 2.5em; max-width: 2.5em; border-radius: 0.5em; margin: auto;"), _(e, h), G.appendChild(e);
+		e.setAttribute("style", "max-height: 2.5em; max-width: 2.5em; border-radius: 0.5em; margin: auto;"), _(e, h), K.appendChild(e);
 	}
-	let K = v(U.value);
-	ee && (K += " ... " + v(g.value));
-	let q = W.appendChild(M.createElement("td"));
-	c.authorDateOnLeft || z(q, h, K, t);
-	let J = E ? E.value.trim() : "??? no content?", Y = /^https?:\/[^ <>]*$/i.test(J), X = null;
-	if (Y) {
-		if (/\.(gif|jpg|jpeg|tiff|png|svg)$/i.test(J) && c.expandImagesInline) {
-			let e = F(J, c);
-			q.appendChild(e);
+	let q = v(W.value);
+	U && (q += " ... " + v(g.value));
+	let J = G.appendChild(M.createElement("td"));
+	c.authorDateOnLeft || z(J, h, q, t);
+	let Y = E ? E.value.trim() : "??? no content?", ee = /^https?:\/[^ <>]*$/i.test(Y), X = null;
+	if (ee) {
+		if (/\.(gif|jpg|jpeg|tiff|png|svg)$/i.test(Y) && c.expandImagesInline) {
+			let e = F(Y, c);
+			J.appendChild(e);
 		} else {
-			let e = q.appendChild(M.createElement("a"));
-			X = e.appendChild(M.createElement("p")), e.href = J, X.textContent = J, q.appendChild(e);
+			let e = J.appendChild(M.createElement("a"));
+			X = e.appendChild(M.createElement("p")), e.href = Y, X.textContent = Y, J.appendChild(e);
 		}
-	} else X = M.createElement("p"), q.appendChild(X), X.textContent = J;
+	} else X = M.createElement("p"), J.appendChild(X), X.textContent = Y;
 	if (X) {
-		let e = d ? T(h) : te(i);
+		let e = d ? T(h) : i ? "#e8ffe8" : "white";
 		X.setAttribute("style", N + "background-color: " + e + ";");
 	}
-	function te(e) {
-		return e ? "#e8ffe8" : "white";
-	}
 	let Z = await r(t, t.doc());
-	Z.children.length && (q.appendChild(M.createElement("br")), q.appendChild(Z));
+	Z.children.length && (J.appendChild(M.createElement("br")), J.appendChild(Z));
 	let Q = M.createElement("td");
-	W.appendChild(Q);
+	G.appendChild(Q);
 	let $ = m(M, y.iconBase + "noun_243787.svg", "...");
 	return Q.appendChild($), $.addEventListener("click", async function(r) {
-		if (W.toolTR) {
-			W.parentNode.removeChild(W.toolTR), delete W.toolTR;
+		if (G.toolTR) {
+			G.parentNode.removeChild(G.toolTR), delete G.toolTR;
 			return;
 		}
-		let i = M.createElement("tr"), a = await n(t, W, {
+		let i = M.createElement("tr"), a = await n(t, G, {
 			...l,
 			chatOptions: c
 		}, e);
-		a.style = "border: 0.05em solid #888; border-radius: 0 0 0.7em 0.7em;  border-top: 0; height:3.5em; background-color: #fff;", W.nextSibling ? W.parentElement.insertBefore(i, W.nextSibling) : W.parentElement.appendChild(i), W.toolTR = i, i.appendChild(M.createElement("td"));
+		a.style = "border: 0.05em solid #888; border-radius: 0 0 0.7em 0.7em;  border-top: 0; height:3.5em; background-color: #fff;", G.nextSibling ? G.parentElement.insertBefore(i, G.nextSibling) : G.parentElement.appendChild(i), G.toolTR = i, i.appendChild(M.createElement("td"));
 		let o = i.appendChild(M.createElement("td"));
 		i.appendChild(M.createElement("td")), o.appendChild(a);
 	}), I && c.showThread && Q.appendChild(m(M, y.iconBase + "noun_1180164.svg", "see thread", (e) => {
 		c.showThread(I, c);
-	})), W;
+	})), G;
 }
 async function V(e, t, n, r) {
 	let i = e.parentNode, a = H(n, i, r, n.options, await o(t));
 	i.insertBefore(a, e), a.originalRow = e, e.style.visibility = "hidden";
 }
 function H(t, n, r, a, o) {
-	function s(e) {
-		e.originalRow.style.visibility = "visible", e.parentNode.removeChild(e);
+	async function s(e) {
+		await c(P.value, !0);
 	}
-	async function c(e) {
-		await f(F.value, !0);
-	}
-	async function f(i, s) {
-		async function c(i, c) {
-			if (await e(t, n, i, !1, a, r), o) {
-				let e = k.originalRow;
-				e.parentNode ? e.parentNode.removeChild(e) : (p("No parentNode on old message " + e.textContent), e.style.backgroundColor = "#fee", e.style.visibility = "hidden"), k.parentNode.removeChild(k);
-			} else s && (F.value = "", F.setAttribute("style", N), F.disabled = !1, F.scrollIntoView(a.newestFirst), F.focus(), F.select());
-		}
-		s && (F.setAttribute("style", N + "color: #bbb;"), F.disabled = !0);
-		let l;
+	async function c(i, s) {
+		s && (P.setAttribute("style", N + "color: #bbb;"), P.disabled = !0);
+		let c;
 		try {
-			l = await t.updateMessage(i, o, null, a.thread);
+			c = await t.updateMessage(i, o, null, a.thread);
 		} catch (e) {
-			(r.statusArea || k).appendChild(d(M, "Error writing message: " + e));
+			(r.statusArea || O).appendChild(d(M, "Error writing message: " + e));
 			return;
 		}
-		await c(l, i);
+		await async function(i, c) {
+			if (await e(t, n, i, !1, a, r), o) {
+				let e = O.originalRow;
+				e.parentNode ? e.parentNode.removeChild(e) : (p("No parentNode on old message " + e.textContent), e.style.backgroundColor = "#fee", e.style.visibility = "hidden"), O.parentNode.removeChild(O);
+			} else s && (P.value = "", P.setAttribute("style", N), P.disabled = !1, P.scrollIntoView(a.newestFirst), P.focus(), P.select());
+		}(c, i);
 	}
-	function g(e) {
+	function f(e) {
 		let t = n.chatDocument.dir().uri;
 		u(x.fetcher, e, t + "Files", t + "Pictures", async function(e, t) {
-			await f(t);
+			await c(t);
 		});
 	}
-	let _ = async function(e) {
-		for (let t of e) await f(t);
+	let g = async function(e) {
+		for (let t of e) await c(t);
 	};
-	function v() {
-		function e() {
-			return u = $rdf.sym(i.dir().uri + "Image_" + Date.now() + ".png");
-		}
-		async function n(e) {
-			e && await f(e.uri);
-		}
+	function _() {
 		if (a.menuHandler) {
 			let e = m(M, y.iconBase + "noun_243787.svg", "More");
-			e.setAttribute("style", E.buttonStyle + "float: right;"), P.appendChild(e);
+			e.setAttribute("style", E.buttonStyle + "float: right;"), j.appendChild(e);
 		}
 		a.menuHandler;
-		let r = b.currentUser();
-		if (R(A, r, "", null), F = M.createElement("textarea"), j.innerHTML = "", j.appendChild(F), F.rows = 3, o && (F.value = x.anyValue(o, w.sioc("content"), null, o.doc())), F.setAttribute("style", N + "background-color: #eef;"), F.addEventListener("keydown", async function(e) {
-			e.code === "Enter" && (!e.shiftKey && !a.shiftEnterSendsMessage || e.shiftKey && a.shiftEnterSendsMessage) && await c(e);
-		}, !1), l(F, _, g), P.innerHTML = "", I = m(M, O, "Send"), I.style.float = "right", I.addEventListener("click", (e) => c(), !1), P.appendChild(I), o) {
-			let e = P.appendChild(h(M));
-			e.style.float = "left", e.addEventListener("click", (e) => s(k), !1), P.appendChild(e);
+		let e = b.currentUser();
+		if (R(k, e, "", null), P = M.createElement("textarea"), A.innerHTML = "", A.appendChild(P), P.rows = 3, o && (P.value = x.anyValue(o, w.sioc("content"), null, o.doc())), P.setAttribute("style", N + "background-color: #eef;"), P.addEventListener("keydown", async function(e) {
+			e.code === "Enter" && (!e.shiftKey && !a.shiftEnterSendsMessage || e.shiftKey && a.shiftEnterSendsMessage) && await s(e);
+		}, !1), l(P, g, f), j.innerHTML = "", F = m(M, T, "Send"), F.style.float = "right", F.addEventListener("click", (e) => s(), !1), j.appendChild(F), o) {
+			let e = j.appendChild(h(M));
+			e.style.float = "left", e.addEventListener("click", (e) => function(e) {
+				e.originalRow.style.visibility = "visible", e.parentNode.removeChild(e);
+			}(O), !1), j.appendChild(e);
 		}
-		let i = t.dateFolder.leafDocumentFromDate(/* @__PURE__ */ new Date()), u;
-		j.appendChild(C.cameraButton(M, x, e, n)), D(t.channel, t.channel.doc());
+		let n = t.dateFolder.leafDocumentFromDate(/* @__PURE__ */ new Date());
+		A.appendChild(C.cameraButton(M, x, function() {
+			return $rdf.sym(n.dir().uri + "Image_" + Date.now() + ".png");
+		}, async function(e) {
+			e && await c(e.uri);
+		})), D(t.channel, t.channel.doc());
 	}
-	let T, O;
-	o ? (T = x.anyValue(o, w.dct("created"), null, o.doc()), O = y.iconBase + "noun_1180158.svg") : (O = y.iconBase + "noun_383448.svg", T = "9999-01-01T00:00:00Z");
-	let k = M.createElement("tr"), A = M.createElement("td"), j = M.createElement("td"), P = M.createElement("td");
-	k.appendChild(A), k.appendChild(j), k.appendChild(P), k.AJAR_date = T;
-	let F, I;
+	let v, T;
+	o ? (v = x.anyValue(o, w.dct("created"), null, o.doc()), T = y.iconBase + "noun_1180158.svg") : (T = y.iconBase + "noun_383448.svg", v = "9999-01-01T00:00:00Z");
+	let O = M.createElement("tr"), k = M.createElement("td"), A = M.createElement("td"), j = M.createElement("td");
+	O.appendChild(k), O.appendChild(A), O.appendChild(j), O.AJAR_date = v;
+	let P, F;
 	return S({
-		div: j,
+		div: A,
 		dom: M
 	}).then((e) => {
-		v(), Object.assign(e, r), i(e).then((e) => {});
-	}), k;
+		_(), Object.assign(e, r), i(e).then((e) => {});
+	}), O;
 }
 export { R as creatorAndDate, z as creatorAndDateHorizontal, F as elementForImageURI, H as renderMessageEditor, B as renderMessageRow, V as switchToEditor };
 

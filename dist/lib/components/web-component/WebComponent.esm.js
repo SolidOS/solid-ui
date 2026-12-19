@@ -2,25 +2,24 @@ import { LitElement as e, html as t } from "lit";
 import n from "./WebComponent.styles.css.esm.js";
 // src/lib/components/web-component/WebComponent.ts
 function r(e, t, n) {
-	return (t = i(t)) in e ? Object.defineProperty(e, t, {
+	return (t = function(e) {
+		var t = i(e, "string");
+		return typeof t == "symbol" ? t : t + "";
+	}(t)) in e ? Object.defineProperty(e, t, {
 		value: n,
 		enumerable: !0,
 		configurable: !0,
 		writable: !0
 	}) : e[t] = n, e;
 }
-function i(e) {
-	var t = a(e, "string");
-	return typeof t == "symbol" ? t : t + "";
-}
-function a(e, t) {
+function i(e, t) {
 	if (typeof e != "object" && typeof e != "function" || !e) return e;
-	for (var n, r, i = a.call, o = typeof Symbol < "u" && (n = e[Symbol.toPrimitive]) != null, s = o ? 1 : 2; s--;) if ((o || typeof (n = t === "string" == !s ? e.valueOf : e.toString) == "function") && (typeof (r = o ? i.call(n, e, t || "default") : i.call(n, e)) != "object" && typeof r != "function" || !r)) return r;
+	for (var n, r, a = i.call, o = typeof Symbol < "u" && (n = e[Symbol.toPrimitive]) != null, s = o ? 1 : 2; s--;) if ((o || typeof (n = t === "string" == !s ? e.valueOf : e.toString) == "function") && (typeof (r = o ? a.call(n, e, t || "default") : a.call(n, e)) != "object" && typeof r != "function" || !r)) return r;
 	throw TypeError(o ? "@@toPrimitive must return a primitive value." : "Cannot convert object to primitive value");
 }
-var o = Symbol("WebComponentMetadata"), s = class extends e {
+var a = Symbol("WebComponentMetadata"), o = class extends e {
 	constructor(...e) {
-		super(...e), r(this, o, void 0), r(this, "internals", void 0), r(this, "globalListeners", []), r(this, "traits", []);
+		super(...e), r(this, a, void 0), r(this, "internals", void 0), r(this, "globalListeners", []), r(this, "traits", []);
 	}
 	static finalizeStyles(e) {
 		let t = super.finalizeStyles(e);
@@ -64,7 +63,7 @@ var o = Symbol("WebComponentMetadata"), s = class extends e {
 		for (let n of this.traits) n[e]?.(...t);
 	}
 };
-r(s, "states", void 0);
-export { s as default };
+r(o, "states", void 0);
+export { o as default };
 
 //# sourceMappingURL=WebComponent.esm.js.map

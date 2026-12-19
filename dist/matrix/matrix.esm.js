@@ -52,7 +52,7 @@ function i(n, i, a, o, s, c, l) {
 		if (c.set_x) for (let e = 0; e < c.set_x.length; e++) r[g(c.set_x[e]) + 1] = !0;
 		for (let a = 1; a < u.children.length; a++) {
 			e = u.children[a];
-			for (let a = 1; a < e.children.length; a++) if (n = e.children[a], n.old) {
+			for (let a = 1; a < e.children.length; a++) if ((n = e.children[a]).old) {
 				let r = t.fromNT(e.dataValueNT), i = t.fromNT(f[a - 1]);
 				m(n, i, r, null);
 			} else i[e.dataValueNT] = !0, r[a] = !0;

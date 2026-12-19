@@ -17,9 +17,7 @@ function n(t) {
 	if (n && !e(n)) try {
 		let e = new URL(`https://${n}`), t = e.protocol === "http:" || e.protocol === "https:", r = e.pathname === "/" && !e.search && !e.hash, i = e.hostname.includes(".") || e.hostname.includes(":");
 		return t && r && i && !e.username && !e.password ? e.origin : void 0;
-	} catch {
-		return;
-	}
+	} catch {}
 }
 function r(e, t) {
 	let n = /* @__PURE__ */ new Map();

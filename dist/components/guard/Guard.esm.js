@@ -1,37 +1,88 @@
 import { customElement as e } from "../../lib/components/decorators.esm.js";
 import t from "../../lib/components/web-component/WebComponent.esm.js";
 import "../../lib/components/index.esm.js";
-import { DEFAULT_AUTH_CONTEXT as n, authContext as r } from "../../lib/auth/context.esm.js";
-import { consume as i } from "@lit/context";
-import { html as a } from "lit";
+import { consume as n } from "@lit/context";
+import { html as r } from "lit";
 import "../../lib/auth/index.esm.js";
+import { DEFAULT_AUTH_CONTEXT as i, authContext as a } from "../../lib/auth/context.esm.js";
 // src/components/guard/Guard.ts
 var o, s, c, l, u, d, f, p, m, h, g;
 function _(e, t, n) {
-	v(e, t), t.set(e, n);
+	(function(e, t) {
+		if (t.has(e)) throw TypeError("Cannot initialize the same private elements twice on an object");
+	})(e, t), t.set(e, n);
 }
-function v(e, t) {
-	if (t.has(e)) throw TypeError("Cannot initialize the same private elements twice on an object");
+function v(e, t, n) {
+	return e.set(b(e, t), n), n;
 }
-function y(e, t, n) {
-	return e.set(x(e, t), n), n;
+function y(e, t) {
+	return e.get(b(e, t));
 }
-function b(e, t) {
-	return e.get(x(e, t));
-}
-function x(e, t, n) {
+function b(e, t, n) {
 	if (typeof e == "function" ? e === t : e.has(t)) return arguments.length < 3 ? t : n;
 	throw TypeError("Private element is not present on this object");
 }
-function S(e, t, n) {
-	return (t = w(t)) in e ? Object.defineProperty(e, t, {
+function x(e, t, n) {
+	return (t = S(t)) in e ? Object.defineProperty(e, t, {
 		value: n,
 		enumerable: !0,
 		configurable: !0,
 		writable: !0
 	}) : e[t] = n, e;
 }
-function C(e, t, n, r, i, a) {
+function S(e) {
+	var t = C(e, "string");
+	return typeof t == "symbol" ? t : t + "";
+}
+function C(e, t) {
+	if (typeof e != "object" && typeof e != "function" || !e) return e;
+	for (var n, r, i = C.call, a = typeof Symbol < "u" && (n = e[Symbol.toPrimitive]) != null, o = a ? 1 : 2; o--;) if ((a || typeof (n = t === "string" == !o ? e.valueOf : e.toString) == "function") && (typeof (r = a ? i.call(n, e, t || "default") : i.call(n, e)) != "object" && typeof r != "function" || !r)) return r;
+	throw TypeError(a ? "@@toPrimitive must return a primitive value." : "Cannot convert object to primitive value");
+}
+function w(e, t, n) {
+	typeof t == "symbol" && (t = (t = t.description) === void 0 ? "" : "[" + t + "]");
+	try {
+		Object.defineProperty(e, "name", {
+			configurable: !0,
+			value: n ? n + " " + t : t
+		});
+	} catch {}
+	return e;
+}
+function T(e) {
+	return e;
+}
+f = [e("solid-ui-guard")];
+var E;
+new (h = (l = /*#__PURE__*/ new WeakMap(), g = (p = n({
+	context: a,
+	subscribe: !0
+}), "auth"), c = class extends (o = t) {
+	constructor(...e) {
+		super(...e), _(this, l, (u(this), m(this, i))), x(this, "unsubscribeSessionUpdated", void 0);
+	}
+	get [g]() {
+		return y(l, this);
+	}
+	set auth(e) {
+		v(l, this, e);
+	}
+	connectedCallback() {
+		super.connectedCallback(), this.unsubscribeSessionUpdated = this.auth.onSessionUpdated(() => this.requestUpdate());
+	}
+	disconnectedCallback() {
+		super.disconnectedCallback(), this.unsubscribeSessionUpdated?.();
+	}
+	render() {
+		return this.auth.initialized ? this.auth.account ? r`
+      <slot></slot>
+    ` : r`
+        <slot name="guest"></slot>
+      ` : r`
+        <slot name="initializing"></slot>
+      `;
+	}
+}, {e: [m, u], c: [E, d]} = function(e, t, n, r, i, a) {
 	function o(e, t, n) {
 		return function(r, i) {
 			return n && n(r), e[t].call(r, i);
@@ -54,16 +105,16 @@ function C(e, t, n, r, i, a) {
 			n || Array.isArray(_) || (_ = [_]);
 			var b = {}, x = [], S = i === 3 ? "get" : i === 4 || p ? "set" : "value";
 			d ? (f || p ? b = {
-				get: E(function() {
+				get: w(function() {
 					return v(this);
 				}, r, "get"),
 				set: function(e) {
 					t[4](this, e);
 				}
-			} : b[S] = v, f || E(b[S], r, i === 2 ? "" : S)) : f || (b = Object.getOwnPropertyDescriptor(e, r));
+			} : b[S] = v, f || w(b[S], r, i === 2 ? "" : S)) : f || (b = Object.getOwnPropertyDescriptor(e, r));
 		}
-		for (var C = e, w = _.length - 1; w >= 0; w -= n ? 2 : 1) {
-			var T = _[w], D = n ? _[w - 1] : void 0, O = {}, k = {
+		for (var C = e, T = _.length - 1; T >= 0; T -= n ? 2 : 1) {
+			var E = _[T], D = n ? _[T - 1] : void 0, O = {}, k = {
 				kind: [
 					"field",
 					"accessor",
@@ -80,7 +131,7 @@ function C(e, t, n, r, i, a) {
 				}.bind(null, O)
 			};
 			try {
-				if (y) (g = c(T.call(D, C, k), "class decorators", "return")) && (C = g);
+				if (y) (g = c(E.call(D, C, k), "class decorators", "return")) && (C = g);
 				else {
 					var A, j;
 					k.static = u, k.private = d, d ? i === 2 ? A = function(e) {
@@ -93,7 +144,7 @@ function C(e, t, n, r, i, a) {
 					var M = k.access = { has: d ? m.bind() : function(e) {
 						return r in e;
 					} };
-					if (A && (M.get = A), j && (M.set = j), C = T.call(D, p ? {
+					if (A && (M.get = A), j && (M.set = j), C = E.call(D, p ? {
 						get: b.get,
 						set: b.set
 					} : b[S], k), p) {
@@ -120,7 +171,10 @@ function C(e, t, n, r, i, a) {
 	if (arguments.length >= 6) var d = a[Symbol.metadata || Symbol.for("Symbol.metadata")];
 	var f = Object.create(d ?? null), p = function(e, t, n, r) {
 		var i, a, o = [], c = function(t) {
-			return D(t) === e;
+			return function(e) {
+				if (Object(e) !== e) throw TypeError("right-hand side of 'in' should be an object, got " + (e === null ? "null" : typeof e));
+				return e;
+			}(t) === e;
 		}, u = /* @__PURE__ */ new Map();
 		function d(e) {
 			e && o.push(s.bind(null, e));
@@ -134,7 +188,7 @@ function C(e, t, n, r, i, a) {
 					if (!0 === x || x === 3 && m !== 4 || x === 4 && m !== 3) throw Error("Attempted to decorate a public method/accessor that has the same name as a previously decorated public method/accessor. This is not currently supported by the decorators plugin. Property name was: " + h);
 					u.set(b, !(m > 2) || m);
 				}
-				l(v ? e : e.prototype, p, _, g ? "#" + h : w(h), m, r, v ? a ||= [] : i ||= [], o, v, g, y, m === 1, v && g ? c : n);
+				l(v ? e : e.prototype, p, _, g ? "#" + h : S(h), m, r, v ? a ||= [] : i ||= [], o, v, g, y, m === 1, v && g ? c : n);
 			}
 		}
 		return d(i), d(a), o;
@@ -146,75 +200,18 @@ function C(e, t, n, r, i, a) {
 			return n.length && [u(l(e, [n], r, e.name, 5, f, t), f), s.bind(null, t, e)];
 		}
 	};
-}
-function w(e) {
-	var t = T(e, "string");
-	return typeof t == "symbol" ? t : t + "";
-}
-function T(e, t) {
-	if (typeof e != "object" && typeof e != "function" || !e) return e;
-	for (var n, r, i = T.call, a = typeof Symbol < "u" && (n = e[Symbol.toPrimitive]) != null, o = a ? 1 : 2; o--;) if ((a || typeof (n = t === "string" == !o ? e.valueOf : e.toString) == "function") && (typeof (r = a ? i.call(n, e, t || "default") : i.call(n, e)) != "object" && typeof r != "function" || !r)) return r;
-	throw TypeError(a ? "@@toPrimitive must return a primitive value." : "Cannot convert object to primitive value");
-}
-function E(e, t, n) {
-	typeof t == "symbol" && (t = (t = t.description) === void 0 ? "" : "[" + t + "]");
-	try {
-		Object.defineProperty(e, "name", {
-			configurable: !0,
-			value: n ? n + " " + t : t
-		});
-	} catch {}
-	return e;
-}
-function D(e) {
-	if (Object(e) !== e) throw TypeError("right-hand side of 'in' should be an object, got " + (e === null ? "null" : typeof e));
-	return e;
-}
-function O(e) {
-	return e;
-}
-f = [e("solid-ui-guard")];
-var k;
-new (h = (l = /*#__PURE__*/ new WeakMap(), g = (p = i({
-	context: r,
-	subscribe: !0
-}), "auth"), c = class extends (o = t) {
-	constructor(...e) {
-		super(...e), _(this, l, (u(this), m(this, n))), S(this, "unsubscribeSessionUpdated", void 0);
-	}
-	get [g]() {
-		return b(l, this);
-	}
-	set auth(e) {
-		y(l, this, e);
-	}
-	connectedCallback() {
-		super.connectedCallback(), this.unsubscribeSessionUpdated = this.auth.onSessionUpdated(() => this.requestUpdate());
-	}
-	disconnectedCallback() {
-		super.disconnectedCallback(), this.unsubscribeSessionUpdated?.();
-	}
-	render() {
-		return this.auth.initialized ? this.auth.account ? a`
-      <slot></slot>
-    ` : a`
-        <slot name="guest"></slot>
-      ` : a`
-        <slot name="initializing"></slot>
-      `;
-	}
-}, {e: [m, u], c: [k, d]} = C(c, [[
+}(c, [[
 	p,
 	1,
 	"auth"
-]], f, 0, void 0, o), c), s = class extends O {
+]], f, 0, void 0, o), c), s = class extends T {
 	constructor() {
-		super(k), S(this, "states", {
+		super(E), x(this, "states", {
 			initializing: (e) => !e.auth.initialized,
 			loggedIn: (e) => !!e.auth.account
 		}), d();
 	}
-}, S(s, h, void 0), s)();
-export { k as default };
+}, x(s, h, void 0), s)();
+export { E as default };
 
 //# sourceMappingURL=Guard.esm.js.map

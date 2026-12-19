@@ -1,14 +1,13 @@
-// src/lib/dialogs/events/show-dialog.ts
-var e = "solid-ui:show-dialog", t = class t extends Event {
+var e = class e extends Event {
 	dialog;
-	static eventName = e;
-	constructor(e) {
-		super(t.eventName, {
+	static eventName = "solid-ui:show-dialog";
+	constructor(t) {
+		super(e.eventName, {
 			bubbles: !0,
 			composed: !0
-		}), this.dialog = e;
+		}), this.dialog = t;
 	}
 };
-export { t as ShowDialogEvent };
+export { e as ShowDialogEvent };
 
 //# sourceMappingURL=show-dialog.esm.js.map

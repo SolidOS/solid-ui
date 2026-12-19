@@ -2,24 +2,25 @@ import { log as e } from "./debug.esm.js";
 import { icons as t } from "./iconBase.esm.js";
 import { label as n } from "../utils/label.esm.js";
 import { store as r } from "solid-logic";
-import { log_exports as i } from "./log.esm.js";
+import * as i from "./log.esm.js";
 import a from "./ns.esm.js";
 import * as o from "rdflib";
-import { getTarget as s, utils_exports as c } from "../utils/index.esm.js";
-import { widgets_exports as l } from "../widgets/index.esm.js";
+import * as s from "../utils/index.esm.js";
+import { getTarget as c } from "../utils/index.esm.js";
+import * as l from "../widgets/index.esm.js";
 // src/lib/table.js
 var u = {
 	icons: t,
 	log: i,
 	ns: a,
-	utils: c,
+	utils: s,
 	widgets: l
 };
 function d(t, i) {
-	let a = i.sourceDocument, c = i.tableClass, l = i.query, d = u.ns, f = r, p = {}, ee = {
+	let a = i.sourceDocument, s = i.tableClass, l = i.query, d = u.ns, f = r, p = {}, m = {
 		"http://www.w3.org/2002/07/owl#sameAs": !0,
 		"http://www.w3.org/1999/02/22-rdf-syntax-ns#type": !0
-	}, m = {
+	}, h = {
 		"http://www.w3.org/2001/XMLSchema#decimal": !0,
 		"http://www.w3.org/2001/XMLSchema#float": !0,
 		"http://www.w3.org/2001/XMLSchema#double": !0,
@@ -36,65 +37,89 @@ function d(t, i) {
 		"http://www.w3.org/2001/XMLSchema#unsignedInt": !0,
 		"http://www.w3.org/2001/XMLSchema#unsignedShort": !0,
 		"http://www.w3.org/2001/XMLSchema#unsignedByte": !0
-	}, te = {
+	}, g = {
 		"http://www.w3.org/2001/XMLSchema#dateTime": !0,
 		"http://www.w3.org/2001/XMLSchema#date": !0
-	}, ne = {
+	}, ee = {
 		"http://xmlns.com/foaf/0.1/Image": !0,
 		"http://purl.org/dc/terms/Image": !0
-	}, h = i.keyVariable || "?_row", g = 0, _, v, y, b, x = null, S = null, C = t.createElement("div");
-	C.className = "tableViewPane", C.appendChild(re());
-	let w = t.createElement("div");
-	C.appendChild(w), C.refresh = function() {
-		Z(T.query, T.logicalRows, T.columns, T);
-	};
-	let T;
-	if (l) T = $(l), w.appendChild(T);
-	else {
-		let e = I();
-		_ = e[0], v = e[1], c || y.appendChild(le(_, v)), S = Ce(v), E(S || _);
-	}
-	return C;
-	function re() {
+	}, _ = i.keyVariable || "?_row", v = 0, y, b, x, S, C = null, w = null, T = t.createElement("div");
+	T.className = "tableViewPane", T.appendChild(function() {
 		let e = t.createElement("table");
 		e.setAttribute("class", "toolbar");
 		let n = t.createElement("tr");
-		return y = t.createElement("td"), n.appendChild(y), b = t.createElement("td"), n.appendChild(b), e.appendChild(n), e;
+		return x = t.createElement("td"), n.appendChild(x), S = t.createElement("td"), n.appendChild(S), e.appendChild(n), e;
+	}());
+	let E = t.createElement("div");
+	T.appendChild(E), T.refresh = function() {
+		Z(D.query, D.logicalRows, D.columns, D);
+	};
+	let D;
+	if (l) D = $(l), E.appendChild(D);
+	else {
+		let e = function() {
+			let e, t, n = re();
+			e = n[0], t = n[1];
+			for (let n in e) {
+				let r = e[n];
+				ae(t[n], r);
+			}
+			return [new j(null), N(t)];
+		}();
+		y = e[0], b = e[1], s || x.appendChild(function(e, n) {
+			let r = t.createElement("div");
+			r.appendChild(t.createTextNode("Select type: "));
+			let i = t.createElement("select");
+			i.appendChild(P("All types", "null"));
+			for (let e in n) i.appendChild(P(n[e].getLabel(), e));
+			return i.addEventListener("click", function() {
+				let t;
+				t = i.value === "null" ? e : n[i.value], function(e) {
+					k(e);
+				}(t);
+			}, !1), r.appendChild(i), r;
+		}(y, b)), w = function(e) {
+			let t = -1, n = null, r;
+			for (r in e) {
+				let i = e[r];
+				i.useCount > t && (n = i, t = i.useCount);
+			}
+			return n;
+		}(b), k(w || y);
 	}
-	function ie(e, t) {
+	return T;
+	function te(e, t) {
 		let n = t.getColumns();
 		for (let t = 0; t < n.length; ++t) {
 			let r = f.variable("_col" + t);
 			e.vars.push(r), n[t].setVariable(r);
 		}
 	}
-	function ae(e, t, n) {
-		let r = n.type;
-		r ||= f.variable("_any"), e.pat.add(t, u.ns.rdf("type"), r);
-	}
-	function oe(e, t, n) {
+	function ne(e, t, n) {
 		let r = n.getColumns();
 		for (let n = 0; n < r.length; ++n) {
 			let i = r[n], a = f.formula();
 			a.add(t, i.predicate, i.getVariable()), e.pat.optional.push(a);
 		}
 	}
-	function se(e) {
-		let t = new o.Query(), n = f.variable(h.slice(1));
-		return ie(t, e), ae(t, n, e), oe(t, n, e), t;
+	function O(e) {
+		let t = new o.Query(), n = f.variable(_.slice(1));
+		return te(t, e), function(e, t, n) {
+			let r = n.type;
+			r ||= f.variable("_any"), e.pat.add(t, u.ns.rdf("type"), r);
+		}(t, n, e), ne(t, n, e), t;
 	}
-	function E(e) {
-		D(b), b.appendChild(de(e)), ce(se(e), e);
+	function k(e) {
+		A(S), S.appendChild(F(e)), function(e, t) {
+			C && (C.running = !1);
+			let n = $(e, t);
+			A(E), E.appendChild(n), C = e;
+		}(O(e), e);
 	}
-	function ce(e, t) {
-		x && (x.running = !1);
-		let n = $(e, t);
-		D(w), w.appendChild(n), x = e;
-	}
-	function D(e) {
+	function A(e) {
 		for (; e.childNodes.length > 0;) e.removeChild(e.childNodes[0]);
 	}
-	function O(e) {
+	function j(e) {
 		this.type = e, this.columns = null, this.allColumns = [], this.useCount = 0, this.getAllColumns = function() {
 			return this.allColumns;
 		}, this.getColumns = function() {
@@ -119,7 +144,7 @@ function d(t, i) {
 			this.useCount += 1;
 		};
 	}
-	function k() {
+	function M() {
 		this.useCount = 0, this.checkedAnyValues = !1, this.possiblyLiteral = !0, this.possiblyNumber = !0, this.constraints = [], this.checkValue = function(e) {
 			let t = e.termType;
 			this.possiblyLiteral && t !== "Literal" && t !== "NamedNode" ? (this.possiblyNumber = !1, this.possiblyLiteral = !1) : this.possiblyNumber && (t === "Literal" && e.value.match(/^-?\d+(\.\d*)?$/) || (this.possiblyNumber = !1)), this.checkedAnyValues = !0;
@@ -144,11 +169,11 @@ function d(t, i) {
 		}, this.sortKey = function() {
 			return this.getLabel().toLowerCase();
 		}, this.isImageColumn = function() {
-			for (let e = 0; e < this.constraints.length; e++) if (this.constraints[e].uri in ne) return !0;
+			for (let e = 0; e < this.constraints.length; e++) if (this.constraints[e].uri in ee) return !0;
 			return !1;
 		};
 	}
-	function A(e, t) {
+	function N(e, t) {
 		let n = [];
 		for (let r in e) {
 			let i = e[r];
@@ -156,25 +181,11 @@ function d(t, i) {
 		}
 		return n;
 	}
-	function j(e, n) {
+	function P(e, n) {
 		let r = t.createElement("option");
 		return r.setAttribute("value", n), r.appendChild(t.createTextNode(e)), r;
 	}
-	function le(e, n) {
-		let r = t.createElement("div");
-		r.appendChild(t.createTextNode("Select type: "));
-		let i = t.createElement("select");
-		i.appendChild(j("All types", "null"));
-		for (let e in n) i.appendChild(j(n[e].getLabel(), e));
-		return i.addEventListener("click", function() {
-			let t;
-			t = i.value === "null" ? e : n[i.value], ue(t);
-		}, !1), r.appendChild(i), r;
-	}
-	function ue(e) {
-		E(e);
-	}
-	function de(e) {
+	function F(e) {
 		let n = t.createElement("div"), r = e.getUnusedColumns();
 		if (r.sort(function(e, t) {
 			let n = e.sortKey(), r = t.sortKey();
@@ -182,81 +193,68 @@ function d(t, i) {
 		}), r.length > 0) {
 			n.appendChild(t.createTextNode("Add column: "));
 			let i = t.createElement("select");
-			i.appendChild(j("", "-1"));
+			i.appendChild(P("", "-1"));
 			for (let e = 0; e < r.length; ++e) {
 				let t = r[e];
-				i.appendChild(j(t.getLabel(), "" + e));
+				i.appendChild(P(t.getLabel(), "" + e));
 			}
 			n.appendChild(i), i.addEventListener("click", function() {
 				let t = Number(i.value);
-				t >= 0 && (e.addColumn(r[t]), E(e));
+				t >= 0 && (e.addColumn(r[t]), k(e));
 			}, !1);
 		}
 		return n;
 	}
-	function fe(e, t) {
+	function I(e, t) {
 		for (let n in e) {
 			let r = e[n];
 			if (r.variable.toNT() === t) return r;
 		}
 		throw Error(`getColumnForVariable: no column for variable ${t}`);
 	}
-	function pe(e, t) {
+	function L(e, t) {
 		let n;
-		return t.uri in e ? n = e[t.uri] : (n = new k(), n.setPredicate(t), e[t.uri] = n), n;
+		return t.uri in e ? n = e[t.uri] : ((n = new M()).setPredicate(t), e[t.uri] = n), n;
 	}
-	function M(e, t) {
+	function R(e, t) {
 		let n;
-		return t.uri in e ? n = e[t.uri] : (n = new O(t), e[t.uri] = n), n;
+		return t.uri in e ? n = e[t.uri] : (n = new j(t), e[t.uri] = n), n;
 	}
-	function N() {
-		let e = {}, t = f.statementsMatching(void 0, u.ns.rdf("type"), c, a), n = {};
+	function re() {
+		let e = {}, t = f.statementsMatching(void 0, u.ns.rdf("type"), s, a), n = {};
 		for (let r = 0; r < t.length; ++r) {
 			let i = t[r].object;
 			if (i.termType !== "NamedNode") continue;
-			let a = M(e, i);
+			let a = R(e, i);
 			i.uri in n || (n[i.uri] = []), n[i.uri].push(t[r].subject), a.addUse();
 		}
 		return [n, e];
 	}
-	function P(e, t) {
+	function ie(e, t) {
 		let n = f.statementsMatching(e, void 0, void 0, a), r = {};
 		for (let e = 0; e < n.length; ++e) {
 			let i = n[e].predicate;
-			if (i.uri in ee) continue;
-			let a = pe(t, i);
+			if (i.uri in m) continue;
+			let a = L(t, i);
 			a.checkValue(n[e].object), r[i.uri] = a;
 		}
 		return r;
 	}
-	function F(e, t) {
+	function ae(e, t) {
 		let n = {};
 		for (let e = 0; e < t.length; ++e) {
-			let r = P(t[e], n);
+			let r = ie(t[e], n);
 			for (let e in r) r[e].addUse();
 		}
-		let r = A(n);
-		L(r), e.allColumns = r;
-	}
-	function I() {
-		let e, t, n = N();
-		e = n[0], t = n[1];
-		for (let n in e) {
-			let r = e[n];
-			F(t[n], r);
-		}
-		return [new O(null), A(t)];
-	}
-	function L(e) {
-		function t(e, t) {
+		let r = N(n);
+		r.sort(function(e, t) {
 			return (e.useCount < t.useCount) - (e.useCount > t.useCount);
-		}
-		e.sort(t);
+		}), e.allColumns = r;
 	}
-	function R(e, n) {
+	function oe(e, n) {
 		let r = t.createElement("a");
 		return r.appendChild(t.createTextNode("[x]")), r.addEventListener("click", function() {
-			e.removeColumn(n), E(e);
+			e.removeColumn(n), k(e);
 		}, !1), r;
 	}
 	function z(e, n) {
@@ -264,11 +262,11 @@ function d(t, i) {
 		r.appendChild(i);
 		for (let i = 0; i < e.length; ++i) {
 			let a = t.createElement("th"), o = e[i];
-			a.appendChild(t.createTextNode(o.getLabel())), n && a.appendChild(R(n, o)), r.appendChild(a);
+			a.appendChild(t.createTextNode(o.getLabel())), n && a.appendChild(oe(n, o)), r.appendChild(a);
 		}
 		return r;
 	}
-	function me(e, t, n, r) {
+	function B(e, t, n, r) {
 		let i = t.getKey();
 		if (e.sort(function(e, t) {
 			let a = null, o = null;
@@ -281,7 +279,7 @@ function d(t, i) {
 			for (let n = 0; n < e.length; ++n) t.appendChild(e[n]._htmlRow);
 		}
 	}
-	function B(e, t) {
+	function V(e, t) {
 		let n = !0;
 		for (let r = 0; r < t.length; ++r) {
 			let i = t[r], a = i.getKey(), o = null;
@@ -293,29 +291,28 @@ function d(t, i) {
 		let r = e._htmlRow;
 		n ? r.style.display = "" : r.style.display = "none";
 	}
-	function V(e, t) {
-		for (let n = 0; n < e.length; ++n) B(e[n], t);
+	function H(e, t) {
+		for (let n = 0; n < e.length; ++n) V(e[n], t);
 	}
-	function H(e, t, r) {
+	function U(e, t, r) {
 		function i(e) {
 			return e ? e.termType === "Literal" ? e.value.toLowerCase() : e.termType === "NamedNode" ? n(e).toLowerCase() : e.value.toLowerCase() : "";
 		}
-		function a(e, t) {
+		B(e, t, function(e, t) {
 			let n = i(e), r = i(t);
 			return n < r ? -1 : +(n > r);
-		}
-		me(e, t, a, r);
+		}, r);
 	}
-	function U(e, r, i) {
+	function W(e, r, i) {
 		let a = t.createElement("div"), o = t.createElement("input");
 		o.setAttribute("type", "text"), o.style.width = "70%", a.appendChild(o);
 		let s = t.createElement("span");
 		s.appendChild(t.createTextNode("▼")), s.addEventListener("click", function() {
-			H(e, i, !1);
+			U(e, i, !1);
 		}, !1), a.appendChild(s);
 		let c = t.createElement("span");
 		c.appendChild(t.createTextNode("▲")), c.addEventListener("click", function() {
-			H(e, i, !0);
+			U(e, i, !0);
 		}, !1), a.appendChild(c);
 		let l = null;
 		return i.filterFunction = function(e) {
@@ -326,19 +323,19 @@ function d(t, i) {
 			}
 			return !1;
 		}, o.addEventListener("keyup", function() {
-			l = o.value === "" ? null : o.value.toLowerCase(), V(e, r);
+			l = o.value === "" ? null : o.value.toLowerCase(), H(e, r);
 		}, !1), a;
 	}
-	function W(e, r, i, a) {
+	function G(e, r, i, a) {
 		let o = t.createElement("div"), s = t.createElement("select"), c = {};
 		for (let e = 0; e < a.length; ++e) {
 			let t = a[e];
 			c[t.uri] = !0;
 		}
-		let l = q(i).initialSelection;
+		let l = J(i).initialSelection;
 		l && (c = l), s.setAttribute("multiple", "true");
 		for (let e = 0; e < a.length; ++e) {
-			let t = a[e], r = j(n(t), e);
+			let t = a[e], r = P(n(t), e);
 			c[t.uri] && (r.selected = !0), s.appendChild(r);
 		}
 		return o.appendChild(s), i.filterFunction = function(e) {
@@ -352,10 +349,10 @@ function d(t, i) {
 					e[t].selected && (c[a[r].uri] = !0);
 				}
 			}
-			V(e, r);
+			H(e, r);
 		}, !0), o;
 	}
-	function G(e, n, r) {
+	function K(e, n, r) {
 		let i = t.createElement("div"), a = t.createElement("input");
 		a.setAttribute("type", "text"), a.style.width = "40px", i.appendChild(a);
 		let o = t.createElement("input");
@@ -365,79 +362,76 @@ function d(t, i) {
 			return e &&= Number(e), !(s && (!e || e < s) || c && (!e || e > c));
 		};
 		function l() {
-			s = a.value === "" ? null : Number(a.value), c = o.value === "" ? null : Number(o.value), V(e, n);
+			s = a.value === "" ? null : Number(a.value), c = o.value === "" ? null : Number(o.value), H(e, n);
 		}
 		return a.addEventListener("keyup", l, !1), o.addEventListener("keyup", l, !1), i;
 	}
-	function he(e, t, n) {
-		return n.checkedAnyValues && n.possiblyNumber ? G(e, t, n) : n.possiblyLiteral ? U(e, t, n) : null;
-	}
-	function ge(e, t, n) {
-		if (n.superClass && n.alternatives.length > 0) return W(e, t, n, n.alternatives);
+	function se(e, t, n) {
+		if (n.superClass && n.alternatives.length > 0) return G(e, t, n, n.alternatives);
 		let r = n.getConstraints(), i;
 		for (let a = 0; a < r.length; a++) {
-			if (i = r[a], n.checkedAnyValues && n.possiblyNumber || i.uri in m) return G(e, t, n);
-			if (i.uri === "http://www.w3.org/2000/01/rdf-schema#Literal") return U(e, t, n);
+			if (i = r[a], n.checkedAnyValues && n.possiblyNumber || i.uri in h) return K(e, t, n);
+			if (i.uri === "http://www.w3.org/2000/01/rdf-schema#Literal") return W(e, t, n);
 			let o = f.each(i, u.ns.owl("oneOf"));
-			if (o.length > 0) return W(e, t, n, o.elements);
+			if (o.length > 0) return G(e, t, n, o.elements);
 		}
-		return he(e, t, n);
+		return function(e, t, n) {
+			return n.checkedAnyValues && n.possiblyNumber ? K(e, t, n) : n.possiblyLiteral ? W(e, t, n) : null;
+		}(e, t, n);
 	}
-	function _e(e, n) {
+	function ce(e, n) {
 		let r = t.createElement("tr");
 		r.className = "selectors", r.appendChild(t.createElement("td"));
 		for (let i = 0; i < n.length; ++i) {
-			let a = t.createElement("td"), o = ge(e, n, n[i]);
+			let a = t.createElement("td"), o = se(e, n, n[i]);
 			o && a.appendChild(o), r.appendChild(a);
 		}
 		return r;
 	}
-	function K(n, r, i) {
+	function q(n, r, i) {
 		i ||= {};
 		let a = t.createElement("a"), o = i.linkFunction;
 		return a.setAttribute("href", n), a.appendChild(t.createTextNode(r)), o ? a.addEventListener("click", function(t) {
 			t.preventDefault(), t.stopPropagation();
-			let n = s(t).getAttribute("href");
+			let n = c(t).getAttribute("href");
 			n || e("No href found \n"), o(n);
 		}, !0) : a.addEventListener("click", u.widgets.openHrefInOutlineMode, !0), a;
 	}
-	function ve(e, t) {
-		let r = !1;
-		return e.uri && (r = e.uri.match(/^mailto:(.*)/)), r ? K(e.uri, r[1], t) : K(e.uri, n(e), t);
-	}
-	function ye(e) {
-		let n = t.createElement("img");
-		return n.setAttribute("src", e.uri), n.style.height = "40px", n;
-	}
-	function q(e) {
+	function J(e) {
 		return i && i.hints && e.variable && i.hints[e.variable.toNT()] ? i.hints[e.variable.toNT()] : {};
 	}
-	function J(e, n) {
-		let r = q(n), i = r.cellFormat;
-		if (i) switch (i) {
+	function Y(e, r) {
+		let i = J(r), a = i.cellFormat;
+		if (a) switch (a) {
 			case "shortDate": return t.createTextNode(u.widgets.shortDate(e.value));
 		}
 		else if (e.termType === "Literal") {
 			if (e.datatype) {
-				if (te[e.datatype.uri]) return t.createTextNode(u.widgets.shortDate(e.value));
-				if (m[e.datatype.uri]) {
+				if (g[e.datatype.uri]) return t.createTextNode(u.widgets.shortDate(e.value));
+				if (h[e.datatype.uri]) {
 					let n = t.createElement("span");
 					return n.textContent = e.value, n.setAttribute("style", "text-align: right"), n;
 				}
 			}
 			return t.createTextNode(e.value);
-		} else if (e.termType === "NamedNode" && n.isImageColumn()) return ye(e);
-		else if (e.termType === "NamedNode" || e.termType === "BlankNode") return ve(e, r);
+		} else if (e.termType === "NamedNode" && r.isImageColumn()) return function(e) {
+			let n = t.createElement("img");
+			return n.setAttribute("src", e.uri), n.style.height = "40px", n;
+		}(e);
+		else if (e.termType === "NamedNode" || e.termType === "BlankNode") return function(e, t) {
+			let r = !1;
+			return e.uri && (r = e.uri.match(/^mailto:(.*)/)), r ? q(e.uri, r[1], t) : q(e.uri, n(e), t);
+		}(e, i);
 		else if (e.termType === "Collection") {
-			let r = t.createElement("span");
-			return r.appendChild(t.createTextNode("[")), e.elements.forEach(function(e) {
-				r.appendChild(J(e, n)), r.appendChild(t.createTextNode(", "));
-			}), r.removeChild(r.lastChild), r.appendChild(t.createTextNode("]")), r;
+			let n = t.createElement("span");
+			return n.appendChild(t.createTextNode("[")), e.elements.forEach(function(e) {
+				n.appendChild(Y(e, r)), n.appendChild(t.createTextNode(", "));
+			}), n.removeChild(n.lastChild), n.appendChild(t.createTextNode("]")), n;
 		} else return t.createTextNode("unknown termtype '" + e.termType + "'!");
 	}
-	function be(e, n, r, i) {
+	function le(e, n, r, i) {
 		let a = t.createElement("td");
-		n._subject && "uri" in n._subject && a.appendChild(K(n._subject.uri, "→")), e.appendChild(a);
+		n._subject && "uri" in n._subject && a.appendChild(q(n._subject.uri, "→")), e.appendChild(a);
 		for (let i = 0; i < r.length; ++i) {
 			let a = r[i], o = t.createElement("td"), s, c = a.getKey();
 			if (c in n.values) {
@@ -445,14 +439,14 @@ function d(t, i) {
 				n.originalValues && n.originalValues[c] && e.length !== n.originalValues[c].length && (r = !0);
 				for (let i = 0; i < e.length; ++i) {
 					let l = e[i];
-					n.originalValues && n.originalValues[c] && n.originalValues[c].length > i && (s = n.originalValues[c][i], l.toString() !== s.toString() && (r = !0)), o.appendChild(J(l, a)), i !== e.length - 1 && o.appendChild(t.createTextNode(",\n")), r && (o.style.background = "#efe");
+					n.originalValues && n.originalValues[c] && n.originalValues[c].length > i && (s = n.originalValues[c][i], l.toString() !== s.toString() && (r = !0)), o.appendChild(Y(l, a)), i !== e.length - 1 && o.appendChild(t.createTextNode(",\n")), r && (o.style.background = "#efe");
 				}
 			}
 			e.appendChild(o);
 		}
 		return n._htmlRow = e, e;
 	}
-	function Y(e, t) {
+	function ue(e, t) {
 		let n = null;
 		if (e.termType === "Literal") n = "value";
 		else if (e.termType === "NamedNode") n = "uri";
@@ -461,20 +455,20 @@ function d(t, i) {
 		for (; r < t.length; ++r) if (t[r].termType === e.termType && t[r][n] === e[n]) return !0;
 		return !1;
 	}
-	function xe(e, t, n) {
+	function de(e, t, n) {
 		let r, i = !1;
 		for (r in n) {
 			let t = n[r];
-			r in e.values || (e.values[r] = []), Y(t, e.values[r]) || (e.values[r].push(t), i = !0);
+			r in e.values || (e.values[r] = []), ue(t, e.values[r]) || (e.values[r].push(t), i = !0);
 		}
-		i && (D(e._htmlRow), be(e._htmlRow, e, t)), B(e, t);
+		i && (A(e._htmlRow), le(e._htmlRow, e, t)), V(e, t);
 	}
 	function X(e) {
 		if ("uri" in e) return e.uri;
 		if ("_subject_id" in e) return e._subject_id;
 		{
-			let t = "" + g;
-			return e._subject_id = t, ++g, t;
+			let t = "" + v;
+			return e._subject_id = t, ++v, t;
 		}
 	}
 	function Z(n, r, a, o) {
@@ -486,7 +480,7 @@ function d(t, i) {
 			if (!n.running) return;
 			c.textContent += ".";
 			let i = null, s = null, l;
-			if (h in e && (s = e[h], l = X(s), l in p && (i = p[l])), !i) {
+			if (_ in e && (s = e[_], (l = X(s)) in p && (i = p[l])), !i) {
 				let e = t.createElement("tr");
 				o.appendChild(e), i = {
 					_htmlRow: e,
@@ -494,7 +488,7 @@ function d(t, i) {
 					values: {}
 				}, r.push(i), s && (p[l] = i);
 			}
-			delete i.original, xe(i, a, e);
+			delete i.original, de(i, a, e);
 		}, void 0, function() {
 			c && c.parentNode && c.parentNode.removeChild && (c.parentNode.removeChild(c), c = null);
 			let t = Date.now() - s;
@@ -504,7 +498,7 @@ function d(t, i) {
 				let n = r[t]._htmlRow;
 				n.parentNode.removeChild(n), delete p[X(r[t]._subject)], r.splice(t, 1);
 			}
-			i.sortBy && H(r, fe(a, i.sortBy), i.sortReverse), i.onDone && i.onDone(C);
+			i.sortBy && U(r, I(a, i.sortBy), i.sortReverse), i.onDone && i.onDone(T);
 		});
 	}
 	function Q(e, t) {
@@ -523,27 +517,19 @@ function d(t, i) {
 		for (let n = 0; n < t.optional.length; ++n) u.log.debug("recurse to optional subformula " + n), Q(e, t.optional[n]);
 		u.log.debug("<< finished processing formula");
 	}
-	function Se(e) {
+	function et(e) {
 		let t = [], n = {};
 		for (let r = 0; r < e.vars.length; ++r) {
-			let i = new k(), a = e.vars[r];
+			let i = new M(), a = e.vars[r];
 			u.log.debug("column " + r + " : " + a), i.setVariable(a), n[a] = i, t.push(i);
 		}
 		return Q(n, e.pat), t;
 	}
 	function $(e, n) {
 		let r;
-		r = l ? Se(e) : n.getColumns();
+		r = l ? et(e) : n.getColumns();
 		let i = [], a = t.createElement("table");
-		return a.appendChild(z(r, n)), a.appendChild(_e(i, r)), a.logicalRows = i, a.columns = r, a.query = e, Z(e, i, r, a), a;
-	}
-	function Ce(e) {
-		let t = -1, n = null, r;
-		for (r in e) {
-			let i = e[r];
-			i.useCount > t && (n = i, t = i.useCount);
-		}
-		return n;
+		return a.appendChild(z(r, n)), a.appendChild(ce(i, r)), a.logicalRows = i, a.columns = r, a.query = e, Z(e, i, r, a), a;
 	}
 }
 export { d as renderTableViewPane };

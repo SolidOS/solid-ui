@@ -19,30 +19,176 @@ import { isContainerSubject as m } from "../../utils/podUtils.esm.js";
 // src/components/file-explorer-header/FileExplorerHeaderControls.ts
 var h, g, _, v, y, b, x, S, C, w, T, E, D, O, k, A, j, M, N, P, F, I, L, R, z, B, V, H, U;
 function W(e, t, n) {
-	G(e, t), t.set(e, n);
+	(function(e, t) {
+		if (t.has(e)) throw TypeError("Cannot initialize the same private elements twice on an object");
+	})(e, t), t.set(e, n);
 }
-function G(e, t) {
-	if (t.has(e)) throw TypeError("Cannot initialize the same private elements twice on an object");
+function G(e, t, n) {
+	return e.set(q(e, t), n), n;
 }
-function K(e, t, n) {
-	return e.set(J(e, t), n), n;
+function K(e, t) {
+	return e.get(q(e, t));
 }
-function q(e, t) {
-	return e.get(J(e, t));
-}
-function J(e, t, n) {
+function q(e, t, n) {
 	if (typeof e == "function" ? e === t : e.has(t)) return arguments.length < 3 ? t : n;
 	throw TypeError("Private element is not present on this object");
 }
-function Y(e, t, n) {
-	return (t = X(t)) in e ? Object.defineProperty(e, t, {
+function J(e, t, n) {
+	return (t = Y(t)) in e ? Object.defineProperty(e, t, {
 		value: n,
 		enumerable: !0,
 		configurable: !0,
 		writable: !0
 	}) : e[t] = n, e;
 }
-function ee(e, t, n, r, i, a) {
+function Y(e) {
+	var t = X(e, "string");
+	return typeof t == "symbol" ? t : t + "";
+}
+function X(e, t) {
+	if (typeof e != "object" && typeof e != "function" || !e) return e;
+	for (var n, r, i = X.call, a = typeof Symbol < "u" && (n = e[Symbol.toPrimitive]) != null, o = a ? 1 : 2; o--;) if ((a || typeof (n = t === "string" == !o ? e.valueOf : e.toString) == "function") && (typeof (r = a ? i.call(n, e, t || "default") : i.call(n, e)) != "object" && typeof r != "function" || !r)) return r;
+	throw TypeError(a ? "@@toPrimitive must return a primitive value." : "Cannot convert object to primitive value");
+}
+function Z(e, t, n) {
+	typeof t == "symbol" && (t = (t = t.description) === void 0 ? "" : "[" + t + "]");
+	try {
+		Object.defineProperty(e, "name", {
+			configurable: !0,
+			value: n ? n + " " + t : t
+		});
+	} catch {}
+	return e;
+}
+function Q(e) {
+	return e;
+}
+D = [e("solid-ui-file-explorer-header-controls")];
+var $;
+new (H = (v = /*#__PURE__*/ new WeakMap(), y = /*#__PURE__*/ new WeakMap(), b = /*#__PURE__*/ new WeakMap(), x = /*#__PURE__*/ new WeakMap(), S = /*#__PURE__*/ new WeakMap(), C = /*#__PURE__*/ new WeakMap(), w = /*#__PURE__*/ new WeakMap(), U = (O = o({
+	context: p,
+	subscribe: !0
+}), A = i({ attribute: !1 }), M = i({ attribute: !1 }), P = i({ type: Boolean }), I = i({ type: Boolean }), R = i({ type: Boolean }), B = a(), "mobileMediaQuery"), _ = class extends (h = t) {
+	constructor(...e) {
+		super(...e), J(this, U, void T(this)), J(this, "mobileQuery", "(max-width: 768px)"), J(this, "handleMobileMediaChange", (e) => {
+			this.isMobile = e.matches;
+		}), W(this, v, k(this, f)), W(this, y, j(this, [])), W(this, b, N(this)), W(this, x, F(this, !1)), W(this, S, L(this, !1)), W(this, C, z(this, !1)), W(this, w, V(this, typeof window < "u" && typeof window.matchMedia == "function" && window.matchMedia("(max-width: 768px)").matches)), J(this, "handleManageAccess", () => {
+			let e = this.fileExplorerContext.subjectUri;
+			e && r(l, { props: {
+				subjectUri: e,
+				layout: this.fileExplorerContext.layout === "mobile" || this.isMobile ? "mobile" : "desktop"
+			} });
+		}), J(this, "handleDelete", () => {
+			let e = this.fileExplorerContext.subjectUri, t = this.logic;
+			if (!e || !this.canDelete || !t) return;
+			let r = e.split("/").filter(Boolean).pop() || "this resource", i = m(this.fileExplorerContext.store, e);
+			u({
+				logic: t.resource,
+				subject: n(e),
+				resourceName: r,
+				isContainer: i,
+				eventTarget: this
+			});
+		});
+	}
+	get fileExplorerContext() {
+		return K(v, this);
+	}
+	set fileExplorerContext(e) {
+		G(v, this, e);
+	}
+	get menuItems() {
+		return K(y, this);
+	}
+	set menuItems(e) {
+		G(y, this, e);
+	}
+	get logic() {
+		return K(b, this);
+	}
+	set logic(e) {
+		G(b, this, e);
+	}
+	get canEdit() {
+		return K(x, this);
+	}
+	set canEdit(e) {
+		G(x, this, e);
+	}
+	get canManageAccess() {
+		return K(S, this);
+	}
+	set canManageAccess(e) {
+		G(S, this, e);
+	}
+	get canDelete() {
+		return K(C, this);
+	}
+	set canDelete(e) {
+		G(C, this, e);
+	}
+	get isMobile() {
+		return K(w, this);
+	}
+	set isMobile(e) {
+		G(w, this, e);
+	}
+	connectedCallback() {
+		super.connectedCallback(), typeof window < "u" && typeof window.matchMedia == "function" && (this.mobileMediaQuery = window.matchMedia(this.mobileQuery), this.isMobile = this.mobileMediaQuery.matches, this.mobileMediaQuery.addEventListener("change", this.handleMobileMediaChange));
+	}
+	disconnectedCallback() {
+		this.mobileMediaQuery?.removeEventListener("change", this.handleMobileMediaChange), this.mobileMediaQuery = void 0, super.disconnectedCallback();
+	}
+	getEditTooltip() {
+		return this.canEdit ? "Edit" : "No Access";
+	}
+	renderDirtyIndicator() {
+		return this.fileExplorerContext.isDirty ? s`<span class="dirtyIndicator" title="This file has unsaved changes">Unsaved</span>` : c;
+	}
+	render() {
+		let e = m(this.fileExplorerContext.store, this.fileExplorerContext.subjectUri), t = this.fileExplorerContext.canEdit, n = this.fileExplorerContext.layout === "mobile" || this.isMobile;
+		return s`
+      <div>
+        ${this.renderDirtyIndicator()}
+        ${!e && !n && this.canManageAccess ? s`
+              <solid-ui-button
+                class="file-explorer-header-action-button"
+                variant="ghost"
+                title="Manage Access"
+                @click=${this.handleManageAccess}
+              >
+                <icon-lucide-user-round-cog slot="icon"></icon-lucide-user-round-cog>
+                <span class="sr-only">Manage access</span>
+              </solid-ui-button>
+              ${t ? s`
+              <solid-ui-button
+                class="file-explorer-header-action-button"
+                variant="ghost"
+                title=${this.getEditTooltip()}
+                ?disabled=${!this.canEdit}
+                @click=${this.fileExplorerContext.beginEditing}
+              >
+                <icon-lucide-pencil slot="icon"></icon-lucide-pencil>
+                <span class="sr-only">Edit</span>
+              </solid-ui-button>
+                  ` : c}
+            ` : c}
+        <solid-ui-resource-actions-menu
+          .store=${this.fileExplorerContext.store}
+          .handleAccessClick=${this.handleManageAccess}
+          .handleEditingClick=${this.fileExplorerContext.beginEditing}
+          .handleDeleteClick=${this.canDelete ? this.handleDelete : void 0}
+          .paneSupportsEditing=${this.fileExplorerContext.canEdit}
+          .canEdit=${this.canEdit}
+          .canManageAccess=${this.canManageAccess}
+          .subjectUri=${this.fileExplorerContext.subjectUri}
+          .menuItems=${this.menuItems}
+          .isMobile=${n}
+        ></solid-ui-resource-actions-menu>
+      </div>
+    `;
+	}
+}, {e: [k, j, N, F, L, z, V, T], c: [$, E]} = function(e, t, n, r, i, a) {
 	function o(e, t, n) {
 		return function(r, i) {
 			return n && n(r), e[t].call(r, i);
@@ -65,13 +211,13 @@ function ee(e, t, n, r, i, a) {
 			n || Array.isArray(_) || (_ = [_]);
 			var b = {}, x = [], S = i === 3 ? "get" : i === 4 || p ? "set" : "value";
 			d ? (f || p ? b = {
-				get: Q(function() {
+				get: Z(function() {
 					return v(this);
 				}, r, "get"),
 				set: function(e) {
 					t[4](this, e);
 				}
-			} : b[S] = v, f || Q(b[S], r, i === 2 ? "" : S)) : f || (b = Object.getOwnPropertyDescriptor(e, r));
+			} : b[S] = v, f || Z(b[S], r, i === 2 ? "" : S)) : f || (b = Object.getOwnPropertyDescriptor(e, r));
 		}
 		for (var C = e, w = _.length - 1; w >= 0; w -= n ? 2 : 1) {
 			var T = _[w], E = n ? _[w - 1] : void 0, D = {}, O = {
@@ -131,7 +277,10 @@ function ee(e, t, n, r, i, a) {
 	if (arguments.length >= 6) var d = a[Symbol.metadata || Symbol.for("Symbol.metadata")];
 	var f = Object.create(d ?? null), p = function(e, t, n, r) {
 		var i, a, o = [], c = function(t) {
-			return te(t) === e;
+			return function(e) {
+				if (Object(e) !== e) throw TypeError("right-hand side of 'in' should be an object, got " + (e === null ? "null" : typeof e));
+				return e;
+			}(t) === e;
 		}, u = /* @__PURE__ */ new Map();
 		function d(e) {
 			e && o.push(s.bind(null, e));
@@ -145,7 +294,7 @@ function ee(e, t, n, r, i, a) {
 					if (!0 === x || x === 3 && m !== 4 || x === 4 && m !== 3) throw Error("Attempted to decorate a public method/accessor that has the same name as a previously decorated public method/accessor. This is not currently supported by the decorators plugin. Property name was: " + h);
 					u.set(b, !(m > 2) || m);
 				}
-				l(v ? e : e.prototype, p, _, g ? "#" + h : X(h), m, r, v ? a ||= [] : i ||= [], o, v, g, y, m === 1, v && g ? c : n);
+				l(v ? e : e.prototype, p, _, g ? "#" + h : Y(h), m, r, v ? a ||= [] : i ||= [], o, v, g, y, m === 1, v && g ? c : n);
 			}
 		}
 		return d(i), d(a), o;
@@ -157,159 +306,7 @@ function ee(e, t, n, r, i, a) {
 			return n.length && [u(l(e, [n], r, e.name, 5, f, t), f), s.bind(null, t, e)];
 		}
 	};
-}
-function X(e) {
-	var t = Z(e, "string");
-	return typeof t == "symbol" ? t : t + "";
-}
-function Z(e, t) {
-	if (typeof e != "object" && typeof e != "function" || !e) return e;
-	for (var n, r, i = Z.call, a = typeof Symbol < "u" && (n = e[Symbol.toPrimitive]) != null, o = a ? 1 : 2; o--;) if ((a || typeof (n = t === "string" == !o ? e.valueOf : e.toString) == "function") && (typeof (r = a ? i.call(n, e, t || "default") : i.call(n, e)) != "object" && typeof r != "function" || !r)) return r;
-	throw TypeError(a ? "@@toPrimitive must return a primitive value." : "Cannot convert object to primitive value");
-}
-function Q(e, t, n) {
-	typeof t == "symbol" && (t = (t = t.description) === void 0 ? "" : "[" + t + "]");
-	try {
-		Object.defineProperty(e, "name", {
-			configurable: !0,
-			value: n ? n + " " + t : t
-		});
-	} catch {}
-	return e;
-}
-function te(e) {
-	if (Object(e) !== e) throw TypeError("right-hand side of 'in' should be an object, got " + (e === null ? "null" : typeof e));
-	return e;
-}
-function ne(e) {
-	return e;
-}
-D = [e("solid-ui-file-explorer-header-controls")];
-var $;
-new (H = (v = /*#__PURE__*/ new WeakMap(), y = /*#__PURE__*/ new WeakMap(), b = /*#__PURE__*/ new WeakMap(), x = /*#__PURE__*/ new WeakMap(), S = /*#__PURE__*/ new WeakMap(), C = /*#__PURE__*/ new WeakMap(), w = /*#__PURE__*/ new WeakMap(), U = (O = o({
-	context: p,
-	subscribe: !0
-}), A = i({ attribute: !1 }), M = i({ attribute: !1 }), P = i({ type: Boolean }), I = i({ type: Boolean }), R = i({ type: Boolean }), B = a(), "mobileMediaQuery"), _ = class extends (h = t) {
-	constructor(...e) {
-		super(...e), Y(this, U, void T(this)), Y(this, "mobileQuery", "(max-width: 768px)"), Y(this, "handleMobileMediaChange", (e) => {
-			this.isMobile = e.matches;
-		}), W(this, v, k(this, f)), W(this, y, j(this, [])), W(this, b, N(this)), W(this, x, F(this, !1)), W(this, S, L(this, !1)), W(this, C, z(this, !1)), W(this, w, V(this, typeof window < "u" && typeof window.matchMedia == "function" && window.matchMedia("(max-width: 768px)").matches)), Y(this, "handleManageAccess", () => {
-			let e = this.fileExplorerContext.subjectUri;
-			e && r(l, { props: {
-				subjectUri: e,
-				layout: this.fileExplorerContext.layout === "mobile" || this.isMobile ? "mobile" : "desktop"
-			} });
-		}), Y(this, "handleDelete", () => {
-			let e = this.fileExplorerContext.subjectUri, t = this.logic;
-			if (!e || !this.canDelete || !t) return;
-			let r = e.split("/").filter(Boolean).pop() || "this resource", i = m(this.fileExplorerContext.store, e);
-			u({
-				logic: t.resource,
-				subject: n(e),
-				resourceName: r,
-				isContainer: i,
-				eventTarget: this
-			});
-		});
-	}
-	get fileExplorerContext() {
-		return q(v, this);
-	}
-	set fileExplorerContext(e) {
-		K(v, this, e);
-	}
-	get menuItems() {
-		return q(y, this);
-	}
-	set menuItems(e) {
-		K(y, this, e);
-	}
-	get logic() {
-		return q(b, this);
-	}
-	set logic(e) {
-		K(b, this, e);
-	}
-	get canEdit() {
-		return q(x, this);
-	}
-	set canEdit(e) {
-		K(x, this, e);
-	}
-	get canManageAccess() {
-		return q(S, this);
-	}
-	set canManageAccess(e) {
-		K(S, this, e);
-	}
-	get canDelete() {
-		return q(C, this);
-	}
-	set canDelete(e) {
-		K(C, this, e);
-	}
-	get isMobile() {
-		return q(w, this);
-	}
-	set isMobile(e) {
-		K(w, this, e);
-	}
-	connectedCallback() {
-		super.connectedCallback(), typeof window < "u" && typeof window.matchMedia == "function" && (this.mobileMediaQuery = window.matchMedia(this.mobileQuery), this.isMobile = this.mobileMediaQuery.matches, this.mobileMediaQuery.addEventListener("change", this.handleMobileMediaChange));
-	}
-	disconnectedCallback() {
-		this.mobileMediaQuery?.removeEventListener("change", this.handleMobileMediaChange), this.mobileMediaQuery = void 0, super.disconnectedCallback();
-	}
-	getEditTooltip() {
-		return this.canEdit ? "Edit" : "No Access";
-	}
-	renderDirtyIndicator() {
-		return this.fileExplorerContext.isDirty ? s`<span class="dirtyIndicator" title="This file has unsaved changes">Unsaved</span>` : c;
-	}
-	render() {
-		let e = m(this.fileExplorerContext.store, this.fileExplorerContext.subjectUri), t = this.fileExplorerContext.canEdit, n = this.fileExplorerContext.layout === "mobile" || this.isMobile;
-		return s`
-      <div>
-        ${this.renderDirtyIndicator()}
-        ${!e && !n && this.canManageAccess ? s`
-              <solid-ui-button
-                class="file-explorer-header-action-button"
-                variant="ghost"
-                title="Manage Access"
-                @click=${this.handleManageAccess}
-              >
-                <icon-lucide-user-round-cog slot="icon"></icon-lucide-user-round-cog>
-                <span class="sr-only">Manage access</span>
-              </solid-ui-button>
-              ${t ? s`
-              <solid-ui-button
-                class="file-explorer-header-action-button"
-                variant="ghost"
-                title=${this.getEditTooltip()}
-                ?disabled=${!this.canEdit}
-                @click=${this.fileExplorerContext.beginEditing}
-              >
-                <icon-lucide-pencil slot="icon"></icon-lucide-pencil>
-                <span class="sr-only">Edit</span>
-              </solid-ui-button>
-                  ` : c}
-            ` : c}
-        <solid-ui-resource-actions-menu
-          .store=${this.fileExplorerContext.store}
-          .handleAccessClick=${this.handleManageAccess}
-          .handleEditingClick=${this.fileExplorerContext.beginEditing}
-          .handleDeleteClick=${this.canDelete ? this.handleDelete : void 0}
-          .paneSupportsEditing=${this.fileExplorerContext.canEdit}
-          .canEdit=${this.canEdit}
-          .canManageAccess=${this.canManageAccess}
-          .subjectUri=${this.fileExplorerContext.subjectUri}
-          .menuItems=${this.menuItems}
-          .isMobile=${n}
-        ></solid-ui-resource-actions-menu>
-      </div>
-    `;
-	}
-}, {e: [k, j, N, F, L, z, V, T], c: [$, E]} = ee(_, [
+}(_, [
 	[
 		O,
 		1,
@@ -345,11 +342,11 @@ new (H = (v = /*#__PURE__*/ new WeakMap(), y = /*#__PURE__*/ new WeakMap(), b = 
 		1,
 		"isMobile"
 	]
-], D, 0, void 0, h), _), g = class extends ne {
+], D, 0, void 0, h), _), g = class extends Q {
 	constructor() {
-		super($), Y(this, "styles", d), E();
+		super($), J(this, "styles", d), E();
 	}
-}, Y(g, H, void 0), g)();
+}, J(g, H, void 0), g)();
 export { $ as default };
 
 //# sourceMappingURL=FileExplorerHeaderControls.esm.js.map

@@ -19,19 +19,16 @@ function l(e, l, u) {
 		t.setAttribute("style", "background-color: pink"), t.appendChild(d.createTextNode(e));
 	};
 	function _(e) {
-		for (let t = 0; t < x.length; t++) {
+		for (let t = 0; t < b.length; t++) {
 			let n = p + e;
-			x[t].disabled && (n += "opacity: 0.3;"), x[t].setAttribute("style", n);
+			b[t].disabled && (n += "opacity: 0.3;"), b[t].setAttribute("style", n);
 		}
 	}
 	function v(e) {
-		_("display: none;"), e.setAttribute("style", p + "background-color: yellow;");
-	}
-	function y(e) {
 		h = !h, m.setAttribute("style", p + (h ? "background-color: yellow;" : "")), _(h ? "" : "display: none;");
 	}
-	m.addEventListener("click", y);
-	function b(r) {
+	m.addEventListener("click", v);
+	function y(r) {
 		return new Promise(function(u, f) {
 			let p;
 			function m(n, a) {
@@ -51,7 +48,7 @@ function l(e, l, u) {
 							let t = r.div.appendChild(d.createElement("p"));
 							t.setAttribute("style", "font-size: 120%;"), t.innerHTML = "Your <a target='_blank' href='" + e.newInstance.uri + "'><b>new " + r.noun + "</b></a> is ready to be set up. <br/><br/><a target='_blank' href='" + e.newInstance.uri + "'>Go to your new " + r.noun + ".</a>";
 						}
-						y();
+						v();
 					}).catch(function(e) {
 						g(e), f(e);
 					});
@@ -61,7 +58,7 @@ function l(e, l, u) {
 			}
 			let h = r.pane;
 			r.noun = h.mintClass ? n(h.mintClass) : h.name, r.appPathSegment = r.noun.slice(0, 1).toUpperCase() + r.noun.slice(1), r.folder ? s(d, c, r.div, o.foaf("name"), null, r.noun).then(function(e) {
-				if (!e) y();
+				if (!e) v();
 				else {
 					let t = r.folder.uri;
 					t.endsWith("/") || (t += "/"), t = t + encodeURIComponent(e) + "/", m(null, t);
@@ -72,13 +69,15 @@ function l(e, l, u) {
 			}, m), r.div.appendChild(p));
 		});
 	}
-	let x = [], S = Object.values(u).filter((e) => e.mintNew), C = S.reduce((e, t) => (t.mintClass && (e[t.mintClass.uri] = (e[t.mintClass.uri] || 0) + 1), e), {});
-	S.forEach((t) => {
+	let b = [], x = Object.values(u).filter((e) => e.mintNew), S = x.reduce((e, t) => (t.mintClass && (e[t.mintClass.uri] = (e[t.mintClass.uri] || 0) + 1), e), {});
+	x.forEach((t) => {
 		let r = e.div.appendChild(d.createElement("img"));
 		r.setAttribute("src", t.icon);
-		let i = t.mintClass ? C[t.mintClass.uri] > 1 ? `${n(t.mintClass)} (using ${t.name} pane)` : n(t.mintClass) : t.name + " @@";
-		r.setAttribute("title", "Make new " + i), r.setAttribute("style", p + "display: none;"), x.push(r), r.disabled || r.addEventListener("click", function(n) {
-			v(r), b({
+		let i = t.mintClass ? S[t.mintClass.uri] > 1 ? `${n(t.mintClass)} (using ${t.name} pane)` : n(t.mintClass) : t.name + " @@";
+		r.setAttribute("title", "Make new " + i), r.setAttribute("style", p + "display: none;"), b.push(r), r.disabled || r.addEventListener("click", function(n) {
+			(function(e) {
+				_("display: none;"), e.setAttribute("style", p + "background-color: yellow;");
+			})(r), y({
 				event: n,
 				folder: e.folder || null,
 				iconEle: r,

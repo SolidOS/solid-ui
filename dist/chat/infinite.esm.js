@@ -42,22 +42,22 @@ async function h(r, f, h, g) {
 		if (i && !r && (r = t.any(null, a.sioc("has_member"), i, e.doc())), g.thread) {
 			if (!t.holds(e, a.sioc("has_reply"), g.thread) && !(r && r.sameTerm(g.thread))) return;
 		} else if (r) return;
-		n.fresh || await m(D, n, e, n.fresh, g, j);
+		n.fresh || await m(E, n, e, n.fresh, g, A);
 	}
 	async function y(e) {
-		let t = e ? P : F, n = t.messageTable.date;
-		if (e && P.limit && n <= P.limit) return M || await C(), !0;
-		if (n = await O.loadPrevious(n, e), n || e || M || await C(), !n) return !0;
+		let t = e ? N : P, n = t.messageTable.date;
+		if (e && N.limit && n <= N.limit) return j || await C(), !0;
+		if ((n = await D.loadPrevious(n, e)) || e || j || await C(), !n) return !0;
 		let r = !1;
 		if (!e) {
-			let e = O.leafDocumentFromDate(/* @__PURE__ */ new Date());
-			r = O.leafDocumentFromDate(n).sameTerm(e);
+			let e = D.leafDocumentFromDate(/* @__PURE__ */ new Date());
+			r = D.leafDocumentFromDate(n).sameTerm(e);
 		}
 		let i = await b(n, r);
-		return t.messageTable = i, (e ? E : !E) ? k.appendChild(i) : k.insertBefore(i, k.firstChild), r;
+		return t.messageTable = i, (e ? T : !T) ? O.appendChild(i) : O.insertBefore(i, O.firstChild), r;
 	}
 	async function b(e, a) {
-		let o = O.leafDocumentFromDate(e);
+		let o = D.leafDocumentFromDate(e);
 		try {
 			await t.fetcher.createIfNotExists(o);
 		} catch (t) {
@@ -74,19 +74,19 @@ async function h(r, f, h, g) {
 		}, i.extendForwards = async function() {
 			return await y(!1);
 		}, i.date = e;
-		let s = O.leafDocumentFromDate(e);
+		let s = D.leafDocumentFromDate(e);
 		if (i.chatDocument = s, i.fresh = !1, i.setAttribute("style", "width: 100%;"), n) {
-			i.final = !0, M = i, F.messageTable = i;
-			let e = d(D, i, j, g);
-			E ? i.insertBefore(e, i.firstChild) : i.appendChild(e), i.inputRow = e;
+			i.final = !0, j = i, P.messageTable = i;
+			let e = d(E, i, A, g);
+			T ? i.insertBefore(e, i.firstChild) : i.appendChild(e), i.inputRow = e;
 		}
 		{
 			let t = r.createElement("tr"), n = t.appendChild(r.createElement("td"));
 			n.style = "text-align: center; vertical-align: middle; color: #888; font-style: italic;", n.textContent = c(e.toISOString(), !0);
 			let a = t.appendChild(r.createElement("td"));
 			g.includeRemoveButton && a.appendChild(o(r, (e) => {
-				k.parentNode.removeChild(k);
-			})), i.extendedForwards = !1, E ? i.appendChild(t) : i.insertBefore(t, i.firstChild);
+				O.parentNode.removeChild(O);
+			})), i.extendedForwards = !1, T ? i.appendChild(t) : i.insertBefore(t, i.firstChild);
 		}
 		let l = t.statementsMatching(null, a.wf("message"), null, s);
 		!n && l.length;
@@ -94,10 +94,10 @@ async function h(r, f, h, g) {
 		return i.fresh = !0, i;
 	}
 	async function S() {
-		let n = O.leafDocumentFromDate(/* @__PURE__ */ new Date());
-		if (!n.sameTerm(F.messageTable.chatDocument)) {
-			M.inputRow && (M.removeChild(M.inputRow), delete M.inputRow);
-			let r = F.messageTable.chatDocument;
+		let n = D.leafDocumentFromDate(/* @__PURE__ */ new Date());
+		if (!n.sameTerm(P.messageTable.chatDocument)) {
+			j.inputRow && (j.removeChild(j.inputRow), delete j.inputRow);
+			let r = P.messageTable.chatDocument;
 			if (await C(), !t.holds(r, a.rdfs("seeAlso"), n, r)) {
 				let i = [e.st(r, a.rdfs("seeAlso"), n, r)];
 				try {
@@ -109,63 +109,61 @@ async function h(r, f, h, g) {
 		}
 	}
 	async function C() {
-		let e = /* @__PURE__ */ new Date(), n = O.leafDocumentFromDate(e), r = await b(e, !0);
-		return k.appendChild(r), k.refresh = async function() {
+		let e = /* @__PURE__ */ new Date(), n = D.leafDocumentFromDate(e), r = await b(e, !0);
+		return O.appendChild(r), O.refresh = async function() {
 			await S(/* @__PURE__ */ new Date()), await _(h, r), p(h);
-		}, t.updater.addDownstreamChangeListener(n, k.refresh), M = r, F.messageTable = M, r;
+		}, t.updater.addDownstreamChangeListener(n, O.refresh), j = r, P.messageTable = j, r;
 	}
 	async function w(e, t) {
-		if (I) return;
-		I = !0;
+		if (F) return;
+		F = !0;
 		let n = !t, r;
-		for (; k.scrollTop < 150 && P.messageTable && !P.messageTable.initial && P.messageTable.extendBackwards;) {
-			if (k.scrollHeight === 0) {
-				setTimeout(w, 2e3), I = !1;
+		for (; O.scrollTop < 150 && N.messageTable && !N.messageTable.initial && N.messageTable.extendBackwards;) {
+			if (O.scrollHeight === 0) {
+				setTimeout(w, 2e3), F = !1;
 				return;
 			}
-			let e = k.scrollHeight - k.scrollTop;
-			if (r = await P.messageTable.extendBackwards(), n && (k.scrollTop = k.scrollHeight - e), t && t(), r) break;
+			let e = O.scrollHeight - O.scrollTop;
+			if (r = await N.messageTable.extendBackwards(), n && (O.scrollTop = O.scrollHeight - e), t && t(), r) break;
 		}
-		for (; g.selectedMessage && k.scrollHeight - k.scrollTop - k.clientHeight < 150 && F.messageTable && !F.messageTable.final && F.messageTable.extendForwards;) {
-			let e = k.scrollTop;
-			if (r = await F.messageTable.extendForwards(), n && (k.scrollTop = e), t && t(), r) break;
+		for (; g.selectedMessage && O.scrollHeight - O.scrollTop - O.clientHeight < 150 && P.messageTable && !P.messageTable.final && P.messageTable.extendForwards;) {
+			let e = O.scrollTop;
+			if (r = await P.messageTable.extendForwards(), n && (O.scrollTop = e), t && t(), r) break;
 		}
-		I = !1;
-	}
-	async function T() {
-		function e() {
-			o && o.selectedElement && o.selectedElement.scrollIntoView({ block: "center" });
-		}
-		function t() {
-			g.selectedElement ? g.selectedElement.scrollIntoView({ block: "center" }) : M.inputRow.scrollIntoView && M.inputRow.scrollIntoView(E);
-		}
-		let n, r, i;
-		g.selectedMessage && (r = g.selectedMessage.doc()), N && (i = N.doc());
-		let a = r || i;
-		if (a) {
-			let e = /* @__PURE__ */ new Date();
-			n = O.leafDocumentFromDate(e).sameTerm(a);
-		}
-		let o;
-		a && !n ? (o = await b(O.dateFromLeafDocument(a), n), k.appendChild(o), P.messageTable = o, F.messageTable = o, e(), setTimeout(e, 1e3)) : (await C(), P.messageTable = M, F.messageTable = M), await w(null, t), k.addEventListener("scroll", w), g.solo && document.body.addEventListener("scroll", w);
+		F = !1;
 	}
 	g ||= {}, g.authorDateOnLeft = !1;
-	let E = g.newestFirst === "1" || g.newestFirst === !0, D = new l(h, g), O = D.dateFolder, k = r.createElement("div");
-	D.div = k;
-	let A = k.appendChild(r.createElement("div")), j = {
+	let T = g.newestFirst === "1" || g.newestFirst === !0, E = new l(h, g), D = E.dateFolder, O = r.createElement("div");
+	E.div = O;
+	let k = O.appendChild(r.createElement("div")), A = {
 		dom: r,
-		statusArea: A,
-		div: A
-	}, M, N, P = { messageTable: null }, F = { messageTable: null };
+		statusArea: k,
+		div: k
+	}, j, M, N = { messageTable: null }, P = { messageTable: null };
 	if (g.thread) {
 		let e = g.thread;
-		if (N = t.any(null, a.sioc("has_reply"), e, e.doc())) {
-			let e = t.any(N, a.dct("created"), null, N.doc());
-			e && (P.limit = new Date(e.value));
+		if (M = t.any(null, a.sioc("has_reply"), e, e.doc())) {
+			let e = t.any(M, a.dct("created"), null, M.doc());
+			e && (N.limit = new Date(e.value));
 		}
 	}
-	let I = !1;
-	return await T(), k;
+	let F = !1;
+	return await async function() {
+		function e() {
+			a && a.selectedElement && a.selectedElement.scrollIntoView({ block: "center" });
+		}
+		let t, n, r;
+		g.selectedMessage && (n = g.selectedMessage.doc()), M && (r = M.doc());
+		let i = n || r;
+		if (i) {
+			let e = /* @__PURE__ */ new Date();
+			t = D.leafDocumentFromDate(e).sameTerm(i);
+		}
+		let a;
+		i && !t ? (a = await b(D.dateFromLeafDocument(i), t), O.appendChild(a), N.messageTable = a, P.messageTable = a, e(), setTimeout(e, 1e3)) : (await C(), N.messageTable = j, P.messageTable = j), await w(null, function() {
+			g.selectedElement ? g.selectedElement.scrollIntoView({ block: "center" }) : j.inputRow.scrollIntoView && j.inputRow.scrollIntoView(T);
+		}), O.addEventListener("scroll", w), g.solo && document.body.addEventListener("scroll", w);
+	}(), O;
 }
 export { p as desktopNotification, h as infiniteMessageArea, m as insertMessageIntoTable };
 

@@ -1,15 +1,14 @@
-// src/lib/dialogs/events/close-dialog.ts
-var e = "solid-ui:close-dialog", t = class t extends Event {
+var e = class e extends Event {
 	id;
 	data;
-	static eventName = e;
-	constructor(e, n) {
-		super(t.eventName, {
+	static eventName = "solid-ui:close-dialog";
+	constructor(t, n) {
+		super(e.eventName, {
 			bubbles: !0,
 			composed: !0
-		}), this.id = e, this.data = n;
+		}), this.id = t, this.data = n;
 	}
 };
-export { t as CloseDialogEvent };
+export { e as CloseDialogEvent };
 
 //# sourceMappingURL=close-dialog.esm.js.map

@@ -3,11 +3,11 @@ import { label as r } from "../utils/label.esm.js";
 import { icons as i } from "../lib/iconBase.esm.js";
 import { media as a } from "../media/index.esm.js";
 import o from "../lib/ns.esm.js";
-import { pad_exports as s } from "../lib/pad.esm.js";
+import * as s from "../lib/pad.esm.js";
 import * as c from "rdflib";
 import { style as l } from "../lib/style.esm.js";
-import { utils_exports as u } from "../utils/index.esm.js";
-import { widgets_exports as d } from "../widgets/index.esm.js";
+import * as u from "../utils/index.esm.js";
+import * as d from "../widgets/index.esm.js";
 import { authn as f, createTypeIndexLogic as p, store as m } from "solid-logic";
 import { findAppInstances as h } from "../login/login.esm.js";
 // src/chat/bookmarks.js
@@ -77,15 +77,14 @@ async function w(r, i, a) {
 	}
 }
 async function T(e, t) {
-	async function n(t) {
+	let n;
+	if (e.bookmarkDocument) return n = g.widgets.button(b, g.icons.iconBase + v, y(_("Bookmark")), () => {
+		w(e, t, n);
+	}), n.target = t, await async function(t) {
 		await m.fetcher.load(e.bookmarkDocument);
 		let n = m.any(null, _("recalls"), t.target, e.bookmarkDocument);
 		t.style = g.style.buttonStyle, n && (t.style.backgroundColor = "yellow");
-	}
-	let r;
-	if (e.bookmarkDocument) return r = g.widgets.button(b, g.icons.iconBase + v, y(_("Bookmark")), () => {
-		w(e, t, r);
-	}), r.target = t, await n(r), r;
+	}(n), n;
 }
 export { S as findBookmarkDocument, T as renderBookmarksButton, w as toggleBookmark };
 

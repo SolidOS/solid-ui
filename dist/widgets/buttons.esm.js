@@ -194,9 +194,12 @@ function re(e, t, n, r, a) {
 	return h.style.cssText = s.buttonStyle, h.style.gridRow = "1", h.style.gridColumn = "2", h.textContent = n, l.appendChild(h), m.addEventListener("click", c), h.addEventListener("click", c), p.addEventListener("click", o), l;
 }
 function V(e, t, n, r, i) {
-	function a() {
+	let a = w + "noun_2188_red.svg", o = e.createElement("img");
+	o.setAttribute("src", a), o.tabIndex = 0, o.setAttribute("role", "button"), o.setAttribute("style", s.smallButtonStyle), o.style.float = "right";
+	let c = "Remove this " + n;
+	return o.title = c, o.setAttribute("aria-label", c), o.classList.add("hoverControlHide"), o.addEventListener("click", function() {
 		let n = "button:not([disabled]), solid-ui-button:not([disabled]), a[href], input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex=\"-1\"])", a = [];
-		function o(e) {
+		function s(e) {
 			if (e.matches("solid-ui-button")) {
 				let t = e.shadowRoot?.querySelector("button");
 				if (t) {
@@ -210,37 +213,32 @@ function V(e, t, n, r, i) {
 			let t = Array.from(e.querySelectorAll(n));
 			a.push({
 				element: e,
-				index: t.indexOf(c)
+				index: t.indexOf(o)
 			});
 		}
-		function s() {
+		let l = e.createElement("div");
+		i ? (i.querySelector(":scope > [data-delete-confirmation]")?.remove(), l.setAttribute("data-delete-confirmation", ""), l.setAttribute("role", "dialog"), l.setAttribute("aria-label", c), i.appendChild(l)) : (t.insertBefore(l, o), l.style.position = "relative");
+		let u = re(e, l, c, r, function() {
 			if (!i) return;
-			if (c.isConnected) {
-				o(c);
+			if (o.isConnected) {
+				s(o);
 				return;
 			}
 			for (let e of a) {
 				if (!e.element.isConnected) continue;
 				let t = e.element.querySelectorAll(n);
 				if (t.length) {
-					o(t[Math.min(Math.max(e.index, 0), t.length - 1)]);
+					s(t[Math.min(Math.max(e.index, 0), t.length - 1)]);
 					return;
 				}
 			}
 			let e = a.find((e) => e.element.isConnected);
 			e && (e.element.tabIndex = -1, e.element.focus());
-		}
-		let u = e.createElement("div");
-		i ? (i.querySelector(":scope > [data-delete-confirmation]")?.remove(), u.setAttribute("data-delete-confirmation", ""), u.setAttribute("role", "dialog"), u.setAttribute("aria-label", l), i.appendChild(u)) : (t.insertBefore(u, c), u.style.position = "relative");
-		let d = re(e, u, l, r, s);
-		u.appendChild(d), i && (d.style.position = "static", d.style.top = "", Array.from(d.querySelectorAll("button")).find((e) => e.textContent === "Cancel")?.focus());
-	}
-	let o = w + "noun_2188_red.svg", c = e.createElement("img");
-	c.setAttribute("src", o), c.tabIndex = 0, c.setAttribute("role", "button"), c.setAttribute("style", s.smallButtonStyle), c.style.float = "right";
-	let l = "Remove this " + n;
-	return c.title = l, c.setAttribute("aria-label", l), c.classList.add("hoverControlHide"), c.addEventListener("click", a), c.addEventListener("keydown", (e) => {
-		(e.key === "Enter" || e.key === " ") && (e.preventDefault(), c.click());
-	}), t.classList.add("hoverControl"), t.appendChild(c), c.setAttribute("data-testid", "deleteButtonWithCheck"), c;
+		});
+		l.appendChild(u), i && (u.style.position = "static", u.style.top = "", Array.from(u.querySelectorAll("button")).find((e) => e.textContent === "Cancel")?.focus());
+	}), o.addEventListener("keydown", (e) => {
+		(e.key === "Enter" || e.key === " ") && (e.preventDefault(), o.click());
+	}), t.classList.add("hoverControl"), t.appendChild(o), o.setAttribute("data-testid", "deleteButtonWithCheck"), o;
 }
 function H(e, t, n, r, i = {
 	buttonColor: "Primary",
@@ -438,13 +436,13 @@ function de(e, t) {
 		e.outlineManager.GotoSubject(t, !0, void 0, !0, void 0);
 	}, !0), n;
 }
-function fe(e, t) {
+function et(e, t) {
 	let n = e.createElement("button");
 	return n.setAttribute("type", "button"), n.textContent = "✕", n.addEventListener("click", function(e) {
 		t.parentNode.removeChild(t);
 	}, !0), n;
 }
-function pe(e, t, n, r, i, a, o, s, c) {
+function tt(e, t, n, r, i, a, o, s, c) {
 	return X(e.createElement("div"), e, t, n, r, i, a, o, s, c);
 }
 function X(e, t, n, r, i, a, o, s, c, l) {
@@ -455,7 +453,7 @@ function X(e, t, n, r, i, a, o, s, c, l) {
 			let e = a ? n.each(void 0, i, o) : n.each(o, i);
 			_.setAttribute("class", e.length === 0 ? "hideTillHover" : ""), p.setAttribute("src", s.connectIcon || w + "noun_25830.svg"), p.setAttribute("title", e.length ? e.length : "attach");
 		};
-		f = Z.twoLine.widgetForClass(r)(t, o), f.setAttribute("style", u);
+		(f = Z.twoLine.widgetForClass(r)(t, o)).setAttribute("style", u);
 		let h = t.createElement("div");
 		h.setAttribute("class", "hideTillHover"), h.setAttribute("style", "float:right; width:10%");
 		let g = t.createElement("a");
@@ -474,58 +472,16 @@ function X(e, t, n, r, i, a, o, s, c, l) {
 	return e;
 }
 var Z = {};
-function me(e, t) {
-	let n = e.createElement("div");
-	return n.textContent = o(t), n;
-}
-function he(e) {
-	let t = Z.twoLine[e.uri], n = p;
-	if (t) return t;
-	let r = n.findSuperClassesNT(e);
-	for (let e in r) if (t = Z.twoLine[n.fromNT(e).uri]) return t;
-	return Z.twoLine[""];
-}
-function ge(e, t) {
-	let n = "", r = function(e) {
-		let r = p.any(t, a.qu(e));
-		return r || (n += "@@ No value for " + e + "! "), r ? m(r.value) : "?";
-	}, i = e.createElement("table");
-	return i.innerHTML = `
-      <tr>
-      <td colspan="2"> ${r("payee")}</td>
-      < /tr>
-      < tr >
-      <td>${r("date").slice(0, 10)}</td>
-      <td style = "text-align: right;">${r("amount")}</td>
-      </tr>`, n && (i.innerHTML = `
-      <tr>
-        <td><a href="${m(t.uri)}">${m(n)}</a></td>
-      </tr>`), i;
-}
-function _e(e, t) {
-	let n = function(e) {
-		let n = p.any(t, e);
-		return n ? m(n.value) : "?";
-	}, r = e.createElement("table");
-	return r.innerHTML = `
-    <tr>
-      <td colspan="2">${n(a.dc("title"))}</td>
-    </tr>
-    <tr style="color: #777">
-      <td>${n(a.cal("dtstart"))}</td>
-      <td>${n(a.cal("dtend"))}</td>
-    </tr>`, r;
-}
-function ve(e, t) {
+function nt(e, t) {
 	let n = e.querySelectorAll("link");
 	for (let e = 0; e < n.length; e++) if ((n[e].getAttribute("rel") || "") === "stylesheet" && (n[e].getAttribute("href") || "") === t) return;
 	let r = e.createElement("link");
 	r.setAttribute("rel", "stylesheet"), r.setAttribute("type", "text/css"), r.setAttribute("href", t), e.getElementsByTagName("head")[0].appendChild(r);
 }
-function ye(e) {
+function rt(e) {
 	return Q(e, "audio");
 }
-function be(e) {
+function it(e) {
 	return Q(e, "video");
 }
 function Q(t, n) {
@@ -550,12 +506,50 @@ function $(e, t) {
 Z = {
 	line: {},
 	twoLine: {
-		"": me,
-		"http://www.w3.org/2000/10/swap/pim/qif#Transaction": ge,
-		"http://www.w3.org/ns/pim/trip#Trip": _e,
-		widgetForClass: he
+		"": function(e, t) {
+			let n = e.createElement("div");
+			return n.textContent = o(t), n;
+		},
+		"http://www.w3.org/2000/10/swap/pim/qif#Transaction": function(e, t) {
+			let n = "", r = function(e) {
+				let r = p.any(t, a.qu(e));
+				return r || (n += "@@ No value for " + e + "! "), r ? m(r.value) : "?";
+			}, i = e.createElement("table");
+			return i.innerHTML = `
+      <tr>
+      <td colspan="2"> ${r("payee")}</td>
+      < /tr>
+      < tr >
+      <td>${r("date").slice(0, 10)}</td>
+      <td style = "text-align: right;">${r("amount")}</td>
+      </tr>`, n && (i.innerHTML = `
+      <tr>
+        <td><a href="${m(t.uri)}">${m(n)}</a></td>
+      </tr>`), i;
+		},
+		"http://www.w3.org/ns/pim/trip#Trip": function(e, t) {
+			let n = function(e) {
+				let n = p.any(t, e);
+				return n ? m(n.value) : "?";
+			}, r = e.createElement("table");
+			return r.innerHTML = `
+    <tr>
+      <td colspan="2">${n(a.dc("title"))}</td>
+    </tr>
+    <tr style="color: #777">
+      <td>${n(a.cal("dtstart"))}</td>
+      <td>${n(a.cal("dtend"))}</td>
+    </tr>`, r;
+		},
+		widgetForClass: function(e) {
+			let t = Z.twoLine[e.uri], n = p;
+			if (t) return t;
+			let r = n.findSuperClassesNT(e);
+			for (let e in r) if (t = Z.twoLine[n.fromNT(e).uri]) return t;
+			return Z.twoLine[""];
+		}
 	}
 };
-export { ve as addStyleSheet, le as allClassURIs, ie as askName, oe as attachmentList, H as button, U as cancelButton, k as clearElement, O as complain, W as continueButton, J as createLinkDiv, q as createNameDiv, ce as defaultAnnotationStore, V as deleteButtonWithCheck, A as extractLogURI, B as faviconOrDefault, $ as fileUploadButtonDiv, L as findImage, I as findImageFromURI, M as formatDateTime, P as iconForClass, ne as imagesOf, Z as index, ye as isAudio, Q as isImage, be as isVideo, de as linkButton, se as openHrefInOutlineMode, G as personTR, ue as propertyTriage, Y as refreshTree, fe as removeButton, ae as renderAsDiv, K as renderAsRow, pe as selectorPanel, X as selectorPanelRefresh, z as setImage, N as setName, j as shortDate, te as shortTime, ee as timestamp };
+export { nt as addStyleSheet, le as allClassURIs, ie as askName, oe as attachmentList, H as button, U as cancelButton, k as clearElement, O as complain, W as continueButton, J as createLinkDiv, q as createNameDiv, ce as defaultAnnotationStore, V as deleteButtonWithCheck, A as extractLogURI, B as faviconOrDefault, $ as fileUploadButtonDiv, L as findImage, I as findImageFromURI, M as formatDateTime, P as iconForClass, ne as imagesOf, Z as index, rt as isAudio, Q as isImage, it as isVideo, de as linkButton, se as openHrefInOutlineMode, G as personTR, ue as propertyTriage, Y as refreshTree, et as removeButton, ae as renderAsDiv, K as renderAsRow, tt as selectorPanel, X as selectorPanelRefresh, z as setImage, N as setName, j as shortDate, te as shortTime, ee as timestamp };
 
 //# sourceMappingURL=buttons.esm.js.map

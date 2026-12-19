@@ -7,22 +7,72 @@ import { dialogContext as i } from "../../lib/dialogs/context.esm.js";
 // src/components/dialog-provider/DialogProvider.ts
 var a, o, s, c, l, u, d, f, p, m;
 function h(e, t, n) {
-	g(e, t), t.set(e, n);
+	(function(e, t) {
+		if (t.has(e)) throw TypeError("Cannot initialize the same private elements twice on an object");
+	})(e, t), t.set(e, n);
 }
-function g(e, t) {
-	if (t.has(e)) throw TypeError("Cannot initialize the same private elements twice on an object");
+function g(e, t, n) {
+	return e.set(v(e, t), n), n;
 }
-function _(e, t, n) {
-	return e.set(y(e, t), n), n;
+function _(e, t) {
+	return e.get(v(e, t));
 }
-function v(e, t) {
-	return e.get(y(e, t));
-}
-function y(e, t, n) {
+function v(e, t, n) {
 	if (typeof e == "function" ? e === t : e.has(t)) return arguments.length < 3 ? t : n;
 	throw TypeError("Private element is not present on this object");
 }
-function b(e, t, n, r, i, a) {
+function y(e) {
+	var t = b(e, "string");
+	return typeof t == "symbol" ? t : t + "";
+}
+function b(e, t) {
+	if (typeof e != "object" && typeof e != "function" || !e) return e;
+	for (var n, r, i = b.call, a = typeof Symbol < "u" && (n = e[Symbol.toPrimitive]) != null, o = a ? 1 : 2; o--;) if ((a || typeof (n = t === "string" == !o ? e.valueOf : e.toString) == "function") && (typeof (r = a ? i.call(n, e, t || "default") : i.call(n, e)) != "object" && typeof r != "function" || !r)) return r;
+	throw TypeError(a ? "@@toPrimitive must return a primitive value." : "Cannot convert object to primitive value");
+}
+function x(e, t, n) {
+	typeof t == "symbol" && (t = (t = t.description) === void 0 ? "" : "[" + t + "]");
+	try {
+		Object.defineProperty(e, "name", {
+			configurable: !0,
+			value: n ? n + " " + t : t
+		});
+	} catch {}
+	return e;
+}
+l = [e("solid-ui-dialog-provider")];
+var S, C = /*#__PURE__*/ new WeakMap(), w = /*#__PURE__*/ new WeakMap();
+m = (u = r({
+	type: String,
+	reflect: !0
+}), f = n({ context: i }), "dialogId"), o = class extends (a = t) {
+	constructor(...e) {
+		super(...e), h(this, C, (s(this), d(this))), h(this, w, p(this, { id: "" }));
+	}
+	get [m]() {
+		return _(C, this);
+	}
+	set dialogId(e) {
+		g(C, this, e);
+	}
+	get dialog() {
+		return _(w, this);
+	}
+	set dialog(e) {
+		g(w, this, e);
+	}
+	willUpdate(e) {
+		super.willUpdate(e), e.has("dialogId") && this.dialogId && (this.dialog = { id: this.dialogId });
+	}
+	firstUpdated() {
+		let e = this.shadowRoot?.querySelector("slot");
+		this.dispatchEvent(new CustomEvent("mounted", {
+			bubbles: !0,
+			composed: !0,
+			detail: e?.assignedElements()[0]
+		}));
+	}
+}, {e: [d, p, s], c: [S, c]} = function(e, t, n, r, i, a) {
 	function o(e, t, n) {
 		return function(r, i) {
 			return n && n(r), e[t].call(r, i);
@@ -43,15 +93,15 @@ function b(e, t, n, r, i, a) {
 		var g, _ = t[0], v = t[3], y = !l;
 		if (!y) {
 			n || Array.isArray(_) || (_ = [_]);
-			var b = {}, x = [], S = i === 3 ? "get" : i === 4 || p ? "set" : "value";
+			var b = {}, S = [], C = i === 3 ? "get" : i === 4 || p ? "set" : "value";
 			d ? (f || p ? b = {
-				get: C(function() {
+				get: x(function() {
 					return v(this);
 				}, r, "get"),
 				set: function(e) {
 					t[4](this, e);
 				}
-			} : b[S] = v, f || C(b[S], r, i === 2 ? "" : S)) : f || (b = Object.getOwnPropertyDescriptor(e, r));
+			} : b[C] = v, f || x(b[C], r, i === 2 ? "" : C)) : f || (b = Object.getOwnPropertyDescriptor(e, r));
 		}
 		for (var w = e, T = _.length - 1; T >= 0; T -= n ? 2 : 1) {
 			var E = _[T], D = n ? _[T - 1] : void 0, O = {}, k = {
@@ -87,19 +137,19 @@ function b(e, t, n, r, i, a) {
 					if (A && (M.get = A), j && (M.set = j), w = E.call(D, p ? {
 						get: b.get,
 						set: b.set
-					} : b[S], k), p) {
-						if (typeof w == "object" && w) (g = c(w.get, "accessor.get")) && (b.get = g), (g = c(w.set, "accessor.set")) && (b.set = g), (g = c(w.init, "accessor.init")) && x.push(g);
+					} : b[C], k), p) {
+						if (typeof w == "object" && w) (g = c(w.get, "accessor.get")) && (b.get = g), (g = c(w.set, "accessor.set")) && (b.set = g), (g = c(w.init, "accessor.init")) && S.push(g);
 						else if (w !== void 0) throw TypeError("accessor decorators must return an object with get, set, or init properties or void 0");
-					} else c(w, (f ? "field" : "method") + " decorators", "return") && (f ? x.push(w) : b[S] = w);
+					} else c(w, (f ? "field" : "method") + " decorators", "return") && (f ? S.push(w) : b[C] = w);
 				}
 			} finally {
 				O.v = !0;
 			}
 		}
 		return (f || p) && l.push(function(e, t) {
-			for (var n = x.length - 1; n >= 0; n--) t = x[n].call(e, t);
+			for (var n = S.length - 1; n >= 0; n--) t = S[n].call(e, t);
 			return t;
-		}), f || y || (d ? p ? l.push(o(b, "get"), o(b, "set")) : l.push(i === 2 ? b[S] : o.call.bind(b[S])) : Object.defineProperty(e, r, b)), w;
+		}), f || y || (d ? p ? l.push(o(b, "get"), o(b, "set")) : l.push(i === 2 ? b[C] : o.call.bind(b[C])) : Object.defineProperty(e, r, b)), w;
 	}
 	function u(e, t) {
 		return Object.defineProperty(e, Symbol.metadata || Symbol.for("Symbol.metadata"), {
@@ -111,7 +161,10 @@ function b(e, t, n, r, i, a) {
 	if (arguments.length >= 6) var d = a[Symbol.metadata || Symbol.for("Symbol.metadata")];
 	var f = Object.create(d ?? null), p = function(e, t, n, r) {
 		var i, a, o = [], c = function(t) {
-			return w(t) === e;
+			return function(e) {
+				if (Object(e) !== e) throw TypeError("right-hand side of 'in' should be an object, got " + (e === null ? "null" : typeof e));
+				return e;
+			}(t) === e;
 		}, u = /* @__PURE__ */ new Map();
 		function d(e) {
 			e && o.push(s.bind(null, e));
@@ -119,13 +172,13 @@ function b(e, t, n, r, i, a) {
 		for (var f = 0; f < t.length; f++) {
 			var p = t[f];
 			if (Array.isArray(p)) {
-				var m = p[1], h = p[2], g = p.length > 3, _ = 16 & m, v = !!(8 & m), y = (m &= 7) == 0, b = h + "/" + v;
-				if (!y && !g) {
-					var S = u.get(b);
+				var m = p[1], h = p[2], g = p.length > 3, _ = 16 & m, v = !!(8 & m), b = (m &= 7) == 0, x = h + "/" + v;
+				if (!b && !g) {
+					var S = u.get(x);
 					if (!0 === S || S === 3 && m !== 4 || S === 4 && m !== 3) throw Error("Attempted to decorate a public method/accessor that has the same name as a previously decorated public method/accessor. This is not currently supported by the decorators plugin. Property name was: " + h);
-					u.set(b, !(m > 2) || m);
+					u.set(x, !(m > 2) || m);
 				}
-				l(v ? e : e.prototype, p, _, g ? "#" + h : x(h), m, r, v ? a ||= [] : i ||= [], o, v, g, y, m === 1, v && g ? c : n);
+				l(v ? e : e.prototype, p, _, g ? "#" + h : y(h), m, r, v ? a ||= [] : i ||= [], o, v, g, b, m === 1, v && g ? c : n);
 			}
 		}
 		return d(i), d(a), o;
@@ -137,63 +190,7 @@ function b(e, t, n, r, i, a) {
 			return n.length && [u(l(e, [n], r, e.name, 5, f, t), f), s.bind(null, t, e)];
 		}
 	};
-}
-function x(e) {
-	var t = S(e, "string");
-	return typeof t == "symbol" ? t : t + "";
-}
-function S(e, t) {
-	if (typeof e != "object" && typeof e != "function" || !e) return e;
-	for (var n, r, i = S.call, a = typeof Symbol < "u" && (n = e[Symbol.toPrimitive]) != null, o = a ? 1 : 2; o--;) if ((a || typeof (n = t === "string" == !o ? e.valueOf : e.toString) == "function") && (typeof (r = a ? i.call(n, e, t || "default") : i.call(n, e)) != "object" && typeof r != "function" || !r)) return r;
-	throw TypeError(a ? "@@toPrimitive must return a primitive value." : "Cannot convert object to primitive value");
-}
-function C(e, t, n) {
-	typeof t == "symbol" && (t = (t = t.description) === void 0 ? "" : "[" + t + "]");
-	try {
-		Object.defineProperty(e, "name", {
-			configurable: !0,
-			value: n ? n + " " + t : t
-		});
-	} catch {}
-	return e;
-}
-function w(e) {
-	if (Object(e) !== e) throw TypeError("right-hand side of 'in' should be an object, got " + (e === null ? "null" : typeof e));
-	return e;
-}
-l = [e("solid-ui-dialog-provider")];
-var T, E = /*#__PURE__*/ new WeakMap(), D = /*#__PURE__*/ new WeakMap();
-m = (u = r({
-	type: String,
-	reflect: !0
-}), f = n({ context: i }), "dialogId"), o = class extends (a = t) {
-	constructor(...e) {
-		super(...e), h(this, E, (s(this), d(this))), h(this, D, p(this, { id: "" }));
-	}
-	get [m]() {
-		return v(E, this);
-	}
-	set dialogId(e) {
-		_(E, this, e);
-	}
-	get dialog() {
-		return v(D, this);
-	}
-	set dialog(e) {
-		_(D, this, e);
-	}
-	willUpdate(e) {
-		super.willUpdate(e), e.has("dialogId") && this.dialogId && (this.dialog = { id: this.dialogId });
-	}
-	firstUpdated() {
-		let e = this.shadowRoot?.querySelector("slot");
-		this.dispatchEvent(new CustomEvent("mounted", {
-			bubbles: !0,
-			composed: !0,
-			detail: e?.assignedElements()[0]
-		}));
-	}
-}, {e: [d, p, s], c: [T, c]} = b(o, [[
+}(o, [[
 	u,
 	1,
 	"dialogId"
@@ -202,6 +199,6 @@ m = (u = r({
 	1,
 	"dialog"
 ]], l, 0, void 0, a), c();
-export { T as default };
+export { S as default };
 
 //# sourceMappingURL=DialogProvider.esm.js.map

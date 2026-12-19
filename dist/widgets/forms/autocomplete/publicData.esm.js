@@ -1,35 +1,10 @@
-import { __exportAll as e } from "../../../_virtual/_rolldown/runtime.esm.js";
-import { Literal as t, parse as n } from "rdflib";
-import { store as r } from "solid-logic";
-import { log as i, warn as a } from "../../../lib/debug.esm.js";
-import o from "../../../lib/ns.esm.js";
-import { defaultPreferredLanguages as s, getPreferredLanguages as c } from "./language.esm.js";
+import { Literal as e, parse as t } from "rdflib";
+import { store as n } from "solid-logic";
+import { log as r, warn as i } from "../../../lib/debug.esm.js";
+import a from "../../../lib/ns.esm.js";
+import { defaultPreferredLanguages as o, getPreferredLanguages as s } from "./language.esm.js";
 // src/widgets/forms/autocomplete/publicData.ts
-var l = /* @__PURE__ */ e({
-	AUTOCOMPLETE_LIMIT: () => 200,
-	ESCOResultToBindings: () => C,
-	bindingToTerm: () => x,
-	dbPediaTypeMap: () => g,
-	dbpediaParameters: () => h,
-	escoParameters: () => m,
-	fetcherOptionsJsonPublicData: () => p,
-	getDbpediaDetails: () => N,
-	getWikidataDetails: () => A,
-	getWikidataDetailsOld: () => j,
-	getWikidataLocation: () => M,
-	instituteDetailsWikidataQuery: () => f,
-	loadFromBindings: () => S,
-	loadPublicDataThing: () => k,
-	queryESCODataByName: () => w,
-	queryPublicDataByName: () => E,
-	queryPublicDataConstruct: () => O,
-	queryPublicDataSelect: () => D,
-	variableNameToPredicateMap: () => b,
-	wikidataClasses: () => d,
-	wikidataIncomingClassMap: () => y,
-	wikidataOutgoingClassMap: () => _,
-	wikidataParameters: () => v
-}), u = /\$\(subject\)/g, d = {
+var c = 200, l = /\$\(subject\)/g, u = {
 	Corporation: "http://www.wikidata.org/entity/Q6881511",
 	EducationalOrganization: "http://www.wikidata.org/entity/Q178706",
 	GovernmentOrganization: "http://www.wikidata.org/entity/Q327333",
@@ -40,90 +15,90 @@ var l = /* @__PURE__ */ e({
 	Project: "http://www.wikidata.org/entity/Q170584",
 	ResearchOrganization: "http://www.wikidata.org/entity/Q31855",
 	SportsOrganization: "http://www.wikidata.org/entity/Q4438121"
-}, f = "prefix vcard: <http://www.w3.org/2006/vcard/ns#>\nCONSTRUCT\n{  wd:Q49108 vcard:fn ?itemLabel.\nwd:Q49108 rdf:type ?klass. ?klass rdfs:label ?klassLabel; rdfs:comment ?klassDescription .\nwd:Q49108 schema:logo ?logo;\n   schema:image ?image;\n   schema:logo  ?sealImage;\n   schema:subOrganization  ?subsidiary .\n      ?subsidiary rdfs:label ?subsidiaryLabel .\n ?supersidiary schema:subOrganization wd:Q49108 .\n      ?supersidiary rdfs:label ?supersidiaryLabel .\n  wd:Q49108 schema:location ?location .\n     ?location  schema:elevation  ?elevation .\n     ?location  wdt:P131  ?region .  ?region rdfs:label ?regionLabel .\n     ?location wdt:P625 ?coordinates .\n     ?location  schema:country  ?country . ?country rdfs:label ?countryLabel .\n}\nWHERE\n{  optional {wd:Q49108 rdfs:label ?itemLabel} .\n  optional {wd:Q49108 wdt:P154 ?logo .}\n  optional {wd:Q49108 wdt:P31 ?klass .}\n  optional {wd:Q49108 wdt:P158  ?sealImage .}\n  optional {wd:Q49108 wdt:P18 ?image .}\n\n  optional { wd:Q49108       wdt:P355 ?subsidiary . }\n  optional { ?supersidiary   wdt:P355 wd:Q49108. }\n\n  optional { wd:Q49108 wdt:P276 ?location .\n\n    optional { ?location  schema:eleveation  ?elevation }\n    optional { ?location  wdt:P131  ?region }\n    optional { ?location wdt:P625 ?coordinates }\n    optional {  ?location  wdt:P17  ?country }\n  }\n  SERVICE wikibase:label { bd:serviceParam wikibase:language \"fr,en,de,it\". }\n}", p = {
+}, d = "prefix vcard: <http://www.w3.org/2006/vcard/ns#>\nCONSTRUCT\n{  wd:Q49108 vcard:fn ?itemLabel.\nwd:Q49108 rdf:type ?klass. ?klass rdfs:label ?klassLabel; rdfs:comment ?klassDescription .\nwd:Q49108 schema:logo ?logo;\n   schema:image ?image;\n   schema:logo  ?sealImage;\n   schema:subOrganization  ?subsidiary .\n      ?subsidiary rdfs:label ?subsidiaryLabel .\n ?supersidiary schema:subOrganization wd:Q49108 .\n      ?supersidiary rdfs:label ?supersidiaryLabel .\n  wd:Q49108 schema:location ?location .\n     ?location  schema:elevation  ?elevation .\n     ?location  wdt:P131  ?region .  ?region rdfs:label ?regionLabel .\n     ?location wdt:P625 ?coordinates .\n     ?location  schema:country  ?country . ?country rdfs:label ?countryLabel .\n}\nWHERE\n{  optional {wd:Q49108 rdfs:label ?itemLabel} .\n  optional {wd:Q49108 wdt:P154 ?logo .}\n  optional {wd:Q49108 wdt:P31 ?klass .}\n  optional {wd:Q49108 wdt:P158  ?sealImage .}\n  optional {wd:Q49108 wdt:P18 ?image .}\n\n  optional { wd:Q49108       wdt:P355 ?subsidiary . }\n  optional { ?supersidiary   wdt:P355 wd:Q49108. }\n\n  optional { wd:Q49108 wdt:P276 ?location .\n\n    optional { ?location  schema:eleveation  ?elevation }\n    optional { ?location  wdt:P131  ?region }\n    optional { ?location wdt:P625 ?coordinates }\n    optional {  ?location  wdt:P17  ?country }\n  }\n  SERVICE wikibase:label { bd:serviceParam wikibase:language \"fr,en,de,it\". }\n}", f = {
 	credentials: "omit",
 	headers: new Headers({ Accept: "application/json" })
-}, m = {
+}, p = {
 	label: "ESCO",
-	logo: r.sym("https://ec.europa.eu/esco/portal/static_resource2/images/logo/logo_en.gif"),
+	logo: n.sym("https://ec.europa.eu/esco/portal/static_resource2/images/logo/logo_en.gif"),
 	searchByNameURI: "https://ec.europa.eu/esco/api/search?language=$(language)&type=occupation&text=$(name)"
-}, h = {
+}, m = {
 	label: "DBPedia",
-	logo: r.sym("https://upload.wikimedia.org/wikipedia/commons/thumb/7/73/DBpediaLogo.svg/263px-DBpediaLogo.svg.png"),
+	logo: n.sym("https://upload.wikimedia.org/wikipedia/commons/thumb/7/73/DBpediaLogo.svg/263px-DBpediaLogo.svg.png"),
 	searchByNameQuery: "select distinct ?subject, ?name where {\n    ?subject a $(targetClass); rdfs:label ?name\n    FILTER regex(?name, \"$(name)\", \"i\")\n  } LIMIT $(limit)",
 	endpoint: "https://dbpedia.org/sparql/"
-}, g = { AcademicInsitution: "http://umbel.org/umbel/rc/EducationalOrganization" }, _ = {
+}, h = { AcademicInsitution: "http://umbel.org/umbel/rc/EducationalOrganization" }, g = {
 	AcademicInsitution: "http://www.wikidata.org/entity/Q4671277",
 	Enterprise: "http://www.wikidata.org/entity/Q6881511",
 	Business: "http://www.wikidata.org/entity/Q4830453",
 	NGO: "http://www.wikidata.org/entity/Q79913",
 	CharitableOrganization: "http://www.wikidata.org/entity/Q708676",
 	Insitute: "http://www.wikidata.org/entity/Q1664720"
-}, v = {
+}, _ = {
 	label: "WikiData",
 	limit: 3e3,
-	logo: r.sym("https://www.wikimedia.org/static/images/project-logos/wikidatawiki.png"),
+	logo: n.sym("https://www.wikimedia.org/static/images/project-logos/wikidatawiki.png"),
 	endpoint: "https://query.wikidata.org/sparql",
 	searchByNameQuery: "SELECT ?subject ?name\n  WHERE {\n    ?klass wdt:P279* $(targetClass) .\n    ?subject wdt:P31 ?klass .\n    ?subject rdfs:label ?name.\n    FILTER regex(?name, \"$(name)\", \"i\")\n  } LIMIT $(limit) ",
 	insitituteDetailsQuery: "CONSTRUCT\n{  wd:Q49108 schema:name ?itemLabel;\n             schema:logo ?logo;\n              schema:logo  ?sealImage;\n             schema:subOrganization  ?subsidiary .\n                 ?subsidiary schema:name ?subsidiaryLabel .\n}\nWHERE\n{\n   wd:Q49108 # rdfs:label ?itemLabel ;\n             wdt:P154 ?logo;\n              wdt:P158  ?sealImage ;\n             wdt:P355  ?subsidiary .\n          #  ?subsidiary rdfs:label ?subsidiaryLabel .\n\n  SERVICE wikibase:label { bd:serviceParam wikibase:language \"[AUTO_LANGUAGE], fr\". }\n}"
+}, v = {
+	"http://www.wikidata.org/entity/Q15936437": a.schema("CollegeOrUniversity"),
+	"http://www.wikidata.org/entity/Q1664720": a.schema("EducationalOrganization"),
+	"http://www.wikidata.org/entity/Q43229": a.schema("Organization"),
+	"http://www.wikidata.org/entity/Q3918": a.schema("CollegeOrUniversity"),
+	"http://www.wikidata.org/entity/Q170584": a.schema("Project"),
+	"http://www.wikidata.org/entity/Q327333": a.schema("GovernmentOrganization"),
+	"http://www.wikidata.org/entity/Q2221906": a.schema("Place"),
+	"http://www.wikidata.org/entity/Q167037": a.schema("Corporation")
 }, y = {
-	"http://www.wikidata.org/entity/Q15936437": o.schema("CollegeOrUniversity"),
-	"http://www.wikidata.org/entity/Q1664720": o.schema("EducationalOrganization"),
-	"http://www.wikidata.org/entity/Q43229": o.schema("Organization"),
-	"http://www.wikidata.org/entity/Q3918": o.schema("CollegeOrUniversity"),
-	"http://www.wikidata.org/entity/Q170584": o.schema("Project"),
-	"http://www.wikidata.org/entity/Q327333": o.schema("GovernmentOrganization"),
-	"http://www.wikidata.org/entity/Q2221906": o.schema("Place"),
-	"http://www.wikidata.org/entity/Q167037": o.schema("Corporation")
-}, b = {
-	targetClass: o.rdf("type"),
-	sealImage: o.schema("logo"),
-	shortName: o.foaf("nick"),
-	subsidiary: o.schema("subOrganization"),
-	city: o.vcard("locality"),
-	state: o.vcard("region"),
-	country: o.vcard("country-name"),
-	homepage: o.foaf("homepage"),
-	lat: o.schema("latitude"),
-	long: o.schema("longitude")
+	targetClass: a.rdf("type"),
+	sealImage: a.schema("logo"),
+	shortName: a.foaf("nick"),
+	subsidiary: a.schema("subOrganization"),
+	city: a.vcard("locality"),
+	state: a.vcard("region"),
+	country: a.vcard("country-name"),
+	homepage: a.foaf("homepage"),
+	lat: a.schema("latitude"),
+	long: a.schema("longitude")
 };
-function x(e) {
-	let n = e.type.toLowerCase();
-	if (n === "uri" || n === "iri") return r.sym(e.value);
-	if (n === "literal") return e["xml:lang"] ? new t(e.value, e["xml:lang"]) : new t(e.value);
-	throw Error(`bindingToTerm: Unexpected type "${e.type}" in sparql binding}`);
+function b(t) {
+	let r = t.type.toLowerCase();
+	if (r === "uri" || r === "iri") return n.sym(t.value);
+	if (r === "literal") return t["xml:lang"] ? new e(t.value, t["xml:lang"]) : new e(t.value);
+	throw Error(`bindingToTerm: Unexpected type "${t.type}" in sparql binding}`);
 }
-function S(e, n, r, s, c = b) {
+function x(t, n, o, s, c = y) {
 	let l = {};
-	i(`loadFromBindings:  subject: ${n}`), i(`                       doc: ${s}`), r.forEach((e) => {
+	r(`loadFromBindings:  subject: ${n}`), r(`                       doc: ${s}`), o.forEach((e) => {
 		for (let t in e) {
 			let n = e[t], r = JSON.stringify(n);
 			l[t] = l[t] || /* @__PURE__ */ new Set(), l[t].add(r);
 		}
 	});
-	for (let r in l) {
-		let u = l[r];
-		i(`    results ${r} -> ${u}`), u.forEach((l) => {
+	for (let o in l) {
+		let u = l[o];
+		r(`    results ${o} -> ${u}`), u.forEach((l) => {
 			let u = JSON.parse(l), { type: d, value: f } = u, p;
-			if (d === "uri") p = e.sym(f);
-			else if (d === "literal") p = new t(f, u.language, u.datatype);
+			if (d === "uri") p = t.sym(f);
+			else if (d === "literal") p = new e(f, u.language, u.datatype);
 			else throw Error(`loadFromBindings:  unexpected type: ${d}`);
-			if (r === "type") y[f] ? p = y[f] : a("Unmapped Wikidata Class: " + f);
-			else if (r === "coordinates") {
-				i("         @@@ hey a point: " + f);
-				let r = /.*\(([-0-9.-]*) ([-0-9.-]*)\)/.exec(f);
-				if (r) {
-					let i = o.xsd("float"), a = new t(r[1], null, i), c = new t(r[2], null, i);
-					e.add(n, o.schema("longitude"), c, s), e.add(n, o.schema("latitude"), a, s);
-				} else i("Bad coordinates syntax: " + f);
+			if (o === "type") v[f] ? p = v[f] : i("Unmapped Wikidata Class: " + f);
+			else if (o === "coordinates") {
+				r("         @@@ hey a point: " + f);
+				let i = /.*\(([-0-9.-]*) ([-0-9.-]*)\)/.exec(f);
+				if (i) {
+					let r = a.xsd("float"), o = new e(i[1], null, r), c = new e(i[2], null, r);
+					t.add(n, a.schema("longitude"), c, s), t.add(n, a.schema("latitude"), o, s);
+				} else r("Bad coordinates syntax: " + f);
 			} else {
-				let t = c[r] || o.schema(r);
-				e.add(n, t, p, s), i(`  public data ${t} ${p}.`);
+				let e = c[o] || a.schema(o);
+				t.add(n, e, p, s), r(`  public data ${e} ${p}.`);
 			}
 		});
 	}
 }
-function C(e) {
+function S(e) {
 	return e._embedded.results.map((e) => {
 		let t = e.title, n = e.uri;
 		return {
@@ -138,83 +113,85 @@ function C(e) {
 		};
 	});
 }
-async function w(e, t, n) {
-	if (!n.searchByNameURI) throw Error("Missing queryTarget.searchByNameURI on queryESCODataByName");
-	let a = n.limit || 200, o = n.searchByNameURI.replace("$(name)", e).replace("$(limit)", "" + a).replace("$(targetClass)", t.toNT());
-	i("Querying ESCO data - uri: " + o);
-	let s = (await r.fetcher?.webOperation("GET", o, p))?.responseText || "";
-	if (i("    Query result  text" + s.slice(0, 500) + "..."), s.length === 0) throw Error("Wot no text back from ESCO query " + o);
+async function C(e, t, i) {
+	if (!i.searchByNameURI) throw Error("Missing queryTarget.searchByNameURI on queryESCODataByName");
+	let a = i.limit || 200, o = i.searchByNameURI.replace("$(name)", e).replace("$(limit)", "" + a).replace("$(targetClass)", t.toNT());
+	r("Querying ESCO data - uri: " + o);
+	let s = (await n.fetcher?.webOperation("GET", o, f))?.responseText || "";
+	if (r("    Query result  text" + s.slice(0, 500) + "..."), s.length === 0) throw Error("Wot no text back from ESCO query " + o);
 	let c = JSON.parse(s);
-	return i("    ESCO Query result JSON" + JSON.stringify(c, null, 4).slice(0, 500) + "..."), C(c);
+	return r("    ESCO Query result JSON" + JSON.stringify(c, null, 4).slice(0, 500) + "..."), S(c);
 }
-function T(e) {
+function w(e) {
 	let t = e.indexOf("SPARQL-QUERY");
 	if (t < 0) return e;
-	a("  ### Fixing JSON with wikidata error code injection " + e.slice(t, t + 200));
+	i("  ### Fixing JSON with wikidata error code injection " + e.slice(t, t + 200));
 	let n = e.lastIndexOf("}, {");
 	return e.slice(0, n) + " } ] } } ";
 }
-async function E(e, t, n, a) {
-	function o(n) {
+async function T(e, t, i, a) {
+	function c(n) {
 		let r = a.limit || 200;
 		return n.replace("$(name)", e).replace("$(limit)", "" + r).replace("$(language)", l).replace("$(targetClass)", t.toNT());
 	}
 	if (!t) throw Error("queryPublicDataByName: No class provided");
-	let l = (await c() || s)[0] || "en";
+	let l = (await s() || o)[0] || "en";
 	if (a.searchByNameQuery) {
-		let e = o(a.searchByNameQuery);
-		return i("Querying public data - sparql: " + e), D(e, a);
+		let e = c(a.searchByNameQuery);
+		return r("Querying public data - sparql: " + e), E(e, a);
 	}
 	if (a.searchByNameURI) {
-		let e = o(a.searchByNameURI), t;
+		let e = c(a.searchByNameURI), t;
 		try {
-			t = await r.fetcher?.webOperation("GET", e, p);
+			t = await n.fetcher?.webOperation("GET", e, f);
 		} catch (t) {
-			throw Error(`Exception when trying to fetch ${e} \n ${t}`);
+			throw Error(`Exception when trying to fetch ${e} 
+ ${t}`);
 		}
-		let n = t.responseText || "";
+		let i = t.responseText || "";
 		if (t.status !== 200) throw Error(`HTTP error status ${t.status} trying to fetch ${e} `);
-		if (i("    Query result  text" + n.slice(0, 500) + "..."), n.length === 0) throw Error("queryPublicDataByName: No text back from public data query " + e);
-		let s = T(n), c = JSON.parse(s);
-		if (i("    API Query result JSON" + JSON.stringify(c, null, 4).slice(0, 500) + "..."), c._embedded) return i("      Looks like ESCO"), C(c);
-		throw alert("Code me: unrecognized API return format"), Error(`*** Need to add code to parse unrecognized API JSON return\n${JSON.stringify(c, null, 4)}`);
+		if (r("    Query result  text" + i.slice(0, 500) + "..."), i.length === 0) throw Error("queryPublicDataByName: No text back from public data query " + e);
+		let o = w(i), s = JSON.parse(o);
+		if (r("    API Query result JSON" + JSON.stringify(s, null, 4).slice(0, 500) + "..."), s._embedded) return r("      Looks like ESCO"), S(s);
+		throw alert("Code me: unrecognized API return format"), Error(`*** Need to add code to parse unrecognized API JSON return
+${JSON.stringify(s, null, 4)}`);
 	}
 	throw Error("Query source must have either rest API or SPARQL endpoint.");
 }
-async function D(e, t) {
+async function E(e, t) {
 	if (!t.endpoint) throw Error("Missing queryTarget.endpoint required for queryPublicDataSelect");
-	let n = new URL(t.endpoint);
-	n.searchParams.append("query", e);
-	let a = n.href;
-	i(" queryPublicDataSelect uri: " + a);
+	let i = new URL(t.endpoint);
+	i.searchParams.append("query", e);
+	let a = i.href;
+	r(" queryPublicDataSelect uri: " + a);
 	let o = new Headers();
 	o.append("Accept", "application/json");
 	let s = {
 		credentials: "omit",
 		headers: o
-	}, c = (await r.fetcher?.webOperation("GET", a, s))?.responseText || "";
+	}, c = (await n.fetcher?.webOperation("GET", a, s))?.responseText || "";
 	if (c.length === 0) throw Error("No text back from query " + a);
-	let l = T(c), u = JSON.parse(l);
-	return i("    Query result JSON" + JSON.stringify(u, null, 4).slice(0, 100) + "..."), u.results.bindings;
+	let l = w(c), u = JSON.parse(l);
+	return r("    Query result JSON" + JSON.stringify(u, null, 4).slice(0, 100) + "..."), u.results.bindings;
 }
-async function O(e, t, a) {
-	if (i("queryPublicDataConstruct: sparql:", e), !a.endpoint) throw Error("Missing queryTarget.endpoint required for queryPublicDataConstruct");
+async function D(e, i, a) {
+	if (r("queryPublicDataConstruct: sparql:", e), !a.endpoint) throw Error("Missing queryTarget.endpoint required for queryPublicDataConstruct");
 	let o = new URL(a.endpoint);
 	o.searchParams.append("query", e);
 	let s = o.href;
-	i(" queryPublicDataConstruct uri: " + s);
+	r(" queryPublicDataConstruct uri: " + s);
 	let c = new Headers();
 	c.append("Accept", "text/turtle");
 	let l = {
 		credentials: "omit",
 		headers: c
-	}, u = (await r.fetcher?.webOperation("GET", s, l))?.responseText || "No response text?", d = u.length > 500 ? u.slice(0, 200) + " ... " + u.slice(-200) : u;
-	if (i("    queryPublicDataConstruct result text:" + d), u.length === 0) throw Error("queryPublicDataConstruct: No text back from construct query:" + s);
-	n(u, r, t.uri, "text/turtle");
+	}, u = (await n.fetcher?.webOperation("GET", s, l))?.responseText || "No response text?", d = u.length > 500 ? u.slice(0, 200) + " ... " + u.slice(-200) : u;
+	if (r("    queryPublicDataConstruct result text:" + d), u.length === 0) throw Error("queryPublicDataConstruct: No text back from construct query:" + s);
+	t(u, n, i.uri, "text/turtle");
 }
-async function k(e, t, n) {
-	if (n.uri.startsWith("https://dbpedia.org/resource/")) return N(e, t, n);
-	if (n.uri.match(/^https?:\/\/www\.wikidata\.org\/entity\/.*/)) await A(e, t, n);
+async function O(e, t, n) {
+	if (n.uri.startsWith("https://dbpedia.org/resource/")) return M(e, t, n);
+	if (n.uri.match(/^https?:\/\/www\.wikidata\.org\/entity\/.*/)) await k(e, t, n);
 	else {
 		let t = n.uri.startsWith("http:") ? e.sym("https:" + n.uri.slice(5)) : n, r = new Headers();
 		return r.append("Accept", "text/turtle"), e.fetcher.load(t, {
@@ -223,28 +200,28 @@ async function k(e, t, n) {
 		});
 	}
 }
+async function k(e, t, n) {
+	await D(d.replace(/wd:Q49108/g, n.toNT()), n, _), r("getWikidataDetails: loaded.", n);
+}
 async function A(e, t, n) {
-	await O(f.replace(/wd:Q49108/g, n.toNT()), n, v), i("getWikidataDetails: loaded.", n);
+	x(e, n, await E("select distinct *  where {\n  optional { $(subject)  wdt:P31  ?targetClass } # instance of\n  optional { $(subject)  wdt:P154  ?logo }\n  optional { $(subject)  wdt:P158  ?sealImage }\n# optional { $(subject)  wdt:P159  ?headquartersLocation }\n\noptional { $(subject)  wdt:P17  ?country }\noptional { $(subject)  wdt:P18  ?image }\noptional { $(subject)  wdt:P1813  ?shortName }\n\noptional { $(subject)  wdt:P355  ?subsidiary }\n# SERVICE wikibase:label { bd:serviceParam wikibase:language \"fr,en,de,it\" }\n}".replace(l, n.toNT()), _), n.doc());
 }
 async function j(e, t, n) {
-	S(e, n, await D("select distinct *  where {\n  optional { $(subject)  wdt:P31  ?targetClass } # instance of\n  optional { $(subject)  wdt:P154  ?logo }\n  optional { $(subject)  wdt:P158  ?sealImage }\n# optional { $(subject)  wdt:P159  ?headquartersLocation }\n\noptional { $(subject)  wdt:P17  ?country }\noptional { $(subject)  wdt:P18  ?image }\noptional { $(subject)  wdt:P1813  ?shortName }\n\noptional { $(subject)  wdt:P355  ?subsidiary }\n# SERVICE wikibase:label { bd:serviceParam wikibase:language \"fr,en,de,it\" }\n}".replace(u, n.toNT()), v), n.doc());
+	let i = "select distinct *  where {\n\n  $(subject) wdt:P276 ?location .\n\n  optional { ?location  wdt:P2044  ?elevation }\n  optional { ?location  wdt:P131  ?region }\n  optional { ?location wdt:P625 ?coordinates }\noptional {  ?location  wdt:P17  ?country }\n\n# SERVICE wikibase:label { bd:serviceParam wikibase:language \"fr,en,de,it\" }\n}".replace(l, n.toNT());
+	r(" location query sparql:" + i);
+	let a = await E(i, _);
+	r(" location query bindings:", a), x(e, n, a, n.doc());
 }
 async function M(e, t, n) {
-	let r = "select distinct *  where {\n\n  $(subject) wdt:P276 ?location .\n\n  optional { ?location  wdt:P2044  ?elevation }\n  optional { ?location  wdt:P131  ?region }\n  optional { ?location wdt:P625 ?coordinates }\noptional {  ?location  wdt:P17  ?country }\n\n# SERVICE wikibase:label { bd:serviceParam wikibase:language \"fr,en,de,it\" }\n}".replace(u, n.toNT());
-	i(" location query sparql:" + r);
-	let a = await D(r, v);
-	i(" location query bindings:", a), S(e, n, a, n.doc());
-}
-async function N(e, t, n) {
-	S(e, n, await D(`select distinct ?city, ?state, ?country, ?homepage, ?logo, ?lat, ?long,  WHERE {
+	x(e, n, await E(`select distinct ?city, ?state, ?country, ?homepage, ?logo, ?lat, ?long,  WHERE {
     OPTIONAL { <${n}> <http://dbpedia.org/ontology/city> ?city }
     OPTIONAL { ${n} <http://dbpedia.org/ontology/state> ?state }
     OPTIONAL { ${n} <http://dbpedia.org/ontology/country> ?country }
     OPTIONAL { ${n} foaf:homepage ?homepage }
     OPTIONAL { ${n} foaf:lat ?lat; foaf:long ?long }
     OPTIONAL { ${n} <http://dbpedia.org/ontology/country> ?country }
-   }`, h), n.doc()), i("Finished getDbpediaDetails.");
+   }`, m), n.doc()), r("Finished getDbpediaDetails.");
 }
-export { C as ESCOResultToBindings, x as bindingToTerm, g as dbPediaTypeMap, h as dbpediaParameters, m as escoParameters, p as fetcherOptionsJsonPublicData, N as getDbpediaDetails, A as getWikidataDetails, j as getWikidataDetailsOld, M as getWikidataLocation, f as instituteDetailsWikidataQuery, S as loadFromBindings, k as loadPublicDataThing, l as publicData_exports, w as queryESCODataByName, E as queryPublicDataByName, O as queryPublicDataConstruct, D as queryPublicDataSelect, b as variableNameToPredicateMap, d as wikidataClasses, y as wikidataIncomingClassMap, _ as wikidataOutgoingClassMap, v as wikidataParameters };
+export { c as AUTOCOMPLETE_LIMIT, S as ESCOResultToBindings, b as bindingToTerm, h as dbPediaTypeMap, m as dbpediaParameters, p as escoParameters, f as fetcherOptionsJsonPublicData, M as getDbpediaDetails, k as getWikidataDetails, A as getWikidataDetailsOld, j as getWikidataLocation, d as instituteDetailsWikidataQuery, x as loadFromBindings, O as loadPublicDataThing, C as queryESCODataByName, T as queryPublicDataByName, D as queryPublicDataConstruct, E as queryPublicDataSelect, y as variableNameToPredicateMap, u as wikidataClasses, v as wikidataIncomingClassMap, g as wikidataOutgoingClassMap, _ as wikidataParameters };
 
 //# sourceMappingURL=publicData.esm.js.map

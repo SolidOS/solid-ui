@@ -1,27 +1,27 @@
 import { Literal as e, st as t } from "rdflib";
 import { solidLogicSingleton as n } from "solid-logic";
 import r from "../../lib/ns.esm.js";
-import { label as i } from "../../utils/label.esm.js";
-import { style as a } from "../../lib/style.esm.js";
-import o from "../../lib/styleConstants.esm.js";
+import { style as i } from "../../lib/style.esm.js";
+import a from "../../lib/styleConstants.esm.js";
 import "../../utils/index.esm.js";
+import { label as o } from "../../utils/label.esm.js";
 import { errorMessageBlock as s } from "../error.esm.js";
 import { mostSpecificClassURI as c } from "./fieldFunction.esm.js";
 import { fieldParams as l } from "./fieldParams.esm.js";
 // src/widgets/forms/basic.ts
 var u = n.store;
-function d(e, t, n, i, c) {
+function d(e, t, n, o, c) {
 	n.style.display = "flex", n.style.flexDirection = "row";
 	let l = n.appendChild(e.createElement("div"));
-	l.style.width = o.formFieldNameBoxWidth;
+	l.style.width = a.formFieldNameBoxWidth;
 	let u = n.appendChild(e.createElement("div"));
-	return l.setAttribute("class", "formFieldName"), l.setAttribute("style", a.formFieldNameBoxStyle), u.setAttribute("class", "formFieldValue"), c ? l.appendChild(e.createTextNode(c)) : t.any(i, r.ui("property")) ? l.appendChild(f(e, t.any(i, r.ui("property")), i)) : (u.appendChild(s(e, "No property or label given for form field: " + i)), l.appendChild(e.createTextNode("???"))), u;
+	return l.setAttribute("class", "formFieldName"), l.setAttribute("style", i.formFieldNameBoxStyle), u.setAttribute("class", "formFieldValue"), c ? l.appendChild(e.createTextNode(c)) : t.any(o, r.ui("property")) ? l.appendChild(f(e, t.any(o, r.ui("property")), o)) : (u.appendChild(s(e, "No property or label given for form field: " + o)), l.appendChild(e.createTextNode("???"))), u;
 }
 function f(e, t, n) {
-	let a = u.any(n, r.ui("label"));
-	if (a ||= i(t, !0), t === void 0) return e.createTextNode("@@Internal error: undefined property");
-	let o = e.createElement("a");
-	return t.uri && o.setAttribute("href", t.uri), o.setAttribute("style", "color: #3B5998; text-decoration: none;"), o.textContent = a, o;
+	let i = u.any(n, r.ui("label"));
+	if (i ||= o(t, !0), t === void 0) return e.createTextNode("@@Internal error: undefined property");
+	let a = e.createElement("a");
+	return t.uri && a.setAttribute("href", t.uri), a.setAttribute("style", "color: #3B5998; text-decoration: none;"), a.textContent = i, a;
 }
 function p(e, t, n) {
 	let r = u.statementsMatching(e, t);
@@ -29,19 +29,19 @@ function p(e, t, n) {
 	if (!u.updater) throw Error("Store has no updater");
 	return r.length > 0 && r[0].why.value && u.updater.editable(r[0].why.value, u) ? u.sym(r[0].why.value) : n;
 }
-function m(n, i, f, m, h, g, _) {
+function m(n, o, f, m, h, g, _) {
 	let v = u, y = h.doc ? h.doc() : null, b = n.createElement("div"), x = v.any(h, r.ui("property"));
-	if (i && i.appendChild(b), !x) return b.appendChild(s(n, "Error: No property given for text field: " + h));
+	if (o && o.appendChild(b), !x) return b.appendChild(s(n, "Error: No property given for text field: " + h));
 	let S = d(n, v, b, h), C = v.anyJS(h, r.ui("suppressEmptyUneditable"), null, y), w = c(h), T = l[w];
 	T === void 0 && (T = { style: "" });
-	let E = T.style || "", D = a.textInputStyle + E, O = n.createElement("input");
+	let E = T.style || "", D = i.textInputStyle + E, O = n.createElement("input");
 	O.style = D, S.appendChild(O), O.setAttribute("type", T.type ? T.type : "text");
-	let k = (O.getAttribute("type") || "").toLowerCase(), A = k === "date" || k === "datetime-local", j = v.anyJS(h, r.ui("size")) || o.textInputSize || 20;
+	let k = (O.getAttribute("type") || "").toLowerCase(), A = k === "date" || k === "datetime-local", j = v.anyJS(h, r.ui("size")) || a.textInputSize || 20;
 	O.setAttribute("size", j);
 	let M = v.any(h, r.ui("maxLength"));
-	O.setAttribute("maxLength", M ? "" + M : o.basicMaxLength), g ||= p(m, x, g);
+	O.setAttribute("maxLength", M ? "" + M : a.basicMaxLength), g ||= p(m, x, g);
 	let N = v.any(m, x, void 0, g);
-	if (N ||= v.any(h, r.ui("default")), N && N.value && T.uriPrefix ? O.value = decodeURIComponent(N.value.replace(T.uriPrefix, "")).replace(/ /g, "") : N && 
+	if ((N ||= v.any(h, r.ui("default"))) && N.value && T.uriPrefix ? O.value = decodeURIComponent(N.value.replace(T.uriPrefix, "")).replace(/ /g, "") : N && 
 	/* istanbul ignore next */
 	(O.value = N.value || N.value || ""), O.setAttribute("style", D), !v.updater) throw Error("kb has no updater");
 	return v.updater.editable(g.uri) ? (O.addEventListener("keyup", function(e) {
@@ -83,7 +83,7 @@ function m(n, i, f, m, h, g, _) {
 			let e = new Event("change", { bubbles: !0 });
 			O.dispatchEvent(e);
 		}
-	}, !0), b) : (O.readOnly = !0, O.style = a.textInputStyleUneditable + E, C && O.value === "" && (b.style.display = "none"), b);
+	}, !0), b) : (O.readOnly = !0, O.style = i.textInputStyleUneditable + E, C && O.value === "" && (b.style.display = "none"), b);
 }
 export { m as basicField, f as fieldLabel, p as fieldStore, d as renderNameValuePair };
 

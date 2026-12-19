@@ -9,30 +9,135 @@ import o from "./Menu.styles.css.esm.js";
 // src/components/menu/Menu.ts
 var s, c, l, u, d, f, p, m, h, g, _, v, y, b, x, S, C, w, T, E;
 function D(e, t, n) {
-	O(e, t), t.set(e, n);
+	(function(e, t) {
+		if (t.has(e)) throw TypeError("Cannot initialize the same private elements twice on an object");
+	})(e, t), t.set(e, n);
 }
-function O(e, t) {
-	if (t.has(e)) throw TypeError("Cannot initialize the same private elements twice on an object");
+function O(e, t, n) {
+	return e.set(A(e, t), n), n;
 }
-function k(e, t, n) {
-	return e.set(j(e, t), n), n;
+function k(e, t) {
+	return e.get(A(e, t));
 }
-function A(e, t) {
-	return e.get(j(e, t));
-}
-function j(e, t, n) {
+function A(e, t, n) {
 	if (typeof e == "function" ? e === t : e.has(t)) return arguments.length < 3 ? t : n;
 	throw TypeError("Private element is not present on this object");
 }
-function M(e, t, n) {
-	return (t = P(t)) in e ? Object.defineProperty(e, t, {
+function j(e, t, n) {
+	return (t = M(t)) in e ? Object.defineProperty(e, t, {
 		value: n,
 		enumerable: !0,
 		configurable: !0,
 		writable: !0
 	}) : e[t] = n, e;
 }
-function N(e, t, n, r, i, a) {
+function M(e) {
+	var t = N(e, "string");
+	return typeof t == "symbol" ? t : t + "";
+}
+function N(e, t) {
+	if (typeof e != "object" && typeof e != "function" || !e) return e;
+	for (var n, r, i = N.call, a = typeof Symbol < "u" && (n = e[Symbol.toPrimitive]) != null, o = a ? 1 : 2; o--;) if ((a || typeof (n = t === "string" == !o ? e.valueOf : e.toString) == "function") && (typeof (r = a ? i.call(n, e, t || "default") : i.call(n, e)) != "object" && typeof r != "function" || !r)) return r;
+	throw TypeError(a ? "@@toPrimitive must return a primitive value." : "Cannot convert object to primitive value");
+}
+function P(e, t, n) {
+	typeof t == "symbol" && (t = (t = t.description) === void 0 ? "" : "[" + t + "]");
+	try {
+		Object.defineProperty(e, "name", {
+			configurable: !0,
+			value: n ? n + " " + t : t
+		});
+	} catch {}
+	return e;
+}
+function F(e) {
+	return e;
+}
+g = [e("solid-ui-menu")];
+var I;
+new (T = (u = /*#__PURE__*/ new WeakMap(), d = /*#__PURE__*/ new WeakMap(), f = /*#__PURE__*/ new WeakMap(), p = /*#__PURE__*/ new WeakMap(), E = (_ = r({
+	type: String,
+	reflect: !0
+}), y = r({
+	type: Number,
+	reflect: !0
+}), x = i("wa-dropdown"), C = a(), "placement"), l = class extends (s = t) {
+	constructor(...e) {
+		super(...e), D(this, u, (m(this), v(this, "bottom-start"))), D(this, d, b(this, 5)), D(this, f, S(this, null)), D(this, p, w(this, [])), j(this, "observer", new MutationObserver(() => this.syncItems()));
+	}
+	get [E]() {
+		return k(u, this);
+	}
+	set placement(e) {
+		O(u, this, e);
+	}
+	get distance() {
+		return k(d, this);
+	}
+	set distance(e) {
+		O(d, this, e);
+	}
+	get dropdown() {
+		return k(f, this);
+	}
+	set dropdown(e) {
+		O(f, this, e);
+	}
+	get items() {
+		return k(p, this);
+	}
+	set items(e) {
+		O(p, this, e);
+	}
+	connectedCallback() {
+		super.connectedCallback(), this.syncItems(), this.observer.observe(this, { childList: !0 });
+	}
+	disconnectedCallback() {
+		super.disconnectedCallback(), this.observer.disconnect();
+	}
+	render() {
+		return n`
+      <wa-dropdown
+        placement=${this.placement}
+        distance=${this.distance}
+        @wa-select=${this.onWaSelect}
+      >
+        <slot name="trigger" slot="trigger"></slot>
+
+        ${this.items.map((e) => n`<wa-dropdown-item @click=${this.onItemClick}>
+                <slot name=${e.slot}></slot>
+            </wa-dropdown-item>`)}
+      </wa-dropdown>
+    `;
+	}
+	syncItems() {
+		let e = Array.from(this.children).filter((e) => e.getAttribute("slot") !== "trigger");
+		this.items = e.map((e, t) => {
+			let n = `menu-item-${t}`;
+			return e.getAttribute("slot") !== n && e.setAttribute("slot", n), { slot: n };
+		});
+	}
+	onItemClick(e) {
+		let t = e.currentTarget;
+		e.stopPropagation(), t.disabled || !this.dispatchSelectEvent(t).defaultPrevented && this.dropdown && (this.dropdown.open = !1);
+	}
+	onWaSelect(e) {
+		if (this.dispatchSelectEvent(e.detail.item).defaultPrevented) {
+			e.preventDefault();
+			return;
+		}
+		let t = e.detail.item.children[0].getAttribute("name");
+		this.querySelector(`[slot="${t}"]`)?.click?.();
+	}
+	dispatchSelectEvent(e) {
+		let t = e.children[0].getAttribute("name"), n = this.querySelector(`[slot="${t}"]`), r = new CustomEvent("solid-ui-select", {
+			bubbles: !0,
+			composed: !0,
+			cancelable: !0
+		});
+		return n?.dispatchEvent(r), r;
+	}
+}, {e: [v, b, S, w, m], c: [I, h]} = function(e, t, n, r, i, a) {
 	function o(e, t, n) {
 		return function(r, i) {
 			return n && n(r), e[t].call(r, i);
@@ -55,13 +160,13 @@ function N(e, t, n, r, i, a) {
 			n || Array.isArray(_) || (_ = [_]);
 			var b = {}, x = [], S = i === 3 ? "get" : i === 4 || p ? "set" : "value";
 			d ? (f || p ? b = {
-				get: I(function() {
+				get: P(function() {
 					return v(this);
 				}, r, "get"),
 				set: function(e) {
 					t[4](this, e);
 				}
-			} : b[S] = v, f || I(b[S], r, i === 2 ? "" : S)) : f || (b = Object.getOwnPropertyDescriptor(e, r));
+			} : b[S] = v, f || P(b[S], r, i === 2 ? "" : S)) : f || (b = Object.getOwnPropertyDescriptor(e, r));
 		}
 		for (var C = e, w = _.length - 1; w >= 0; w -= n ? 2 : 1) {
 			var T = _[w], E = n ? _[w - 1] : void 0, D = {}, O = {
@@ -121,7 +226,10 @@ function N(e, t, n, r, i, a) {
 	if (arguments.length >= 6) var d = a[Symbol.metadata || Symbol.for("Symbol.metadata")];
 	var f = Object.create(d ?? null), p = function(e, t, n, r) {
 		var i, a, o = [], c = function(t) {
-			return L(t) === e;
+			return function(e) {
+				if (Object(e) !== e) throw TypeError("right-hand side of 'in' should be an object, got " + (e === null ? "null" : typeof e));
+				return e;
+			}(t) === e;
 		}, u = /* @__PURE__ */ new Map();
 		function d(e) {
 			e && o.push(s.bind(null, e));
@@ -135,7 +243,7 @@ function N(e, t, n, r, i, a) {
 					if (!0 === x || x === 3 && m !== 4 || x === 4 && m !== 3) throw Error("Attempted to decorate a public method/accessor that has the same name as a previously decorated public method/accessor. This is not currently supported by the decorators plugin. Property name was: " + h);
 					u.set(b, !(m > 2) || m);
 				}
-				l(v ? e : e.prototype, p, _, g ? "#" + h : P(h), m, r, v ? a ||= [] : i ||= [], o, v, g, y, m === 1, v && g ? c : n);
+				l(v ? e : e.prototype, p, _, g ? "#" + h : M(h), m, r, v ? a ||= [] : i ||= [], o, v, g, y, m === 1, v && g ? c : n);
 			}
 		}
 		return d(i), d(a), o;
@@ -147,118 +255,7 @@ function N(e, t, n, r, i, a) {
 			return n.length && [u(l(e, [n], r, e.name, 5, f, t), f), s.bind(null, t, e)];
 		}
 	};
-}
-function P(e) {
-	var t = F(e, "string");
-	return typeof t == "symbol" ? t : t + "";
-}
-function F(e, t) {
-	if (typeof e != "object" && typeof e != "function" || !e) return e;
-	for (var n, r, i = F.call, a = typeof Symbol < "u" && (n = e[Symbol.toPrimitive]) != null, o = a ? 1 : 2; o--;) if ((a || typeof (n = t === "string" == !o ? e.valueOf : e.toString) == "function") && (typeof (r = a ? i.call(n, e, t || "default") : i.call(n, e)) != "object" && typeof r != "function" || !r)) return r;
-	throw TypeError(a ? "@@toPrimitive must return a primitive value." : "Cannot convert object to primitive value");
-}
-function I(e, t, n) {
-	typeof t == "symbol" && (t = (t = t.description) === void 0 ? "" : "[" + t + "]");
-	try {
-		Object.defineProperty(e, "name", {
-			configurable: !0,
-			value: n ? n + " " + t : t
-		});
-	} catch {}
-	return e;
-}
-function L(e) {
-	if (Object(e) !== e) throw TypeError("right-hand side of 'in' should be an object, got " + (e === null ? "null" : typeof e));
-	return e;
-}
-function R(e) {
-	return e;
-}
-g = [e("solid-ui-menu")];
-var z;
-new (T = (u = /*#__PURE__*/ new WeakMap(), d = /*#__PURE__*/ new WeakMap(), f = /*#__PURE__*/ new WeakMap(), p = /*#__PURE__*/ new WeakMap(), E = (_ = r({
-	type: String,
-	reflect: !0
-}), y = r({
-	type: Number,
-	reflect: !0
-}), x = i("wa-dropdown"), C = a(), "placement"), l = class extends (s = t) {
-	constructor(...e) {
-		super(...e), D(this, u, (m(this), v(this, "bottom-start"))), D(this, d, b(this, 5)), D(this, f, S(this, null)), D(this, p, w(this, [])), M(this, "observer", new MutationObserver(() => this.syncItems()));
-	}
-	get [E]() {
-		return A(u, this);
-	}
-	set placement(e) {
-		k(u, this, e);
-	}
-	get distance() {
-		return A(d, this);
-	}
-	set distance(e) {
-		k(d, this, e);
-	}
-	get dropdown() {
-		return A(f, this);
-	}
-	set dropdown(e) {
-		k(f, this, e);
-	}
-	get items() {
-		return A(p, this);
-	}
-	set items(e) {
-		k(p, this, e);
-	}
-	connectedCallback() {
-		super.connectedCallback(), this.syncItems(), this.observer.observe(this, { childList: !0 });
-	}
-	disconnectedCallback() {
-		super.disconnectedCallback(), this.observer.disconnect();
-	}
-	render() {
-		return n`
-      <wa-dropdown
-        placement=${this.placement}
-        distance=${this.distance}
-        @wa-select=${this.onWaSelect}
-      >
-        <slot name="trigger" slot="trigger"></slot>
-
-        ${this.items.map((e) => n`<wa-dropdown-item @click=${this.onItemClick}>
-                <slot name=${e.slot}></slot>
-            </wa-dropdown-item>`)}
-      </wa-dropdown>
-    `;
-	}
-	syncItems() {
-		let e = Array.from(this.children).filter((e) => e.getAttribute("slot") !== "trigger");
-		this.items = e.map((e, t) => {
-			let n = `menu-item-${t}`;
-			return e.getAttribute("slot") !== n && e.setAttribute("slot", n), { slot: n };
-		});
-	}
-	onItemClick(e) {
-		let t = e.currentTarget;
-		e.stopPropagation(), t.disabled || !this.dispatchSelectEvent(t).defaultPrevented && this.dropdown && (this.dropdown.open = !1);
-	}
-	onWaSelect(e) {
-		if (this.dispatchSelectEvent(e.detail.item).defaultPrevented) {
-			e.preventDefault();
-			return;
-		}
-		let t = e.detail.item.children[0].getAttribute("name");
-		this.querySelector(`[slot="${t}"]`)?.click?.();
-	}
-	dispatchSelectEvent(e) {
-		let t = e.children[0].getAttribute("name"), n = this.querySelector(`[slot="${t}"]`), r = new CustomEvent("solid-ui-select", {
-			bubbles: !0,
-			composed: !0,
-			cancelable: !0
-		});
-		return n?.dispatchEvent(r), r;
-	}
-}, {e: [v, b, S, w, m], c: [z, h]} = N(l, [
+}(l, [
 	[
 		_,
 		1,
@@ -279,11 +276,11 @@ new (T = (u = /*#__PURE__*/ new WeakMap(), d = /*#__PURE__*/ new WeakMap(), f = 
 		1,
 		"items"
 	]
-], g, 0, void 0, s), l), c = class extends R {
+], g, 0, void 0, s), l), c = class extends F {
 	constructor() {
-		super(z), M(this, "styles", o), h();
+		super(I), j(this, "styles", o), h();
 	}
-}, M(c, T, void 0), c)();
-export { z as default };
+}, j(c, T, void 0), c)();
+export { I as default };
 
 //# sourceMappingURL=Menu.esm.js.map

@@ -18,5 +18,6 @@ export type PaneMenuPreparation = {
     openPane: (subject: NamedNode, paneName: string, event: Event) => void;
     iconOverrides?: Record<string, PaneIconResolver>;
 };
+export declare function resolvePaneIcon(pane: PaneMenuPane, subject: NamedNode, context: DataBrowserContext, override?: PaneIconResolver): Promise<PaneMenuIcon | undefined>;
 export declare function preparePaneMenuItems(input: PaneMenuPreparation): Promise<PaneMenuItem[]>;
 //# sourceMappingURL=pane-menu-items.d.ts.map

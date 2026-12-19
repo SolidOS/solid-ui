@@ -151,7 +151,7 @@ var t = class {
 					r.firstElementChild.classList.add("arrow-selected"), r.firstElementChild.setAttribute("style", e.multiselect__options_ul_li_arrow_selected), r.firstElementChild.scrollIntoView(!1);
 					return;
 				}
-				if (n.classList.remove("arrow-selected"), n.setAttribute("style", e.multiselect__options_ul_li), n = n[i[t.key] + "ElementSibling"], !n) {
+				if (n.classList.remove("arrow-selected"), n.setAttribute("style", e.multiselect__options_ul_li), !(n = n[i[t.key] + "ElementSibling"])) {
 					n = r.children[i[t.key] === "next" ? 0 : r.children.length - 1], n.classList.add("arrow-selected"), n.setAttribute("style", e.multiselect__options_ul_li_arrow_selected), this._scrollIntoView(r, n);
 					return;
 				}
@@ -211,7 +211,7 @@ var t = class {
 		let n = e, r = e.match(/\$\{(\w+)\}/g).map((e) => e.replace(/\$\{|\}/g, ""));
 		for (let e = 0; e < r.length; e++) {
 			let i = r[e];
-			n = n.replace(`\$\{${i}\}`, this._data[t][i] ?? "");
+			n = n.replace(`\${${i}}`, this._data[t][i] ?? "");
 		}
 		return n;
 	}

@@ -15,6 +15,6 @@ async function t(t) {
 		};
 	}))).filter((e) => e !== void 0);
 }
-export { t as preparePaneMenuItems };
+export { t as preparePaneMenuItems, e as resolvePaneIcon };
 
 //# sourceMappingURL=pane-menu-items.esm.js.map

@@ -1,81 +1,63 @@
-import { __exportAll as e } from "../_virtual/_rolldown/runtime.esm.js";
-// src/lib/log.ts
-var t = /* @__PURE__ */ e({
-	LogLevel: () => l,
-	alert: () => x,
-	clear: () => S,
-	debug: () => _,
-	dumpHTML: () => w,
-	error: () => y,
-	escapeForXML: () => D,
-	info: () => v,
-	logAscending: () => T,
-	logDescending: () => E,
-	msg: () => h,
-	setInternals: () => O,
-	setLevel: () => C,
-	success: () => b,
-	warn: () => g
-}), n = 1, r = 2, i = 4, a = 8, o = 16, s = 32, c = 63, l = /* @__PURE__ */ function(e) {
-	return e[e.Error = n] = "Error", e[e.Warning = r] = "Warning", e[e.Message = i] = "Message", e[e.Success = a] = "Success", e[e.Info = o] = "Info", e[e.Debug = s] = "Debug", e[e.All = c] = "All", e;
-}({}), u = 7, d = !1, f = document, p = window;
-function m(e, t = i, n = "mesg") {
-	if (u & t) {
-		if (f !== void 0) {
-			let t = f.getElementById("status");
+var e = /* @__PURE__ */ function(e) {
+	return e[e.Error = 1] = "Error", e[e.Warning = 2] = "Warning", e[e.Message = 4] = "Message", e[e.Success = 8] = "Success", e[e.Info = 16] = "Info", e[e.Debug = 32] = "Debug", e[e.All = 63] = "All", e;
+}({}), t = 7, n = !1, r = document, i = window;
+function a(e, i = 4, a = "mesg") {
+	if (t & i) {
+		if (r !== void 0) {
+			let t = r.getElementById("status");
 			if (!t) return;
-			let r = f.createElement("span");
-			r.setAttribute("class", n);
-			let i = /* @__PURE__ */ new Date();
-			r.innerHTML = `${i.getHours()}:${i.getMinutes()}:${i.getSeconds()} [${n}] ${D(e)}<br/>`, d ? t.insertBefore(r, t.firstChild) : t.appendChild(r);
+			let i = r.createElement("span");
+			i.setAttribute("class", a);
+			let o = /* @__PURE__ */ new Date();
+			i.innerHTML = `${o.getHours()}:${o.getMinutes()}:${o.getSeconds()} [${a}] ${v(e)}<br/>`, n ? t.insertBefore(i, t.firstChild) : t.appendChild(i);
 		} else typeof console < "u" && console.log(e);
 	}
 }
-function h(e) {
-	m(e);
+function o(e) {
+	a(e);
 }
-function g(e) {
-	m(e, r, "warn");
+function s(e) {
+	a(e, 2, "warn");
 }
-function _(e) {
-	m(e, s, "dbug");
+function c(e) {
+	a(e, 32, "dbug");
 }
-function v(e) {
-	m(e, o, "info");
+function l(e) {
+	a(e, 16, "info");
 }
-function y(e) {
-	m(e, n, "eror");
+function u(e) {
+	a(e, 1, "eror");
 }
-function b(e) {
-	m(e, a, "good");
+function d(e) {
+	a(e, 8, "good");
 }
-function x(e) {
-	p && p.alert !== void 0 ? p.alert(e) : g(e);
+function f(e) {
+	i && i.alert !== void 0 ? i.alert(e) : s(e);
 }
-function S() {
-	let e = f?.getElementById("status");
+function p() {
+	let e = r?.getElementById("status");
 	e && (e.innerHTML = "");
 }
-function C(e) {
-	u = c, _("Log level is now " + e), u = e;
+function m(e) {
+	t = 63, c("Log level is now " + e), t = e;
 }
-function w() {
-	if (!f) return;
-	let e = u;
-	u = c, _(f?.body?.innerHTML || ""), u = e;
+function h() {
+	if (!r) return;
+	let e = t;
+	t = 63, c(r?.body?.innerHTML || ""), t = e;
 }
-function T() {
-	d = !0;
+function g() {
+	n = !0;
 }
-function E() {
-	d = !1;
+function _() {
+	n = !1;
 }
-function D(e) {
+function v(e) {
 	return e.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
 }
-function O(e, t) {
-	p = e, f = t;
+function y(e, t) {
+	i = e, r = t;
 }
-export { l as LogLevel, x as alert, S as clear, _ as debug, w as dumpHTML, y as error, D as escapeForXML, v as info, T as logAscending, E as logDescending, t as log_exports, h as msg, O as setInternals, C as setLevel, b as success, g as warn };
+export { e as LogLevel, f as alert, p as clear, c as debug, h as dumpHTML, u as error, v as escapeForXML, l as info, g as logAscending, _ as logDescending, o as msg, y as setInternals, m as setLevel, d as success, s as warn };
 
 //# sourceMappingURL=log.esm.js.map

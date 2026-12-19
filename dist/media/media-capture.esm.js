@@ -10,17 +10,22 @@ function l(o, l, u, d) {
 	v.setAttribute("colspan", "4");
 	let y = _.appendChild(o.createElement("tr"));
 	y.appendChild(o.createElement("td")).appendChild(i(o)).addEventListener("click", (e) => {
-		O(), d(null);
+		T(), d(null);
 	});
 	let b = y.appendChild(o.createElement("td")).appendChild(r(o, s, "Retake"));
 	b.addEventListener("click", (e) => {
-		T();
+		v.removeChild(g), C();
 	}), b.style.visibility = "collapse";
 	let x = y.appendChild(o.createElement("td")).appendChild(r(o, t.iconBase + "noun_10636.svg", "Snap"));
-	x.addEventListener("click", E), x.style.visibility = "collapse";
+	x.addEventListener("click", function() {
+		g = o.createElement("canvas"), g.setAttribute("width", n.canvasWidth), g.setAttribute("height", n.canvasHeight), g.setAttribute("style", n.controlStyle), v.appendChild(g), g.getContext("2d").drawImage(h, 0, 0, g.width, g.height), h.parentNode.removeChild(h), g.toBlob((t) => {
+			let n = `got blob type ${t.type} size ${t.size}`;
+			e(n), p = u(), m = t, S.style.visibility = "visible", b.style.visibility = "visible", x.style.visibility = "collapse";
+		}, c);
+	}), x.style.visibility = "collapse";
 	let S = y.appendChild(o.createElement("td")).appendChild(a(o));
 	S.addEventListener("click", (e) => {
-		k(m, p);
+		E(m, p);
 	}), S.style.visibility = "collapse";
 	function C() {
 		if (h = v.appendChild(o.createElement("video")), h.setAttribute("controls", "1"), h.setAttribute("autoplay", "1"), h.setAttribute("style", n.controlStyle), !navigator.mediaDevices) throw Error("navigator.mediaDevices not available");
@@ -30,29 +35,17 @@ function l(o, l, u, d) {
 	}
 	let w = { video: !0 };
 	function T() {
-		v.removeChild(g), C();
-	}
-	function E() {
-		g = o.createElement("canvas"), g.setAttribute("width", n.canvasWidth), g.setAttribute("height", n.canvasHeight), g.setAttribute("style", n.controlStyle), v.appendChild(g), g.getContext("2d").drawImage(h, 0, 0, g.width, g.height), h.parentNode.removeChild(h), g.toBlob((t) => {
-			let n = `got blob type ${t.type} size ${t.size}`;
-			e(n), p = u(), m = t, D();
-		}, c);
-	}
-	function D() {
-		S.style.visibility = "visible", b.style.visibility = "visible", x.style.visibility = "collapse";
-	}
-	function O() {
 		h && h.srcObject && h.srcObject.getVideoTracks().forEach((e) => e.stop());
 	}
-	function k(t, n) {
+	function E(t, n) {
 		let r = t.type;
 		e("Putting " + t.size + " bytes of " + r + " to " + n), l.fetcher.webOperation("PUT", n.uri, {
 			data: t,
 			contentType: r
 		}).then((t) => {
-			e("ok saved " + n), O(), d(n);
+			e("ok saved " + n), T(), d(n);
 		}, (e) => {
-			O(), alert(e);
+			T(), alert(e);
 		});
 	}
 	return C(), f;

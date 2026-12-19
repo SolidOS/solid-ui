@@ -3,23 +3,22 @@ import { html as t, nothing as n } from "lit";
 import "../index.esm.js";
 // src/lib/components/traits/FormControlTrait.ts
 function r(e, t, n) {
-	return (t = i(t)) in e ? Object.defineProperty(e, t, {
+	return (t = function(e) {
+		var t = i(e, "string");
+		return typeof t == "symbol" ? t : t + "";
+	}(t)) in e ? Object.defineProperty(e, t, {
 		value: n,
 		enumerable: !0,
 		configurable: !0,
 		writable: !0
 	}) : e[t] = n, e;
 }
-function i(e) {
-	var t = a(e, "string");
-	return typeof t == "symbol" ? t : t + "";
-}
-function a(e, t) {
+function i(e, t) {
 	if (typeof e != "object" && typeof e != "function" || !e) return e;
-	for (var n, r, i = a.call, o = typeof Symbol < "u" && (n = e[Symbol.toPrimitive]) != null, s = o ? 1 : 2; s--;) if ((o || typeof (n = t === "string" == !s ? e.valueOf : e.toString) == "function") && (typeof (r = o ? i.call(n, e, t || "default") : i.call(n, e)) != "object" && typeof r != "function" || !r)) return r;
+	for (var n, r, a = i.call, o = typeof Symbol < "u" && (n = e[Symbol.toPrimitive]) != null, s = o ? 1 : 2; s--;) if ((o || typeof (n = t === "string" == !s ? e.valueOf : e.toString) == "function") && (typeof (r = o ? a.call(n, e, t || "default") : a.call(n, e)) != "object" && typeof r != "function" || !r)) return r;
 	throw TypeError(o ? "@@toPrimitive must return a primitive value." : "Cannot convert object to primitive value");
 }
-var o = class {
+var a = class {
 	constructor(t, n) {
 		r(this, "controlId", void 0), r(this, "labelId", void 0), r(this, "target", void 0), r(this, "config", void 0), this.config = n, this.controlId = `control-${e()}`, this.labelId = `label-${this.controlId}`, this.target = t;
 	}
@@ -52,6 +51,6 @@ var o = class {
 		this.target.required && (this.target.value ?? "") === "" ? e.setValidity({ valueMissing: !0 }, "Please fill out this field.", this.config.getControlElement() ?? void 0) : e.setValidity({});
 	}
 };
-export { o as default };
+export { a as default };
 
 //# sourceMappingURL=FormControlTrait.esm.js.map

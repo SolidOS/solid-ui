@@ -11,52 +11,46 @@ import { renderAutoComplete as u, setVisible as d } from "./autocompletePicker.e
 var f = "Solid ID", p = n.iconBase + "noun_34653_green.svg", m = n.iconBase + "noun_Search_875351.svg", h = n.iconBase + "noun_253504.svg";
 async function g(n, g, _, v, y, b) {
 	async function x(e, t) {
-		return v.permanent ? (d(M, !0), d(D, !1), d(O, !1)) : C(), y(e, t);
+		return v.permanent ? (d(O, !0), d(C, !1), d(w, !1)) : M &&= (N.removeChild(M), void 0), y(e, t);
 	}
-	async function S(t) {
-		let r = await a(n, i, L, e.vcard("url"), void 0, f);
-		if (r) return y(g, r);
+	async function S() {
+		M = n.createElement("div"), M.setAttribute("style", "display: flex; flex-flow: wrap;"), M.appendChild(await u(n, v, j, x)), M.appendChild(C), M.appendChild(w), M.appendChild(O), M.appendChild(T), N.appendChild(M);
 	}
-	function C() {
-		I &&= (L.removeChild(I), void 0);
-	}
-	async function w() {
-		I = n.createElement("div"), I.setAttribute("style", "display: flex; flex-flow: wrap;"), I.appendChild(await u(n, v, F, x)), I.appendChild(D), I.appendChild(O), I.appendChild(M), I.appendChild(k), L.appendChild(I);
-	}
-	async function T(e) {
-		I ? (L.removeChild(I), I = void 0) : await w();
-	}
-	async function E(e) {
-		for (let t of e) await y(g, t);
-	}
-	let D = c(n);
-	D.setAttribute("data-testid", "accept-button");
-	let O = s(n);
-	O.setAttribute("data-testid", "cancel-button");
-	let k = n.createElement("div"), A = v.targetClass ? t(v.targetClass) : "item", j = l(n, k, A, b);
-	j.setAttribute("data-testid", "delete-button");
-	let M = o(n, h, "Edit", (e) => {
-		N = !N, P();
+	let C = c(n);
+	C.setAttribute("data-testid", "accept-button");
+	let w = s(n);
+	w.setAttribute("data-testid", "cancel-button");
+	let T = n.createElement("div"), E = v.targetClass ? t(v.targetClass) : "item", D = l(n, T, E, b);
+	D.setAttribute("data-testid", "delete-button");
+	let O = o(n, h, "Edit", (e) => {
+		k = !k, A();
 	});
-	M.setAttribute("data-testid", "edit-button");
-	let N = !0;
-	function P() {
-		N ? (d(M, !1), d(D, !1), d(O, !1)) : (d(M, !0), d(D, !1), d(O, !1));
+	O.setAttribute("data-testid", "edit-button");
+	let k = !0;
+	function A() {
+		k ? (d(O, !1), d(C, !1), d(w, !1)) : (d(O, !0), d(C, !1), d(w, !1));
 	}
-	let F = {
-		acceptButton: D,
-		cancelButton: O,
-		editButton: M,
-		deleteButton: j
-	}, I, L = n.createElement("div");
-	if (L.style.display = "flex", L.style.flexDirection = "row", (v.permanent || v.currentObject) && await w(), _.editable) {
-		if (L.style.width = "100%", _.manualURIEntry) {
-			let e = L.appendChild(o(n, p, _.idNoun, S));
-			r(e, E, void 0);
+	let j = {
+		acceptButton: C,
+		cancelButton: w,
+		editButton: O,
+		deleteButton: D
+	}, M, N = n.createElement("div");
+	if (N.style.display = "flex", N.style.flexDirection = "row", (v.permanent || v.currentObject) && await S(), _.editable) {
+		if (N.style.width = "100%", _.manualURIEntry) {
+			let t = N.appendChild(o(n, p, _.idNoun, async function(t) {
+				let r = await a(n, i, N, e.vcard("url"), void 0, f);
+				if (r) return y(g, r);
+			}));
+			r(t, async function(e) {
+				for (let t of e) await y(g, t);
+			}, void 0);
 		}
-		_.dbLookup && !v.currentObject && !v.permanent && L.appendChild(o(n, m, _.idNoun, T));
+		_.dbLookup && !v.currentObject && !v.permanent && N.appendChild(o(n, m, _.idNoun, async function(e) {
+			M ? (N.removeChild(M), M = void 0) : await S();
+		}));
 	}
-	return P(), L;
+	return A(), N;
 }
 export { g as renderAutocompleteControl };
 

@@ -15,32 +15,175 @@ import "../../_virtual/~icons/lucide/trash-2.esm.js";
 import a from "./ResourceActionsMenu.styles.css.esm.js";
 import { isContainerSubject as o } from "../../utils/podUtils.esm.js";
 // src/components/resource-actions-menu/ResourceActionsMenu.ts
-var s, c, l, u, d, f, p, m, h, g, _, v, y, b, x, S, C, w, T, E, D, O, k, A, j, M, N, P, F, ee, I, L, R, z, B, V, H, U, W, G, K;
-function q(e, t, n) {
-	te(e, t), t.set(e, n);
-}
-function te(e, t) {
-	if (t.has(e)) throw TypeError("Cannot initialize the same private elements twice on an object");
-}
+var s, c, l, u, d, f, p, m, h, g, _, v, y, b, x, S, C, w, T, E, D, O, k, A, j, M, N, P, F, I, L, R, z, B, V, H, U, W, G, K, q;
 function J(e, t, n) {
-	return e.set(X(e, t), n), n;
+	(function(e, t) {
+		if (t.has(e)) throw TypeError("Cannot initialize the same private elements twice on an object");
+	})(e, t), t.set(e, n);
 }
-function Y(e, t) {
-	return e.get(X(e, t));
+function Y(e, t, n) {
+	return e.set(Z(e, t), n), n;
 }
-function X(e, t, n) {
+function X(e, t) {
+	return e.get(Z(e, t));
+}
+function Z(e, t, n) {
 	if (typeof e == "function" ? e === t : e.has(t)) return arguments.length < 3 ? t : n;
 	throw TypeError("Private element is not present on this object");
 }
-function Z(e, t, n) {
-	return (t = Q(t)) in e ? Object.defineProperty(e, t, {
+function Q(e, t, n) {
+	return (t = ee(t)) in e ? Object.defineProperty(e, t, {
 		value: n,
 		enumerable: !0,
 		configurable: !0,
 		writable: !0
 	}) : e[t] = n, e;
 }
-function ne(e, t, n, r, i, a) {
+function ee(e) {
+	var t = te(e, "string");
+	return typeof t == "symbol" ? t : t + "";
+}
+function te(e, t) {
+	if (typeof e != "object" && typeof e != "function" || !e) return e;
+	for (var n, r, i = te.call, a = typeof Symbol < "u" && (n = e[Symbol.toPrimitive]) != null, o = a ? 1 : 2; o--;) if ((a || typeof (n = t === "string" == !o ? e.valueOf : e.toString) == "function") && (typeof (r = a ? i.call(n, e, t || "default") : i.call(n, e)) != "object" && typeof r != "function" || !r)) return r;
+	throw TypeError(a ? "@@toPrimitive must return a primitive value." : "Cannot convert object to primitive value");
+}
+function ne(e, t, n) {
+	typeof t == "symbol" && (t = (t = t.description) === void 0 ? "" : "[" + t + "]");
+	try {
+		Object.defineProperty(e, "name", {
+			configurable: !0,
+			value: n ? n + " " + t : t
+		});
+	} catch {}
+	return e;
+}
+function re(e) {
+	return e;
+}
+C = [e("solid-ui-resource-actions-menu")];
+var $;
+new (K = (u = /*#__PURE__*/ new WeakMap(), d = /*#__PURE__*/ new WeakMap(), f = /*#__PURE__*/ new WeakMap(), p = /*#__PURE__*/ new WeakMap(), m = /*#__PURE__*/ new WeakMap(), h = /*#__PURE__*/ new WeakMap(), g = /*#__PURE__*/ new WeakMap(), _ = /*#__PURE__*/ new WeakMap(), v = /*#__PURE__*/ new WeakMap(), y = /*#__PURE__*/ new WeakMap(), b = /*#__PURE__*/ new WeakMap(), q = (w = n({ attribute: !1 }), E = n({ type: String }), O = n({ attribute: !1 }), A = n({ attribute: !1 }), M = n({ attribute: !1 }), P = n({ type: Boolean }), I = n({ type: Boolean }), R = n({ type: Boolean }), B = n({ type: Boolean }), H = n({
+	type: Boolean,
+	attribute: "show-access-in-menu"
+}), W = n({ attribute: !1 }), "store"), l = class extends (s = t) {
+	constructor(...e) {
+		super(...e), J(this, u, (x(this), T(this))), J(this, d, D(this)), J(this, f, k(this, void 0)), J(this, p, j(this, void 0)), J(this, m, N(this, void 0)), J(this, h, F(this, !1)), J(this, g, L(this, !1)), J(this, _, z(this, !1)), J(this, v, V(this, !1)), J(this, y, U(this, !1)), J(this, b, G(this, []));
+	}
+	get [q]() {
+		return X(u, this);
+	}
+	set store(e) {
+		Y(u, this, e);
+	}
+	get subjectUri() {
+		return X(d, this);
+	}
+	set subjectUri(e) {
+		Y(d, this, e);
+	}
+	get handleAccessClick() {
+		return X(f, this);
+	}
+	set handleAccessClick(e) {
+		Y(f, this, e);
+	}
+	get handleEditingClick() {
+		return X(p, this);
+	}
+	set handleEditingClick(e) {
+		Y(p, this, e);
+	}
+	get handleDeleteClick() {
+		return X(m, this);
+	}
+	set handleDeleteClick(e) {
+		Y(m, this, e);
+	}
+	get paneSupportsEditing() {
+		return X(h, this);
+	}
+	set paneSupportsEditing(e) {
+		Y(h, this, e);
+	}
+	get canEdit() {
+		return X(g, this);
+	}
+	set canEdit(e) {
+		Y(g, this, e);
+	}
+	get canManageAccess() {
+		return X(_, this);
+	}
+	set canManageAccess(e) {
+		Y(_, this, e);
+	}
+	get isMobile() {
+		return X(v, this);
+	}
+	set isMobile(e) {
+		Y(v, this, e);
+	}
+	get showAccessInMenu() {
+		return X(y, this);
+	}
+	set showAccessInMenu(e) {
+		Y(y, this, e);
+	}
+	get menuItems() {
+		return X(b, this);
+	}
+	set menuItems(e) {
+		Y(b, this, e);
+	}
+	render() {
+		let e = !o(this.store, this.subjectUri) && this.isMobile && this.paneSupportsEditing && this.canEdit && !!this.handleEditingClick, t = this.canManageAccess && !!this.handleAccessClick && (this.showAccessInMenu || this.isMobile), n = this.menuItems.filter((e) => typeof e.action == "function");
+		return r`
+      <solid-ui-menu>
+        <solid-ui-button
+          slot="trigger"
+          class="file-explorer-header-more-button"
+          variant="ghost"
+          title="More options"
+          aria-label="More options"
+        >
+          <icon-lucide-ellipsis-vertical slot="icon" class="ellipsisIcon"></icon-lucide-ellipsis-vertical>
+          <span class="sr-only">More options</span>
+        </solid-ui-button>
+        ${n.map((e) => r`
+          <solid-ui-menu-item @solid-ui-select=${(t) => e.action(t)}>
+            ${typeof e.icon == "string" ? r`<img slot="left-icon" src=${e.icon} alt="">` : e.icon ?? r`<icon-lucide-file slot="left-icon" aria-hidden="true"></icon-lucide-file>`}
+            ${e.label}
+          </solid-ui-menu-item>
+        `)}
+        ${this.subjectUri ? r`
+              <solid-ui-menu-item href=${this.subjectUri}>
+                <icon-lucide-square-arrow-out-up-right slot="left-icon"></icon-lucide-square-arrow-out-up-right>
+                Open in New Tab
+              </solid-ui-menu-item>
+            ` : i}
+        ${e ? r`
+              <solid-ui-menu-item @solid-ui-select=${this.handleEditingClick}>
+                <icon-lucide-pencil slot="left-icon"></icon-lucide-pencil>
+                Edit
+              </solid-ui-menu-item>
+            ` : i}
+        ${this.handleDeleteClick ? r`
+              <solid-ui-menu-item @solid-ui-select=${this.handleDeleteClick}>
+                <icon-lucide-trash-2 slot="left-icon" aria-hidden="true"></icon-lucide-trash-2>
+                Delete
+              </solid-ui-menu-item>
+            ` : i}
+        ${t ? r`
+              <solid-ui-menu-item @solid-ui-select=${this.handleAccessClick}>
+                <icon-lucide-user-round-cog slot="left-icon"></icon-lucide-user-round-cog>
+                Manage Access
+              </solid-ui-menu-item>
+            ` : i}
+      </solid-ui-menu>
+    `;
+	}
+}, {e: [T, D, k, j, N, F, L, z, V, U, G, x], c: [$, S]} = function(e, t, n, r, i, a) {
 	function o(e, t, n) {
 		return function(r, i) {
 			return n && n(r), e[t].call(r, i);
@@ -63,13 +206,13 @@ function ne(e, t, n, r, i, a) {
 			n || Array.isArray(_) || (_ = [_]);
 			var b = {}, x = [], S = i === 3 ? "get" : i === 4 || p ? "set" : "value";
 			d ? (f || p ? b = {
-				get: ie(function() {
+				get: ne(function() {
 					return v(this);
 				}, r, "get"),
 				set: function(e) {
 					t[4](this, e);
 				}
-			} : b[S] = v, f || ie(b[S], r, i === 2 ? "" : S)) : f || (b = Object.getOwnPropertyDescriptor(e, r));
+			} : b[S] = v, f || ne(b[S], r, i === 2 ? "" : S)) : f || (b = Object.getOwnPropertyDescriptor(e, r));
 		}
 		for (var C = e, w = _.length - 1; w >= 0; w -= n ? 2 : 1) {
 			var T = _[w], E = n ? _[w - 1] : void 0, D = {}, O = {
@@ -129,7 +272,10 @@ function ne(e, t, n, r, i, a) {
 	if (arguments.length >= 6) var d = a[Symbol.metadata || Symbol.for("Symbol.metadata")];
 	var f = Object.create(d ?? null), p = function(e, t, n, r) {
 		var i, a, o = [], c = function(t) {
-			return ae(t) === e;
+			return function(e) {
+				if (Object(e) !== e) throw TypeError("right-hand side of 'in' should be an object, got " + (e === null ? "null" : typeof e));
+				return e;
+			}(t) === e;
 		}, u = /* @__PURE__ */ new Map();
 		function d(e) {
 			e && o.push(s.bind(null, e));
@@ -143,7 +289,7 @@ function ne(e, t, n, r, i, a) {
 					if (!0 === x || x === 3 && m !== 4 || x === 4 && m !== 3) throw Error("Attempted to decorate a public method/accessor that has the same name as a previously decorated public method/accessor. This is not currently supported by the decorators plugin. Property name was: " + h);
 					u.set(b, !(m > 2) || m);
 				}
-				l(v ? e : e.prototype, p, _, g ? "#" + h : Q(h), m, r, v ? a ||= [] : i ||= [], o, v, g, y, m === 1, v && g ? c : n);
+				l(v ? e : e.prototype, p, _, g ? "#" + h : ee(h), m, r, v ? a ||= [] : i ||= [], o, v, g, y, m === 1, v && g ? c : n);
 			}
 		}
 		return d(i), d(a), o;
@@ -155,156 +301,7 @@ function ne(e, t, n, r, i, a) {
 			return n.length && [u(l(e, [n], r, e.name, 5, f, t), f), s.bind(null, t, e)];
 		}
 	};
-}
-function Q(e) {
-	var t = re(e, "string");
-	return typeof t == "symbol" ? t : t + "";
-}
-function re(e, t) {
-	if (typeof e != "object" && typeof e != "function" || !e) return e;
-	for (var n, r, i = re.call, a = typeof Symbol < "u" && (n = e[Symbol.toPrimitive]) != null, o = a ? 1 : 2; o--;) if ((a || typeof (n = t === "string" == !o ? e.valueOf : e.toString) == "function") && (typeof (r = a ? i.call(n, e, t || "default") : i.call(n, e)) != "object" && typeof r != "function" || !r)) return r;
-	throw TypeError(a ? "@@toPrimitive must return a primitive value." : "Cannot convert object to primitive value");
-}
-function ie(e, t, n) {
-	typeof t == "symbol" && (t = (t = t.description) === void 0 ? "" : "[" + t + "]");
-	try {
-		Object.defineProperty(e, "name", {
-			configurable: !0,
-			value: n ? n + " " + t : t
-		});
-	} catch {}
-	return e;
-}
-function ae(e) {
-	if (Object(e) !== e) throw TypeError("right-hand side of 'in' should be an object, got " + (e === null ? "null" : typeof e));
-	return e;
-}
-function oe(e) {
-	return e;
-}
-C = [e("solid-ui-resource-actions-menu")];
-var $;
-new (G = (u = /*#__PURE__*/ new WeakMap(), d = /*#__PURE__*/ new WeakMap(), f = /*#__PURE__*/ new WeakMap(), p = /*#__PURE__*/ new WeakMap(), m = /*#__PURE__*/ new WeakMap(), h = /*#__PURE__*/ new WeakMap(), g = /*#__PURE__*/ new WeakMap(), _ = /*#__PURE__*/ new WeakMap(), v = /*#__PURE__*/ new WeakMap(), y = /*#__PURE__*/ new WeakMap(), b = /*#__PURE__*/ new WeakMap(), K = (w = n({ attribute: !1 }), E = n({ type: String }), O = n({ attribute: !1 }), A = n({ attribute: !1 }), M = n({ attribute: !1 }), P = n({ type: Boolean }), ee = n({ type: Boolean }), L = n({ type: Boolean }), z = n({ type: Boolean }), V = n({
-	type: Boolean,
-	attribute: "show-access-in-menu"
-}), U = n({ attribute: !1 }), "store"), l = class extends (s = t) {
-	constructor(...e) {
-		super(...e), q(this, u, (x(this), T(this))), q(this, d, D(this)), q(this, f, k(this, void 0)), q(this, p, j(this, void 0)), q(this, m, N(this, void 0)), q(this, h, F(this, !1)), q(this, g, I(this, !1)), q(this, _, R(this, !1)), q(this, v, B(this, !1)), q(this, y, H(this, !1)), q(this, b, W(this, []));
-	}
-	get [K]() {
-		return Y(u, this);
-	}
-	set store(e) {
-		J(u, this, e);
-	}
-	get subjectUri() {
-		return Y(d, this);
-	}
-	set subjectUri(e) {
-		J(d, this, e);
-	}
-	get handleAccessClick() {
-		return Y(f, this);
-	}
-	set handleAccessClick(e) {
-		J(f, this, e);
-	}
-	get handleEditingClick() {
-		return Y(p, this);
-	}
-	set handleEditingClick(e) {
-		J(p, this, e);
-	}
-	get handleDeleteClick() {
-		return Y(m, this);
-	}
-	set handleDeleteClick(e) {
-		J(m, this, e);
-	}
-	get paneSupportsEditing() {
-		return Y(h, this);
-	}
-	set paneSupportsEditing(e) {
-		J(h, this, e);
-	}
-	get canEdit() {
-		return Y(g, this);
-	}
-	set canEdit(e) {
-		J(g, this, e);
-	}
-	get canManageAccess() {
-		return Y(_, this);
-	}
-	set canManageAccess(e) {
-		J(_, this, e);
-	}
-	get isMobile() {
-		return Y(v, this);
-	}
-	set isMobile(e) {
-		J(v, this, e);
-	}
-	get showAccessInMenu() {
-		return Y(y, this);
-	}
-	set showAccessInMenu(e) {
-		J(y, this, e);
-	}
-	get menuItems() {
-		return Y(b, this);
-	}
-	set menuItems(e) {
-		J(b, this, e);
-	}
-	render() {
-		let e = !o(this.store, this.subjectUri) && this.isMobile && this.paneSupportsEditing && this.canEdit && !!this.handleEditingClick, t = this.canManageAccess && !!this.handleAccessClick && (this.showAccessInMenu || this.isMobile), n = this.menuItems.filter((e) => typeof e.action == "function");
-		return r`
-      <solid-ui-menu>
-        <solid-ui-button
-          slot="trigger"
-          class="file-explorer-header-more-button"
-          variant="ghost"
-          title="More options"
-          aria-label="More options"
-        >
-          <icon-lucide-ellipsis-vertical slot="icon" class="ellipsisIcon"></icon-lucide-ellipsis-vertical>
-          <span class="sr-only">More options</span>
-        </solid-ui-button>
-        ${n.map((e) => r`
-          <solid-ui-menu-item @solid-ui-select=${(t) => e.action(t)}>
-            ${typeof e.icon == "string" ? r`<img slot="left-icon" src=${e.icon} alt="">` : e.icon ?? r`<icon-lucide-file slot="left-icon" aria-hidden="true"></icon-lucide-file>`}
-            ${e.label}
-          </solid-ui-menu-item>
-        `)}
-        ${this.subjectUri ? r`
-              <solid-ui-menu-item href=${this.subjectUri}>
-                <icon-lucide-square-arrow-out-up-right slot="left-icon"></icon-lucide-square-arrow-out-up-right>
-                Open in New Tab
-              </solid-ui-menu-item>
-            ` : i}
-        ${e ? r`
-              <solid-ui-menu-item @solid-ui-select=${this.handleEditingClick}>
-                <icon-lucide-pencil slot="left-icon"></icon-lucide-pencil>
-                Edit
-              </solid-ui-menu-item>
-            ` : i}
-        ${this.handleDeleteClick ? r`
-              <solid-ui-menu-item @solid-ui-select=${this.handleDeleteClick}>
-                <icon-lucide-trash-2 slot="left-icon" aria-hidden="true"></icon-lucide-trash-2>
-                Delete
-              </solid-ui-menu-item>
-            ` : i}
-        ${t ? r`
-              <solid-ui-menu-item @solid-ui-select=${this.handleAccessClick}>
-                <icon-lucide-user-round-cog slot="left-icon"></icon-lucide-user-round-cog>
-                Manage Access
-              </solid-ui-menu-item>
-            ` : i}
-      </solid-ui-menu>
-    `;
-	}
-}, {e: [T, D, k, j, N, F, I, R, B, H, W, x], c: [$, S]} = ne(l, [
+}(l, [
 	[
 		w,
 		1,
@@ -336,35 +333,35 @@ new (G = (u = /*#__PURE__*/ new WeakMap(), d = /*#__PURE__*/ new WeakMap(), f = 
 		"paneSupportsEditing"
 	],
 	[
-		ee,
+		I,
 		1,
 		"canEdit"
 	],
 	[
-		L,
+		R,
 		1,
 		"canManageAccess"
 	],
 	[
-		z,
+		B,
 		1,
 		"isMobile"
 	],
 	[
-		V,
+		H,
 		1,
 		"showAccessInMenu"
 	],
 	[
-		U,
+		W,
 		1,
 		"menuItems"
 	]
-], C, 0, void 0, s), l), c = class extends oe {
+], C, 0, void 0, s), l), c = class extends re {
 	constructor() {
-		super($), Z(this, "styles", a), S();
+		super($), Q(this, "styles", a), S();
 	}
-}, Z(c, G, void 0), c)();
+}, Q(c, K, void 0), c)();
 export { $ as default };
 
 //# sourceMappingURL=ResourceActionsMenu.esm.js.map

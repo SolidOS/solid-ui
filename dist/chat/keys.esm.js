@@ -18,9 +18,7 @@ async function g(e) {
 	let t = await u(e);
 	try {
 		return await a.fetcher.load(t), a.any(e, i.solid("publicKey"))?.value;
-	} catch {
-		return;
-	}
+	} catch {}
 }
 async function _(t) {
 	await a.fetcher.load(t);

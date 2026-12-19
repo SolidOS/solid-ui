@@ -61,7 +61,7 @@ function a(n, r, i, a, o) {
 				e(" File read byteLength : " + l.byteLength);
 				let d = r.type;
 				if (!r.type || r.type === "") {
-					if (d = t.lookup(r.name), !d) {
+					if (!(d = t.lookup(r.name))) {
 						let t = "Filename needs to have an extension which gives a type we know: " + r.name;
 						throw e(t), alert(t), Error(t);
 					}

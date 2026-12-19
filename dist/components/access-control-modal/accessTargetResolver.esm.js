@@ -50,15 +50,7 @@ async function g(e) {
 		value: e
 	} : void 0;
 }
-function _(t, n) {
-	return {
-		label: n,
-		value: t.uri,
-		subjectType: t.subjectType,
-		icon: e(t)
-	};
-}
-async function v(e) {
+async function _(e) {
 	let t = d(e);
 	if (t) return [{
 		label: `Use origin ${t}`,
@@ -76,7 +68,7 @@ async function v(e) {
 	let n = await g(e);
 	return c(n ? [n] : []);
 }
-async function y(e) {
+async function v(e) {
 	try {
 		let t = r.authn.currentUser();
 		if (!t) return [];
@@ -97,45 +89,49 @@ async function y(e) {
 		return [];
 	}
 }
-function b(e) {
-	return e.length ? e : [{
-		label: "Type at least 2 characters to search",
-		value: "",
-		selectable: !1
-	}];
-}
-var x = t(async (e) => {
-	let t = e.trim(), n = await v(t), i = await y(t);
-	if (t.length < 2) return s([
-		...n,
+var y = t(async (t) => {
+	let n = t.trim(), i = await _(n), a = await v(n);
+	if (n.length < 2) return s([
 		...i,
-		...b(n)
+		...a,
+		...i.length ? i : [{
+			label: "Type at least 2 characters to search",
+			value: "",
+			selectable: !1
+		}]
 	], (e) => {
 		let t = e;
 		return typeof t.value == "string" ? `${t.value}:${t.targetKind ?? "default"}` : void 0;
 	});
-	let a = [];
+	let o = [];
 	try {
-		a = await r.directory.search({
-			query: t,
+		o = await r.directory.search({
+			query: n,
 			sources: f
 		});
 	} catch (e) {
-		if (!n.length && !i.length) throw e;
+		if (!i.length && !a.length) throw e;
 	}
-	let o = a.map((e) => ({
+	let c = o.map((e) => ({
 		entry: e,
 		label: e.label
-	})).filter((e) => e !== void 0).map(({ entry: e, label: t }) => _(e, t));
+	})).filter((e) => e !== void 0).map(({ entry: t, label: n }) => function(t, n) {
+		return {
+			label: n,
+			value: t.uri,
+			subjectType: t.subjectType,
+			icon: e(t)
+		};
+	}(t, n));
 	return s([
-		...n,
 		...i,
-		...o
+		...a,
+		...c
 	], (e) => {
 		let t = e;
 		return typeof t.value == "string" ? `${t.value}:${t.targetKind ?? "default"}` : void 0;
 	});
 });
-export { x as accessPrincipalOptionsProvider, h as resolveAccessTarget };
+export { y as accessPrincipalOptionsProvider, h as resolveAccessTarget };
 
 //# sourceMappingURL=accessTargetResolver.esm.js.map

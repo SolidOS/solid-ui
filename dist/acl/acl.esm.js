@@ -15,7 +15,9 @@ function u(t, n, r, i) {
 	}
 }
 function d(t, n, r = l, i = !1) {
-	let a = i ? c(r, e) : r.each(void 0, e.acl("accessTo"), t), o = e.acl, s = {
+	let a = i ? function(e, n) {
+		return e.each(void 0, n.acl("default"), t).concat(e.each(void 0, n.acl("defaultForNew"), t));
+	}(r, e) : r.each(void 0, e.acl("accessTo"), t), o = e.acl, s = {
 		agent: {},
 		agentClass: {},
 		agentGroup: {},
@@ -31,9 +33,6 @@ function d(t, n, r = l, i = !1) {
 			});
 		});
 	}), s;
-	function c(e, n) {
-		return e.each(void 0, n.acl("default"), t).concat(e.each(void 0, n.acl("defaultForNew"), t));
-	}
 }
 function f(e, t) {
 	let n = function(e, t) {

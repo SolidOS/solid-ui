@@ -40,30 +40,25 @@ function m(e, n, r, i) {
 	}
 	return c;
 }
-async function h(e, t, a, o, c, l, u) {
-	return new Promise((d, f) => n(e, async (e, n, p, m, h, y) => {
-		if (!e) return f(/* @__PURE__ */ Error(`Error reading ${n ? "" : " default "}ACL. status ${p}: ${m}`));
-		let b = g(p), x = _(p, m, t) || v(p);
-		if (!x && b) try {
-			return d(S(await r(b)));
+async function h(t, a, o, c, l, u, d) {
+	return new Promise((f, p) => n(t, async (t, n, m, h, g, _) => {
+		if (!t) return p(/* @__PURE__ */ Error(`Error reading ${n ? "" : " default "}ACL. status ${m}: ${h}`));
+		let v = function(e) {
+			let t = e.uri.split("#")[0], n = t.slice(0, -1).lastIndexOf("/"), r = t.indexOf("//");
+			return r >= 0 && n < r + 2 || n < 0 ? null : t.slice(0, n + 1);
+		}(m), y = function(t, n, r) {
+			return r.holds(t, e.rdf("type"), e.space("Storage"), n);
+		}(m, h, a) || m.uri === m.site().uri;
+		if (!y && v) try {
+			return f(b(await r(v)));
 		} catch (e) {
 			s(e);
 		}
-		return d(S());
-		function S(e) {
-			return new i(a, o, c, u, x, p, m, h, y, e, t, l);
+		return f(b());
+		function b(e) {
+			return new i(o, c, l, d, y, m, h, g, _, e, a, u);
 		}
 	}));
-}
-function g(e) {
-	let t = e.uri.split("#")[0], n = t.slice(0, -1).lastIndexOf("/"), r = t.indexOf("//");
-	return r >= 0 && n < r + 2 || n < 0 ? null : t.slice(0, n + 1);
-}
-function _(t, n, r) {
-	return r.holds(t, e.rdf("type"), e.space("Storage"), n);
-}
-function v(e) {
-	return e.uri === e.site().uri;
 }
 export { m as ACLControlBox5, f as handleDrop, u as preventBrowserDropEvents, d as preventDrag, p as shortNameForFolder };
 

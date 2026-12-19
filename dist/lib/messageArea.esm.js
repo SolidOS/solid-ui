@@ -6,7 +6,7 @@ import i from "./ns.esm.js";
 import * as a from "rdflib";
 import { style as o } from "./style.esm.js";
 import "../utils/index.esm.js";
-import { widgets_exports as s } from "../widgets/index.esm.js";
+import * as s from "../widgets/index.esm.js";
 // src/lib/messageArea.js
 var c = {
 	icons: e,
@@ -145,10 +145,9 @@ function l(e, i, o, s, l) {
 			A.vars.push(e[t] = a.variable(t));
 		}), A.pat.add(o, d("message"), e.msg), A.pat.add(e.msg, u.dct("created"), e.date), A.pat.add(e.msg, u.foaf("maker"), e.creator), A.pat.add(e.msg, u.sioc("content"), e.content);
 	}
-	function j() {
+	return i.query(A, O, void 0, function() {
 		g.fresh = !0;
-	}
-	return i.query(A, O, void 0, j), h.refresh = function() {
+	}), h.refresh = function() {
 		T(o, g);
 	}, h;
 }

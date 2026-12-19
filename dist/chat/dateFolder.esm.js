@@ -28,7 +28,7 @@ var o = class {
 				return !!"0123456789".includes(t[0]);
 			}
 			function l(e) {
-				return e = e.filter(c), e.sort(), i || e.reverse(), e.pop();
+				return (e = e.filter(c)).sort(), i || e.reverse(), e.pop();
 			}
 			let u = t.dir();
 			try {
@@ -58,14 +58,13 @@ var o = class {
 	async firstLeaf(e) {
 		let n = i.graph(), a = new i.Fetcher(n);
 		async function o(t) {
-			function i(e) {
+			delete a.requested[t.uri], await a.load(t, { force: !0 });
+			let i = n.each(t, r.ldp("contains"));
+			if ((i = i.filter(function(e) {
 				let t = e.uri.slice(0, -1).split("/").slice(-1)[0];
 				return !!"0123456789".includes(t[0]);
-			}
-			delete a.requested[t.uri], await a.load(t, { force: !0 });
-			let o = n.each(t, r.ldp("contains"));
-			if (o = o.filter(i), o.length === 0) throw Error(" @@@  No children to         parent2 " + t);
-			return o.sort(), e && o.reverse(), o[0];
+			})).length === 0) throw Error(" @@@  No children to         parent2 " + t);
+			return i.sort(), e && i.reverse(), i[0];
 		}
 		let s = await o(await o(await o(this.root.dir()))), c = i.sym(s.uri + "chat.ttl");
 		await a.load(c);

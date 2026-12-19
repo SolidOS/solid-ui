@@ -10,157 +10,40 @@ import "../../_virtual/~icons/svg-spinners/3-dots-fade.esm.js";
 import "@awesome.me/webawesome/dist/components/popup/popup.js";
 import l from "./Combobox.styles.css.esm.js";
 // src/components/combobox/Combobox.ts
-var u, d, f, p, m, h, g, _, v, y, b, x, S, C, w, T, E, D, O, k, A, j, M, ee, te, ne, re, ie, ae, oe, N, P, F, I, L, R, z, B, V, H, U, W, G, K, q, se, ce;
+var u, d, f, p, m, h, g, _, v, y, b, x, S, C, w, T, E, D, O, k, A, j, ee, te, ne, re, ie, ae, oe, M, N, P, F, I, L, R, z, B, V, H, U, W, G, K, se, ce, le;
+function q(e, t, n) {
+	(function(e, t) {
+		if (t.has(e)) throw TypeError("Cannot initialize the same private elements twice on an object");
+	})(e, t), t.set(e, n);
+}
 function J(e, t, n) {
-	le(e, t), t.set(e, n);
+	return e.set(X(e, t), n), n;
 }
-function le(e, t) {
-	if (t.has(e)) throw TypeError("Cannot initialize the same private elements twice on an object");
+function Y(e, t) {
+	return e.get(X(e, t));
 }
-function Y(e, t, n) {
-	return e.set(ue(e, t), n), n;
-}
-function X(e, t) {
-	return e.get(ue(e, t));
-}
-function ue(e, t, n) {
+function X(e, t, n) {
 	if (typeof e == "function" ? e === t : e.has(t)) return arguments.length < 3 ? t : n;
 	throw TypeError("Private element is not present on this object");
 }
 function Z(e, t, n) {
-	return (t = fe(t)) in e ? Object.defineProperty(e, t, {
+	return (t = ue(t)) in e ? Object.defineProperty(e, t, {
 		value: n,
 		enumerable: !0,
 		configurable: !0,
 		writable: !0
 	}) : e[t] = n, e;
 }
-function de(e, t, n, r, i, a) {
-	function o(e, t, n) {
-		return function(r, i) {
-			return n && n(r), e[t].call(r, i);
-		};
-	}
-	function s(e, t) {
-		for (var n = 0; n < e.length; n++) e[n].call(t);
-		return t;
-	}
-	function c(e, t, n, r) {
-		if (typeof e != "function" && (r || e !== void 0)) throw TypeError(t + " must " + (n || "be") + " a function" + (r ? "" : " or undefined"));
-		return e;
-	}
-	function l(e, t, n, r, i, a, s, l, u, d, f, p, m) {
-		function h(e) {
-			if (!m(e)) throw TypeError("Attempted to access private element on non-instance");
-		}
-		var g, _ = t[0], v = t[3], y = !l;
-		if (!y) {
-			n || Array.isArray(_) || (_ = [_]);
-			var b = {}, x = [], S = i === 3 ? "get" : i === 4 || p ? "set" : "value";
-			d ? (f || p ? b = {
-				get: me(function() {
-					return v(this);
-				}, r, "get"),
-				set: function(e) {
-					t[4](this, e);
-				}
-			} : b[S] = v, f || me(b[S], r, i === 2 ? "" : S)) : f || (b = Object.getOwnPropertyDescriptor(e, r));
-		}
-		for (var C = e, w = _.length - 1; w >= 0; w -= n ? 2 : 1) {
-			var T = _[w], E = n ? _[w - 1] : void 0, D = {}, O = {
-				kind: [
-					"field",
-					"accessor",
-					"method",
-					"getter",
-					"setter",
-					"class"
-				][i],
-				name: r,
-				metadata: a,
-				addInitializer: function(e, t) {
-					if (e.v) throw Error("attempted to call addInitializer after decoration was finished");
-					c(t, "An initializer", "be", !0), s.push(t);
-				}.bind(null, D)
-			};
-			try {
-				if (y) (g = c(T.call(E, C, O), "class decorators", "return")) && (C = g);
-				else {
-					var k, A;
-					O.static = u, O.private = d, d ? i === 2 ? k = function(e) {
-						return h(e), b.value;
-					} : (i < 4 && (k = o(b, "get", h)), i !== 3 && (A = o(b, "set", h))) : (k = function(e) {
-						return e[r];
-					}, (i < 2 || i === 4) && (A = function(e, t) {
-						e[r] = t;
-					}));
-					var j = O.access = { has: d ? m.bind() : function(e) {
-						return r in e;
-					} };
-					if (k && (j.get = k), A && (j.set = A), C = T.call(E, p ? {
-						get: b.get,
-						set: b.set
-					} : b[S], O), p) {
-						if (typeof C == "object" && C) (g = c(C.get, "accessor.get")) && (b.get = g), (g = c(C.set, "accessor.set")) && (b.set = g), (g = c(C.init, "accessor.init")) && x.push(g);
-						else if (C !== void 0) throw TypeError("accessor decorators must return an object with get, set, or init properties or void 0");
-					} else c(C, (f ? "field" : "method") + " decorators", "return") && (f ? x.push(C) : b[S] = C);
-				}
-			} finally {
-				D.v = !0;
-			}
-		}
-		return (f || p) && l.push(function(e, t) {
-			for (var n = x.length - 1; n >= 0; n--) t = x[n].call(e, t);
-			return t;
-		}), f || y || (d ? p ? l.push(o(b, "get"), o(b, "set")) : l.push(i === 2 ? b[S] : o.call.bind(b[S])) : Object.defineProperty(e, r, b)), C;
-	}
-	function u(e, t) {
-		return Object.defineProperty(e, Symbol.metadata || Symbol.for("Symbol.metadata"), {
-			configurable: !0,
-			enumerable: !0,
-			value: t
-		});
-	}
-	if (arguments.length >= 6) var d = a[Symbol.metadata || Symbol.for("Symbol.metadata")];
-	var f = Object.create(d ?? null), p = function(e, t, n, r) {
-		var i, a, o = [], c = function(t) {
-			return he(t) === e;
-		}, u = /* @__PURE__ */ new Map();
-		function d(e) {
-			e && o.push(s.bind(null, e));
-		}
-		for (var f = 0; f < t.length; f++) {
-			var p = t[f];
-			if (Array.isArray(p)) {
-				var m = p[1], h = p[2], g = p.length > 3, _ = 16 & m, v = !!(8 & m), y = (m &= 7) == 0, b = h + "/" + v;
-				if (!y && !g) {
-					var x = u.get(b);
-					if (!0 === x || x === 3 && m !== 4 || x === 4 && m !== 3) throw Error("Attempted to decorate a public method/accessor that has the same name as a previously decorated public method/accessor. This is not currently supported by the decorators plugin. Property name was: " + h);
-					u.set(b, !(m > 2) || m);
-				}
-				l(v ? e : e.prototype, p, _, g ? "#" + h : fe(h), m, r, v ? a ||= [] : i ||= [], o, v, g, y, m === 1, v && g ? c : n);
-			}
-		}
-		return d(i), d(a), o;
-	}(e, t, i, f);
-	return n.length || u(e, f), {
-		e: p,
-		get c() {
-			var t = [];
-			return n.length && [u(l(e, [n], r, e.name, 5, f, t), f), s.bind(null, t, e)];
-		}
-	};
-}
-function fe(e) {
-	var t = pe(e, "string");
+function ue(e) {
+	var t = de(e, "string");
 	return typeof t == "symbol" ? t : t + "";
 }
-function pe(e, t) {
+function de(e, t) {
 	if (typeof e != "object" && typeof e != "function" || !e) return e;
-	for (var n, r, i = pe.call, a = typeof Symbol < "u" && (n = e[Symbol.toPrimitive]) != null, o = a ? 1 : 2; o--;) if ((a || typeof (n = t === "string" == !o ? e.valueOf : e.toString) == "function") && (typeof (r = a ? i.call(n, e, t || "default") : i.call(n, e)) != "object" && typeof r != "function" || !r)) return r;
+	for (var n, r, i = de.call, a = typeof Symbol < "u" && (n = e[Symbol.toPrimitive]) != null, o = a ? 1 : 2; o--;) if ((a || typeof (n = t === "string" == !o ? e.valueOf : e.toString) == "function") && (typeof (r = a ? i.call(n, e, t || "default") : i.call(n, e)) != "object" && typeof r != "function" || !r)) return r;
 	throw TypeError(a ? "@@toPrimitive must return a primitive value." : "Cannot convert object to primitive value");
 }
-function me(e, t, n) {
+function et(e, t, n) {
 	typeof t == "symbol" && (t = (t = t.description) === void 0 ? "" : "[" + t + "]");
 	try {
 		Object.defineProperty(e, "name", {
@@ -170,119 +53,115 @@ function me(e, t, n) {
 	} catch {}
 	return e;
 }
-function he(e) {
-	if (Object(e) !== e) throw TypeError("right-hand side of 'in' should be an object, got " + (e === null ? "null" : typeof e));
-	return e;
-}
-function ge(e) {
+function tt(e) {
 	return e;
 }
 var Q = class extends Error {};
-function _e(e) {
+function nt(e) {
 	return e;
 }
 O = [e("solid-ui-combobox")];
 var $;
-new (se = (p = /*#__PURE__*/ new WeakMap(), m = /*#__PURE__*/ new WeakMap(), h = /*#__PURE__*/ new WeakMap(), g = /*#__PURE__*/ new WeakMap(), _ = /*#__PURE__*/ new WeakMap(), v = /*#__PURE__*/ new WeakMap(), y = /*#__PURE__*/ new WeakMap(), b = /*#__PURE__*/ new WeakMap(), x = /*#__PURE__*/ new WeakMap(), S = /*#__PURE__*/ new WeakMap(), C = /*#__PURE__*/ new WeakMap(), w = /*#__PURE__*/ new WeakMap(), T = /*#__PURE__*/ new WeakMap(), ce = (k = a({
+new (ce = (p = /*#__PURE__*/ new WeakMap(), m = /*#__PURE__*/ new WeakMap(), h = /*#__PURE__*/ new WeakMap(), g = /*#__PURE__*/ new WeakMap(), _ = /*#__PURE__*/ new WeakMap(), v = /*#__PURE__*/ new WeakMap(), y = /*#__PURE__*/ new WeakMap(), b = /*#__PURE__*/ new WeakMap(), x = /*#__PURE__*/ new WeakMap(), S = /*#__PURE__*/ new WeakMap(), C = /*#__PURE__*/ new WeakMap(), w = /*#__PURE__*/ new WeakMap(), T = /*#__PURE__*/ new WeakMap(), le = (k = a({
 	type: Boolean,
 	reflect: !0,
 	attribute: "select-only"
 }), j = a({
 	type: String,
 	attribute: "async-options-url"
-}), ee = a({
+}), te = a({
 	type: String,
 	attribute: "async-options-results-field"
-}), ne = a({
+}), re = a({
 	type: String,
 	attribute: "async-options-label-field"
-}), ie = a({
+}), ae = a({
 	type: String,
 	attribute: "async-options-value-field"
-}), oe = a({ type: Function }), P = a({ type: Array }), I = o("input"), R = a({
+}), M = a({ type: Function }), P = a({ type: Array }), I = o("input"), R = a({
 	type: Boolean,
 	reflect: !0
 }), B = s(), H = s(), W = s(), K = s(), "selectOnly"), f = class extends (u = t) {
-	get [ce]() {
-		return X(p, this);
+	get [le]() {
+		return Y(p, this);
 	}
 	set selectOnly(e) {
-		Y(p, this, e);
+		J(p, this, e);
 	}
 	get asyncOptionsUrl() {
-		return X(m, this);
+		return Y(m, this);
 	}
 	set asyncOptionsUrl(e) {
-		Y(m, this, e);
+		J(m, this, e);
 	}
 	get asyncOptionsResultsField() {
-		return X(h, this);
+		return Y(h, this);
 	}
 	set asyncOptionsResultsField(e) {
-		Y(h, this, e);
+		J(h, this, e);
 	}
 	get asyncOptionsLabelField() {
-		return X(g, this);
+		return Y(g, this);
 	}
 	set asyncOptionsLabelField(e) {
-		Y(g, this, e);
+		J(g, this, e);
 	}
 	get asyncOptionsValueField() {
-		return X(_, this);
+		return Y(_, this);
 	}
 	set asyncOptionsValueField(e) {
-		Y(_, this, e);
+		J(_, this, e);
 	}
 	get asyncOptionsProvider() {
-		return X(v, this);
+		return Y(v, this);
 	}
 	set asyncOptionsProvider(e) {
-		Y(v, this, e);
+		J(v, this, e);
 	}
 	get optionsFallback() {
-		return X(y, this);
+		return Y(y, this);
 	}
 	set optionsFallback(e) {
-		Y(y, this, e);
+		J(y, this, e);
 	}
 	get controlElement() {
-		return X(b, this);
+		return Y(b, this);
 	}
 	set controlElement(e) {
-		Y(b, this, e);
+		J(b, this, e);
 	}
 	get readonly() {
-		return X(x, this);
+		return Y(x, this);
 	}
 	set readonly(e) {
-		Y(x, this, e);
+		J(x, this, e);
 	}
 	get filter() {
-		return X(S, this);
+		return Y(S, this);
 	}
 	set filter(e) {
-		Y(S, this, e);
+		J(S, this, e);
 	}
 	get displayValue() {
-		return X(C, this);
+		return Y(C, this);
 	}
 	set displayValue(e) {
-		Y(C, this, e);
+		J(C, this, e);
 	}
 	get open() {
-		return X(w, this);
+		return Y(w, this);
 	}
 	set open(e) {
-		Y(w, this, e);
+		J(w, this, e);
 	}
 	get activeIndex() {
-		return X(T, this);
+		return Y(T, this);
 	}
 	set activeIndex(e) {
-		Y(T, this, e);
+		J(T, this, e);
 	}
 	constructor() {
-		super(), J(this, p, (E(this), A(this, !1))), J(this, m, M(this, "")), J(this, h, te(this, "")), J(this, g, re(this, "")), J(this, _, ae(this, "")), J(this, v, N(this, null)), J(this, y, F(this, null)), J(this, b, L(this, null)), J(this, x, z(this, !1)), J(this, S, V(this, "")), J(this, C, U(this, "")), J(this, w, G(this, !1)), J(this, T, q(this, -1)), Z(this, "openListenersAttached", !1), Z(this, "updateDebouncedFilter", c(300, (e) => this.filter = e)), Z(this, "asyncOptionsTask", void 0), Z(this, "_selectedOption", void 0), Z(this, "listboxId", void 0), Z(this, "handleDocumentFocusIn", (e) => {
+		super(), q(this, p, (E(this), A(this, !1))), q(this, m, ee(this, "")), q(this, h, ne(this, "")), q(this, g, ie(this, "")), q(this, _, oe(this, "")), q(this, v, N(this, null)), q(this, y, F(this, null)), q(this, b, L(this, null)), q(this, x, z(this, !1)), q(this, S, V(this, "")), q(this, C, U(this, "")), q(this, w, G(this, !1)), q(this, T, se(this, -1)), Z(this, "openListenersAttached", !1), Z(this, "updateDebouncedFilter", c(300, (e) => this.filter = e)), Z(this, "asyncOptionsTask", void 0), Z(this, "_selectedOption", void 0), Z(this, "listboxId", void 0), Z(this, "handleDocumentFocusIn", (e) => {
 			e.composedPath().includes(this) || this.hide();
 		}), Z(this, "handleDocumentMouseDown", (e) => {
 			e.composedPath().includes(this) || this.hide();
@@ -503,7 +382,125 @@ new (se = (p = /*#__PURE__*/ new WeakMap(), m = /*#__PURE__*/ new WeakMap(), h =
 		let n = t.id, r = Number.parseInt(n.replace(`${this.listboxId}-option-`, ""), 10), i = this.getFilteredOptions()[r];
 		i && this.selectOption(i);
 	}
-}, {e: [A, M, te, re, ae, N, F, L, z, V, U, G, q, E], c: [$, D]} = de(f, [
+}, {e: [A, ee, ne, ie, oe, N, F, L, z, V, U, G, se, E], c: [$, D]} = function(e, t, n, r, i, a) {
+	function o(e, t, n) {
+		return function(r, i) {
+			return n && n(r), e[t].call(r, i);
+		};
+	}
+	function s(e, t) {
+		for (var n = 0; n < e.length; n++) e[n].call(t);
+		return t;
+	}
+	function c(e, t, n, r) {
+		if (typeof e != "function" && (r || e !== void 0)) throw TypeError(t + " must " + (n || "be") + " a function" + (r ? "" : " or undefined"));
+		return e;
+	}
+	function l(e, t, n, r, i, a, s, l, u, d, f, p, m) {
+		function h(e) {
+			if (!m(e)) throw TypeError("Attempted to access private element on non-instance");
+		}
+		var g, _ = t[0], v = t[3], y = !l;
+		if (!y) {
+			n || Array.isArray(_) || (_ = [_]);
+			var b = {}, x = [], S = i === 3 ? "get" : i === 4 || p ? "set" : "value";
+			d ? (f || p ? b = {
+				get: et(function() {
+					return v(this);
+				}, r, "get"),
+				set: function(e) {
+					t[4](this, e);
+				}
+			} : b[S] = v, f || et(b[S], r, i === 2 ? "" : S)) : f || (b = Object.getOwnPropertyDescriptor(e, r));
+		}
+		for (var C = e, w = _.length - 1; w >= 0; w -= n ? 2 : 1) {
+			var T = _[w], E = n ? _[w - 1] : void 0, D = {}, O = {
+				kind: [
+					"field",
+					"accessor",
+					"method",
+					"getter",
+					"setter",
+					"class"
+				][i],
+				name: r,
+				metadata: a,
+				addInitializer: function(e, t) {
+					if (e.v) throw Error("attempted to call addInitializer after decoration was finished");
+					c(t, "An initializer", "be", !0), s.push(t);
+				}.bind(null, D)
+			};
+			try {
+				if (y) (g = c(T.call(E, C, O), "class decorators", "return")) && (C = g);
+				else {
+					var k, A;
+					O.static = u, O.private = d, d ? i === 2 ? k = function(e) {
+						return h(e), b.value;
+					} : (i < 4 && (k = o(b, "get", h)), i !== 3 && (A = o(b, "set", h))) : (k = function(e) {
+						return e[r];
+					}, (i < 2 || i === 4) && (A = function(e, t) {
+						e[r] = t;
+					}));
+					var j = O.access = { has: d ? m.bind() : function(e) {
+						return r in e;
+					} };
+					if (k && (j.get = k), A && (j.set = A), C = T.call(E, p ? {
+						get: b.get,
+						set: b.set
+					} : b[S], O), p) {
+						if (typeof C == "object" && C) (g = c(C.get, "accessor.get")) && (b.get = g), (g = c(C.set, "accessor.set")) && (b.set = g), (g = c(C.init, "accessor.init")) && x.push(g);
+						else if (C !== void 0) throw TypeError("accessor decorators must return an object with get, set, or init properties or void 0");
+					} else c(C, (f ? "field" : "method") + " decorators", "return") && (f ? x.push(C) : b[S] = C);
+				}
+			} finally {
+				D.v = !0;
+			}
+		}
+		return (f || p) && l.push(function(e, t) {
+			for (var n = x.length - 1; n >= 0; n--) t = x[n].call(e, t);
+			return t;
+		}), f || y || (d ? p ? l.push(o(b, "get"), o(b, "set")) : l.push(i === 2 ? b[S] : o.call.bind(b[S])) : Object.defineProperty(e, r, b)), C;
+	}
+	function u(e, t) {
+		return Object.defineProperty(e, Symbol.metadata || Symbol.for("Symbol.metadata"), {
+			configurable: !0,
+			enumerable: !0,
+			value: t
+		});
+	}
+	if (arguments.length >= 6) var d = a[Symbol.metadata || Symbol.for("Symbol.metadata")];
+	var f = Object.create(d ?? null), p = function(e, t, n, r) {
+		var i, a, o = [], c = function(t) {
+			return function(e) {
+				if (Object(e) !== e) throw TypeError("right-hand side of 'in' should be an object, got " + (e === null ? "null" : typeof e));
+				return e;
+			}(t) === e;
+		}, u = /* @__PURE__ */ new Map();
+		function d(e) {
+			e && o.push(s.bind(null, e));
+		}
+		for (var f = 0; f < t.length; f++) {
+			var p = t[f];
+			if (Array.isArray(p)) {
+				var m = p[1], h = p[2], g = p.length > 3, _ = 16 & m, v = !!(8 & m), y = (m &= 7) == 0, b = h + "/" + v;
+				if (!y && !g) {
+					var x = u.get(b);
+					if (!0 === x || x === 3 && m !== 4 || x === 4 && m !== 3) throw Error("Attempted to decorate a public method/accessor that has the same name as a previously decorated public method/accessor. This is not currently supported by the decorators plugin. Property name was: " + h);
+					u.set(b, !(m > 2) || m);
+				}
+				l(v ? e : e.prototype, p, _, g ? "#" + h : ue(h), m, r, v ? a ||= [] : i ||= [], o, v, g, y, m === 1, v && g ? c : n);
+			}
+		}
+		return d(i), d(a), o;
+	}(e, t, i, f);
+	return n.length || u(e, f), {
+		e: p,
+		get c() {
+			var t = [];
+			return n.length && [u(l(e, [n], r, e.name, 5, f, t), f), s.bind(null, t, e)];
+		}
+	};
+}(f, [
 	[
 		k,
 		1,
@@ -515,22 +512,22 @@ new (se = (p = /*#__PURE__*/ new WeakMap(), m = /*#__PURE__*/ new WeakMap(), h =
 		"asyncOptionsUrl"
 	],
 	[
-		ee,
+		te,
 		1,
 		"asyncOptionsResultsField"
 	],
 	[
-		ne,
+		re,
 		1,
 		"asyncOptionsLabelField"
 	],
 	[
-		ie,
+		ae,
 		1,
 		"asyncOptionsValueField"
 	],
 	[
-		oe,
+		M,
 		1,
 		"asyncOptionsProvider"
 	],
@@ -569,11 +566,11 @@ new (se = (p = /*#__PURE__*/ new WeakMap(), m = /*#__PURE__*/ new WeakMap(), h =
 		1,
 		"activeIndex"
 	]
-], O, 0, void 0, u), f), d = class extends ge {
+], O, 0, void 0, u), f), d = class extends tt {
 	constructor() {
 		super($), Z(this, "styles", l), D();
 	}
-}, Z(d, se, void 0), d)();
-export { $ as default, _e as defineAsyncComboboxOptionsProvider };
+}, Z(d, ce, void 0), d)();
+export { $ as default, nt as defineAsyncComboboxOptionsProvider };
 
 //# sourceMappingURL=Combobox.esm.js.map

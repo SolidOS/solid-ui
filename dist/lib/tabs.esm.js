@@ -1,118 +1,108 @@
-import { __exportAll as e } from "../_virtual/_rolldown/runtime.esm.js";
-import { label as t } from "../utils/label.esm.js";
 import "../widgets/index.esm.js";
 import "../utils/index.esm.js";
-import { cancelButton as n } from "../widgets/buttons.esm.js";
-import { style as r } from "./style.esm.js";
-import { store as i } from "solid-logic";
+import { label as e } from "../utils/label.esm.js";
+import { cancelButton as t } from "../widgets/buttons.esm.js";
+import { style as n } from "./style.esm.js";
+import { store as r } from "solid-logic";
 // src/lib/tabs.ts
-var a = /* @__PURE__ */ e({
-	TabWidgetElement: () => o,
-	tabWidget: () => c
-}), o = class extends HTMLElement {
+var i = class extends HTMLElement {
 	bodyContainer;
 	refresh;
 	tabContainer;
-}, s = "#ddddcc";
-function c(e) {
-	let a = e.subject, o = e.dom || document, c = parseInt(e.orientation || "0"), u = e.backgroundColor || s, d = c & 2, f = c & 1, p = e.onClose, [m, h] = l(u), g = `display: grid; width: auto; height: 100%; border: 0.1em; border-style: solid; border-color: ${m}; padding: 1em;`, _ = o.createElement("div");
-	_.setAttribute("style", r.tabsRootElement), _.style.flexDirection = (f ? "row" : "column") + (d ? "-reverse" : "");
-	let v = _.appendChild(o.createElement("nav"));
-	v.setAttribute("style", r.tabsNavElement);
-	let y = _.appendChild(o.createElement("div"));
-	y.setAttribute("style", r.tabsMainElement);
-	let b = v.appendChild(o.createElement("ul"));
-	b.setAttribute("style", r.tabContainer), b.style.flexDirection = `${f ? "column" : "row"}`;
-	let x = y;
-	_.tabContainer = b, _.bodyContainer = x;
-	let S = [
+}, a = "#ddddcc";
+function o(i) {
+	let o = i.subject, l = i.dom || document, u = parseInt(i.orientation || "0"), d = i.backgroundColor || a, f = u & 2, p = u & 1, m = i.onClose, [h, g] = c(d) ? [s(d, "#ffffff", .3), "#000000"] : [s(d, "#000000", .3), "#ffffff"], _ = `display: grid; width: auto; height: 100%; border: 0.1em; border-style: solid; border-color: ${h}; padding: 1em;`, v = l.createElement("div");
+	v.setAttribute("style", n.tabsRootElement), v.style.flexDirection = (p ? "row" : "column") + (f ? "-reverse" : "");
+	let y = v.appendChild(l.createElement("nav"));
+	y.setAttribute("style", n.tabsNavElement);
+	let b = v.appendChild(l.createElement("div"));
+	b.setAttribute("style", n.tabsMainElement);
+	let x = y.appendChild(l.createElement("ul"));
+	x.setAttribute("style", n.tabContainer), x.style.flexDirection = `${p ? "column" : "row"}`;
+	let S = b;
+	v.tabContainer = x, v.bodyContainer = S;
+	let C = [
 		"0.2em",
 		"0.2em",
 		"0",
 		"0"
-	], C = `border-radius: ${S.concat(S).slice(c, c + 4).join(" ")};`, w = [
+	], w = `border-radius: ${C.concat(C).slice(u, u + 4).join(" ")};`, T = [
 		"0.3em",
 		"0.3em",
 		"0",
 		"0.3em"
-	], T = w.concat(w).slice(c, c + 4), E = `margin: ${T.join(" ")};`, D = `padding: ${T.join(" ")};`, O = C + `position: relative; padding: 0.7em; max-width: 20em; color: ${h};`, k = `${O + E} opacity: 50%; background-color: ${u};`, A = `${O + E} background-color: ${m};`, j = "height: 100%; width: 100%;";
-	if (_.refresh = F, F(), !e.startEmpty && b.children.length && e.selectedTab) {
-		let t = Array.from(b.children).map((e) => e.firstChild).find((t) => t.dataset.name === e.selectedTab), n = e.selectedTab.uri, r = Array.from(b.children).find((e) => e.subject && e.subject.uri && e.subject.uri === n) || t || b.children[0], i = r.firstChild;
-		i?.click ? i.click() : r instanceof HTMLElement && r.click();
-	} else if (!e.startEmpty) {
-		let e = b.children[0], t = e?.firstChild;
+	], E = T.concat(T).slice(u, u + 4), D = `margin: ${E.join(" ")};`, O = `padding: ${E.join(" ")};`, k = w + `position: relative; padding: 0.7em; max-width: 20em; color: ${g};`, A = `${k + D} opacity: 50%; background-color: ${d};`, j = `${k + D} background-color: ${h};`, M = "height: 100%; width: 100%;";
+	if (v.refresh = F, F(), !i.startEmpty && x.children.length && i.selectedTab) {
+		let e = Array.from(x.children).map((e) => e.firstChild).find((e) => e.dataset.name === i.selectedTab), t = i.selectedTab.uri, n = Array.from(x.children).find((e) => e.subject && e.subject.uri && e.subject.uri === t) || e || x.children[0], r = n.firstChild;
+		r?.click ? r.click() : n instanceof HTMLElement && n.click();
+	} else if (!i.startEmpty) {
+		let e = x.children[0], t = e?.firstChild;
 		t?.click ? t.click() : e instanceof HTMLElement && e.click();
 	}
-	return _;
-	function M(e) {
+	return v;
+	function N(e) {
 		if (e.dataset.onCloseSet) {
 			let t = e.querySelector(".unstyled");
 			e.removeChild(t);
 		}
-		let t = o.createElement("li");
-		t.classList.add("unstyled");
-		let r = n(o, p);
-		r.setAttribute("style", r.getAttribute("style") + D), t.appendChild(r), e.appendChild(t), e.dataset.onCloseSet = "true";
+		let n = l.createElement("li");
+		n.classList.add("unstyled");
+		let r = t(l, m);
+		r.setAttribute("style", r.getAttribute("style") + O), n.appendChild(r), e.appendChild(n), e.dataset.onCloseSet = "true";
 	}
-	function N() {
-		return e.items ? e.items : e.ordered === !1 ? i.each(a, e.predicate) : i.the(a, e.predicate).elements;
-	}
-	function P(n) {
-		let i = o.createElement("li");
-		i.setAttribute("style", k), i.subject = n;
-		let a = i.appendChild(o.createElement("button"));
-		if (a.setAttribute("style", r.makeNewSlot), a.onclick = function() {
-			if (I(), L(), i.setAttribute("style", A), !i.bodyTR) return;
-			i.bodyTR.setAttribute("style", j);
-			let t = s(i);
-			e.renderMain && i.subject && t.asSettings !== !1 && (t.innerHTML = "loading item ..." + n, e.renderMain(t, i.subject), t.asSettings = !1);
-		}, e.renderTabSettings && i.subject) {
-			let t = o.createElement("button");
-			t.textContent = "...", t.setAttribute("style", r.ellipsis), t.onclick = function() {
-				if (I(), L(), i.setAttribute("style", A), !i.bodyTR) return;
-				i.bodyTR.setAttribute("style", j);
-				let t = s(i);
-				e.renderTabSettings && i.subject && t.asSettings !== !0 && (t.innerHTML = "loading settings ..." + n, e.renderTabSettings(t, i.subject), t.asSettings = !0);
-			}, i.appendChild(t);
+	function P(t) {
+		let r = l.createElement("li");
+		r.setAttribute("style", A), r.subject = t;
+		let a = r.appendChild(l.createElement("button"));
+		if (a.setAttribute("style", n.makeNewSlot), a.onclick = function() {
+			if (I(), L(), r.setAttribute("style", j), !r.bodyTR) return;
+			r.bodyTR.setAttribute("style", M);
+			let e = o(r);
+			i.renderMain && r.subject && e.asSettings !== !1 && (e.innerHTML = "loading item ..." + t, i.renderMain(e, r.subject), e.asSettings = !1);
+		}, i.renderTabSettings && r.subject) {
+			let e = l.createElement("button");
+			e.textContent = "...", e.setAttribute("style", n.ellipsis), e.onclick = function() {
+				if (I(), L(), r.setAttribute("style", j), !r.bodyTR) return;
+				r.bodyTR.setAttribute("style", M);
+				let e = o(r);
+				i.renderTabSettings && r.subject && e.asSettings !== !0 && (e.innerHTML = "loading settings ..." + t, i.renderTabSettings(e, r.subject), e.asSettings = !0);
+			}, r.appendChild(e);
 		}
-		return e.renderTab ? e.renderTab(a, n) : a.innerHTML = t(n), i;
-		function s(e) {
+		return i.renderTab ? i.renderTab(a, t) : a.innerHTML = e(t), r;
+		function o(e) {
 			let t = e.bodyTR?.children[0];
 			if (t) return t;
-			let n = e.bodyTR.appendChild(o.createElement("div"));
-			return n.setAttribute("style", g), n;
+			let n = e.bodyTR.appendChild(l.createElement("div"));
+			return n.setAttribute("style", _), n;
 		}
 	}
 	function F() {
-		let e = N(), t, n, r, i, a, s = !1;
-		for (i = 0; i < b.children.length; i++) if (t = b.children[i], i >= e.length || t.subject && !t.subject.sameTerm(e[i])) {
-			s = !0;
+		let e = i.items ? i.items : i.ordered === !1 ? r.each(o, i.predicate) : r.the(o, i.predicate).elements, t, n, a, s, c, u = !1;
+		for (s = 0; s < x.children.length; s++) if (t = x.children[s], s >= e.length || t.subject && !t.subject.sameTerm(e[s])) {
+			u = !0;
 			break;
 		}
-		if (!s && e.length === b.children.length) return;
-		for (a = b.children.length - 1; a >= 0 && (t = b.children[a], r = a - b.children.length + e.length, !t.subject || t.subject.sameTerm(e[r])); a--);
-		let c = e.slice(i, a - b.children.length + e.length + 1);
-		for (; a >= i;) b.removeChild(b.children[i]), x.removeChild(x.children[i]), --a;
-		for (n = 0; n < c.length; n++) {
-			let e = P(c[n]), t = o.createElement("div");
-			e.bodyTR = t, i === b.children.length ? (b.appendChild(e), x.appendChild(t)) : (b.insertBefore(e, b.children[i + n]), x.insertBefore(t, x.children[i + n]));
+		if (!u && e.length === x.children.length) return;
+		for (c = x.children.length - 1; c >= 0 && (t = x.children[c], a = c - x.children.length + e.length, !t.subject || t.subject.sameTerm(e[a])); c--);
+		let d = e.slice(s, c - x.children.length + e.length + 1);
+		for (; c >= s;) x.removeChild(x.children[s]), S.removeChild(S.children[s]), --c;
+		for (n = 0; n < d.length; n++) {
+			let e = P(d[n]), t = l.createElement("div");
+			e.bodyTR = t, s === x.children.length ? (x.appendChild(e), S.appendChild(t)) : (x.insertBefore(e, x.children[s + n]), S.insertBefore(t, S.children[s + n]));
 		}
-		p && M(b);
+		m && N(x);
 	}
 	function I() {
-		for (let e = 0; e < b.children.length; e++) {
-			let t = b.children[e];
-			t.classList.contains("unstyled") || t.setAttribute("style", k);
+		for (let e = 0; e < x.children.length; e++) {
+			let t = x.children[e];
+			t.classList.contains("unstyled") || t.setAttribute("style", A);
 		}
 	}
 	function L() {
-		for (let e = 0; e < x.children.length; e++) x.children[e].setAttribute("style", "height: 100%; width: 100%;display: none;");
+		for (let e = 0; e < S.children.length; e++) S.children[e].setAttribute("style", "height: 100%; width: 100%;display: none;");
 	}
 }
-function l(e) {
-	return d(e) ? [u(e, "#ffffff", .3), "#000000"] : [u(e, "#000000", .3), "#ffffff"];
-}
-function u(e, t, n) {
+function s(e, t, n) {
 	let r, i, a, o = "#", s = "0123456789abcdef";
 	for (let c = 0; c < 3; c++) {
 		r = parseInt(e.slice(c * 2 + 1, c * 2 + 3), 16), i = parseInt(t.slice(c * 2 + 1, c * 2 + 3), 16), a = r * (1 - n) + i * n;
@@ -121,11 +111,11 @@ function u(e, t, n) {
 	}
 	return o;
 }
-function d(e) {
+function c(e) {
 	let t = 0;
 	for (let n = 0; n < 3; n++) t += parseInt(e.slice(n * 2 + 1, n * 2 + 3), 16);
 	return t > 384;
 }
-export { o as TabWidgetElement, c as tabWidget, a as tabs_exports };
+export { i as TabWidgetElement, o as tabWidget };
 
 //# sourceMappingURL=tabs.esm.js.map

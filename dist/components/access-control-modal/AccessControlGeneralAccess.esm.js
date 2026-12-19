@@ -16,157 +16,40 @@ import "../combobox-option/index.esm.js";
 import u from "./AccessControlGeneralAccess.styles.css.esm.js";
 import { getAuthorizationRole as d, getMixedPermissionsMessage as f } from "./accessGrantDrafts.esm.js";
 // src/components/access-control-modal/AccessControlGeneralAccess.ts
-var p, m, h, g, _, v, y, b, x, S, C, w, T, E, D, O, k, A, j, ee, te, ne, re, ie, ae, oe, se, M, N, P, F, I, L, R, z, B, V, H, U, W, G, K, ce, le, ue, de, fe, pe, me, he;
-function q(e, t, n) {
-	ge(e, t), t.set(e, n);
-}
-function ge(e, t) {
-	if (t.has(e)) throw TypeError("Cannot initialize the same private elements twice on an object");
-}
+var p, m, h, g, _, v, y, b, x, S, C, w, T, E, D, O, k, A, j, ee, te, ne, re, M, ie, ae, oe, N, P, F, I, L, R, z, B, V, H, U, W, G, K, q, se, ce, le, ue, de, et, tt, nt;
 function J(e, t, n) {
-	return e.set(_e(e, t), n), n;
+	(function(e, t) {
+		if (t.has(e)) throw TypeError("Cannot initialize the same private elements twice on an object");
+	})(e, t), t.set(e, n);
 }
-function Y(e, t) {
-	return e.get(_e(e, t));
+function Y(e, t, n) {
+	return e.set(rt(e, t), n), n;
 }
-function _e(e, t, n) {
+function X(e, t) {
+	return e.get(rt(e, t));
+}
+function rt(e, t, n) {
 	if (typeof e == "function" ? e === t : e.has(t)) return arguments.length < 3 ? t : n;
 	throw TypeError("Private element is not present on this object");
 }
-function X(e, t, n) {
-	return (t = Z(t)) in e ? Object.defineProperty(e, t, {
+function Z(e, t, n) {
+	return (t = it(t)) in e ? Object.defineProperty(e, t, {
 		value: n,
 		enumerable: !0,
 		configurable: !0,
 		writable: !0
 	}) : e[t] = n, e;
 }
-function ve(e, t, n, r, i, a) {
-	function o(e, t, n) {
-		return function(r, i) {
-			return n && n(r), e[t].call(r, i);
-		};
-	}
-	function s(e, t) {
-		for (var n = 0; n < e.length; n++) e[n].call(t);
-		return t;
-	}
-	function c(e, t, n, r) {
-		if (typeof e != "function" && (r || e !== void 0)) throw TypeError(t + " must " + (n || "be") + " a function" + (r ? "" : " or undefined"));
-		return e;
-	}
-	function l(e, t, n, r, i, a, s, l, u, d, f, p, m) {
-		function h(e) {
-			if (!m(e)) throw TypeError("Attempted to access private element on non-instance");
-		}
-		var g, _ = t[0], v = t[3], y = !l;
-		if (!y) {
-			n || Array.isArray(_) || (_ = [_]);
-			var b = {}, x = [], S = i === 3 ? "get" : i === 4 || p ? "set" : "value";
-			d ? (f || p ? b = {
-				get: be(function() {
-					return v(this);
-				}, r, "get"),
-				set: function(e) {
-					t[4](this, e);
-				}
-			} : b[S] = v, f || be(b[S], r, i === 2 ? "" : S)) : f || (b = Object.getOwnPropertyDescriptor(e, r));
-		}
-		for (var C = e, w = _.length - 1; w >= 0; w -= n ? 2 : 1) {
-			var T = _[w], E = n ? _[w - 1] : void 0, D = {}, O = {
-				kind: [
-					"field",
-					"accessor",
-					"method",
-					"getter",
-					"setter",
-					"class"
-				][i],
-				name: r,
-				metadata: a,
-				addInitializer: function(e, t) {
-					if (e.v) throw Error("attempted to call addInitializer after decoration was finished");
-					c(t, "An initializer", "be", !0), s.push(t);
-				}.bind(null, D)
-			};
-			try {
-				if (y) (g = c(T.call(E, C, O), "class decorators", "return")) && (C = g);
-				else {
-					var k, A;
-					O.static = u, O.private = d, d ? i === 2 ? k = function(e) {
-						return h(e), b.value;
-					} : (i < 4 && (k = o(b, "get", h)), i !== 3 && (A = o(b, "set", h))) : (k = function(e) {
-						return e[r];
-					}, (i < 2 || i === 4) && (A = function(e, t) {
-						e[r] = t;
-					}));
-					var j = O.access = { has: d ? m.bind() : function(e) {
-						return r in e;
-					} };
-					if (k && (j.get = k), A && (j.set = A), C = T.call(E, p ? {
-						get: b.get,
-						set: b.set
-					} : b[S], O), p) {
-						if (typeof C == "object" && C) (g = c(C.get, "accessor.get")) && (b.get = g), (g = c(C.set, "accessor.set")) && (b.set = g), (g = c(C.init, "accessor.init")) && x.push(g);
-						else if (C !== void 0) throw TypeError("accessor decorators must return an object with get, set, or init properties or void 0");
-					} else c(C, (f ? "field" : "method") + " decorators", "return") && (f ? x.push(C) : b[S] = C);
-				}
-			} finally {
-				D.v = !0;
-			}
-		}
-		return (f || p) && l.push(function(e, t) {
-			for (var n = x.length - 1; n >= 0; n--) t = x[n].call(e, t);
-			return t;
-		}), f || y || (d ? p ? l.push(o(b, "get"), o(b, "set")) : l.push(i === 2 ? b[S] : o.call.bind(b[S])) : Object.defineProperty(e, r, b)), C;
-	}
-	function u(e, t) {
-		return Object.defineProperty(e, Symbol.metadata || Symbol.for("Symbol.metadata"), {
-			configurable: !0,
-			enumerable: !0,
-			value: t
-		});
-	}
-	if (arguments.length >= 6) var d = a[Symbol.metadata || Symbol.for("Symbol.metadata")];
-	var f = Object.create(d ?? null), p = function(e, t, n, r) {
-		var i, a, o = [], c = function(t) {
-			return xe(t) === e;
-		}, u = /* @__PURE__ */ new Map();
-		function d(e) {
-			e && o.push(s.bind(null, e));
-		}
-		for (var f = 0; f < t.length; f++) {
-			var p = t[f];
-			if (Array.isArray(p)) {
-				var m = p[1], h = p[2], g = p.length > 3, _ = 16 & m, v = !!(8 & m), y = (m &= 7) == 0, b = h + "/" + v;
-				if (!y && !g) {
-					var x = u.get(b);
-					if (!0 === x || x === 3 && m !== 4 || x === 4 && m !== 3) throw Error("Attempted to decorate a public method/accessor that has the same name as a previously decorated public method/accessor. This is not currently supported by the decorators plugin. Property name was: " + h);
-					u.set(b, !(m > 2) || m);
-				}
-				l(v ? e : e.prototype, p, _, g ? "#" + h : Z(h), m, r, v ? a ||= [] : i ||= [], o, v, g, y, m === 1, v && g ? c : n);
-			}
-		}
-		return d(i), d(a), o;
-	}(e, t, i, f);
-	return n.length || u(e, f), {
-		e: p,
-		get c() {
-			var t = [];
-			return n.length && [u(l(e, [n], r, e.name, 5, f, t), f), s.bind(null, t, e)];
-		}
-	};
-}
-function Z(e) {
-	var t = ye(e, "string");
+function it(e) {
+	var t = at(e, "string");
 	return typeof t == "symbol" ? t : t + "";
 }
-function ye(e, t) {
+function at(e, t) {
 	if (typeof e != "object" && typeof e != "function" || !e) return e;
-	for (var n, r, i = ye.call, a = typeof Symbol < "u" && (n = e[Symbol.toPrimitive]) != null, o = a ? 1 : 2; o--;) if ((a || typeof (n = t === "string" == !o ? e.valueOf : e.toString) == "function") && (typeof (r = a ? i.call(n, e, t || "default") : i.call(n, e)) != "object" && typeof r != "function" || !r)) return r;
+	for (var n, r, i = at.call, a = typeof Symbol < "u" && (n = e[Symbol.toPrimitive]) != null, o = a ? 1 : 2; o--;) if ((a || typeof (n = t === "string" == !o ? e.valueOf : e.toString) == "function") && (typeof (r = a ? i.call(n, e, t || "default") : i.call(n, e)) != "object" && typeof r != "function" || !r)) return r;
 	throw TypeError(a ? "@@toPrimitive must return a primitive value." : "Cannot convert object to primitive value");
 }
-function be(e, t, n) {
+function ot(e, t, n) {
 	typeof t == "symbol" && (t = (t = t.description) === void 0 ? "" : "[" + t + "]");
 	try {
 		Object.defineProperty(e, "name", {
@@ -176,11 +59,7 @@ function be(e, t, n) {
 	} catch {}
 	return e;
 }
-function xe(e) {
-	if (Object(e) !== e) throw TypeError("right-hand side of 'in' should be an object, got " + (e === null ? "null" : typeof e));
-	return e;
-}
-function Se(e) {
+function st(e) {
 	return e;
 }
 function Q(e) {
@@ -188,93 +67,93 @@ function Q(e) {
 }
 ee = [e("solid-ui-access-control-general-access")];
 var $;
-new (me = (g = /*#__PURE__*/ new WeakMap(), _ = /*#__PURE__*/ new WeakMap(), v = /*#__PURE__*/ new WeakMap(), y = /*#__PURE__*/ new WeakMap(), b = /*#__PURE__*/ new WeakMap(), x = /*#__PURE__*/ new WeakMap(), S = /*#__PURE__*/ new WeakMap(), C = /*#__PURE__*/ new WeakMap(), w = /*#__PURE__*/ new WeakMap(), T = /*#__PURE__*/ new WeakMap(), E = /*#__PURE__*/ new WeakMap(), D = /*#__PURE__*/ new WeakMap(), O = /*#__PURE__*/ new WeakMap(), k = /*#__PURE__*/ new WeakMap(), he = (te = i({ attribute: !1 }), re = i({ attribute: !1 }), ae = i({ attribute: !1 }), se = i({ type: Boolean }), N = i({ type: Boolean }), F = i({ type: Boolean }), L = i({ reflect: !0 }), z = i({ attribute: !1 }), V = i({ attribute: !1 }), U = i({ attribute: !1 }), G = i({ attribute: !1 }), ce = o(), ue = o(), fe = a(".access-grants-general-info-dialog"), "subjectUri"), h = class extends (p = t) {
+new (tt = (g = /*#__PURE__*/ new WeakMap(), _ = /*#__PURE__*/ new WeakMap(), v = /*#__PURE__*/ new WeakMap(), y = /*#__PURE__*/ new WeakMap(), b = /*#__PURE__*/ new WeakMap(), x = /*#__PURE__*/ new WeakMap(), S = /*#__PURE__*/ new WeakMap(), C = /*#__PURE__*/ new WeakMap(), w = /*#__PURE__*/ new WeakMap(), T = /*#__PURE__*/ new WeakMap(), E = /*#__PURE__*/ new WeakMap(), D = /*#__PURE__*/ new WeakMap(), O = /*#__PURE__*/ new WeakMap(), k = /*#__PURE__*/ new WeakMap(), nt = (te = i({ attribute: !1 }), re = i({ attribute: !1 }), ie = i({ attribute: !1 }), oe = i({ type: Boolean }), P = i({ type: Boolean }), I = i({ type: Boolean }), R = i({ reflect: !0 }), B = i({ attribute: !1 }), H = i({ attribute: !1 }), W = i({ attribute: !1 }), K = i({ attribute: !1 }), se = o(), le = o(), de = a(".access-grants-general-info-dialog"), "subjectUri"), h = class extends (p = t) {
 	constructor(...e) {
-		super(...e), q(this, g, (A(this), ne(this, void 0))), q(this, _, ie(this, "No Access")), q(this, v, oe(this, "No Access")), q(this, y, M(this, !1)), q(this, b, P(this, !1)), q(this, x, I(this, !1)), q(this, S, R(this, "desktop")), q(this, C, B(this, "folder+contents")), q(this, w, H(this, "folder+contents")), q(this, T, W(this, [])), q(this, E, K(this, [])), q(this, D, le(this, "")), q(this, O, de(this, "general-access-info-authenticated")), X(this, "informationAnchor", void 0), q(this, k, pe(this, null));
+		super(...e), J(this, g, (A(this), ne(this, void 0))), J(this, _, M(this, "No Access")), J(this, v, ae(this, "No Access")), J(this, y, N(this, !1)), J(this, b, F(this, !1)), J(this, x, L(this, !1)), J(this, S, z(this, "desktop")), J(this, C, V(this, "folder+contents")), J(this, w, U(this, "folder+contents")), J(this, T, G(this, [])), J(this, E, q(this, [])), J(this, D, ce(this, "")), J(this, O, ue(this, "general-access-info-authenticated")), Z(this, "informationAnchor", void 0), J(this, k, et(this, null));
 	}
-	get [he]() {
-		return Y(g, this);
+	get [nt]() {
+		return X(g, this);
 	}
 	set subjectUri(e) {
-		J(g, this, e);
+		Y(g, this, e);
 	}
 	get authenticatedAccessRoleValue() {
-		return Y(_, this);
+		return X(_, this);
 	}
 	set authenticatedAccessRoleValue(e) {
-		J(_, this, e);
+		Y(_, this, e);
 	}
 	get publicAccessRoleValue() {
-		return Y(v, this);
+		return X(v, this);
 	}
 	set publicAccessRoleValue(e) {
-		J(v, this, e);
+		Y(v, this, e);
 	}
 	get disabled() {
-		return Y(y, this);
+		return X(y, this);
 	}
 	set disabled(e) {
-		J(y, this, e);
+		Y(y, this, e);
 	}
 	get showContainerScope() {
-		return Y(b, this);
+		return X(b, this);
 	}
 	set showContainerScope(e) {
-		J(b, this, e);
+		Y(b, this, e);
 	}
 	get advancedSharingOpen() {
-		return Y(x, this);
+		return X(x, this);
 	}
 	set advancedSharingOpen(e) {
-		J(x, this, e);
+		Y(x, this, e);
 	}
 	get layout() {
-		return Y(S, this);
+		return X(S, this);
 	}
 	set layout(e) {
-		J(S, this, e);
+		Y(S, this, e);
 	}
 	get authenticatedAccessScope() {
-		return Y(C, this);
+		return X(C, this);
 	}
 	set authenticatedAccessScope(e) {
-		J(C, this, e);
+		Y(C, this, e);
 	}
 	get publicAccessScope() {
-		return Y(w, this);
+		return X(w, this);
 	}
 	set publicAccessScope(e) {
-		J(w, this, e);
+		Y(w, this, e);
 	}
 	get authenticatedAccessEntries() {
-		return Y(T, this);
+		return X(T, this);
 	}
 	set authenticatedAccessEntries(e) {
-		J(T, this, e);
+		Y(T, this, e);
 	}
 	get publicAccessEntries() {
-		return Y(E, this);
+		return X(E, this);
 	}
 	set publicAccessEntries(e) {
-		J(E, this, e);
+		Y(E, this, e);
 	}
 	get informationMessage() {
-		return Y(D, this);
+		return X(D, this);
 	}
 	set informationMessage(e) {
-		J(D, this, e);
+		Y(D, this, e);
 	}
 	get informationTriggerId() {
-		return Y(O, this);
+		return X(O, this);
 	}
 	set informationTriggerId(e) {
-		J(O, this, e);
+		Y(O, this, e);
 	}
 	get informationDialog() {
-		return Y(k, this);
+		return X(k, this);
 	}
 	set informationDialog(e) {
-		J(k, this, e);
+		Y(k, this, e);
 	}
 	onAuthenticatedRoleChange(e, t) {
 		this.dispatchGeneralRoleChange("authenticated-role-changed", "authenticated", e, t, s);
@@ -519,7 +398,125 @@ new (me = (g = /*#__PURE__*/ new WeakMap(), _ = /*#__PURE__*/ new WeakMap(), v =
       </section>
     `;
 	}
-}, {e: [ne, ie, oe, M, P, I, R, B, H, W, K, le, de, pe, A], c: [$, j]} = ve(h, [
+}, {e: [ne, M, ae, N, F, L, z, V, U, G, q, ce, ue, et, A], c: [$, j]} = function(e, t, n, r, i, a) {
+	function o(e, t, n) {
+		return function(r, i) {
+			return n && n(r), e[t].call(r, i);
+		};
+	}
+	function s(e, t) {
+		for (var n = 0; n < e.length; n++) e[n].call(t);
+		return t;
+	}
+	function c(e, t, n, r) {
+		if (typeof e != "function" && (r || e !== void 0)) throw TypeError(t + " must " + (n || "be") + " a function" + (r ? "" : " or undefined"));
+		return e;
+	}
+	function l(e, t, n, r, i, a, s, l, u, d, f, p, m) {
+		function h(e) {
+			if (!m(e)) throw TypeError("Attempted to access private element on non-instance");
+		}
+		var g, _ = t[0], v = t[3], y = !l;
+		if (!y) {
+			n || Array.isArray(_) || (_ = [_]);
+			var b = {}, x = [], S = i === 3 ? "get" : i === 4 || p ? "set" : "value";
+			d ? (f || p ? b = {
+				get: ot(function() {
+					return v(this);
+				}, r, "get"),
+				set: function(e) {
+					t[4](this, e);
+				}
+			} : b[S] = v, f || ot(b[S], r, i === 2 ? "" : S)) : f || (b = Object.getOwnPropertyDescriptor(e, r));
+		}
+		for (var C = e, w = _.length - 1; w >= 0; w -= n ? 2 : 1) {
+			var T = _[w], E = n ? _[w - 1] : void 0, D = {}, O = {
+				kind: [
+					"field",
+					"accessor",
+					"method",
+					"getter",
+					"setter",
+					"class"
+				][i],
+				name: r,
+				metadata: a,
+				addInitializer: function(e, t) {
+					if (e.v) throw Error("attempted to call addInitializer after decoration was finished");
+					c(t, "An initializer", "be", !0), s.push(t);
+				}.bind(null, D)
+			};
+			try {
+				if (y) (g = c(T.call(E, C, O), "class decorators", "return")) && (C = g);
+				else {
+					var k, A;
+					O.static = u, O.private = d, d ? i === 2 ? k = function(e) {
+						return h(e), b.value;
+					} : (i < 4 && (k = o(b, "get", h)), i !== 3 && (A = o(b, "set", h))) : (k = function(e) {
+						return e[r];
+					}, (i < 2 || i === 4) && (A = function(e, t) {
+						e[r] = t;
+					}));
+					var j = O.access = { has: d ? m.bind() : function(e) {
+						return r in e;
+					} };
+					if (k && (j.get = k), A && (j.set = A), C = T.call(E, p ? {
+						get: b.get,
+						set: b.set
+					} : b[S], O), p) {
+						if (typeof C == "object" && C) (g = c(C.get, "accessor.get")) && (b.get = g), (g = c(C.set, "accessor.set")) && (b.set = g), (g = c(C.init, "accessor.init")) && x.push(g);
+						else if (C !== void 0) throw TypeError("accessor decorators must return an object with get, set, or init properties or void 0");
+					} else c(C, (f ? "field" : "method") + " decorators", "return") && (f ? x.push(C) : b[S] = C);
+				}
+			} finally {
+				D.v = !0;
+			}
+		}
+		return (f || p) && l.push(function(e, t) {
+			for (var n = x.length - 1; n >= 0; n--) t = x[n].call(e, t);
+			return t;
+		}), f || y || (d ? p ? l.push(o(b, "get"), o(b, "set")) : l.push(i === 2 ? b[S] : o.call.bind(b[S])) : Object.defineProperty(e, r, b)), C;
+	}
+	function u(e, t) {
+		return Object.defineProperty(e, Symbol.metadata || Symbol.for("Symbol.metadata"), {
+			configurable: !0,
+			enumerable: !0,
+			value: t
+		});
+	}
+	if (arguments.length >= 6) var d = a[Symbol.metadata || Symbol.for("Symbol.metadata")];
+	var f = Object.create(d ?? null), p = function(e, t, n, r) {
+		var i, a, o = [], c = function(t) {
+			return function(e) {
+				if (Object(e) !== e) throw TypeError("right-hand side of 'in' should be an object, got " + (e === null ? "null" : typeof e));
+				return e;
+			}(t) === e;
+		}, u = /* @__PURE__ */ new Map();
+		function d(e) {
+			e && o.push(s.bind(null, e));
+		}
+		for (var f = 0; f < t.length; f++) {
+			var p = t[f];
+			if (Array.isArray(p)) {
+				var m = p[1], h = p[2], g = p.length > 3, _ = 16 & m, v = !!(8 & m), y = (m &= 7) == 0, b = h + "/" + v;
+				if (!y && !g) {
+					var x = u.get(b);
+					if (!0 === x || x === 3 && m !== 4 || x === 4 && m !== 3) throw Error("Attempted to decorate a public method/accessor that has the same name as a previously decorated public method/accessor. This is not currently supported by the decorators plugin. Property name was: " + h);
+					u.set(b, !(m > 2) || m);
+				}
+				l(v ? e : e.prototype, p, _, g ? "#" + h : it(h), m, r, v ? a ||= [] : i ||= [], o, v, g, y, m === 1, v && g ? c : n);
+			}
+		}
+		return d(i), d(a), o;
+	}(e, t, i, f);
+	return n.length || u(e, f), {
+		e: p,
+		get c() {
+			var t = [];
+			return n.length && [u(l(e, [n], r, e.name, 5, f, t), f), s.bind(null, t, e)];
+		}
+	};
+}(h, [
 	[
 		te,
 		1,
@@ -531,70 +528,70 @@ new (me = (g = /*#__PURE__*/ new WeakMap(), _ = /*#__PURE__*/ new WeakMap(), v =
 		"authenticatedAccessRoleValue"
 	],
 	[
-		ae,
+		ie,
 		1,
 		"publicAccessRoleValue"
 	],
 	[
-		se,
+		oe,
 		1,
 		"disabled"
 	],
 	[
-		N,
+		P,
 		1,
 		"showContainerScope"
 	],
 	[
-		F,
+		I,
 		1,
 		"advancedSharingOpen"
 	],
 	[
-		L,
+		R,
 		1,
 		"layout"
 	],
 	[
-		z,
+		B,
 		1,
 		"authenticatedAccessScope"
 	],
 	[
-		V,
+		H,
 		1,
 		"publicAccessScope"
 	],
 	[
-		U,
+		W,
 		1,
 		"authenticatedAccessEntries"
 	],
 	[
-		G,
+		K,
 		1,
 		"publicAccessEntries"
 	],
 	[
-		ce,
+		se,
 		1,
 		"informationMessage"
 	],
 	[
-		ue,
+		le,
 		1,
 		"informationTriggerId"
 	],
 	[
-		fe,
+		de,
 		1,
 		"informationDialog"
 	]
-], ee, 0, void 0, p), h), m = class extends Se {
+], ee, 0, void 0, p), h), m = class extends st {
 	constructor() {
-		super($), X(this, "styles", u), j();
+		super($), Z(this, "styles", u), j();
 	}
-}, X(m, me, void 0), m)();
+}, Z(m, tt, void 0), m)();
 export { $ as default };
 
 //# sourceMappingURL=AccessControlGeneralAccess.esm.js.map

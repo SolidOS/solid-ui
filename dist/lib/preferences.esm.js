@@ -1,120 +1,111 @@
-import { __exportAll as e } from "../_virtual/_rolldown/runtime.esm.js";
-import * as t from "rdflib";
-import { store as n } from "solid-logic";
-import { log as r } from "./debug.esm.js";
-import { ensureLoadedPreferences as i } from "../login/login.esm.js";
-import { errorMessageBlock as a } from "../widgets/error.esm.js";
-import { complain as o } from "../widgets/buttons.esm.js";
-import { appendForm as s, newThing as c } from "../widgets/forms.esm.js";
-import l from "./ns.esm.js";
-import { participationObject as u } from "./participation.esm.js";
+import * as e from "rdflib";
+import { store as t } from "solid-logic";
+import { log as n } from "./debug.esm.js";
+import { ensureLoadedPreferences as r } from "../login/login.esm.js";
+import { errorMessageBlock as i } from "../widgets/error.esm.js";
+import { complain as a } from "../widgets/buttons.esm.js";
+import { appendForm as o, newThing as s } from "../widgets/forms.esm.js";
+import c from "./ns.esm.js";
+import { participationObject as l } from "./participation.esm.js";
 import "../widgets/index.esm.js";
 // src/lib/preferences.js
-var d = /* @__PURE__ */ e({
-	get: () => m,
-	getPreferencesForClass: () => b,
-	recordPersonalDefaults: () => _,
-	recordSharedPreferences: () => g,
-	renderPreferencesForm: () => v,
-	set: () => h,
-	value: () => p
-}), f = n, p = [];
-function m(e) {
-	return p[e];
+var u = t, d = [];
+function f(e) {
+	return d[e];
 }
-function h(e, t) {
-	if (typeof t != "string") throw r("Non-string value of preference " + e + ": " + t), Error("Non-string value of preference " + e + ": " + t);
+function p(e, t) {
+	if (typeof t != "string") throw n("Non-string value of preference " + e + ": " + t), Error("Non-string value of preference " + e + ": " + t);
 	this.value[e] = t;
 }
-function g(e, n) {
+function m(t, r) {
 	return new Promise(function(i, a) {
-		let o = f.any(e, l.ui("sharedPreferences"));
-		if (o) n.sharedPreferences = o, i(n);
+		let o = u.any(t, c.ui("sharedPreferences"));
+		if (o) r.sharedPreferences = o, i(r);
 		else {
-			f.updater.editable(e.doc()) || (r(` Cant make shared preferences, may not change ${e.doc}`), i(n));
-			let o = t.sym(e.doc().uri + "#SharedPreferences"), s = [t.st(e, l.ui("sharedPreferences"), o, e.doc())];
-			r("Creating shared preferences " + o), f.updater.update([], s, function(e, t, r) {
-				t ? (n.sharedPreferences = o, i(n)) : a(/* @__PURE__ */ Error("Error creating shared prefs: " + r));
+			u.updater.editable(t.doc()) || (n(` Cant make shared preferences, may not change ${t.doc}`), i(r));
+			let o = e.sym(t.doc().uri + "#SharedPreferences"), s = [e.st(t, c.ui("sharedPreferences"), o, t.doc())];
+			n("Creating shared preferences " + o), u.updater.update([], s, function(e, t, n) {
+				t ? (r.sharedPreferences = o, i(r)) : a(/* @__PURE__ */ Error("Error creating shared prefs: " + n));
 			});
 		}
 	});
 }
-function _(e, n) {
+function h(t, i) {
 	return new Promise(function(a, o) {
-		i(n).then((n) => {
-			if (!n.preferencesFile) {
-				r("Not doing private class preferences as no access to preferences file. " + n.preferencesFileError);
+		r(i).then((r) => {
+			if (!r.preferencesFile) {
+				n("Not doing private class preferences as no access to preferences file. " + r.preferencesFileError);
 				return;
 			}
-			let i = f.each(null, l.solid("forClass"), e, n.preferencesFile), s = [], u, d;
+			let i = u.each(null, c.solid("forClass"), t, r.preferencesFile), l = [], d, f;
 			if (i.length) {
 				if (i.forEach((e) => {
-					u ||= f.any(e, l.solid("personalDefaults"));
-				}), u) {
-					n.personalDefaults = u, a(n);
+					d ||= u.any(e, c.solid("personalDefaults"));
+				}), d) {
+					r.personalDefaults = d, a(r);
 					return;
 				}
-				u = c(n.preferencesFile), d = i[0];
-			} else d = c(n.preferencesFile), s = [t.st(d, l.rdf("type"), l.solid("TypeRegistration"), n.preferencesFile), t.st(d, l.solid("forClass"), e, n.preferencesFile)];
-			u = c(n.preferencesFile), s.push(t.st(d, l.solid("personalDefaults"), u, n.preferencesFile)), f.updater.update([], s, function(t, r, i) {
-				r ? (n.personalDefaults = u, a(n)) : o(/* @__PURE__ */ Error("Setting preferences for " + e + ": " + i));
+				d = s(r.preferencesFile), f = i[0];
+			} else f = s(r.preferencesFile), l = [e.st(f, c.rdf("type"), c.solid("TypeRegistration"), r.preferencesFile), e.st(f, c.solid("forClass"), t, r.preferencesFile)];
+			d = s(r.preferencesFile), l.push(e.st(f, c.solid("personalDefaults"), d, r.preferencesFile)), u.updater.update([], l, function(e, n, i) {
+				n ? (r.personalDefaults = d, a(r)) : o(/* @__PURE__ */ Error("Setting preferences for " + t + ": " + i));
 			});
 		}, (e) => {
 			o(e);
 		});
 	});
 }
-function v(e, t, n, r) {
-	let i = r.dom.createElement("div");
-	return u(e, e.doc(), r.me).then((a) => {
+function g(e, t, n, r) {
+	let s = r.dom.createElement("div");
+	return l(e, e.doc(), r.me).then((i) => {
 		let c = r.dom;
 		function l(e) {
-			i.appendChild(c.createElement("h5")).textContent = e;
+			s.appendChild(c.createElement("h5")).textContent = e;
 		}
-		l("My view of this " + r.noun), s(c, i, {}, a, n, e.doc(), (e, t) => {
-			e || o(r, t);
-		}), l("Everyone's  view of this " + r.noun), g(e, r).then((r) => {
-			let a = r.sharedPreferences;
-			s(c, i, {}, a, n, e.doc(), (e, t) => {
-				e || o(r, t);
-			}), l("My default view of any " + r.noun), _(t, r).then((e) => {
-				s(c, i, {}, e.personalDefaults, n, e.preferencesFile, (t, n) => {
-					t || o(e, n);
+		l("My view of this " + r.noun), o(c, s, {}, i, n, e.doc(), (e, t) => {
+			e || a(r, t);
+		}), l("Everyone's  view of this " + r.noun), m(e, r).then((r) => {
+			let i = r.sharedPreferences;
+			o(c, s, {}, i, n, e.doc(), (e, t) => {
+				e || a(r, t);
+			}), l("My default view of any " + r.noun), h(t, r).then((e) => {
+				o(c, s, {}, e.personalDefaults, n, e.preferencesFile, (t, n) => {
+					t || a(e, n);
 				});
 			}, (e) => {
-				o(r, e);
+				a(r, e);
 			});
 		});
 	}, (e) => {
-		i.appendChild(a(r.dom, e));
-	}), i;
+		s.appendChild(i(r.dom, e));
+	}), s;
 }
-function y(e) {
-	return e.datatype ? e.datatype.equals(l.xsd("boolean")) ? e.value === "1" : e.datatype.equals(l.xsd("dateTime")) || e.datatype.equals(l.xsd("date")) ? new Date(e.value) : e.datatype.equals(l.xsd("integer")) || e.datatype.equals(l.xsd("float")) || e.datatype.equals(l.xsd("decimal")) ? Number(e.value) : e.value : e;
+function _(e) {
+	return e.datatype ? e.datatype.equals(c.xsd("boolean")) ? e.value === "1" : e.datatype.equals(c.xsd("dateTime")) || e.datatype.equals(c.xsd("date")) ? new Date(e.value) : e.datatype.equals(c.xsd("integer")) || e.datatype.equals(c.xsd("float")) || e.datatype.equals(c.xsd("decimal")) ? Number(e.value) : e.value : e;
 }
-function b(e, t, n, r) {
+function v(e, t, n, r) {
 	return new Promise(function(i, a) {
-		g(e, r).then((r) => {
+		m(e, r).then((r) => {
 			let o = r.sharedPreferences;
-			if (r.me) u(e, e.doc(), r.me).then((e) => {
-				_(t, r).then((t) => {
+			if (r.me) l(e, e.doc(), r.me).then((e) => {
+				h(t, r).then((t) => {
 					let r = [], a = t.personalDefaults;
 					n.forEach((t) => {
-						let n = f.any(e, t) || f.any(o, t) || f.any(a, t);
-						n && (r[t.uri] = y(n));
+						let n = u.any(e, t) || u.any(o, t) || u.any(a, t);
+						n && (r[t.uri] = _(n));
 					}), i(r);
 				}, a);
 			}, a);
 			else {
 				let e = [];
 				n.forEach((t) => {
-					let n = f.any(o, t);
-					n && (e[t.uri] = y(n));
+					let n = u.any(o, t);
+					n && (e[t.uri] = _(n));
 				}), i(e);
 			}
 		});
 	});
 }
-export { m as get, b as getPreferencesForClass, d as preferences_exports, _ as recordPersonalDefaults, g as recordSharedPreferences, v as renderPreferencesForm, h as set, p as value };
+export { f as get, v as getPreferencesForClass, h as recordPersonalDefaults, m as recordSharedPreferences, g as renderPreferencesForm, p as set, d as value };
 
 //# sourceMappingURL=preferences.esm.js.map

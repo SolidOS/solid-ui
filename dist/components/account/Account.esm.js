@@ -1,9 +1,9 @@
 import { customElement as e } from "../../lib/components/decorators.esm.js";
-import t from "../../lib/components/web-component/WebComponent.esm.js";
-import { consume as n } from "@lit/context";
-import { html as r, nothing as i } from "lit";
-import { property as a } from "lit/decorators.js";
+import { consume as t } from "@lit/context";
+import { html as n, nothing as r } from "lit";
+import { property as i } from "lit/decorators.js";
 import "../../lib/components/index.esm.js";
+import a from "../../lib/components/web-component/WebComponent.esm.js";
 import "../../lib/auth/index.esm.js";
 import "../avatar/index.esm.js";
 import { DEFAULT_AUTH_CONTEXT as o, authContext as s } from "../../lib/auth/context.esm.js";
@@ -22,30 +22,115 @@ import c from "./Account.styles.css.esm.js";
 // src/components/account/Account.ts
 var l, u, d, f, p, m, h, g, _, v, y, b, x, S;
 function C(e, t, n) {
-	w(e, t), t.set(e, n);
+	(function(e, t) {
+		if (t.has(e)) throw TypeError("Cannot initialize the same private elements twice on an object");
+	})(e, t), t.set(e, n);
 }
-function w(e, t) {
-	if (t.has(e)) throw TypeError("Cannot initialize the same private elements twice on an object");
+function w(e, t, n) {
+	return e.set(E(e, t), n), n;
 }
-function T(e, t, n) {
-	return e.set(D(e, t), n), n;
+function T(e, t) {
+	return e.get(E(e, t));
 }
-function E(e, t) {
-	return e.get(D(e, t));
-}
-function D(e, t, n) {
+function E(e, t, n) {
 	if (typeof e == "function" ? e === t : e.has(t)) return arguments.length < 3 ? t : n;
 	throw TypeError("Private element is not present on this object");
 }
-function O(e, t, n) {
-	return (t = A(t)) in e ? Object.defineProperty(e, t, {
+function D(e, t, n) {
+	return (t = O(t)) in e ? Object.defineProperty(e, t, {
 		value: n,
 		enumerable: !0,
 		configurable: !0,
 		writable: !0
 	}) : e[t] = n, e;
 }
-function k(e, t, n, r, i, a) {
+function O(e) {
+	var t = k(e, "string");
+	return typeof t == "symbol" ? t : t + "";
+}
+function k(e, t) {
+	if (typeof e != "object" && typeof e != "function" || !e) return e;
+	for (var n, r, i = k.call, a = typeof Symbol < "u" && (n = e[Symbol.toPrimitive]) != null, o = a ? 1 : 2; o--;) if ((a || typeof (n = t === "string" == !o ? e.valueOf : e.toString) == "function") && (typeof (r = a ? i.call(n, e, t || "default") : i.call(n, e)) != "object" && typeof r != "function" || !r)) return r;
+	throw TypeError(a ? "@@toPrimitive must return a primitive value." : "Cannot convert object to primitive value");
+}
+function A(e, t, n) {
+	typeof t == "symbol" && (t = (t = t.description) === void 0 ? "" : "[" + t + "]");
+	try {
+		Object.defineProperty(e, "name", {
+			configurable: !0,
+			value: n ? n + " " + t : t
+		});
+	} catch {}
+	return e;
+}
+function j(e) {
+	return e;
+}
+g = [e("solid-ui-account")];
+var M;
+new (x = (f = /*#__PURE__*/ new WeakMap(), p = /*#__PURE__*/ new WeakMap(), S = (_ = i({ type: Array }), y = t({
+	context: s,
+	subscribe: !0
+}), "menuItems"), d = class extends (l = a) {
+	constructor(...e) {
+		super(...e), C(this, f, (m(this), v(this, []))), C(this, p, b(this, o)), D(this, "unsubscribeSessionUpdated", void 0);
+	}
+	get [S]() {
+		return T(f, this);
+	}
+	set menuItems(e) {
+		w(f, this, e);
+	}
+	get auth() {
+		return T(p, this);
+	}
+	set auth(e) {
+		w(p, this, e);
+	}
+	connectedCallback() {
+		super.connectedCallback(), this.unsubscribeSessionUpdated = this.auth.onSessionUpdated(() => this.requestUpdate());
+	}
+	disconnectedCallback() {
+		super.disconnectedCallback(), this.unsubscribeSessionUpdated?.();
+	}
+	render() {
+		return this.auth.initialized ? this.auth.account ? n`
+        <solid-ui-menu placement="bottom-end">
+            <button type="button" slot="trigger">
+                <solid-ui-avatar></solid-ui-avatar>
+                <icon-lucide-chevron-down slot="right-icon"></icon-lucide-chevron-down>
+            </button>
+
+            ${this.menuItems.map((e) => n`
+                <solid-ui-menu-item .href=${e.href ?? r} ?selected=${e.selected} @solid-ui-select=${() => e.onSelected?.()}>
+                    ${e.label}
+                </solid-ui-menu-item>
+            `)}
+            <solid-ui-logout-button>
+                <solid-ui-menu-item slot="trigger">
+                    <icon-lucide-log-out slot="left-icon"></icon-lucide-log-out>
+                    Sign out
+                </solid-ui-menu-item>
+            </solid-ui-logout-button>
+        </solid-ui-menu>
+    ` : n`
+        <solid-ui-login-button>
+            <solid-ui-button slot="trigger">
+                <icon-lucide-user slot="left-icon"></icon-lucide-user>
+                Log In
+            </solid-ui-button>
+        </solid-ui-login-button>
+        <solid-ui-signup-button>
+            <solid-ui-button slot="trigger" variant="outline">
+                <icon-lucide-log-in slot="left-icon"></icon-lucide-log-in>
+                Sign Up
+            </solid-ui-button>
+        </solid-ui-signup-button>
+      ` : n`
+        <icon-svg-spinners-180-ring></icon-svg-spinners-180-ring>
+      `;
+	}
+}, {e: [v, b, m], c: [M, h]} = function(e, t, n, r, i, a) {
 	function o(e, t, n) {
 		return function(r, i) {
 			return n && n(r), e[t].call(r, i);
@@ -68,13 +153,13 @@ function k(e, t, n, r, i, a) {
 			n || Array.isArray(_) || (_ = [_]);
 			var b = {}, x = [], S = i === 3 ? "get" : i === 4 || p ? "set" : "value";
 			d ? (f || p ? b = {
-				get: M(function() {
+				get: A(function() {
 					return v(this);
 				}, r, "get"),
 				set: function(e) {
 					t[4](this, e);
 				}
-			} : b[S] = v, f || M(b[S], r, i === 2 ? "" : S)) : f || (b = Object.getOwnPropertyDescriptor(e, r));
+			} : b[S] = v, f || A(b[S], r, i === 2 ? "" : S)) : f || (b = Object.getOwnPropertyDescriptor(e, r));
 		}
 		for (var C = e, w = _.length - 1; w >= 0; w -= n ? 2 : 1) {
 			var T = _[w], E = n ? _[w - 1] : void 0, D = {}, O = {
@@ -96,18 +181,18 @@ function k(e, t, n, r, i, a) {
 			try {
 				if (y) (g = c(T.call(E, C, O), "class decorators", "return")) && (C = g);
 				else {
-					var k, A;
+					var k, j;
 					O.static = u, O.private = d, d ? i === 2 ? k = function(e) {
 						return h(e), b.value;
-					} : (i < 4 && (k = o(b, "get", h)), i !== 3 && (A = o(b, "set", h))) : (k = function(e) {
+					} : (i < 4 && (k = o(b, "get", h)), i !== 3 && (j = o(b, "set", h))) : (k = function(e) {
 						return e[r];
-					}, (i < 2 || i === 4) && (A = function(e, t) {
+					}, (i < 2 || i === 4) && (j = function(e, t) {
 						e[r] = t;
 					}));
-					var j = O.access = { has: d ? m.bind() : function(e) {
+					var M = O.access = { has: d ? m.bind() : function(e) {
 						return r in e;
 					} };
-					if (k && (j.get = k), A && (j.set = A), C = T.call(E, p ? {
+					if (k && (M.get = k), j && (M.set = j), C = T.call(E, p ? {
 						get: b.get,
 						set: b.set
 					} : b[S], O), p) {
@@ -134,7 +219,10 @@ function k(e, t, n, r, i, a) {
 	if (arguments.length >= 6) var d = a[Symbol.metadata || Symbol.for("Symbol.metadata")];
 	var f = Object.create(d ?? null), p = function(e, t, n, r) {
 		var i, a, o = [], c = function(t) {
-			return N(t) === e;
+			return function(e) {
+				if (Object(e) !== e) throw TypeError("right-hand side of 'in' should be an object, got " + (e === null ? "null" : typeof e));
+				return e;
+			}(t) === e;
 		}, u = /* @__PURE__ */ new Map();
 		function d(e) {
 			e && o.push(s.bind(null, e));
@@ -148,7 +236,7 @@ function k(e, t, n, r, i, a) {
 					if (!0 === x || x === 3 && m !== 4 || x === 4 && m !== 3) throw Error("Attempted to decorate a public method/accessor that has the same name as a previously decorated public method/accessor. This is not currently supported by the decorators plugin. Property name was: " + h);
 					u.set(b, !(m > 2) || m);
 				}
-				l(v ? e : e.prototype, p, _, g ? "#" + h : A(h), m, r, v ? a ||= [] : i ||= [], o, v, g, y, m === 1, v && g ? c : n);
+				l(v ? e : e.prototype, p, _, g ? "#" + h : O(h), m, r, v ? a ||= [] : i ||= [], o, v, g, y, m === 1, v && g ? c : n);
 			}
 		}
 		return d(i), d(a), o;
@@ -160,98 +248,7 @@ function k(e, t, n, r, i, a) {
 			return n.length && [u(l(e, [n], r, e.name, 5, f, t), f), s.bind(null, t, e)];
 		}
 	};
-}
-function A(e) {
-	var t = j(e, "string");
-	return typeof t == "symbol" ? t : t + "";
-}
-function j(e, t) {
-	if (typeof e != "object" && typeof e != "function" || !e) return e;
-	for (var n, r, i = j.call, a = typeof Symbol < "u" && (n = e[Symbol.toPrimitive]) != null, o = a ? 1 : 2; o--;) if ((a || typeof (n = t === "string" == !o ? e.valueOf : e.toString) == "function") && (typeof (r = a ? i.call(n, e, t || "default") : i.call(n, e)) != "object" && typeof r != "function" || !r)) return r;
-	throw TypeError(a ? "@@toPrimitive must return a primitive value." : "Cannot convert object to primitive value");
-}
-function M(e, t, n) {
-	typeof t == "symbol" && (t = (t = t.description) === void 0 ? "" : "[" + t + "]");
-	try {
-		Object.defineProperty(e, "name", {
-			configurable: !0,
-			value: n ? n + " " + t : t
-		});
-	} catch {}
-	return e;
-}
-function N(e) {
-	if (Object(e) !== e) throw TypeError("right-hand side of 'in' should be an object, got " + (e === null ? "null" : typeof e));
-	return e;
-}
-function P(e) {
-	return e;
-}
-g = [e("solid-ui-account")];
-var F;
-new (x = (f = /*#__PURE__*/ new WeakMap(), p = /*#__PURE__*/ new WeakMap(), S = (_ = a({ type: Array }), y = n({
-	context: s,
-	subscribe: !0
-}), "menuItems"), d = class extends (l = t) {
-	constructor(...e) {
-		super(...e), C(this, f, (m(this), v(this, []))), C(this, p, b(this, o)), O(this, "unsubscribeSessionUpdated", void 0);
-	}
-	get [S]() {
-		return E(f, this);
-	}
-	set menuItems(e) {
-		T(f, this, e);
-	}
-	get auth() {
-		return E(p, this);
-	}
-	set auth(e) {
-		T(p, this, e);
-	}
-	connectedCallback() {
-		super.connectedCallback(), this.unsubscribeSessionUpdated = this.auth.onSessionUpdated(() => this.requestUpdate());
-	}
-	disconnectedCallback() {
-		super.disconnectedCallback(), this.unsubscribeSessionUpdated?.();
-	}
-	render() {
-		return this.auth.initialized ? this.auth.account ? r`
-        <solid-ui-menu placement="bottom-end">
-            <button type="button" slot="trigger">
-                <solid-ui-avatar></solid-ui-avatar>
-                <icon-lucide-chevron-down slot="right-icon"></icon-lucide-chevron-down>
-            </button>
-
-            ${this.menuItems.map((e) => r`
-                <solid-ui-menu-item .href=${e.href ?? i} ?selected=${e.selected} @solid-ui-select=${() => e.onSelected?.()}>
-                    ${e.label}
-                </solid-ui-menu-item>
-            `)}
-            <solid-ui-logout-button>
-                <solid-ui-menu-item slot="trigger">
-                    <icon-lucide-log-out slot="left-icon"></icon-lucide-log-out>
-                    Sign out
-                </solid-ui-menu-item>
-            </solid-ui-logout-button>
-        </solid-ui-menu>
-    ` : r`
-        <solid-ui-login-button>
-            <solid-ui-button slot="trigger">
-                <icon-lucide-user slot="left-icon"></icon-lucide-user>
-                Log In
-            </solid-ui-button>
-        </solid-ui-login-button>
-        <solid-ui-signup-button>
-            <solid-ui-button slot="trigger" variant="outline">
-                <icon-lucide-log-in slot="left-icon"></icon-lucide-log-in>
-                Sign Up
-            </solid-ui-button>
-        </solid-ui-signup-button>
-      ` : r`
-        <icon-svg-spinners-180-ring></icon-svg-spinners-180-ring>
-      `;
-	}
-}, {e: [v, b, m], c: [F, h]} = k(d, [[
+}(d, [[
 	_,
 	1,
 	"menuItems"
@@ -259,14 +256,14 @@ new (x = (f = /*#__PURE__*/ new WeakMap(), p = /*#__PURE__*/ new WeakMap(), S = 
 	y,
 	1,
 	"auth"
-]], g, 0, void 0, l), d), u = class extends P {
+]], g, 0, void 0, l), d), u = class extends j {
 	constructor() {
-		super(F), O(this, "styles", c), O(this, "states", {
+		super(M), D(this, "styles", c), D(this, "states", {
 			initializing: (e) => !e.auth.initialized,
 			loggedIn: (e) => !!e.auth.account
 		}), h();
 	}
-}, O(u, x, void 0), u)();
-export { F as default };
+}, D(u, x, void 0), u)();
+export { M as default };
 
 //# sourceMappingURL=Account.esm.js.map

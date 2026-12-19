@@ -28,16 +28,33 @@ async function T(t, n) {
 		]);
 		a.sort(), a.forEach((e) => {
 			let [t, n, i] = e, a;
-			i ? (a = y.createElement("a"), a.setAttribute("href", i.uri)) : a = y.createTextNode(""), a.textContent = n || w[t] || "⬜️", r.appendChild(a);
+			i ? (a = y.createElement("a")).setAttribute("href", i.uri) : a = y.createTextNode(""), a.textContent = n || w[t] || "⬜️", r.appendChild(a);
 		});
 	}
 	return a().then(e("sentimentStripLinked: sentimentStripLinked async refreshed")), r.refresh = a, r;
 }
 async function E(e, h, g, w) {
-	async function T() {
+	async function T(t) {
+		A.value === m.any(e, i.foaf("maker")).value && (O(), await v(t, e, w, g));
+	}
+	async function E() {
+		let t = await w.createThread(e), n = g.chatOptions;
+		if (!n) throw Error("replyInThread: missing options");
+		n.showThread(t, n), O();
+	}
+	let D = y.createElement("div");
+	if (await _(e).value === i.schema("dateDeleted").value) return D;
+	function O() {
+		D.parentElement.parentElement.removeChild(D.parentElement);
+	}
+	async function k(e) {
+		await m.updater.update(m.connectedStatements(e), []);
+	}
+	let A = p.currentUser();
+	A && m.holds(e, i.foaf("maker"), A) && (D.appendChild(l(y, D, "message", async function() {
 		let n = m.any(e, i.foaf("maker"));
-		if (!j) alert("You can't delete the message, you are not logged in.");
-		else if (j.sameTerm(n)) {
+		if (!A) alert("You can't delete the message, you are not logged in.");
+		else if (A.sameTerm(n)) {
 			try {
 				await w.deleteMessage(e);
 			} catch (e) {
@@ -46,34 +63,16 @@ async function E(e, h, g, w) {
 			}
 			h.parentNode.removeChild(h);
 		} else alert("You can't delete the message, you are not logged in as the author, " + n);
-		k();
-	}
-	async function E(t) {
-		j.value === m.any(e, i.foaf("maker")).value && (k(), await v(t, e, w, g));
-	}
-	async function D() {
-		let t = await w.createThread(e), n = g.chatOptions;
-		if (!n) throw Error("replyInThread: missing options");
-		n.showThread(t, n), k();
-	}
-	let O = y.createElement("div");
-	if (await _(e).value === i.schema("dateDeleted").value) return O;
-	function k() {
-		O.parentElement.parentElement.removeChild(O.parentElement);
-	}
-	async function A(e) {
-		await m.updater.update(m.connectedStatements(e), []);
-	}
-	let j = p.currentUser();
-	j && m.holds(e, i.foaf("maker"), j) && (O.appendChild(l(y, O, "message", T)), O.appendChild(s(y, r.iconBase + b, "edit", () => E(h)))), f(g).then((e) => {
-		e && O.appendChild(e);
+		O();
+	})), D.appendChild(s(y, r.iconBase + b, "edit", () => T(h)))), f(g).then((e) => {
+		e && D.appendChild(e);
 	});
-	function M(e, t, r, a, c, l) {
+	function j(e, t, r, a, c, l) {
 		function f() {
 			p.style.backgroundColor = v ? "yellow" : "white";
 		}
 		let p = s(y, r, n(a), async function(n) {
-			if (v) await A(v), v = null, f();
+			if (v) await k(v), v = null, f();
 			else {
 				v = d(c);
 				let n = [
@@ -85,7 +84,7 @@ async function E(e, h, g, w) {
 					let e = !1;
 					for (let t = 0; t < l.length; t++) {
 						let n = g(l[t]);
-						n && (await A(n), e = !0);
+						n && (await k(n), e = !0);
 					}
 					e && u(h);
 				}
@@ -101,19 +100,19 @@ async function E(e, h, g, w) {
 		let v;
 		return p.refresh = _, _(), p;
 	}
-	if (j = p.currentUser(), j && await _(e).value !== i.schema("dateDeleted").value) {
+	if ((A = p.currentUser()) && await _(e).value !== i.schema("dateDeleted").value) {
 		let t = {
-			me: j,
+			me: A,
 			dom: y,
-			div: O
+			div: D
 		};
-		O.appendChild(M(t, e, r.iconBase + x, i.schema("AgreeAction"), e.doc(), [i.schema("DisagreeAction")])), O.appendChild(M(t, e, r.iconBase + S, i.schema("DisagreeAction"), e.doc(), [i.schema("AgreeAction")]));
+		D.appendChild(j(t, e, r.iconBase + x, i.schema("AgreeAction"), e.doc(), [i.schema("DisagreeAction")])), D.appendChild(j(t, e, r.iconBase + S, i.schema("DisagreeAction"), e.doc(), [i.schema("AgreeAction")]));
 	}
-	m.any(e, i.dct("created")) && O.appendChild(s(y, r.iconBase + C, "Reply in thread", async () => {
-		await D();
+	m.any(e, i.dct("created")) && D.appendChild(s(y, r.iconBase + C, "Reply in thread", async () => {
+		await E();
 	}));
-	let N = O.appendChild(c(y));
-	return N.style.float = "right", N.firstChild.style.opacity = "0.3", N.addEventListener("click", k), O;
+	let M = D.appendChild(c(y));
+	return M.style.float = "right", M.firstChild.style.opacity = "0.3", M.addEventListener("click", O), D;
 }
 export { E as messageToolbar, T as sentimentStripLinked };
 

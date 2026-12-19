@@ -1,4 +1,4 @@
-import { log_exports as e } from "../lib/log.esm.js";
+import * as e from "../lib/log.esm.js";
 import { store as t } from "solid-logic";
 import n from "../lib/ns.esm.js";
 import * as r from "rdflib";

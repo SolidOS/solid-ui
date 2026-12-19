@@ -13,30 +13,107 @@ import u from "./Dialog.styles.css.esm.js";
 // src/components/dialog/Dialog.ts
 var d, f, p, m, h, g, _, v, y, b, x, S, C, w, T, E, D;
 function O(e, t, n) {
-	k(e, t), t.set(e, n);
+	(function(e, t) {
+		if (t.has(e)) throw TypeError("Cannot initialize the same private elements twice on an object");
+	})(e, t), t.set(e, n);
 }
-function k(e, t) {
-	if (t.has(e)) throw TypeError("Cannot initialize the same private elements twice on an object");
+function k(e, t, n) {
+	return e.set(j(e, t), n), n;
 }
-function A(e, t, n) {
-	return e.set(M(e, t), n), n;
+function A(e, t) {
+	return e.get(j(e, t));
 }
-function j(e, t) {
-	return e.get(M(e, t));
-}
-function M(e, t, n) {
+function j(e, t, n) {
 	if (typeof e == "function" ? e === t : e.has(t)) return arguments.length < 3 ? t : n;
 	throw TypeError("Private element is not present on this object");
 }
-function N(e, t, n) {
-	return (t = F(t)) in e ? Object.defineProperty(e, t, {
+function M(e, t, n) {
+	return (t = N(t)) in e ? Object.defineProperty(e, t, {
 		value: n,
 		enumerable: !0,
 		configurable: !0,
 		writable: !0
 	}) : e[t] = n, e;
 }
-function P(e, t, n, r, i, a) {
+function N(e) {
+	var t = P(e, "string");
+	return typeof t == "symbol" ? t : t + "";
+}
+function P(e, t) {
+	if (typeof e != "object" && typeof e != "function" || !e) return e;
+	for (var n, r, i = P.call, a = typeof Symbol < "u" && (n = e[Symbol.toPrimitive]) != null, o = a ? 1 : 2; o--;) if ((a || typeof (n = t === "string" == !o ? e.valueOf : e.toString) == "function") && (typeof (r = a ? i.call(n, e, t || "default") : i.call(n, e)) != "object" && typeof r != "function" || !r)) return r;
+	throw TypeError(a ? "@@toPrimitive must return a primitive value." : "Cannot convert object to primitive value");
+}
+function F(e, t, n) {
+	typeof t == "symbol" && (t = (t = t.description) === void 0 ? "" : "[" + t + "]");
+	try {
+		Object.defineProperty(e, "name", {
+			configurable: !0,
+			value: n ? n + " " + t : t
+		});
+	} catch {}
+	return e;
+}
+function I(e) {
+	return e;
+}
+y = [e("solid-ui-dialog")];
+var L;
+new (E = (m = /*#__PURE__*/ new WeakMap(), h = /*#__PURE__*/ new WeakMap(), g = /*#__PURE__*/ new WeakMap(), D = (b = i({
+	type: String,
+	reflect: !0
+}), S = a("dialog"), w = t({
+	context: s,
+	subscribe: !0
+}), "title"), p = class extends (d = c) {
+	get [D]() {
+		return A(m, this);
+	}
+	set title(e) {
+		k(m, this, e);
+	}
+	get nativeDialog() {
+		return A(h, this);
+	}
+	set nativeDialog(e) {
+		k(h, this, e);
+	}
+	get context() {
+		return A(g, this);
+	}
+	set context(e) {
+		k(g, this, e);
+	}
+	constructor() {
+		super(), O(this, m, (_(this), x(this, ""))), O(this, h, C(this, null)), O(this, g, T(this, o)), M(this, "dialogTrait", void 0), this.dialogTrait = this.addTrait(new l(this, { getContext: () => this.context }));
+	}
+	close(e) {
+		this.dialogTrait.close(e);
+	}
+	firstUpdated() {
+		this.nativeDialog && (typeof this.nativeDialog.showModal == "function" ? this.nativeDialog.showModal() : typeof this.nativeDialog.show == "function" ? this.nativeDialog.show() : this.nativeDialog.setAttribute("open", ""), this.nativeDialog.addEventListener("close", () => this.close()));
+	}
+	render() {
+		let e = this.title ? n`
+        <solid-ui-dialog-header>
+            <h1>${this.title}</h1>
+
+            <solid-ui-button variant="ghost" @click=${() => this.close()}>
+                <span class="sr-only">Close</span>
+                <icon-lucide-x slot="icon"></icon-lucide-x>
+            </solid-ui-button>
+        </solid-ui-dialog-header>
+        ` : r;
+		return n`
+        <dialog aria-label=${this.title || r}>
+            <slot name="header">${e}</slot>
+            <slot></slot>
+            <slot name="footer"></slot>
+            <slot name="overlay"></slot>
+        </dialog>
+    `;
+	}
+}, {e: [x, C, T, _], c: [L, v]} = function(e, t, n, r, i, a) {
 	function o(e, t, n) {
 		return function(r, i) {
 			return n && n(r), e[t].call(r, i);
@@ -59,13 +136,13 @@ function P(e, t, n, r, i, a) {
 			n || Array.isArray(_) || (_ = [_]);
 			var b = {}, x = [], S = i === 3 ? "get" : i === 4 || p ? "set" : "value";
 			d ? (f || p ? b = {
-				get: L(function() {
+				get: F(function() {
 					return v(this);
 				}, r, "get"),
 				set: function(e) {
 					t[4](this, e);
 				}
-			} : b[S] = v, f || L(b[S], r, i === 2 ? "" : S)) : f || (b = Object.getOwnPropertyDescriptor(e, r));
+			} : b[S] = v, f || F(b[S], r, i === 2 ? "" : S)) : f || (b = Object.getOwnPropertyDescriptor(e, r));
 		}
 		for (var C = e, w = _.length - 1; w >= 0; w -= n ? 2 : 1) {
 			var T = _[w], E = n ? _[w - 1] : void 0, D = {}, O = {
@@ -125,7 +202,10 @@ function P(e, t, n, r, i, a) {
 	if (arguments.length >= 6) var d = a[Symbol.metadata || Symbol.for("Symbol.metadata")];
 	var f = Object.create(d ?? null), p = function(e, t, n, r) {
 		var i, a, o = [], c = function(t) {
-			return R(t) === e;
+			return function(e) {
+				if (Object(e) !== e) throw TypeError("right-hand side of 'in' should be an object, got " + (e === null ? "null" : typeof e));
+				return e;
+			}(t) === e;
 		}, u = /* @__PURE__ */ new Map();
 		function d(e) {
 			e && o.push(s.bind(null, e));
@@ -139,7 +219,7 @@ function P(e, t, n, r, i, a) {
 					if (!0 === x || x === 3 && m !== 4 || x === 4 && m !== 3) throw Error("Attempted to decorate a public method/accessor that has the same name as a previously decorated public method/accessor. This is not currently supported by the decorators plugin. Property name was: " + h);
 					u.set(b, !(m > 2) || m);
 				}
-				l(v ? e : e.prototype, p, _, g ? "#" + h : F(h), m, r, v ? a ||= [] : i ||= [], o, v, g, y, m === 1, v && g ? c : n);
+				l(v ? e : e.prototype, p, _, g ? "#" + h : N(h), m, r, v ? a ||= [] : i ||= [], o, v, g, y, m === 1, v && g ? c : n);
 			}
 		}
 		return d(i), d(a), o;
@@ -151,90 +231,7 @@ function P(e, t, n, r, i, a) {
 			return n.length && [u(l(e, [n], r, e.name, 5, f, t), f), s.bind(null, t, e)];
 		}
 	};
-}
-function F(e) {
-	var t = I(e, "string");
-	return typeof t == "symbol" ? t : t + "";
-}
-function I(e, t) {
-	if (typeof e != "object" && typeof e != "function" || !e) return e;
-	for (var n, r, i = I.call, a = typeof Symbol < "u" && (n = e[Symbol.toPrimitive]) != null, o = a ? 1 : 2; o--;) if ((a || typeof (n = t === "string" == !o ? e.valueOf : e.toString) == "function") && (typeof (r = a ? i.call(n, e, t || "default") : i.call(n, e)) != "object" && typeof r != "function" || !r)) return r;
-	throw TypeError(a ? "@@toPrimitive must return a primitive value." : "Cannot convert object to primitive value");
-}
-function L(e, t, n) {
-	typeof t == "symbol" && (t = (t = t.description) === void 0 ? "" : "[" + t + "]");
-	try {
-		Object.defineProperty(e, "name", {
-			configurable: !0,
-			value: n ? n + " " + t : t
-		});
-	} catch {}
-	return e;
-}
-function R(e) {
-	if (Object(e) !== e) throw TypeError("right-hand side of 'in' should be an object, got " + (e === null ? "null" : typeof e));
-	return e;
-}
-function z(e) {
-	return e;
-}
-y = [e("solid-ui-dialog")];
-var B;
-new (E = (m = /*#__PURE__*/ new WeakMap(), h = /*#__PURE__*/ new WeakMap(), g = /*#__PURE__*/ new WeakMap(), D = (b = i({
-	type: String,
-	reflect: !0
-}), S = a("dialog"), w = t({
-	context: s,
-	subscribe: !0
-}), "title"), p = class extends (d = c) {
-	get [D]() {
-		return j(m, this);
-	}
-	set title(e) {
-		A(m, this, e);
-	}
-	get nativeDialog() {
-		return j(h, this);
-	}
-	set nativeDialog(e) {
-		A(h, this, e);
-	}
-	get context() {
-		return j(g, this);
-	}
-	set context(e) {
-		A(g, this, e);
-	}
-	constructor() {
-		super(), O(this, m, (_(this), x(this, ""))), O(this, h, C(this, null)), O(this, g, T(this, o)), N(this, "dialogTrait", void 0), this.dialogTrait = this.addTrait(new l(this, { getContext: () => this.context }));
-	}
-	close(e) {
-		this.dialogTrait.close(e);
-	}
-	firstUpdated() {
-		this.nativeDialog && (typeof this.nativeDialog.showModal == "function" ? this.nativeDialog.showModal() : typeof this.nativeDialog.show == "function" ? this.nativeDialog.show() : this.nativeDialog.setAttribute("open", ""), this.nativeDialog.addEventListener("close", () => this.close()));
-	}
-	render() {
-		let e = this.title ? n`
-        <solid-ui-dialog-header>
-            <h1>${this.title}</h1>
-
-            <solid-ui-button variant="ghost" @click=${() => this.close()}>
-                <span class="sr-only">Close</span>
-                <icon-lucide-x slot="icon"></icon-lucide-x>
-            </solid-ui-button>
-        </solid-ui-dialog-header>
-        ` : r;
-		return n`
-        <dialog aria-label=${this.title || r}>
-            <slot name="header">${e}</slot>
-            <slot></slot>
-            <slot name="footer"></slot>
-            <slot name="overlay"></slot>
-        </dialog>
-    `;
-	}
-}, {e: [x, C, T, _], c: [B, v]} = P(p, [
+}(p, [
 	[
 		b,
 		1,
@@ -250,11 +247,11 @@ new (E = (m = /*#__PURE__*/ new WeakMap(), h = /*#__PURE__*/ new WeakMap(), g = 
 		1,
 		"context"
 	]
-], y, 0, void 0, d), p), f = class extends z {
+], y, 0, void 0, d), p), f = class extends I {
 	constructor() {
-		super(B), N(this, "styles", u), v();
+		super(L), M(this, "styles", u), v();
 	}
-}, N(f, E, void 0), f)();
-export { B as default };
+}, M(f, E, void 0), f)();
+export { L as default };
 
 //# sourceMappingURL=Dialog.esm.js.map

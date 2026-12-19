@@ -1,35 +1,72 @@
 import e from "../traits/DialogTrait.esm.js";
 import { DEFAULT_DIALOG_CONTEXT as t, dialogContext as n } from "../../dialogs/context.esm.js";
-import r from "../web-component/WebComponent.esm.js";
 import "../web-component/index.esm.js";
+import r from "../web-component/WebComponent.esm.js";
 import { consume as i } from "@lit/context";
 // src/lib/components/dialog-component/DialogComponent.ts
 var a, o, s, c, l, u;
 function d(e, t, n) {
-	f(e, t), t.set(e, n);
+	(function(e, t) {
+		if (t.has(e)) throw TypeError("Cannot initialize the same private elements twice on an object");
+	})(e, t), t.set(e, n);
 }
-function f(e, t) {
-	if (t.has(e)) throw TypeError("Cannot initialize the same private elements twice on an object");
-}
-function p(e, t, n) {
-	return (t = v(t)) in e ? Object.defineProperty(e, t, {
+function f(e, t, n) {
+	return (t = g(t)) in e ? Object.defineProperty(e, t, {
 		value: n,
 		enumerable: !0,
 		configurable: !0,
 		writable: !0
 	}) : e[t] = n, e;
 }
-function m(e, t, n) {
-	return e.set(g(e, t), n), n;
+function p(e, t, n) {
+	return e.set(h(e, t), n), n;
 }
-function h(e, t) {
-	return e.get(g(e, t));
+function m(e, t) {
+	return e.get(h(e, t));
 }
-function g(e, t, n) {
+function h(e, t, n) {
 	if (typeof e == "function" ? e === t : e.has(t)) return arguments.length < 3 ? t : n;
 	throw TypeError("Private element is not present on this object");
 }
-function _(e, t, n, r, i, a) {
+function g(e) {
+	var t = _(e, "string");
+	return typeof t == "symbol" ? t : t + "";
+}
+function _(e, t) {
+	if (typeof e != "object" && typeof e != "function" || !e) return e;
+	for (var n, r, i = _.call, a = typeof Symbol < "u" && (n = e[Symbol.toPrimitive]) != null, o = a ? 1 : 2; o--;) if ((a || typeof (n = t === "string" == !o ? e.valueOf : e.toString) == "function") && (typeof (r = a ? i.call(n, e, t || "default") : i.call(n, e)) != "object" && typeof r != "function" || !r)) return r;
+	throw TypeError(a ? "@@toPrimitive must return a primitive value." : "Cannot convert object to primitive value");
+}
+function v(e, t, n) {
+	typeof t == "symbol" && (t = (t = t.description) === void 0 ? "" : "[" + t + "]");
+	try {
+		Object.defineProperty(e, "name", {
+			configurable: !0,
+			value: n ? n + " " + t : t
+		});
+	} catch {}
+	return e;
+}
+var y = /*#__PURE__*/ new WeakMap();
+u = (c = i({
+	context: n,
+	subscribe: !0
+}), "dialogTrait");
+var b = class extends (a = r) {
+	get context() {
+		return m(y, this);
+	}
+	set context(e) {
+		p(y, this, e);
+	}
+	constructor() {
+		super(), f(this, u, void s(this)), d(this, y, l(this, t)), this.dialogTrait = this.addTrait(new e(this, { getContext: () => this.context }));
+	}
+	close(e) {
+		this.dialogTrait.close(e);
+	}
+};
+o = b, [l, s] = function(e, t, n, r, i, a) {
 	function o(e, t, n) {
 		return function(r, i) {
 			return n && n(r), e[t].call(r, i);
@@ -47,18 +84,18 @@ function _(e, t, n, r, i, a) {
 		function h(e) {
 			if (!m(e)) throw TypeError("Attempted to access private element on non-instance");
 		}
-		var g, _ = t[0], v = t[3], y = !l;
-		if (!y) {
+		var g, _ = t[0], y = t[3], b = !l;
+		if (!b) {
 			n || Array.isArray(_) || (_ = [_]);
 			var x = {}, S = [], C = i === 3 ? "get" : i === 4 || p ? "set" : "value";
 			d ? (f || p ? x = {
-				get: b(function() {
-					return v(this);
+				get: v(function() {
+					return y(this);
 				}, r, "get"),
 				set: function(e) {
 					t[4](this, e);
 				}
-			} : x[C] = v, f || b(x[C], r, i === 2 ? "" : C)) : f || (x = Object.getOwnPropertyDescriptor(e, r));
+			} : x[C] = y, f || v(x[C], r, i === 2 ? "" : C)) : f || (x = Object.getOwnPropertyDescriptor(e, r));
 		}
 		for (var w = e, T = _.length - 1; T >= 0; T -= n ? 2 : 1) {
 			var E = _[T], D = n ? _[T - 1] : void 0, O = {}, k = {
@@ -78,7 +115,7 @@ function _(e, t, n, r, i, a) {
 				}.bind(null, O)
 			};
 			try {
-				if (y) (g = c(E.call(D, w, k), "class decorators", "return")) && (w = g);
+				if (b) (g = c(E.call(D, w, k), "class decorators", "return")) && (w = g);
 				else {
 					var A, j;
 					k.static = u, k.private = d, d ? i === 2 ? A = function(e) {
@@ -106,7 +143,7 @@ function _(e, t, n, r, i, a) {
 		return (f || p) && l.push(function(e, t) {
 			for (var n = S.length - 1; n >= 0; n--) t = S[n].call(e, t);
 			return t;
-		}), f || y || (d ? p ? l.push(o(x, "get"), o(x, "set")) : l.push(i === 2 ? x[C] : o.call.bind(x[C])) : Object.defineProperty(e, r, x)), w;
+		}), f || b || (d ? p ? l.push(o(x, "get"), o(x, "set")) : l.push(i === 2 ? x[C] : o.call.bind(x[C])) : Object.defineProperty(e, r, x)), w;
 	}
 	function u(e, t) {
 		return Object.defineProperty(e, Symbol.metadata || Symbol.for("Symbol.metadata"), {
@@ -118,7 +155,10 @@ function _(e, t, n, r, i, a) {
 	if (arguments.length >= 6) var d = a[Symbol.metadata || Symbol.for("Symbol.metadata")];
 	var f = Object.create(d ?? null), p = function(e, t, n, r) {
 		var i, a, o = [], c = function(t) {
-			return x(t) === e;
+			return function(e) {
+				if (Object(e) !== e) throw TypeError("right-hand side of 'in' should be an object, got " + (e === null ? "null" : typeof e));
+				return e;
+			}(t) === e;
 		}, u = /* @__PURE__ */ new Map();
 		function d(e) {
 			e && o.push(s.bind(null, e));
@@ -126,13 +166,13 @@ function _(e, t, n, r, i, a) {
 		for (var f = 0; f < t.length; f++) {
 			var p = t[f];
 			if (Array.isArray(p)) {
-				var m = p[1], h = p[2], g = p.length > 3, _ = 16 & m, y = !!(8 & m), b = (m &= 7) == 0, S = h + "/" + y;
-				if (!b && !g) {
-					var C = u.get(S);
-					if (!0 === C || C === 3 && m !== 4 || C === 4 && m !== 3) throw Error("Attempted to decorate a public method/accessor that has the same name as a previously decorated public method/accessor. This is not currently supported by the decorators plugin. Property name was: " + h);
-					u.set(S, !(m > 2) || m);
+				var m = p[1], h = p[2], _ = p.length > 3, v = 16 & m, y = !!(8 & m), b = (m &= 7) == 0, x = h + "/" + y;
+				if (!b && !_) {
+					var S = u.get(x);
+					if (!0 === S || S === 3 && m !== 4 || S === 4 && m !== 3) throw Error("Attempted to decorate a public method/accessor that has the same name as a previously decorated public method/accessor. This is not currently supported by the decorators plugin. Property name was: " + h);
+					u.set(x, !(m > 2) || m);
 				}
-				l(y ? e : e.prototype, p, _, g ? "#" + h : v(h), m, r, y ? a ||= [] : i ||= [], o, y, g, b, m === 1, y && g ? c : n);
+				l(y ? e : e.prototype, p, v, _ ? "#" + h : g(h), m, r, y ? a ||= [] : i ||= [], o, y, _, b, m === 1, y && _ ? c : n);
 			}
 		}
 		return d(i), d(a), o;
@@ -144,54 +184,11 @@ function _(e, t, n, r, i, a) {
 			return n.length && [u(l(e, [n], r, e.name, 5, f, t), f), s.bind(null, t, e)];
 		}
 	};
-}
-function v(e) {
-	var t = y(e, "string");
-	return typeof t == "symbol" ? t : t + "";
-}
-function y(e, t) {
-	if (typeof e != "object" && typeof e != "function" || !e) return e;
-	for (var n, r, i = y.call, a = typeof Symbol < "u" && (n = e[Symbol.toPrimitive]) != null, o = a ? 1 : 2; o--;) if ((a || typeof (n = t === "string" == !o ? e.valueOf : e.toString) == "function") && (typeof (r = a ? i.call(n, e, t || "default") : i.call(n, e)) != "object" && typeof r != "function" || !r)) return r;
-	throw TypeError(a ? "@@toPrimitive must return a primitive value." : "Cannot convert object to primitive value");
-}
-function b(e, t, n) {
-	typeof t == "symbol" && (t = (t = t.description) === void 0 ? "" : "[" + t + "]");
-	try {
-		Object.defineProperty(e, "name", {
-			configurable: !0,
-			value: n ? n + " " + t : t
-		});
-	} catch {}
-	return e;
-}
-function x(e) {
-	if (Object(e) !== e) throw TypeError("right-hand side of 'in' should be an object, got " + (e === null ? "null" : typeof e));
-	return e;
-}
-var S = /*#__PURE__*/ new WeakMap();
-u = (c = i({
-	context: n,
-	subscribe: !0
-}), "dialogTrait");
-var C = class extends (a = r) {
-	get context() {
-		return h(S, this);
-	}
-	set context(e) {
-		m(S, this, e);
-	}
-	constructor() {
-		super(), p(this, u, void s(this)), d(this, S, l(this, t)), this.dialogTrait = this.addTrait(new e(this, { getContext: () => this.context }));
-	}
-	close(e) {
-		this.dialogTrait.close(e);
-	}
-};
-o = C, [l, s] = _(o, [[
+}(o, [[
 	c,
 	1,
 	"context"
 ]], [], 0, void 0, a).e;
-export { C as default };
+export { b as default };
 
 //# sourceMappingURL=DialogComponent.esm.js.map
