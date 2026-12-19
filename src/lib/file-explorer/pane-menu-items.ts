@@ -27,12 +27,12 @@ export type PaneMenuPreparation = {
   iconOverrides?: Record<string, PaneIconResolver>
 }
 
-async function resolvePaneIcon (
+export async function resolvePaneIcon (
   pane: PaneMenuPane,
   subject: NamedNode,
   context: DataBrowserContext,
-  override: PaneIconResolver | undefined
-) {
+  override?: PaneIconResolver
+): Promise<PaneMenuIcon | undefined> {
   if (override) return override(subject, context)
   return typeof pane.icon === 'function'
     ? pane.icon(subject, context)
