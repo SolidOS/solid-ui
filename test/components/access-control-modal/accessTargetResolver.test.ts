@@ -33,7 +33,7 @@ describe('access-control target resolver', () => {
         subjectValue: 'https://example.test/groups/team.ttl#this'
       })
     const loadSpy = vi.spyOn(solidLogicSingleton.store.fetcher, 'load')
-        .mockResolvedValueOnce([])
+      .mockResolvedValueOnce([])
 
     await expect(resolveAccessTarget(
       'https://example.test/groups/team.ttl#this',
@@ -118,7 +118,7 @@ describe('access-control target resolver', () => {
     loadSpy.mockRestore()
   })
 
-  it('keeps directory entries whose WebID profile is not readable', async () => {
+  it('filters directory entries whose WebID profile is not readable', async () => {
     const directorySearchSpy = vi.spyOn(solidLogicSingleton.directory, 'search').mockResolvedValue([{
       kind: 'person',
       uri: 'https://private-contact.example/profile#me',
@@ -131,14 +131,8 @@ describe('access-control target resolver', () => {
       .mockRejectedValue(new Error('profile is not readable'))
 
     try {
-      await expect(accessPrincipalOptionsProvider('private contact')).resolves.toEqual([
-        expect.objectContaining({
-          label: 'Private Contact',
-          value: 'https://private-contact.example/profile#me',
-          subjectType: 'agent'
-        })
-      ])
-      expect(classifySpy).not.toHaveBeenCalled()
+      await expect(accessPrincipalOptionsProvider('private contact')).resolves.toEqual([])
+      expect(classifySpy).toHaveBeenCalledWith('https://private-contact.example/profile#me')
     } finally {
       directorySearchSpy.mockRestore()
       classifySpy.mockRestore()
@@ -164,6 +158,13 @@ describe('access-control target resolver', () => {
         sources: ['friends']
       }
     ])
+    const classifySpy = vi.spyOn(solidLogicSingleton.acl, 'classifyAccessControlSubject')
+      .mockResolvedValue({
+        kind: 'agent',
+        subjectValue: 'https://shared-contact.example/profile#me'
+      })
+    const loadSpy = vi.spyOn(solidLogicSingleton.store.fetcher, 'load')
+      .mockResolvedValue([])
 
     try {
       await expect(accessPrincipalOptionsProvider('shared contact')).resolves.toEqual([
@@ -175,6 +176,8 @@ describe('access-control target resolver', () => {
       ])
     } finally {
       directorySearchSpy.mockRestore()
+      classifySpy.mockRestore()
+      loadSpy.mockRestore()
     }
   })
 })
