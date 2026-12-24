@@ -1,14 +1,14 @@
-import { label as e } from "../../utils/label.esm.js";
-import { sym as t } from "rdflib";
+import { label as c } from "../../utils/label.esm.js";
+import { sym as o } from "rdflib";
 import "../../lib/components/index.esm.js";
 import "../../utils/index.esm.js";
-import { makeDraggable as n } from "../../widgets/dragAndDrop.esm.js";
-import { customElement as r } from "../../lib/components/decorators.esm.js";
+import { makeDraggable as s } from "../../widgets/dragAndDrop.esm.js";
+import { customElement as e } from "../../lib/components/decorators.esm.js";
 import i from "../../lib/components/web-component/WebComponent.esm.js";
 import "../../widgets/index.esm.js";
-import { DEFAULT_FILE_EXPLORER_CONTEXT as a, fileExplorerContext as o } from "../../lib/file-explorer/context.esm.js";
+import { DEFAULT_FILE_EXPLORER_CONTEXT as a, fileExplorerContext as t } from "../../lib/file-explorer/context.esm.js";
 import "../button/index.esm.js";
-import { property as s, query as c, state as l } from "lit/decorators.js";
+import { property as n, query as r, state as l } from "lit/decorators.js";
 import { html as u } from "lit";
 import { consume as d } from "@lit/context";
 import "../../_virtual/~icons/lucide/globe.esm.js";
@@ -65,12 +65,12 @@ function Q(e, t, n) {
 function ee(e) {
 	return e;
 }
-O = [r("solid-ui-file-explorer-header-summary")];
+O = [e("solid-ui-file-explorer-header-summary")];
 var $;
 new (U = (y = /*#__PURE__*/ new WeakMap(), b = /*#__PURE__*/ new WeakMap(), x = /*#__PURE__*/ new WeakMap(), S = /*#__PURE__*/ new WeakMap(), C = /*#__PURE__*/ new WeakMap(), w = /*#__PURE__*/ new WeakMap(), T = /*#__PURE__*/ new WeakMap(), W = (k = d({
-	context: o,
+	context: t,
 	subscribe: !0
-}), j = s({ attribute: !1 }), N = s({ attribute: !1 }), F = s({ type: Boolean }), L = s({ attribute: !1 }), z = l(), V = c("h1"), "_draggableSubjectUri"), v = class extends (g = i) {
+}), j = n({ attribute: !1 }), N = n({ attribute: !1 }), F = n({ type: Boolean }), L = n({ attribute: !1 }), z = l(), V = r("h1"), "_draggableSubjectUri"), v = class extends (g = i) {
 	constructor(...e) {
 		super(...e), Y(this, W, void E(this)), Y(this, "_paneIconGeneration", 0), G(this, y, A(this, a)), G(this, b, M(this)), G(this, x, P(this)), G(this, S, I(this, !0)), G(this, C, R(this, {
 			modified: void 0,
@@ -140,7 +140,7 @@ new (U = (y = /*#__PURE__*/ new WeakMap(), b = /*#__PURE__*/ new WeakMap(), x = 
 		}
 	}
 	updated() {
-		this.titleHeading && this.fileExplorerContext?.subjectUri && this._draggableSubjectUri !== this.fileExplorerContext.subjectUri && (n(this.titleHeading, t(this.fileExplorerContext.subjectUri)), this._draggableSubjectUri = this.fileExplorerContext.subjectUri);
+		this.titleHeading && this.fileExplorerContext?.subjectUri && this._draggableSubjectUri !== this.fileExplorerContext.subjectUri && (s(this.titleHeading, o(this.fileExplorerContext.subjectUri)), this._draggableSubjectUri = this.fileExplorerContext.subjectUri);
 	}
 	async resolvePaneIcon(e, t) {
 		try {
@@ -177,7 +177,7 @@ new (U = (y = /*#__PURE__*/ new WeakMap(), b = /*#__PURE__*/ new WeakMap(), x = 
     `;
 	}
 	render() {
-		let n = this.fileExplorerContext?.subjectUri ? t(this.fileExplorerContext.subjectUri) : void 0, r = n ? e(n) : "", i = this.responseMetadata.isPublic, a = m(this.fileExplorerContext?.store, this.fileExplorerContext?.subjectUri);
+		let e = this.fileExplorerContext?.subjectUri ? o(this.fileExplorerContext.subjectUri) : void 0, t = e ? c(e) : "", n = this.responseMetadata.isPublic, r = m(this.fileExplorerContext?.store, this.fileExplorerContext?.subjectUri);
 		return u`
       <div class="file-explorer-header-summary">
         ${this.showBack ? u`
@@ -193,7 +193,7 @@ new (U = (y = /*#__PURE__*/ new WeakMap(), b = /*#__PURE__*/ new WeakMap(), x = 
         <span class="pane-icon">
           ${this.resolvedPaneIcon ? u`<img src=${this.resolvedPaneIcon} alt="" />` : ""}
         </span>
-        ${a ? this.renderContainerResourceHeader(r, i) : this.renderResourceHeader(r, i)}
+        ${r ? this.renderContainerResourceHeader(t, n) : this.renderResourceHeader(t, n)}
       </div>
       </div>
     `;

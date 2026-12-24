@@ -5,12 +5,7 @@ import { authSession as r, authn as i, reloadOnIdentityReplaced as a, solidLogic
 import "../dialogs/index.esm.js";
 import s from "../../components/login-modal/index.esm.js";
 // src/lib/auth/SolidAuth.ts
-var c = "https://solidproject.org/get_a_pod";
-function l(e) {
-	let n = o.store, r = n.sym(e), i = n.any(r, t.sioc("avatar")) || n.any(r, t.foaf("img")) || n.any(r, t.vcard("logo")) || n.any(r, t.vcard("hasPhoto")) || n.any(r, t.vcard("photo")) || n.any(r, t.foaf("depiction"));
-	return i ? i.value : void 0;
-}
-var u = class {
+var c = "https://solidproject.org/get_a_pod", l = class {
 	signupUrl;
 	_initialized = !1;
 	profileLoaded = !1;
@@ -32,10 +27,13 @@ var u = class {
 		return this._initialized;
 	}
 	get account() {
-		let t = r.webId ?? r.info?.webId;
-		if (!(r.isActive ?? r.info?.isLoggedIn ?? !!t) || !t) return null;
-		let n = l(t);
-		return new e(t, n);
+		let n = r.webId ?? r.info?.webId;
+		if (!(r.isActive ?? r.info?.isLoggedIn ?? !!n) || !n) return null;
+		let i = function(e) {
+			let n = o.store, r = n.sym(e), i = n.any(r, t.sioc("avatar")) || n.any(r, t.foaf("img")) || n.any(r, t.vcard("logo")) || n.any(r, t.vcard("hasPhoto")) || n.any(r, t.vcard("photo")) || n.any(r, t.foaf("depiction"));
+			return i ? i.value : void 0;
+		}(n);
+		return new e(n, i);
 	}
 	async login(e) {
 		if (!e) {
@@ -63,6 +61,6 @@ var u = class {
 		};
 	}
 };
-export { c as DEFAULT_SIGNUP_URL, u as default };
+export { c as DEFAULT_SIGNUP_URL, l as default };
 
 //# sourceMappingURL=SolidAuth.esm.js.map

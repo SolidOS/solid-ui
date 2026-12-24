@@ -1,8 +1,8 @@
 import "../../lib/components/index.esm.js";
 import { customElement as e } from "../../lib/components/decorators.esm.js";
-import t from "../../lib/components/web-component/WebComponent.esm.js";
-import { html as n, nothing as r } from "lit";
-import { property as i, query as a, state as o } from "lit/decorators.js";
+import i from "../../lib/components/web-component/WebComponent.esm.js";
+import { html as a, nothing as o } from "lit";
+import { property as t, query as n, state as r } from "lit/decorators.js";
 import { ACCESS_ROLES as s, PUBLIC_ACCESS_ROLES as c } from "solid-logic";
 import { error as l } from "../../lib/debug.esm.js";
 import "../../_virtual/~icons/lucide/link.esm.js";
@@ -67,7 +67,7 @@ function Q(e) {
 }
 ee = [e("solid-ui-access-control-general-access")];
 var $;
-new (tt = (g = /*#__PURE__*/ new WeakMap(), _ = /*#__PURE__*/ new WeakMap(), v = /*#__PURE__*/ new WeakMap(), y = /*#__PURE__*/ new WeakMap(), b = /*#__PURE__*/ new WeakMap(), x = /*#__PURE__*/ new WeakMap(), S = /*#__PURE__*/ new WeakMap(), C = /*#__PURE__*/ new WeakMap(), w = /*#__PURE__*/ new WeakMap(), T = /*#__PURE__*/ new WeakMap(), E = /*#__PURE__*/ new WeakMap(), D = /*#__PURE__*/ new WeakMap(), O = /*#__PURE__*/ new WeakMap(), k = /*#__PURE__*/ new WeakMap(), nt = (te = i({ attribute: !1 }), re = i({ attribute: !1 }), ie = i({ attribute: !1 }), oe = i({ type: Boolean }), P = i({ type: Boolean }), I = i({ type: Boolean }), R = i({ reflect: !0 }), B = i({ attribute: !1 }), H = i({ attribute: !1 }), W = i({ attribute: !1 }), K = i({ attribute: !1 }), se = o(), le = o(), de = a(".access-grants-general-info-dialog"), "subjectUri"), h = class extends (p = t) {
+new (tt = (g = /*#__PURE__*/ new WeakMap(), _ = /*#__PURE__*/ new WeakMap(), v = /*#__PURE__*/ new WeakMap(), y = /*#__PURE__*/ new WeakMap(), b = /*#__PURE__*/ new WeakMap(), x = /*#__PURE__*/ new WeakMap(), S = /*#__PURE__*/ new WeakMap(), C = /*#__PURE__*/ new WeakMap(), w = /*#__PURE__*/ new WeakMap(), T = /*#__PURE__*/ new WeakMap(), E = /*#__PURE__*/ new WeakMap(), D = /*#__PURE__*/ new WeakMap(), O = /*#__PURE__*/ new WeakMap(), k = /*#__PURE__*/ new WeakMap(), nt = (te = t({ attribute: !1 }), re = t({ attribute: !1 }), ie = t({ attribute: !1 }), oe = t({ type: Boolean }), P = t({ type: Boolean }), I = t({ type: Boolean }), R = t({ reflect: !0 }), B = t({ attribute: !1 }), H = t({ attribute: !1 }), W = t({ attribute: !1 }), K = t({ attribute: !1 }), se = r(), le = r(), de = n(".access-grants-general-info-dialog"), "subjectUri"), h = class extends (p = i) {
 	constructor(...e) {
 		super(...e), J(this, g, (A(this), ne(this, void 0))), J(this, _, M(this, "No Access")), J(this, v, ae(this, "No Access")), J(this, y, N(this, !1)), J(this, b, F(this, !1)), J(this, x, L(this, !1)), J(this, S, z(this, "desktop")), J(this, C, V(this, "folder+contents")), J(this, w, U(this, "folder+contents")), J(this, T, G(this, [])), J(this, E, q(this, [])), J(this, D, ce(this, "")), J(this, O, ue(this, "general-access-info-authenticated")), Z(this, "informationAnchor", void 0), J(this, k, et(this, null));
 	}
@@ -195,19 +195,19 @@ new (tt = (g = /*#__PURE__*/ new WeakMap(), _ = /*#__PURE__*/ new WeakMap(), v =
 	}
 	renderAuthenticatedRoleOptions(e = []) {
 		let t = new Set(e.map((e) => d(e)).filter((e) => e === "Owner" || e === "Admin"));
-		return s.filter((e) => e !== "Owner" && e !== "Admin" || t.has(e)).map((e) => n`
+		return s.filter((e) => e !== "Owner" && e !== "Admin" || t.has(e)).map((e) => a`
       <solid-ui-combobox-option value=${e}>${e}</solid-ui-combobox-option>
     `);
 	}
 	renderPublicRoleOptions() {
-		return c.map((e) => n`
+		return c.map((e) => a`
       <solid-ui-combobox-option value=${e}>${e}</solid-ui-combobox-option>
     `);
 	}
-	renderAuthenticatedModeSelector(e, t, r, i = []) {
+	renderAuthenticatedModeSelector(e, t, n, r = []) {
 		if (t === "Mixed permissions") {
-			let e = f(i);
-			return n`
+			let e = f(r);
+			return a`
         <span
           class="access-role-readonly"
           role="status"
@@ -218,23 +218,23 @@ new (tt = (g = /*#__PURE__*/ new WeakMap(), _ = /*#__PURE__*/ new WeakMap(), v =
         </span>
       `;
 		}
-		return n`
+		return a`
       <solid-ui-combobox
         class="access-role-select access-role-select--compact access-role-select--general access-grants-role access-grants-role--editable access-role-select--authenticated"
-        label=${`Access role for logged-in users (${Q(r)})`}
+        label=${`Access role for logged-in users (${Q(n)})`}
         .srOnlyLabel=${!0}
         .disabled=${this.disabled}
         .value=${t}
         @change=${(t) => this.onAuthenticatedRoleChange(e, t)}
       >
-        ${this.renderAuthenticatedRoleOptions(i)}
+        ${this.renderAuthenticatedRoleOptions(r)}
       </solid-ui-combobox>
     `;
 	}
-	renderPublicModeSelector(e, t, r, i = []) {
+	renderPublicModeSelector(e, t, n, r = []) {
 		if (t === "Mixed permissions") {
-			let e = f(i);
-			return n`
+			let e = f(r);
+			return a`
         <span
           class="access-role-readonly"
           role="status"
@@ -245,10 +245,10 @@ new (tt = (g = /*#__PURE__*/ new WeakMap(), _ = /*#__PURE__*/ new WeakMap(), v =
         </span>
       `;
 		}
-		return n`
+		return a`
       <solid-ui-combobox
         class="access-role-select access-role-select--compact access-role-select--general access-grants-role access-grants-role--editable access-role-select--public"
-        label=${`Access role for anyone with the link (${Q(r)})`}
+        label=${`Access role for anyone with the link (${Q(n)})`}
         .srOnlyLabel=${!0}
         .disabled=${this.disabled}
         .value=${t}
@@ -259,10 +259,10 @@ new (tt = (g = /*#__PURE__*/ new WeakMap(), _ = /*#__PURE__*/ new WeakMap(), v =
     `;
 	}
 	renderGeneralAccessIcon(e) {
-		return n`
+		return a`
       <div class="access-grants-general-share-icon">
         <div class="access-grants-general-share-icon-inner">
-          ${e === "authenticated" ? n`<icon-lucide-globe-lock class="access-grants-general-share-icon-image"></icon-lucide-globe-lock>` : n`<icon-lucide-globe class="access-grants-general-share-icon-image"></icon-lucide-globe>`}
+          ${e === "authenticated" ? a`<icon-lucide-globe-lock class="access-grants-general-share-icon-image"></icon-lucide-globe-lock>` : a`<icon-lucide-globe class="access-grants-general-share-icon-image"></icon-lucide-globe>`}
         </div>
       </div>
     `;
@@ -281,21 +281,21 @@ new (tt = (g = /*#__PURE__*/ new WeakMap(), _ = /*#__PURE__*/ new WeakMap(), v =
 			composed: !0
 		}));
 	}
-	renderScopeSelector(e, t, i) {
-		return this.showContainerScope ? n`
+	renderScopeSelector(e, t, n) {
+		return this.showContainerScope ? a`
         <solid-ui-combobox
           class="access-scope-select access-scope-select--compact"
-          label=${`Access scope for ${e === "authenticated" ? "logged-in users" : "anyone with the link"} (${Q(i)})`}
+          label=${`Access scope for ${e === "authenticated" ? "logged-in users" : "anyone with the link"} (${Q(n)})`}
           .srOnlyLabel=${!0}
           .disabled=${this.disabled || (e === "authenticated" ? this.authenticatedAccessEntries : this.publicAccessEntries).some((e) => e.role === "Mixed permissions")}
-          .value=${i}
+          .value=${n}
           @change=${(n) => this.onScopeChange(e, t, n)}
         >
           <solid-ui-combobox-option value="folder+contents">Folder And Contents</solid-ui-combobox-option>
           <solid-ui-combobox-option value="folder">Folder Only</solid-ui-combobox-option>
           <solid-ui-combobox-option value="contents">Contents Only</solid-ui-combobox-option>
         </solid-ui-combobox>
-      ` : r;
+      ` : o;
 	}
 	showInformation(e, t) {
 		this.informationMessage = e, this.informationAnchor = t.currentTarget instanceof HTMLElement ? t.currentTarget : void 0, this.informationTriggerId = this.informationAnchor?.id ?? this.informationTriggerId, this.updateComplete.then(() => {
@@ -312,7 +312,7 @@ new (tt = (g = /*#__PURE__*/ new WeakMap(), _ = /*#__PURE__*/ new WeakMap(), v =
 		e.stopPropagation(), this.informationDialog?.close();
 	}
 	renderGeneralShareRow(e) {
-		return n`
+		return a`
       <div class="access-grants-general-share">
         <div class="access-grants-general-share-content">
           ${this.renderGeneralAccessIcon(e.variant)}
@@ -334,10 +334,10 @@ new (tt = (g = /*#__PURE__*/ new WeakMap(), _ = /*#__PURE__*/ new WeakMap(), v =
           </div>
         </div>
         <div class="access-grants-general-share-entries">
-          ${e.entries.map((t, r) => n`
+          ${e.entries.map((t, n) => a`
             <div class="access-grants-general-share-entry">
-              ${this.renderScopeSelector(e.variant, r, t.scope)}
-              ${e.variant === "authenticated" ? this.renderAuthenticatedModeSelector(r, t.role, t.scope, t.authorizations) : this.renderPublicModeSelector(r, t.role, t.scope, t.authorizations)}
+              ${this.renderScopeSelector(e.variant, n, t.scope)}
+              ${e.variant === "authenticated" ? this.renderAuthenticatedModeSelector(n, t.role, t.scope, t.authorizations) : this.renderPublicModeSelector(n, t.role, t.scope, t.authorizations)}
             </div>
           `)}
         </div>
@@ -345,7 +345,7 @@ new (tt = (g = /*#__PURE__*/ new WeakMap(), _ = /*#__PURE__*/ new WeakMap(), v =
     `;
 	}
 	render() {
-		return n`
+		return a`
       <section class="access-grants-general" aria-labelledby="general-access-heading">
         <div class="access-grants-general-header">
           <h2 id="general-access-heading">General Access</h2>

@@ -1,15 +1,15 @@
 import { customElement as e } from "../../lib/components/decorators.esm.js";
-import t from "../../lib/components/dialog-component/DialogComponent.esm.js";
+import i from "../../lib/components/dialog-component/DialogComponent.esm.js";
 import "../../lib/components/index.esm.js";
-import { html as n, nothing as r } from "lit";
-import { property as i, state as a } from "lit/decorators.js";
+import { html as a, nothing as c } from "lit";
+import { property as t, state as n } from "lit/decorators.js";
 import "../button/index.esm.js";
 import "../dialog/index.esm.js";
 import "../dialog-content/index.esm.js";
 import "../dialog-footer/index.esm.js";
 import o from "./PhotoCaptureModal.styles.css.esm.js";
 // src/components/photo-capture-modal/PhotoCaptureModal.ts
-var s, c, l, u, d, f, p, m, h, g, _, v, y, b, x, S, C, w, T, E, D, O, k, A, j, ee, te, ne, re, ie, M, ae, N, P, F, I, L, R, z, B, V, H, U, W, G, K, q, oe, se, J, ce, le, ue, de, et, tt, nt, rt, it;
+var s, r, l, u, d, f, p, m, h, g, _, v, y, b, x, S, C, w, T, E, D, O, k, A, j, ee, te, ne, re, ie, M, ae, N, P, F, I, L, R, z, B, V, H, U, W, G, K, q, oe, se, J, ce, le, ue, de, et, tt, nt, rt, it;
 function Y(e, t, n) {
 	(function(e, t) {
 		if (t.has(e)) throw TypeError("Cannot initialize the same private elements twice on an object");
@@ -57,48 +57,48 @@ function lt(e) {
 }
 k = [e("solid-ui-photo-capture-modal")];
 var $;
-new (rt = (u = /*#__PURE__*/ new WeakMap(), d = /*#__PURE__*/ new WeakMap(), f = /*#__PURE__*/ new WeakMap(), p = /*#__PURE__*/ new WeakMap(), m = /*#__PURE__*/ new WeakMap(), h = /*#__PURE__*/ new WeakMap(), g = /*#__PURE__*/ new WeakMap(), _ = /*#__PURE__*/ new WeakMap(), v = /*#__PURE__*/ new WeakMap(), y = /*#__PURE__*/ new WeakMap(), b = /*#__PURE__*/ new WeakMap(), x = /*#__PURE__*/ new WeakMap(), S = /*#__PURE__*/ new WeakMap(), C = /*#__PURE__*/ new WeakMap(), w = /*#__PURE__*/ new WeakMap(), T = /*#__PURE__*/ new WeakMap(), E = /*#__PURE__*/ new WeakMap(), it = (A = i({
+new (rt = (u = /*#__PURE__*/ new WeakMap(), d = /*#__PURE__*/ new WeakMap(), f = /*#__PURE__*/ new WeakMap(), p = /*#__PURE__*/ new WeakMap(), m = /*#__PURE__*/ new WeakMap(), h = /*#__PURE__*/ new WeakMap(), g = /*#__PURE__*/ new WeakMap(), _ = /*#__PURE__*/ new WeakMap(), v = /*#__PURE__*/ new WeakMap(), y = /*#__PURE__*/ new WeakMap(), b = /*#__PURE__*/ new WeakMap(), x = /*#__PURE__*/ new WeakMap(), S = /*#__PURE__*/ new WeakMap(), C = /*#__PURE__*/ new WeakMap(), w = /*#__PURE__*/ new WeakMap(), T = /*#__PURE__*/ new WeakMap(), E = /*#__PURE__*/ new WeakMap(), it = (A = t({
 	type: String,
 	reflect: !0
-}), ee = i({
+}), ee = t({
 	type: String,
 	reflect: !0
-}), ne = i({
+}), ne = t({
 	type: String,
 	reflect: !0
-}), ie = i({
+}), ie = t({
 	type: String,
 	reflect: !0
-}), ae = i({
+}), ae = t({
 	type: String,
 	reflect: !0
-}), P = i({
+}), P = t({
 	type: String,
 	attribute: "cancel-label",
 	reflect: !0
-}), I = i({
+}), I = t({
 	type: String,
 	attribute: "file-name-prefix",
 	reflect: !0
-}), R = i({ attribute: !1 }), B = i({
+}), R = t({ attribute: !1 }), B = t({
 	type: String,
 	reflect: !0
-}), H = i({
+}), H = t({
 	type: String,
 	attribute: "capture-format",
 	reflect: !0
-}), W = i({
+}), W = t({
 	type: Number,
 	attribute: "capture-quality"
-}), K = i({
+}), K = t({
 	type: Boolean,
 	attribute: "show-cancel-button",
 	reflect: !0
-}), oe = i({
+}), oe = t({
 	type: String,
 	attribute: "facing-mode",
 	reflect: !0
-}), J = a(), le = a(), de = a(), tt = a(), "name"), l = class extends (s = t) {
+}), J = n(), le = n(), de = n(), tt = n(), "name"), l = class extends (s = i) {
 	constructor(...e) {
 		super(...e), Y(this, u, (D(this), j(this, ""))), Y(this, d, te(this, "Take a photo")), Y(this, f, re(this, "Take Photo")), Y(this, p, M(this, "Use Photo")), Y(this, m, N(this, "Retake")), Y(this, h, F(this, "Cancel")), Y(this, g, L(this, "")), Y(this, _, z(this, void 0)), Y(this, v, V(this, "")), Y(this, y, U(this, "image/png")), Y(this, b, G(this, void 0)), Y(this, x, q(this, !0)), Y(this, S, se(this, "user")), Y(this, C, ce(this, "")), Y(this, w, ue(this, "")), Y(this, T, et(this, !1)), Y(this, E, nt(this, null)), Q(this, "stream", null);
 	}
@@ -224,19 +224,19 @@ new (rt = (u = /*#__PURE__*/ new WeakMap(), d = /*#__PURE__*/ new WeakMap(), f =
 		}
 	}
 	render() {
-		return n`
+		return a`
         <solid-ui-dialog title=${this.heading}>
             <solid-ui-dialog-content>
                 ${this.renderViewport()}
                 ${this.renderStatus()}
             </solid-ui-dialog-content>
             <solid-ui-dialog-footer>
-                ${this.showCancelButton ? n`<solid-ui-button variant="secondary" @click=${() => this.close()}>${this.cancelLabel}</solid-ui-button>` : r}
+                ${this.showCancelButton ? a`<solid-ui-button variant="secondary" @click=${() => this.close()}>${this.cancelLabel}</solid-ui-button>` : c}
 
-                ${this.value ? n`
+                ${this.value ? a`
                     <solid-ui-button @click=${this.onRetake}>${this.retakeLabel}</solid-ui-button>
                     <solid-ui-button @click=${this.onConfirm}>${this.confirmLabel}</solid-ui-button>
-                  ` : n`
+                  ` : a`
                     <solid-ui-button
                         ?disabled=${this.startingPreview || !this.stream}
                         @click=${this.onCapture}
@@ -249,11 +249,11 @@ new (rt = (u = /*#__PURE__*/ new WeakMap(), d = /*#__PURE__*/ new WeakMap(), f =
     `;
 	}
 	renderViewport() {
-		let e = this.previewUrl ? n`<img src="${this.previewUrl}" alt="Captured photo preview" />` : n`<video autoplay playsinline muted></video>`;
-		return n`<div class="viewport">${e}</div>`;
+		let e = this.previewUrl ? a`<img src="${this.previewUrl}" alt="Captured photo preview" />` : a`<video autoplay playsinline muted></video>`;
+		return a`<div class="viewport">${e}</div>`;
 	}
 	renderStatus() {
-		return this.errorMessage ? n`<div class="status error">${this.errorMessage}</div>` : this.startingPreview ? n`<div class="status">Opening camera…</div>` : this.value ? n`<div class="status">Review the photo before confirming it.</div>` : n`<div class="status">Preview the camera and take a photo when ready.</div>`;
+		return this.errorMessage ? a`<div class="status error">${this.errorMessage}</div>` : this.startingPreview ? a`<div class="status">Opening camera…</div>` : this.value ? a`<div class="status">Review the photo before confirming it.</div>` : a`<div class="status">Preview the camera and take a photo when ready.</div>`;
 	}
 	onRetake() {
 		this.clearValue(), this.queuePreviewStart();
@@ -538,11 +538,11 @@ new (rt = (u = /*#__PURE__*/ new WeakMap(), d = /*#__PURE__*/ new WeakMap(), f =
 		1,
 		"value"
 	]
-], k, 0, void 0, s), l), c = class extends lt {
+], k, 0, void 0, s), l), r = class extends lt {
 	constructor() {
 		super($), Q(this, "styles", o), O();
 	}
-}, Q(c, rt, void 0), c)();
+}, Q(r, rt, void 0), r)();
 export { $ as default };
 
 //# sourceMappingURL=PhotoCaptureModal.esm.js.map

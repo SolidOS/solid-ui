@@ -1,12 +1,12 @@
-import { allClassURIs as e, button as t, continueButton as n, deleteButtonWithCheck as r, linkButton as i, propertyTriage as a, removeButton as o } from "./buttons.esm.js";
+import { allClassURIs as l, button as _, continueButton as x, deleteButtonWithCheck as ee, linkButton as i, propertyTriage as a, removeButton as o } from "./buttons.esm.js";
 import { fieldParams as s } from "./forms/fieldParams.esm.js";
 import { label as c } from "../utils/label.esm.js";
-import { field as l, fieldFunction as u, mostSpecificClassURI as d } from "./forms/fieldFunction.esm.js";
+import { field as e, fieldFunction as u, mostSpecificClassURI as d } from "./forms/fieldFunction.esm.js";
 import { setFieldStyle as f } from "./forms/formStyle.esm.js";
 import { error as p, log as m, warn as h } from "../lib/debug.esm.js";
 import { errorMessageBlock as g } from "./error.esm.js";
-import { basicField as _, fieldLabel as v, fieldStore as y, renderNameValuePair as b } from "./forms/basic.esm.js";
-import { autocompleteField as x } from "./forms/autocomplete/autocompleteField.esm.js";
+import { basicField as t, fieldLabel as v, fieldStore as y, renderNameValuePair as b } from "./forms/basic.esm.js";
+import { autocompleteField as n } from "./forms/autocomplete/autocompleteField.esm.js";
 import { style as S } from "../lib/style.esm.js";
 import C from "../lib/styleConstants.esm.js";
 import { icons as w } from "../lib/iconBase.esm.js";
@@ -20,7 +20,6 @@ import "./index.esm.js";
 import "../components/error-state/index.esm.js";
 // src/widgets/forms.js
 var N = "✓", P = "✕", F = "-", I = k;
-l[D.ui("AutocompleteField").uri] = x;
 function L(e, t, n, r, i, a, o) {
 	let s = a.children;
 	for (let c = 0; c < o.length; c++) {
@@ -31,7 +30,23 @@ function L(e, t, n, r, i, a, o) {
 		}
 	}
 }
-l[D.ui("Form").uri] = l[D.ui("Group").uri] = function(e, t, n, r, i, a, o) {
+function R(e, t, n, r, i, a, o, s) {
+	let l = D.ui, u = k, d = u.any(i, l("property"));
+	if (!d) {
+		let n = g(e, "No property to boolean field: " + i);
+		return t && t.appendChild(n), n;
+	}
+	let f = u.any(i, l("label"));
+	f ||= c(d, !0), a = y(r, d, a);
+	let p = u.any(r, d);
+	p === void 0 && (p = !1);
+	let m = O.st(r, d, !0, a), h = O.st(r, d, !1, a), _ = X(e, u, f, h, m, i, a, s);
+	return t && t.appendChild(_), _;
+}
+function z(e, t, n, r, i, a, o) {
+	u(e, i)(e, t, n, r, i, a, o);
+}
+e[D.ui("AutocompleteField").uri] = n, e[D.ui("Form").uri] = e[D.ui("Group").uri] = function(e, t, n, r, i, a, o) {
 	let s = e.createElement("div"), c = D.ui;
 	if (t && t.appendChild(s), !i) return;
 	let l = r.toNT() + "|" + i.toNT();
@@ -54,7 +69,7 @@ l[D.ui("Form").uri] = l[D.ui("Group").uri] = function(e, t, n, r, i, a, o) {
 		}));
 	}
 	return s;
-}, l[D.ui("Options").uri] = function(e, t, n, r, i, a, o) {
+}, e[D.ui("Options").uri] = function(e, t, n, r, i, a, o) {
 	let s = k, c = e.createElement("div"), l = i.doc ? i.doc() : null, u = D.ui;
 	t && t.appendChild(c);
 	let d = s.any(i, u("dependingOn"));
@@ -69,134 +84,134 @@ l[D.ui("Form").uri] = l[D.ui("Group").uri] = function(e, t, n, r, i, a, o) {
 		}
 		if (h) {
 			let t = s.the(d, u("use"));
-			if (t) V(e, c, n, r, t, a, o);
+			if (t) B(e, c, n, r, t, a, o);
 			else return c.appendChild(g(e, "No \"use\" part for case in form " + i)), c;
 			break;
 		}
 	}
 	return c;
-}, l[D.ui("Multiple").uri] = function(e, n, i, a, o, s, l) {
-	function d(e) {
+}, e[D.ui("Multiple").uri] = function(e, t, n, r, i, a, o) {
+	function s(e) {
 		return e.map((e) => e.toString().slice(-7)).join(", ");
 	}
-	async function f() {
-		let t = Z(s);
-		if (E) z(), L.elements.push(t), await B();
+	async function l() {
+		let t = Z(a);
+		if (S) L(), F.elements.push(t), await R();
 		else {
-			let n = M ? [O.st(t, A, a, s)] : [O.st(a, A, t, s)];
+			let n = E ? [O.st(t, C, r, a)] : [O.st(r, C, t, a)];
 			try {
-				await v.updater.update([], n);
+				await h.updater.update([], n);
 			} catch (t) {
 				let n = "Error adding to unordered multiple: " + t;
-				b.appendChild(g(e, n)), p(n);
+				y.appendChild(g(e, n)), p(n);
 			}
-			V();
+			z();
 		}
 	}
-	function h(n) {
-		async function o(e, t) {
-			m("pre move: " + d(L.elements));
+	function d(t) {
+		async function i(e, n) {
+			m("pre move: " + s(F.elements));
 			let r = 0;
-			for (; r < L.elements.length && !L.elements[r].sameTerm(n); r++);
-			if (r === L.elements.length && alert("list move: not found element for " + n), t) {
+			for (; r < F.elements.length && !F.elements[r].sameTerm(t); r++);
+			if (r === F.elements.length && alert("list move: not found element for " + t), n) {
 				if (r === 0) {
 					alert("@@ boop - already at top   -temp message");
 					return;
 				}
-				L.elements.splice(r - 1, 2, L.elements[r], L.elements[r - 1]);
+				F.elements.splice(r - 1, 2, F.elements[r], F.elements[r - 1]);
 			} else {
-				if (r === L.elements.length - 1) {
+				if (r === F.elements.length - 1) {
 					alert("@@ boop - already at bottom   -temp message");
 					return;
 				}
-				L.elements.splice(r, 2, L.elements[r + 1], L.elements[r]);
+				F.elements.splice(r, 2, F.elements[r + 1], F.elements[r]);
 			}
-			await B();
+			await R();
 		}
-		T("Multiple: render object: " + n);
-		let c = u(e, F)(e, null, i, n, F, s, function(e, t) {
-			m(`Item done callback for item ${n.toString()}`), e || p("  Item done callback: Error: " + t), l(e, t);
+		T("Multiple: render object: " + t);
+		let c = u(e, N)(e, null, n, t, N, a, function(e, n) {
+			m(`Item done callback for item ${t.toString()}`), e || p("  Item done callback: Error: " + n), o(e, n);
 		});
-		if (c.subject = n, v.updater.editable(s.uri) && (r(e, c, N, async function() {
-			if (E) {
-				m("pre delete: " + d(L.elements));
-				for (let e = 0; e < L.elements.length; e++) if (L.elements[e].sameTerm(n)) {
-					L.elements.splice(e, 1), await B();
+		if (c.subject = t, h.updater.editable(a.uri) && (ee(e, c, A, async function() {
+			if (S) {
+				m("pre delete: " + s(F.elements));
+				for (let e = 0; e < F.elements.length; e++) if (F.elements[e].sameTerm(t)) {
+					F.elements.splice(e, 1), await R();
 					return;
 				}
-			} else if (v.holds(a, A, n, s)) {
-				let t = [O.st(a, A, n, s)];
-				v.updater.update(t, [], function(t, n, r) {
-					n ? I.removeChild(c) : I.appendChild(function(e, t, n) {
+			} else if (h.holds(r, C, t, a)) {
+				let n = [O.st(r, C, t, a)];
+				h.updater.update(n, [], function(t, n, r) {
+					n ? P.removeChild(c) : P.appendChild(function(e, t, n) {
 						let r = e.createElement("solid-ui-error-state");
 						return r.title = t, r.message = String(n), r.addEventListener("close", () => r.remove()), r;
 					}(e, "Unable to remove item", "The item could not be removed from the remote store: " + r));
 				});
 			}
-		}), E)) {
-			let n = e.createElement("div");
-			n.style.display = "grid", n.style.gridTemplateColumns = "auto 3em", n.style.gridTemplateRows = "50% 50%";
-			let r = t(e, w.iconBase + "noun_1369237.svg", "Move Up", async (e) => o(e, !0)), i = t(e, w.iconBase + "noun_1369241.svg", "Move Down", async (e) => o(e, !1)), a = e.createElement("div");
-			return a.appendChild(c), n.appendChild(a), n.appendChild(r), n.appendChild(i), r.style.gridColumn = 2, i.style.gridColumn = 2, r.style.gridRow = 1, i.style.padding = "0em", r.style.padding = "0em", i.style.gridRow = 2, a.style.gridColumn = 1, a.style.gridRowStart = "span 2", n;
+		}), S)) {
+			let t = e.createElement("div");
+			t.style.display = "grid", t.style.gridTemplateColumns = "auto 3em", t.style.gridTemplateRows = "50% 50%";
+			let n = _(e, w.iconBase + "noun_1369237.svg", "Move Up", async (e) => i(e, !0)), r = _(e, w.iconBase + "noun_1369241.svg", "Move Down", async (e) => i(e, !1)), a = e.createElement("div");
+			return a.appendChild(c), t.appendChild(a), t.appendChild(n), t.appendChild(r), n.style.gridColumn = 2, r.style.gridColumn = 2, n.style.gridRow = 1, r.style.padding = "0em", n.style.padding = "0em", r.style.gridRow = 2, a.style.gridColumn = 1, a.style.gridRowStart = "span 2", t;
 		}
 		return c;
 	}
-	let _ = w.iconBase + "noun_19460_green.svg", v = k, y = o.doc ? o.doc() : null, b = e.createElement("div"), x = b, S = D.ui;
-	n && n.appendChild(b);
-	let C = v.any(o, S("ordered")), E = C ? O.Node.toJS(C) : !1, A = v.any(o, S("property")), M = v.anyJS(o, S("reverse"), null, y);
-	if (!A) return b.appendChild(g(e, "No property to multiple: " + o)), x;
-	let N = v.any(o, S("label"));
-	N ||= c(A);
-	let P = v.any(o, S("min"));
-	P = P ? 0 + P.value : 0;
-	let F = v.any(o, S("part"));
-	if (!F) return b.appendChild(g(e, "No part to multiple: " + o)), x;
-	let I = b.appendChild(e.createElement("div"));
-	I.style.display = "flex", I.style.flexDirection = "column";
-	let L, R;
-	if (R = M ? v.any(null, A, a, s) : v.any(a, A, null, s), E ? (L = M ? v.any(null, A, a, s) : v.any(a, A, null, s), R = L ? L.elements : []) : (R = M ? v.each(null, A, a, s) : v.each(a, A, null, s), L = null), v.updater.editable(s.uri)) {
-		let t = b.appendChild(e.createElement("div"));
+	let f = w.iconBase + "noun_19460_green.svg", h = k, v = i.doc ? i.doc() : null, y = e.createElement("div"), b = D.ui;
+	t && t.appendChild(y);
+	let x = h.any(i, b("ordered")), S = x ? O.Node.toJS(x) : !1, C = h.any(i, b("property")), E = h.anyJS(i, b("reverse"), null, v);
+	if (!C) return y.appendChild(g(e, "No property to multiple: " + i)), y;
+	let A = h.any(i, b("label"));
+	A ||= c(C);
+	let M = h.any(i, b("min"));
+	M = M ? 0 + M.value : 0;
+	let N = h.any(i, b("part"));
+	if (!N) return y.appendChild(g(e, "No part to multiple: " + i)), y;
+	let P = y.appendChild(e.createElement("div"));
+	P.style.display = "flex", P.style.flexDirection = "column";
+	let F, I;
+	if (I = E ? h.any(null, C, r, a) : h.any(r, C, null, a), S ? (F = E ? h.any(null, C, r, a) : h.any(r, C, null, a), I = F ? F.elements : []) : (I = E ? h.each(null, C, r, a) : h.each(r, C, null, a), F = null), h.updater.editable(a.uri)) {
+		let t = y.appendChild(e.createElement("div"));
 		t.style.padding = "0.5em";
 		let n = t.appendChild(e.createElement("img"));
-		n.setAttribute("src", _), n.setAttribute("style", "margin: 0.2em; width: 1.5em; height:1.5em"), n.title = "Click to add another " + N;
+		n.setAttribute("src", f), n.setAttribute("style", "margin: 0.2em; width: 1.5em; height:1.5em"), n.title = "Click to add another " + A;
 		let r = e.createElement("span");
-		r.textContent = (R.length === 0 ? "Add another " : "Add ") + N, t.addEventListener("click", async (e) => {
-			await f();
+		r.textContent = (I.length === 0 ? "Add another " : "Add ") + A, t.addEventListener("click", async (e) => {
+			await l();
 		}, !0), t.appendChild(r);
 	}
-	function z() {
-		L || (L = new O.Collection(), M ? v.add(L, A, a, s) : v.add(a, A, L, s));
+	function L() {
+		F || (F = new O.Collection(), E ? h.add(F, C, r, a) : h.add(r, C, F, a));
 	}
-	async function B() {
-		m("save list: " + d(L.elements)), z();
+	async function R() {
+		m("save list: " + s(F.elements)), L();
 		try {
-			await v.fetcher.putBack(s);
+			await h.fetcher.putBack(a);
 		} catch (t) {
-			b.appendChild(g(e, "Error trying to put back a list: " + t));
+			y.appendChild(g(e, "Error trying to put back a list: " + t));
 			return;
 		}
-		V();
+		z();
 	}
-	function V() {
+	function z() {
 		let e;
-		if (E) {
-			let t = M ? v.the(null, A, a, s) : v.the(a, A, null, s);
+		if (S) {
+			let t = E ? h.the(null, C, r, a) : h.the(r, C, null, a);
 			e = t ? t.elements : [];
-		} else (e = M ? v.each(null, A, a, s) : v.each(a, A, null, s)).sort();
-		j(I, e, h);
+		} else (e = E ? h.each(null, C, r, a) : h.each(r, C, null, a)).sort();
+		j(P, e, d);
 	}
-	return I.refresh = V, V(), async function() {
-		let e = P - R.length;
+	return P.refresh = z, z(), async function() {
+		let e = M - I.length;
 		if (e > 0) {
-			for (let t = 0; t < e; t++) m("Adding extra: min " + P), await f();
-			await B();
+			for (let t = 0; t < e; t++) m("Adding extra: min " + M), await l();
+			await R();
 		}
 	}().then(() => {
 		m(" Multiple render: async stuff ok");
 	}, (e) => {
 		p(" Multiple render: async stuff fails. #### ", e);
-	}), x;
-}, l[D.ui("PhoneField").uri] = _, l[D.ui("EmailField").uri] = _, l[D.ui("ColorField").uri] = _, l[D.ui("DateField").uri] = _, l[D.ui("DateTimeField").uri] = _, l[D.ui("TimeField").uri] = _, l[D.ui("NumericField").uri] = _, l[D.ui("IntegerField").uri] = _, l[D.ui("DecimalField").uri] = _, l[D.ui("FloatField").uri] = _, l[D.ui("TextField").uri] = _, l[D.ui("SingleLineTextField").uri] = _, l[D.ui("NamedNodeURIField").uri] = _, l[D.ui("MultiLineTextField").uri] = function(e, t, n, r, i, a, o) {
+	}), y;
+}, e[D.ui("PhoneField").uri] = t, e[D.ui("EmailField").uri] = t, e[D.ui("ColorField").uri] = t, e[D.ui("DateField").uri] = t, e[D.ui("DateTimeField").uri] = t, e[D.ui("TimeField").uri] = t, e[D.ui("NumericField").uri] = t, e[D.ui("IntegerField").uri] = t, e[D.ui("DecimalField").uri] = t, e[D.ui("FloatField").uri] = t, e[D.ui("TextField").uri] = t, e[D.ui("SingleLineTextField").uri] = t, e[D.ui("NamedNodeURIField").uri] = t, e[D.ui("MultiLineTextField").uri] = function(e, t, n, r, i, a, o) {
 	let s = D.ui, c = k, l = i.doc ? i.doc() : null, u = c.any(i, s("property"));
 	if (!u) return g(e, "No property to text field: " + i);
 	let d = e.createElement("div");
@@ -209,30 +224,16 @@ l[D.ui("Form").uri] = l[D.ui("Group").uri] = function(e, t, n, r, i, a, o) {
 	!h && _ && m === "" && (d.style.display = "none");
 	let b = K(e, c, r, u, a, o);
 	return p.appendChild(b), t && t.appendChild(d), d;
-};
-function R(e, t, n, r, i, a, o, s) {
-	let l = D.ui, u = k, d = u.any(i, l("property"));
-	if (!d) {
-		let n = g(e, "No property to boolean field: " + i);
-		return t && t.appendChild(n), n;
-	}
-	let f = u.any(i, l("label"));
-	f ||= c(d, !0), a = y(r, d, a);
-	let p = u.any(r, d);
-	p === void 0 && (p = !1);
-	let m = O.st(r, d, !0, a), h = O.st(r, d, !1, a), _ = X(e, u, f, h, m, i, a, s);
-	return t && t.appendChild(_), _;
-}
-l[D.ui("BooleanField").uri] = function(e, t, n, r, i, a, o) {
+}, e[D.ui("BooleanField").uri] = function(e, t, n, r, i, a, o) {
 	return R(e, t, n, r, i, a, o, !1);
-}, l[D.ui("TristateField").uri] = function(e, t, n, r, i, a, o) {
+}, e[D.ui("TristateField").uri] = function(e, t, n, r, i, a, o) {
 	return R(e, t, n, r, i, a, o, !0);
-}, l[D.ui("Classifier").uri] = function(e, t, n, r, i, a, o) {
+}, e[D.ui("Classifier").uri] = function(e, t, n, r, i, a, o) {
 	let s = k, c = D.ui, l = s.any(i, c("category"));
 	if (!l) return g(e, "No category for classifier: " + i);
 	T("Classifier: dataDoc=" + a);
 	let u = function(e, t) {
-		return o(e || e, t);
+		return o(e, t);
 	}, d = e.createElement("div");
 	d.setAttribute("class", "classifierBox");
 	let f = e.createElement("div");
@@ -247,80 +248,75 @@ l[D.ui("BooleanField").uri] = function(e, t, n, r, i, a, o) {
 		});
 	}
 	return p.appendChild(m), d.appendChild(p), t && t.appendChild(d), d;
-}, l[D.ui("Choice").uri] = function(t, n, r, i, o, s, c) {
-	let l = D.ui, u = k, d = o.doc ? o.doc() : null, f, p = t.createElement("div");
-	p.setAttribute("class", "choiceBox"), n && n.appendChild(p);
-	let m = t.createElement("div");
+}, e[D.ui("Choice").uri] = function(e, t, n, r, i, o, s) {
+	let c = D.ui, u = k, d = i.doc ? i.doc() : null, f, p = e.createElement("div");
+	p.setAttribute("class", "choiceBox"), t && t.appendChild(p);
+	let m = e.createElement("div");
 	m.setAttribute("class", "formFieldName choiceBox-label"), p.appendChild(m);
-	let h = t.createElement("div");
+	let h = e.createElement("div");
 	h.setAttribute("class", "formFieldValue choiceBox-selectBox"), p.appendChild(h);
-	let _ = u.any(o, l("property"));
-	if (!_) return p.appendChild(g(t, "No property for Choice: " + o));
-	m.appendChild(v(t, _, o));
-	let y = u.any(o, l("from"));
-	if (!y) return g(t, "No 'from' for Choice: " + o);
-	let b = u.any(o, l("use")), x = {
-		form: o,
+	let _ = u.any(i, c("property"));
+	if (!_) return p.appendChild(g(e, "No property for Choice: " + i));
+	m.appendChild(v(e, _, i));
+	let y = u.any(i, c("from"));
+	if (!y) return g(e, "No 'from' for Choice: " + i);
+	let b = u.any(i, c("use")), x = {
+		form: i,
 		subForm: b,
 		disambiguate: !1
 	};
-	function S(t) {
-		let n = [], r;
-		n = u.each(void 0, D.rdf("type"), y, d);
-		for (let e in ie(u, y, t)) n.push(u.fromNT(e));
-		if (y.sameTerm(D.rdfs("Class"))) for (f in e()) n.push(u.sym(f));
-		else if (y.sameTerm(D.rdf("Property"))) {
-			for (f in (r = a(u)).op) n.push(u.fromNT(f));
-			for (f in r.dp) n.push(u.fromNT(f));
-			x.disambiguate = !0;
-		} else if (y.sameTerm(D.owl("ObjectProperty"))) {
-			for (f in (r = a(u)).op) n.push(u.fromNT(f));
-			x.disambiguate = !0;
-		} else if (y.sameTerm(D.owl("DatatypeProperty"))) {
-			for (f in (r = a(u)).dp) n.push(u.fromNT(f));
-			x.disambiguate = !0;
-		}
-		return n;
-	}
-	u.any(o, l("canMintNew")) && (x.mint = "* Create new *");
-	let C = u.any(o, l("multiselect"));
-	C && (x.multiSelect = !0);
-	let w = u.each(o, l("search-full-store")).length ? null : s, T;
+	u.any(i, c("canMintNew")) && (x.mint = "* Create new *");
+	let S = u.any(i, c("multiselect"));
+	S && (x.multiSelect = !0);
+	let C = u.each(i, c("search-full-store")).length ? null : o, w;
 	return h.refresh = function() {
-		let e = u.each(i, _, null, s).map((e) => e.value), n = S(w);
-		if (n.push(e), n = W(n), T = Q(t, h, u, i, _, n, e, y, x, s, c), h.innerHTML = "", h.appendChild(T), C) {
+		let t = u.each(r, _, null, o).map((e) => e.value), n = function(e) {
+			let t = [], n;
+			t = u.each(void 0, D.rdf("type"), y, d);
+			for (let n in ie(u, y, e)) t.push(u.fromNT(n));
+			if (y.sameTerm(D.rdfs("Class"))) for (f in l()) t.push(u.sym(f));
+			else if (y.sameTerm(D.rdf("Property"))) {
+				for (f in (n = a(u)).op) t.push(u.fromNT(f));
+				for (f in n.dp) t.push(u.fromNT(f));
+				x.disambiguate = !0;
+			} else if (y.sameTerm(D.owl("ObjectProperty"))) {
+				for (f in (n = a(u)).op) t.push(u.fromNT(f));
+				x.disambiguate = !0;
+			} else if (y.sameTerm(D.owl("DatatypeProperty"))) {
+				for (f in (n = a(u)).dp) t.push(u.fromNT(f));
+				x.disambiguate = !0;
+			}
+			return t;
+		}(C);
+		if (n.push(t), n = W(n), w = Q(e, h, u, r, _, n, t, y, x, o, s), h.innerHTML = "", h.appendChild(w), S) {
 			let n = new M({
-				placeholder: T.selected,
-				select: T,
+				placeholder: w.selected,
+				select: w,
 				container: h,
 				textField: "textField",
 				valueField: "valueField"
 			});
 			n.init(), n.subscribe(function(n) {
-				if (n.action === "REMOVE_OPTION" && (e = e.filter(function(e) {
+				if (n.action === "REMOVE_OPTION" && (t = t.filter(function(e) {
 					return e !== n.value;
-				})), n.action === "CLEAR_ALL_OPTIONS" && (e = []), n.action === "ADD_OPTION") {
+				})), n.action === "CLEAR_ALL_OPTIONS" && (t = []), n.action === "ADD_OPTION") {
 					if ((n.value + "").includes("Create new")) {
-						let n = Z(s), r = [];
-						r.push(O.st(i, _, u.sym(n), s)), y && r.push(O.st(n, D.rdf("type"), u.sym(y), s)), b && z(t, h, {}, O.sym(n), b, s, function(i, a) {
-							i ? (u.updater.update([], r, function(e, n, r) {
-								n || h.appendChild(g(t, "Error updating select: " + r));
-							}), e.push(n), c && c(i, {
+						let n = Z(o), i = [];
+						i.push(O.st(r, _, u.sym(n), o)), y && i.push(O.st(n, D.rdf("type"), u.sym(y), o)), b && z(e, h, {}, O.sym(n), b, o, function(r, a) {
+							r ? (u.updater.update([], i, function(t, n, r) {
+								n || h.appendChild(g(e, "Error updating select: " + r));
+							}), t.push(n), s && s(r, {
 								widget: "select",
 								event: "new"
-							})) : h.appendChild(g(t, "Error updating data in field of select: " + a));
+							})) : h.appendChild(g(e, "Error updating data in field of select: " + a));
 						});
-					} else e.push(n.value);
+					} else t.push(n.value);
 				}
-				T.update(e);
+				w.update(t);
 			});
 		}
-	}, h.refresh(), T && T.refresh && T.refresh(), p;
-};
-function z(e, t, n, r, i, a, o) {
-	u(e, i)(e, t, n, r, i, a, o);
-}
-l[D.ui("Comment").uri] = l[D.ui("Heading").uri] = function(e, t, n, r, i, a, o) {
+	}, h.refresh(), w && w.refresh && w.refresh(), p;
+}, e[D.ui("Comment").uri] = e[D.ui("Heading").uri] = function(e, t, n, r, i, a, o) {
 	let c = D.ui, l = k, u = l.any(i, c("contents"));
 	u ||= "Error: No contents in comment field.";
 	let p = i.doc ? i.doc() : null, m = d(i), h = s[m] || {}, g = e.createElement("div");
@@ -330,16 +326,16 @@ l[D.ui("Comment").uri] = l[D.ui("Heading").uri] = function(e, t, n, r, i, a, o) 
 	let v = l.anyJS(i, D.ui("suppressIfUneditable"), null, p), y = l.updater.editable(a.uri);
 	return v && !y && (g.style.display = "none"), g;
 };
-function B(e, t, n, r, i) {
+function r(e, t, n, r, i) {
 	let a = e.createElement("button");
 	return a.setAttribute("type", "button"), a.innerHTML = "Edit " + c(D.ui("Form")), a.addEventListener("click", function(o) {
-		V(e, t, {}, n, D.ui("FormForm"), r, i).setAttribute("style", D.ui("FormForm").sameTerm(n) ? "background-color: #fee;" : "background-color: #ffffe7;"), a.parentNode.removeChild(a);
+		B(e, t, {}, n, D.ui("FormForm"), r, i).setAttribute("style", D.ui("FormForm").sameTerm(n) ? "background-color: #fee;" : "background-color: #ffffe7;"), a.parentNode.removeChild(a);
 	}, !0), a;
 }
-function V(e, t, n, r, i, a, o) {
+function B(e, t, n, r, i, a, o) {
 	return u(e, i)(e, t, n, r, i, a, o);
 }
-function ee(e, t) {
+function te(e, t) {
 	let n = e.each(void 0, D.rdf("range"), t);
 	[
 		D.rdfs("comment"),
@@ -362,7 +358,7 @@ function ee(e, t) {
 	for (let t in i) a.push(e.sym(t));
 	return a;
 }
-function H(e, t, n) {
+function V(e, t, n) {
 	let r = [e.sym(t)];
 	for (; r.length > 0;) {
 		let t = r.shift(), i = e.each(t, n);
@@ -372,13 +368,13 @@ function H(e, t, n) {
 	}
 	return [];
 }
-function te(e) {
+function H(e) {
 	let t = k;
 	T("formsFor: subject=" + e);
 	let n = t.findTypeURIs(e), r;
 	for (r in n) T("   type: " + r);
 	let i = t.bottomTypeURIs(n), a = [];
-	for (let e in i) T("candidatesFor: trying bottom type =" + e), a = a.concat(H(t, e, D.ui("creationForm"))), a = a.concat(H(t, e, D.ui("annotationForm")));
+	for (let e in i) T("candidatesFor: trying bottom type =" + e), a = a.concat(V(t, e, D.ui("creationForm"))), a = a.concat(V(t, e, D.ui("annotationForm")));
 	return a;
 }
 function U(e) {
@@ -408,7 +404,7 @@ function ne(e, t, n, r, i, a, o, s) {
 function G(e, t, n, r, a, s, l, d) {
 	let f = e.createElement("form");
 	if (!s) {
-		let n = H(t, a.uri, D.ui("creationForm"));
+		let n = V(t, a.uri, D.ui("creationForm"));
 		if (n.length === 0) {
 			let t = f.appendChild(e.createElement("p"));
 			t.textContent = "I am sorry, you need to provide information about a " + c(a) + " but I don't know enough information about those to ask you.";
@@ -432,23 +428,23 @@ function G(e, t, n, r, a, s, l, d) {
 	let v = p(e, f, {}, m, s, l, g);
 	return o(e, v).setAttribute("style", "float: right;"), f.AJAR_subject = m, f;
 }
-function K(e, t, r, i, a, o) {
-	let s = e.createElement("div"), c = t.anyJS(r, i, null, a) || "", l = e.createElement("textarea");
-	s.appendChild(l), l.rows = c ? c.split("\n").length + 2 : 2, l.cols = 80, l.setAttribute("style", S.multilineTextInputStyle), c === null ? l.select() : l.value = c, s.refresh = function() {
-		let e = t.any(r, i, null, a);
-		e && e.value !== l.value && (l.value = e.value);
+function K(e, t, n, r, i, a) {
+	let o = e.createElement("div"), s = t.anyJS(n, r, null, i) || "", c = e.createElement("textarea");
+	o.appendChild(c), c.rows = s ? s.split("\n").length + 2 : 2, c.cols = 80, c.setAttribute("style", S.multilineTextInputStyle), s === null ? c.select() : c.value = s, o.refresh = function() {
+		let e = t.any(n, r, null, i);
+		e && e.value !== c.value && (c.value = e.value);
 	};
-	function u(n) {
-		f.disabled = !0, f.setAttribute("style", "visibility: hidden; float: right;"), l.disabled = !0, l.style.color = C.textInputColorPending;
-		let c = t.statementsMatching(r, i, null, a), u = O.st(r, i, l.value, a);
-		t.updater.update(c, u, function(t, n, r) {
-			n ? (l.style.color = C.textInputColor, l.disabled = !1) : s.appendChild(g(e, "Error (while saving change to " + a.uri + "): " + r)), o && o(n, r);
+	function l(s) {
+		d.disabled = !0, d.setAttribute("style", "visibility: hidden; float: right;"), c.disabled = !0, c.style.color = C.textInputColorPending;
+		let l = t.statementsMatching(n, r, null, i), u = O.st(n, r, c.value, i);
+		t.updater.update(l, u, function(t, n, r) {
+			n ? (c.style.color = C.textInputColor, c.disabled = !1) : o.appendChild(g(e, "Error (while saving change to " + i.uri + "): " + r)), a && a(n, r);
 		});
 	}
-	let d = t.updater.editable(a.uri), f;
-	return d ? (f = n(e, u), f.disabled = !0, f.style.visibility = "hidden", f.style.float = "right", s.appendChild(f), l.addEventListener("keyup", function(e) {
-		l.style.color = "green", f && (f.disabled = !1, f.style.visibility = "");
-	}, !0), l.addEventListener("change", u, !0)) : (l.disabled = !0, l.style.backgroundColor = C.textInputBackgroundColorUneditable), s;
+	let u = t.updater.editable(i.uri), d;
+	return u ? (d = x(e, l), d.disabled = !0, d.style.visibility = "hidden", d.style.float = "right", o.appendChild(d), c.addEventListener("keyup", function(e) {
+		c.style.color = "green", d && (d.disabled = !1, d.style.visibility = "");
+	}, !0), c.addEventListener("change", l, !0)) : (c.disabled = !0, c.style.backgroundColor = C.textInputBackgroundColorUneditable), o;
 }
 function q(e, t, n, r, i, a, o, s) {
 	T("Select list length now " + i.length);
@@ -599,18 +595,16 @@ function Y(e, t, n, r, i, a) {
 }
 function X(e, t, n, r, i, a, o, s) {
 	let c = e.createElement("div"), l = b(e, t, c, a, n), u = t.updater.editable(o.uri), d = e.createElement("button"), f = d;
-	d.style = S.checkboxInputStyle, l.appendChild(d);
 	function p(e) {
 		if (!e) return [];
 		if (e.object) return e.why ||= o, [e];
 		if (e instanceof Array) return e;
 		throw Error("buildCheckboxForm: bad param " + e);
 	}
-	i = p(i), r = p(r);
 	function h(e) {
 		return e.filter((e) => !t.holds(e.subject, e.predicate, e.object, e.why)).length === 0;
 	}
-	if (function() {
+	if (d.style = S.checkboxInputStyle, l.appendChild(d), i = p(i), r = p(r), function() {
 		let n = h(i), o = n;
 		if (r.length) {
 			let l = h(r);
@@ -673,23 +667,28 @@ function Q(e, t, n, r, i, a, o, s, l, u, d) {
 	}
 	if (Object.keys(f).length === 0 && !l.mint) return g(e, "Can't do selector with no options, subject= " + r + " property = " + i + ".");
 	T("makeSelectForChoice: dataDoc=" + u);
-	function m() {
-		let e = "--- choice ---";
-		return i && i.termType !== "BlankNode" && (e = "* Select for property: " + c(i) + " *"), r && r.termType !== "BlankNode" && (e = "* Select for " + c(r, !0) + " *"), e;
-	}
-	let h = function(e) {
-		t.removeChild(t.lastChild), _.refresh();
-	}, _ = e.createElement("select");
-	_.setAttribute("style", S.formSelectStyle), _.setAttribute("id", "formSelect"), _.currentURI = null;
-	for (let e in f) _.appendChild(v(e));
+	let m = function(e) {
+		t.removeChild(t.lastChild), h.refresh();
+	}, h = e.createElement("select");
+	h.setAttribute("style", S.formSelectStyle), h.setAttribute("id", "formSelect"), h.currentURI = null;
+	for (let e in f) h.appendChild(_(e));
 	if (p && l.mint) {
 		let t = e.createElement("option");
-		t.appendChild(e.createTextNode(l.mint)), t.AJAR_mint = !0, _.insertBefore(t, _.firstChild);
+		t.appendChild(e.createTextNode(l.mint)), t.AJAR_mint = !0, h.insertBefore(t, h.firstChild);
 	}
-	_.children.length === 0 && _.insertBefore(function() {
+	function _(t) {
+		let r = e.createElement("option"), i = n.sym(t), a;
+		a = l.disambiguate ? A(i, !0) : c(i, !0), r.appendChild(e.createTextNode(a)), r.setAttribute("value", t);
+		let s = n.any(i, n.sym("http://www.w3.org/ns/ui#backgroundColor"));
+		return s && r.setAttribute("style", "background-color: " + s.value + "; "), r.AJAR_uri = t, $(i.value, o) && r.setAttribute("selected", "true"), r;
+	}
+	return h.children.length === 0 && h.insertBefore(function() {
 		let t = e.createElement("option");
-		return t.appendChild(e.createTextNode(m())), t.disabled = !0, t.value = !0, t.hidden = !0, t.selected = !0, t;
-	}(), _.firstChild), _.update = function(t) {
+		return t.appendChild(e.createTextNode(function() {
+			let e = "--- choice ---";
+			return i && i.termType !== "BlankNode" && (e = "* Select for property: " + c(i) + " *"), r && r.termType !== "BlankNode" && (e = "* Select for " + c(r, !0) + " *"), e;
+		}())), t.disabled = !0, t.value = !0, t.hidden = !0, t.selected = !0, t;
+	}(), h.firstChild), h.update = function(t) {
 		o = t;
 		let a = [], c = [], l = function(e) {
 			n.holds(r, i, e, u) && a.push(O.st(r, i, e, u));
@@ -699,44 +698,37 @@ function Q(e, t, n, r, i, a, o, s, l, u, d) {
 		for (let e of p) $(e, o) || l(O.sym(e));
 		for (let e of o) e in p || f(O.sym(e));
 		n.updater.update(a, c, function(t, n, r) {
-			if (!n) return _.parentNode.appendChild(g(e, "Error updating data in select: " + r));
-			_.refresh(), d && d(n, {
+			if (!n) return h.parentNode.appendChild(g(e, "Error updating data in select: " + r));
+			h.refresh(), d && d(n, {
 				widget: "select",
 				event: "change"
 			});
 		});
-	}, _.refresh = function() {
-		_.disabled = !0;
+	}, h.refresh = function() {
+		h.disabled = !0;
 		let a = [], c;
-		for (let t = 0; t < _.options.length; t++) {
-			let f = _.options[t];
+		for (let t = 0; t < h.options.length; t++) {
+			let f = h.options[t];
 			if (f.selected && f.AJAR_mint) {
 				if (l.mintClass) {
 					let t = G(e, n, r, i, s, l.subForm, u, function(e, t) {
 						e || d(e, t, { change: "new" });
 					});
-					_.parentNode.appendChild(t), c = t.AJAR_subject;
+					h.parentNode.appendChild(t), c = t.AJAR_subject;
 				} else c = Z(u);
-				a.push(O.st(r, i, n.sym(c), u)), s && a.push(O.st(c, D.rdf("type"), n.sym(s), u)), l.mintStatementsFun && (a = a.concat(l.mintStatementsFun(c))), _.currentURI = c;
+				a.push(O.st(r, i, n.sym(c), u)), s && a.push(O.st(c, D.rdf("type"), n.sym(s), u)), l.mintStatementsFun && (a = a.concat(l.mintStatementsFun(c))), h.currentURI = c;
 			}
-			f.AJAR_uri && (f.selected && $(f.AJAR_uri, o) && (_.currentURI = f.AJAR_uri), $(f.AJAR_uri, o) || f.removeAttribute("selected"), $(f.AJAR_uri, o) && f.setAttribute("selected", "true"));
+			f.AJAR_uri && (f.selected && $(f.AJAR_uri, o) && (h.currentURI = f.AJAR_uri), $(f.AJAR_uri, o) || f.removeAttribute("selected"), $(f.AJAR_uri, o) && f.setAttribute("selected", "true"));
 		}
-		E("selectForOptions: data doc = " + u), _.currentURI && l.subForm && !l.multiSelect && z(e, t, {}, O.sym(_.currentURI), l.subForm, u, function(r, i) {
+		E("selectForOptions: data doc = " + u), h.currentURI && l.subForm && !l.multiSelect && z(e, t, {}, O.sym(h.currentURI), l.subForm, u, function(r, i) {
 			r ? (n.updater.update([], a, function(n, r, i) {
 				r || t.appendChild(g(e, "Error updating select: " + i));
 			}), d && d(r, {
 				widget: "select",
 				event: "new"
 			})) : t.appendChild(g(e, "Error updating data in field of select: " + i));
-		}), _.disabled = !1;
-	};
-	function v(t) {
-		let r = e.createElement("option"), i = n.sym(t), a;
-		a = l.disambiguate ? A(i, !0) : c(i, !0), r.appendChild(e.createTextNode(a)), r.setAttribute("value", t);
-		let s = n.any(i, n.sym("http://www.w3.org/ns/ui#backgroundColor"));
-		return s && r.setAttribute("style", "background-color: " + s.value + "; "), r.AJAR_uri = t, $(i.value, o) && r.setAttribute("selected", "true"), r;
-	}
-	return p && _.addEventListener("change", h, !1), _;
+		}), h.disabled = !1;
+	}, p && h.addEventListener("change", m, !1), h;
 }
 function $(e, t) {
 	let n = 0;
@@ -757,6 +749,6 @@ function ie(e, t, n) {
 	}
 	return h;
 }
-export { V as appendForm, _ as basicField, X as buildCheckboxForm, B as editFormButton, l as field, u as fieldFunction, v as fieldLabel, s as fieldParams, y as fieldStore, H as findClosest, te as formsFor, K as makeDescription, J as makeSelectForCategory, Q as makeSelectForChoice, q as makeSelectForClassifierOptions, Y as makeSelectForNestedCategory, re as makeSelectForOptions, d as mostSpecificClassURI, ne as newButton, Z as newThing, G as promptForNew, ee as propertiesForClass, b as renderNameValuePair, W as sortByLabel, U as sortBySequence };
+export { B as appendForm, t as basicField, X as buildCheckboxForm, r as editFormButton, e as field, u as fieldFunction, v as fieldLabel, s as fieldParams, y as fieldStore, V as findClosest, H as formsFor, K as makeDescription, J as makeSelectForCategory, Q as makeSelectForChoice, q as makeSelectForClassifierOptions, Y as makeSelectForNestedCategory, re as makeSelectForOptions, d as mostSpecificClassURI, ne as newButton, Z as newThing, G as promptForNew, te as propertiesForClass, b as renderNameValuePair, W as sortByLabel, U as sortBySequence };
 
 //# sourceMappingURL=forms.esm.js.map

@@ -1,7 +1,7 @@
-import { defineAsyncComboboxOptionsProvider, type AsyncComboboxOptionsProvider, type ComboboxOptionData } from '@/components/combobox'
-import { directoryEntryOptionIcon } from './AccessControlAddAccess'
+import type { ComboboxOptionData } from '@/components/combobox'
 import { label } from '@/utils/label'
 import { solidLogicSingleton, type AccessControlSubjectKind, type DirectoryEntry, type DirectorySource } from 'solid-logic'
+import type { PeoplePickerOptionsProvider } from '@/components/people-picker'
 import { sym } from 'rdflib'
 import { html } from 'lit'
 import ns from '@/lib/ns'
@@ -20,7 +20,7 @@ type AccessTargetOption = ComboboxOptionData & {
   targetKind?: 'origin' | 'trustedApp'
 }
 
-const ACCESS_DIRECTORY_SOURCES: DirectorySource[] = ['contacts', 'friends', 'groups']
+export const ACCESS_DIRECTORY_SOURCES: DirectorySource[] = ['contacts', 'friends', 'groups']
 
 async function classifyAccessTarget (principal: string) {
   const normalizedOrigin = normalizeOriginInput(principal)
@@ -46,7 +46,7 @@ async function resolveAccessTargetLabel (
   const subject = sym(resolvedPrincipal.subjectValue)
   await solidLogicSingleton.store.fetcher.load(subject.doc())
   const resolvedLabel = preferredLabel?.trim() || label(subject).trim()
-  if (!resolvedLabel || resolvedLabel === resolvedPrincipal.subjectValue) {
+  if (!resolvedLabel) {
     throw new Error('The access target has no usable display label.')
   }
 
@@ -80,15 +80,6 @@ async function createUrlOption (uri: string): Promise<StringComboboxOptionData |
   return resolved
     ? { label: resolved.label, value: uri }
     : undefined
-}
-
-function directoryEntryToOption (entry: DirectoryEntry, labelValue: string): AccessTargetOption {
-  return {
-    label: labelValue,
-    value: entry.uri,
-    subjectType: entry.subjectType,
-    icon: directoryEntryOptionIcon(entry)
-  }
 }
 
 async function getPreferredAccessPrincipalOptions (query: string): Promise<AccessTargetOption[]> {
@@ -155,8 +146,8 @@ function getShortQueryOptions (preferredOptions: ComboboxOptionData[]): Combobox
   }]
 }
 
-export const accessPrincipalOptionsProvider: AsyncComboboxOptionsProvider =
-  defineAsyncComboboxOptionsProvider(async (filter: string) => {
+export const accessPrincipalOptionsProvider: PeoplePickerOptionsProvider =
+  async (filter: string, searchOptions?: { maxFriendDistance: number }) => {
     const query = filter.trim()
     const preferredOptions = await getPreferredAccessPrincipalOptions(query)
     const trustedAppOptions = await getTrustedAppOptions(query)
@@ -178,7 +169,8 @@ export const accessPrincipalOptionsProvider: AsyncComboboxOptionsProvider =
     try {
       entries = await solidLogicSingleton.directory.search({
         query,
-        sources: ACCESS_DIRECTORY_SOURCES
+        sources: ACCESS_DIRECTORY_SOURCES,
+        maxFoafDistance: searchOptions?.maxFriendDistance ?? 0
       })
     } catch (error) {
       if (!preferredOptions.length && !trustedAppOptions.length) {
@@ -186,12 +178,23 @@ export const accessPrincipalOptionsProvider: AsyncComboboxOptionsProvider =
       }
     }
 
-    const verifiedEntries = entries.map(entry => ({ entry, label: entry.label }))
-    const options = verifiedEntries
+    const verifiedEntries = await Promise.all(entries.map(async entry => {
+      try {
+        const resolved = await resolveAccessTarget(entry.uri, entry.label)
+        return resolved ? { entry, label: resolved.label } : undefined
+      } catch {
+        return undefined
+      }
+    }))
+    const directoryOptions = verifiedEntries
       .filter((entry): entry is { entry: DirectoryEntry, label: string } => entry !== undefined)
-      .map(({ entry, label: entryLabel }) => directoryEntryToOption(entry, entryLabel))
+      .map(({ entry, label: entryLabel }) => ({
+        label: entryLabel,
+        value: entry.uri,
+        subjectType: entry.subjectType
+      }))
     return dedupeByKey(
-      [...preferredOptions, ...trustedAppOptions, ...options],
+      [...preferredOptions, ...trustedAppOptions, ...directoryOptions],
       option => {
         const targetOption = option as AccessTargetOption
         return typeof targetOption.value === 'string'
@@ -199,4 +202,4 @@ export const accessPrincipalOptionsProvider: AsyncComboboxOptionsProvider =
           : undefined
       }
     )
-  })
+  }

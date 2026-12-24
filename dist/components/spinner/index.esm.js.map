@@ -1,1 +1,1 @@
-{"version":3,"file":"index.esm.js","names":["Spinner","_Spinner","spinner_default"],"sources":["../../../src/components/spinner/index.ts"],"sourcesContent":["import Spinner from './Spinner'\n\nexport { Spinner }\nexport default Spinner\n"],"mappings":";;AAGA,IAAAE,IAAeF"}
+{"version":3,"file":"index.esm.js","names":["spinner_default","Spinner"],"sources":["../../../src/components/spinner/index.ts"],"sourcesContent":["import Spinner from './Spinner'\n\nexport { Spinner }\nexport default Spinner\n"],"mappings":";;AAGA,IAAAA,IAAeC"}

@@ -19,70 +19,69 @@ function l(e, l, u) {
 		t.setAttribute("style", "background-color: pink"), t.appendChild(d.createTextNode(e));
 	};
 	function _(e) {
-		for (let t = 0; t < b.length; t++) {
+		for (let t = 0; t < y.length; t++) {
 			let n = p + e;
-			b[t].disabled && (n += "opacity: 0.3;"), b[t].setAttribute("style", n);
+			y[t].disabled && (n += "opacity: 0.3;"), y[t].setAttribute("style", n);
 		}
 	}
 	function v(e) {
 		h = !h, m.setAttribute("style", p + (h ? "background-color: yellow;" : "")), _(h ? "" : "display: none;");
 	}
 	m.addEventListener("click", v);
-	function y(r) {
-		return new Promise(function(u, f) {
-			let p;
-			function m(n, a) {
-				i(e).then((e) => {
-					let i = Object.assign({
-						newBase: a,
-						folder: r.folder || void 0,
-						workspace: n
-					}, r);
-					for (let e in r) i[e] = r[e];
-					t(`newThingUI: Minting new ${i.pane.name} at ${i.newBase}`), r.pane.mintNew(l, i).then(function(e) {
-						if (!e || !e.newInstance) throw Error("Cannot mint new - missing newInstance");
-						if (e.folder) {
-							let n = e.newInstance.uri.slice(e.folder.uri.length).includes("/");
-							t("  new thing is packge? " + n), n ? c.add(e.folder, o.ldp("contains"), c.sym(e.newBase), e.folder.doc()) : c.add(e.folder, o.ldp("contains"), e.newInstance, e.folder.doc()), e.refreshTarget && e.refreshTarget.refresh && e.refreshTarget.refresh();
-						} else {
-							let t = r.div.appendChild(d.createElement("p"));
-							t.setAttribute("style", "font-size: 120%;"), t.innerHTML = "Your <a target='_blank' href='" + e.newInstance.uri + "'><b>new " + r.noun + "</b></a> is ready to be set up. <br/><br/><a target='_blank' href='" + e.newInstance.uri + "'>Go to your new " + r.noun + ".</a>";
-						}
-						v();
-					}).catch(function(e) {
-						g(e), f(e);
-					});
-				}, (e) => {
-					g("Error logging on: " + e);
-				});
-			}
-			let h = r.pane;
-			r.noun = h.mintClass ? n(h.mintClass) : h.name, r.appPathSegment = r.noun.slice(0, 1).toUpperCase() + r.noun.slice(1), r.folder ? s(d, c, r.div, o.foaf("name"), null, r.noun).then(function(e) {
-				if (!e) v();
-				else {
-					let t = r.folder.uri;
-					t.endsWith("/") || (t += "/"), t = t + encodeURIComponent(e) + "/", m(null, t);
-				}
-			}) : (p = a(d, {
-				noun: r.noun,
-				appPathSegment: r.appPathSegment
-			}, m), r.div.appendChild(p));
-		});
-	}
-	let b = [], x = Object.values(u).filter((e) => e.mintNew), S = x.reduce((e, t) => (t.mintClass && (e[t.mintClass.uri] = (e[t.mintClass.uri] || 0) + 1), e), {});
-	x.forEach((t) => {
-		let r = e.div.appendChild(d.createElement("img"));
-		r.setAttribute("src", t.icon);
-		let i = t.mintClass ? S[t.mintClass.uri] > 1 ? `${n(t.mintClass)} (using ${t.name} pane)` : n(t.mintClass) : t.name + " @@";
-		r.setAttribute("title", "Make new " + i), r.setAttribute("style", p + "display: none;"), b.push(r), r.disabled || r.addEventListener("click", function(n) {
+	let y = [], b = Object.values(u).filter((e) => e.mintNew), x = b.reduce((e, t) => (t.mintClass && (e[t.mintClass.uri] = (e[t.mintClass.uri] || 0) + 1), e), {});
+	b.forEach((r) => {
+		let u = e.div.appendChild(d.createElement("img"));
+		u.setAttribute("src", r.icon);
+		let f = r.mintClass ? x[r.mintClass.uri] > 1 ? `${n(r.mintClass)} (using ${r.name} pane)` : n(r.mintClass) : r.name + " @@";
+		u.setAttribute("title", "Make new " + f), u.setAttribute("style", p + "display: none;"), y.push(u), u.disabled || u.addEventListener("click", function(m) {
 			(function(e) {
 				_("display: none;"), e.setAttribute("style", p + "background-color: yellow;");
-			})(r), y({
-				event: n,
+			})(u), function(r) {
+				return new Promise(function(u, f) {
+					let p;
+					function m(n, a) {
+						i(e).then((e) => {
+							let i = Object.assign({
+								newBase: a,
+								folder: r.folder || void 0,
+								workspace: n
+							}, r);
+							for (let e in r) i[e] = r[e];
+							t(`newThingUI: Minting new ${i.pane.name} at ${i.newBase}`), r.pane.mintNew(l, i).then(function(e) {
+								if (!e || !e.newInstance) throw Error("Cannot mint new - missing newInstance");
+								if (e.folder) {
+									let n = e.newInstance.uri.slice(e.folder.uri.length).includes("/");
+									t("  new thing is packge? " + n), n ? c.add(e.folder, o.ldp("contains"), c.sym(e.newBase), e.folder.doc()) : c.add(e.folder, o.ldp("contains"), e.newInstance, e.folder.doc()), e.refreshTarget && e.refreshTarget.refresh && e.refreshTarget.refresh();
+								} else {
+									let t = r.div.appendChild(d.createElement("p"));
+									t.setAttribute("style", "font-size: 120%;"), t.innerHTML = "Your <a target='_blank' href='" + e.newInstance.uri + "'><b>new " + r.noun + "</b></a> is ready to be set up. <br/><br/><a target='_blank' href='" + e.newInstance.uri + "'>Go to your new " + r.noun + ".</a>";
+								}
+								v();
+							}).catch(function(e) {
+								g(e), f(e);
+							});
+						}, (e) => {
+							g("Error logging on: " + e);
+						});
+					}
+					let h = r.pane;
+					r.noun = h.mintClass ? n(h.mintClass) : h.name, r.appPathSegment = r.noun.slice(0, 1).toUpperCase() + r.noun.slice(1), r.folder ? s(d, c, r.div, o.foaf("name"), null, r.noun).then(function(e) {
+						if (!e) v();
+						else {
+							let t = r.folder.uri;
+							t.endsWith("/") || (t += "/"), t = t + encodeURIComponent(e) + "/", m(null, t);
+						}
+					}) : (p = a(d, {
+						noun: r.noun,
+						appPathSegment: r.appPathSegment
+					}, m), r.div.appendChild(p));
+				});
+			}({
+				event: m,
 				folder: e.folder || null,
-				iconEle: r,
-				pane: t,
-				noun: i,
+				iconEle: u,
+				pane: r,
+				noun: f,
 				noIndexHTML: !0,
 				div: e.div,
 				me: e.me,

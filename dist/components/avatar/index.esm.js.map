@@ -1,1 +1,1 @@
-{"version":3,"file":"index.esm.js","names":["Avatar","_Avatar","avatar_default"],"sources":["../../../src/components/avatar/index.ts"],"sourcesContent":["import Avatar from './Avatar'\n\nexport { Avatar }\nexport default Avatar\n"],"mappings":";;AAGA,IAAAE,IAAeF"}
+{"version":3,"file":"index.esm.js","names":["avatar_default","Avatar"],"sources":["../../../src/components/avatar/index.ts"],"sourcesContent":["import Avatar from './Avatar'\n\nexport { Avatar }\nexport default Avatar\n"],"mappings":";;AAGA,IAAAA,IAAeC"}

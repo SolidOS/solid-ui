@@ -1,0 +1,1 @@
+import{n}from"./rolldown-runtime-DUjHZjTj.js";import{T as t}from"./components-Y1dj86rC.js";var e;function r(){return(r=n((()=>{e=class{get store(){throw Error(`Cannot use RDF forms without a store`)}}})))()}var i,a;function o(){return(o=n((()=>{r(),i=new e,a=t(Symbol(`storeContext`))})))()}export{o as n,a as r,i as t};

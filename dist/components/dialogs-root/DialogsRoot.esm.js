@@ -9,30 +9,19 @@ import "../dialog-provider/DialogProvider.esm.js";
 // src/components/dialogs-root/DialogsRoot.ts
 var o, s, c, l, u, d, f, p;
 function m(e, t, n) {
-	(function(e, t) {
-		if (t.has(e)) throw TypeError("Cannot initialize the same private elements twice on an object");
-	})(e, t), t.set(e, n);
-}
-function h(e, t, n) {
-	return e.set(_(e, t), n), n;
-}
-function g(e, t) {
-	return e.get(_(e, t));
-}
-function _(e, t, n) {
 	if (typeof e == "function" ? e === t : e.has(t)) return arguments.length < 3 ? t : n;
 	throw TypeError("Private element is not present on this object");
 }
-function v(e) {
-	var t = y(e, "string");
+function h(e) {
+	var t = g(e, "string");
 	return typeof t == "symbol" ? t : t + "";
 }
-function y(e, t) {
+function g(e, t) {
 	if (typeof e != "object" && typeof e != "function" || !e) return e;
-	for (var n, r, i = y.call, a = typeof Symbol < "u" && (n = e[Symbol.toPrimitive]) != null, o = a ? 1 : 2; o--;) if ((a || typeof (n = t === "string" == !o ? e.valueOf : e.toString) == "function") && (typeof (r = a ? i.call(n, e, t || "default") : i.call(n, e)) != "object" && typeof r != "function" || !r)) return r;
+	for (var n, r, i = g.call, a = typeof Symbol < "u" && (n = e[Symbol.toPrimitive]) != null, o = a ? 1 : 2; o--;) if ((a || typeof (n = t === "string" == !o ? e.valueOf : e.toString) == "function") && (typeof (r = a ? i.call(n, e, t || "default") : i.call(n, e)) != "object" && typeof r != "function" || !r)) return r;
 	throw TypeError(a ? "@@toPrimitive must return a primitive value." : "Cannot convert object to primitive value");
 }
-function b(e, t, n) {
+function _(e, t, n) {
 	typeof t == "symbol" && (t = (t = t.description) === void 0 ? "" : "[" + t + "]");
 	try {
 		Object.defineProperty(e, "name", {
@@ -43,16 +32,25 @@ function b(e, t, n) {
 	return e;
 }
 u = [e("solid-ui-dialogs-root")];
-var x, S = /*#__PURE__*/ new WeakMap();
+var v, y = /*#__PURE__*/ new WeakMap();
 p = (d = r(), "dialogs"), s = class extends (o = t) {
 	constructor(...e) {
-		super(...e), m(this, S, (c(this), f(this, [])));
+		super(...e), function(e, t, n) {
+			(function(e, t) {
+				if (t.has(e)) throw TypeError("Cannot initialize the same private elements twice on an object");
+			})(e, t), t.set(e, n);
+		}(this, y, (c(this), f(this, [])));
 	}
 	get [p]() {
-		return g(S, this);
+		return function(e, t) {
+			return e.get(m(e, t));
+		}(y, this);
 	}
 	set dialogs(e) {
-		h(S, this, e);
+		{
+			let t = y, n = this;
+			t.set(m(t, n), e);
+		}
 	}
 	connectedCallback() {
 		super.connectedCallback(), this.addGlobalEventListener(i.eventName, (e) => {
@@ -70,7 +68,7 @@ p = (d = r(), "dialogs"), s = class extends (o = t) {
         </solid-ui-dialog-provider>
     `)}`;
 	}
-}, {e: [f, c], c: [x, l]} = function(e, t, n, r, i, a) {
+}, {e: [f, c], c: [v, l]} = function(e, t, n, r, i, a) {
 	function o(e, t, n) {
 		return function(r, i) {
 			return n && n(r), e[t].call(r, i);
@@ -88,21 +86,21 @@ p = (d = r(), "dialogs"), s = class extends (o = t) {
 		function h(e) {
 			if (!m(e)) throw TypeError("Attempted to access private element on non-instance");
 		}
-		var g, _ = t[0], v = t[3], y = !l;
-		if (!y) {
-			n || Array.isArray(_) || (_ = [_]);
+		var g, v = t[0], y = t[3], b = !l;
+		if (!b) {
+			n || Array.isArray(v) || (v = [v]);
 			var x = {}, S = [], C = i === 3 ? "get" : i === 4 || p ? "set" : "value";
 			d ? (f || p ? x = {
-				get: b(function() {
-					return v(this);
+				get: _(function() {
+					return y(this);
 				}, r, "get"),
 				set: function(e) {
 					t[4](this, e);
 				}
-			} : x[C] = v, f || b(x[C], r, i === 2 ? "" : C)) : f || (x = Object.getOwnPropertyDescriptor(e, r));
+			} : x[C] = y, f || _(x[C], r, i === 2 ? "" : C)) : f || (x = Object.getOwnPropertyDescriptor(e, r));
 		}
-		for (var w = e, T = _.length - 1; T >= 0; T -= n ? 2 : 1) {
-			var E = _[T], D = n ? _[T - 1] : void 0, O = {}, k = {
+		for (var w = e, T = v.length - 1; T >= 0; T -= n ? 2 : 1) {
+			var E = v[T], D = n ? v[T - 1] : void 0, O = {}, k = {
 				kind: [
 					"field",
 					"accessor",
@@ -119,7 +117,7 @@ p = (d = r(), "dialogs"), s = class extends (o = t) {
 				}.bind(null, O)
 			};
 			try {
-				if (y) (g = c(E.call(D, w, k), "class decorators", "return")) && (w = g);
+				if (b) (g = c(E.call(D, w, k), "class decorators", "return")) && (w = g);
 				else {
 					var A, j;
 					k.static = u, k.private = d, d ? i === 2 ? A = function(e) {
@@ -147,7 +145,7 @@ p = (d = r(), "dialogs"), s = class extends (o = t) {
 		return (f || p) && l.push(function(e, t) {
 			for (var n = S.length - 1; n >= 0; n--) t = S[n].call(e, t);
 			return t;
-		}), f || y || (d ? p ? l.push(o(x, "get"), o(x, "set")) : l.push(i === 2 ? x[C] : o.call.bind(x[C])) : Object.defineProperty(e, r, x)), w;
+		}), f || b || (d ? p ? l.push(o(x, "get"), o(x, "set")) : l.push(i === 2 ? x[C] : o.call.bind(x[C])) : Object.defineProperty(e, r, x)), w;
 	}
 	function u(e, t) {
 		return Object.defineProperty(e, Symbol.metadata || Symbol.for("Symbol.metadata"), {
@@ -170,13 +168,13 @@ p = (d = r(), "dialogs"), s = class extends (o = t) {
 		for (var f = 0; f < t.length; f++) {
 			var p = t[f];
 			if (Array.isArray(p)) {
-				var m = p[1], h = p[2], g = p.length > 3, _ = 16 & m, y = !!(8 & m), b = (m &= 7) == 0, x = h + "/" + y;
-				if (!b && !g) {
+				var m = p[1], g = p[2], _ = p.length > 3, v = 16 & m, y = !!(8 & m), b = (m &= 7) == 0, x = g + "/" + y;
+				if (!b && !_) {
 					var S = u.get(x);
-					if (!0 === S || S === 3 && m !== 4 || S === 4 && m !== 3) throw Error("Attempted to decorate a public method/accessor that has the same name as a previously decorated public method/accessor. This is not currently supported by the decorators plugin. Property name was: " + h);
+					if (!0 === S || S === 3 && m !== 4 || S === 4 && m !== 3) throw Error("Attempted to decorate a public method/accessor that has the same name as a previously decorated public method/accessor. This is not currently supported by the decorators plugin. Property name was: " + g);
 					u.set(x, !(m > 2) || m);
 				}
-				l(y ? e : e.prototype, p, _, g ? "#" + h : v(h), m, r, y ? a ||= [] : i ||= [], o, y, g, b, m === 1, y && g ? c : n);
+				l(y ? e : e.prototype, p, v, _ ? "#" + g : h(g), m, r, y ? a ||= [] : i ||= [], o, y, _, b, m === 1, y && _ ? c : n);
 			}
 		}
 		return d(i), d(a), o;
@@ -193,6 +191,6 @@ p = (d = r(), "dialogs"), s = class extends (o = t) {
 	1,
 	"dialogs"
 ]], u, 0, void 0, o), l();
-export { x as default };
+export { v as default };
 
 //# sourceMappingURL=DialogsRoot.esm.js.map

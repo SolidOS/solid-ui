@@ -1,0 +1,2 @@
+var e=(0,require("lit").css)`:host{display:block}:host .people-picker__input{--solid-ui-input-border-color:var(--solid-ui-color-slate-200,#e2e8f0);--solid-ui-combobox-option-icon-size:13px;width:100%}`;module.exports=e;
+//# sourceMappingURL=PeoplePicker.styles.css.cjs.js.map

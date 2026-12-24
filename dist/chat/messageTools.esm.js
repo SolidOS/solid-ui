@@ -51,22 +51,6 @@ async function E(e, h, g, w) {
 		await m.updater.update(m.connectedStatements(e), []);
 	}
 	let A = p.currentUser();
-	A && m.holds(e, i.foaf("maker"), A) && (D.appendChild(l(y, D, "message", async function() {
-		let n = m.any(e, i.foaf("maker"));
-		if (!A) alert("You can't delete the message, you are not logged in.");
-		else if (A.sameTerm(n)) {
-			try {
-				await w.deleteMessage(e);
-			} catch (e) {
-				let n = "Error deleting messaage " + e;
-				t(n), alert(n), (g.statusArea || h.parentNode).appendChild(a(y, n));
-			}
-			h.parentNode.removeChild(h);
-		} else alert("You can't delete the message, you are not logged in as the author, " + n);
-		O();
-	})), D.appendChild(s(y, r.iconBase + b, "edit", () => T(h)))), f(g).then((e) => {
-		e && D.appendChild(e);
-	});
 	function j(e, t, r, a, c, l) {
 		function f() {
 			p.style.backgroundColor = v ? "yellow" : "white";
@@ -100,7 +84,22 @@ async function E(e, h, g, w) {
 		let v;
 		return p.refresh = _, _(), p;
 	}
-	if ((A = p.currentUser()) && await _(e).value !== i.schema("dateDeleted").value) {
+	if (A && m.holds(e, i.foaf("maker"), A) && (D.appendChild(l(y, D, "message", async function() {
+		let n = m.any(e, i.foaf("maker"));
+		if (!A) alert("You can't delete the message, you are not logged in.");
+		else if (A.sameTerm(n)) {
+			try {
+				await w.deleteMessage(e);
+			} catch (e) {
+				let n = "Error deleting messaage " + e;
+				t(n), alert(n), (g.statusArea || h.parentNode).appendChild(a(y, n));
+			}
+			h.parentNode.removeChild(h);
+		} else alert("You can't delete the message, you are not logged in as the author, " + n);
+		O();
+	})), D.appendChild(s(y, r.iconBase + b, "edit", () => T(h)))), f(g).then((e) => {
+		e && D.appendChild(e);
+	}), (A = p.currentUser()) && await _(e).value !== i.schema("dateDeleted").value) {
 		let t = {
 			me: A,
 			dom: y,

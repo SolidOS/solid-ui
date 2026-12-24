@@ -219,23 +219,21 @@ function W(e, t = null, n = {}) {
 			_("Fail to log out:" + e);
 		});
 	}
-	function s(t, n) {
-		let r = n.buttonStyle || h.signInAndUpButtonStyle, i = "WebID logout";
-		if (t) {
-			let e = f.store.any(t, v.foaf("nick")) || f.store.any(t, v.foaf("name"));
-			e && (i = "Logout " + e.value);
-		}
-		let a = e.createElement("input");
-		return a.setAttribute("type", "button"), a.setAttribute("value", i), a.setAttribute("style", `${r}`), a.addEventListener("click", o, !1), a;
-	}
-	i.refresh = function() {
-		let t = c.webId;
-		((r = t ? f.store.sym(t) : null) && i.me !== r.uri || !r && i.me) && (S(i), r ? i.appendChild(s(r, n)) : i.appendChild(H(e, a, n))), i.me = r ? r.uri : null;
-	}, i.refresh();
-	function u() {
+	function s() {
 		r = l.currentUser(), i.refresh();
 	}
-	return u(), c.events.on("login", u), c.events.on("logout", u), i.me = "99999", i.refresh(), i;
+	return i.refresh = function() {
+		let t = c.webId;
+		((r = t ? f.store.sym(t) : null) && i.me !== r.uri || !r && i.me) && (S(i), r ? i.appendChild(function(t, n) {
+			let r = n.buttonStyle || h.signInAndUpButtonStyle, i = "WebID logout";
+			if (t) {
+				let e = f.store.any(t, v.foaf("nick")) || f.store.any(t, v.foaf("name"));
+				e && (i = "Logout " + e.value);
+			}
+			let a = e.createElement("input");
+			return a.setAttribute("type", "button"), a.setAttribute("value", i), a.setAttribute("style", `${r}`), a.addEventListener("click", o, !1), a;
+		}(r, n)) : i.appendChild(H(e, a, n))), i.me = r ? r.uri : null;
+	}, i.refresh(), s(), c.events.on("login", s), c.events.on("logout", s), i.me = "99999", i.refresh(), i;
 }
 c.events.on("logout", async () => {
 	let e = window.localStorage.getItem("loginIssuer");

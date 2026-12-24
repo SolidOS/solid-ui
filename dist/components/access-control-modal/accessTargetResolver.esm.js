@@ -1,41 +1,38 @@
-import "../combobox/index.esm.js";
-import { directoryEntryOptionIcon as e } from "./AccessControlAddAccess.esm.js";
-import { defineAsyncComboboxOptionsProvider as t } from "../combobox/Combobox.esm.js";
-import { label as n } from "../../utils/label.esm.js";
-import { solidLogicSingleton as r } from "solid-logic";
-import { sym as i } from "rdflib";
-import { html as a } from "lit";
-import o from "../../lib/ns.esm.js";
+import { label as e } from "../../utils/label.esm.js";
+import { solidLogicSingleton as t } from "solid-logic";
+import { sym as n } from "rdflib";
+import { html as r } from "lit";
+import i from "../../lib/ns.esm.js";
 import "../../_virtual/~icons/lucide/globe.esm.js";
-import { dedupeByKey as s, dedupeComboboxOptions as c, isAbsoluteHttpUri as l, isOriginUrl as u, normalizeOriginInput as d } from "./helpers.esm.js";
+import { dedupeByKey as a, dedupeComboboxOptions as o, isAbsoluteHttpUri as s, isOriginUrl as c, normalizeOriginInput as l } from "./helpers.esm.js";
 // src/components/access-control-modal/accessTargetResolver.ts
-var f = [
+var u = [
 	"contacts",
 	"friends",
 	"groups"
 ];
-async function p(e) {
-	let t = d(e);
-	return t ? {
+async function d(e) {
+	let n = l(e);
+	return n ? {
 		kind: "origin",
-		subjectValue: t
-	} : u(e) ? {
+		subjectValue: n
+	} : c(e) ? {
 		kind: "origin",
 		subjectValue: new URL(e).origin
-	} : await r.acl.classifyAccessControlSubject(e);
+	} : await t.acl.classifyAccessControlSubject(e);
 }
-async function m(e, t) {
-	if (!e || e.kind === "origin") return e?.subjectValue;
-	let a = i(e.subjectValue);
-	await r.store.fetcher.load(a.doc());
-	let o = t?.trim() || n(a).trim();
-	if (!o || o === e.subjectValue) throw Error("The access target has no usable display label.");
+async function f(r, i) {
+	if (!r || r.kind === "origin") return r?.subjectValue;
+	let a = n(r.subjectValue);
+	await t.store.fetcher.load(a.doc());
+	let o = i?.trim() || e(a).trim();
+	if (!o) throw Error("The access target has no usable display label.");
 	return o;
 }
-async function h(e, t) {
-	let n = await p(e);
+async function p(e, t) {
+	let n = await d(e);
 	if (!n) return;
-	let r = await m(n, t);
+	let r = await f(n, t);
 	if (r) return {
 		subjectType: n.kind,
 		subjectValue: n.subjectValue,
@@ -43,95 +40,92 @@ async function h(e, t) {
 		targetKind: n.kind === "origin" ? "origin" : void 0
 	};
 }
-async function g(e) {
-	let t = await h(e);
+async function m(e) {
+	let t = await p(e);
 	return t ? {
 		label: t.label,
 		value: e
 	} : void 0;
 }
-async function _(e) {
-	let t = d(e);
+async function h(e) {
+	let t = l(e);
 	if (t) return [{
 		label: `Use origin ${t}`,
 		value: t,
 		targetKind: "origin",
-		icon: a`<icon-lucide-globe></icon-lucide-globe>`
+		icon: r`<icon-lucide-globe></icon-lucide-globe>`
 	}];
-	if (!l(e)) return [];
-	if (u(e)) return [{
+	if (!s(e)) return [];
+	if (c(e)) return [{
 		label: `Use origin ${new URL(e).origin}`,
 		value: new URL(e).origin,
 		targetKind: "origin",
-		icon: a`<icon-lucide-globe></icon-lucide-globe>`
+		icon: r`<icon-lucide-globe></icon-lucide-globe>`
 	}];
-	let n = await g(e);
-	return c(n ? [n] : []);
+	let n = await m(e);
+	return o(n ? [n] : []);
 }
-async function v(e) {
+async function g(e) {
 	try {
-		let t = r.authn.currentUser();
-		if (!t) return [];
-		await r.profile.loadProfile(t);
-		let n = r.store;
-		return n.each(t, o.acl("trustedApp")).flatMap((t) => {
-			let r = n.any(t, o.acl("origin"));
-			if (!r || !u(r.value)) return [];
-			let i = new URL(r.value).origin;
-			return e && !`${i} trusted app`.toLowerCase().includes(e.toLowerCase()) ? [] : [{
-				label: `Trusted app: ${i}`,
-				value: i,
+		let n = t.authn.currentUser();
+		if (!n) return [];
+		await t.profile.loadProfile(n);
+		let a = t.store;
+		return a.each(n, i.acl("trustedApp")).flatMap((t) => {
+			let n = a.any(t, i.acl("origin"));
+			if (!n || !c(n.value)) return [];
+			let o = new URL(n.value).origin;
+			return e && !`${o} trusted app`.toLowerCase().includes(e.toLowerCase()) ? [] : [{
+				label: `Trusted app: ${o}`,
+				value: o,
 				targetKind: "trustedApp",
-				icon: a`<icon-lucide-globe></icon-lucide-globe>`
+				icon: r`<icon-lucide-globe></icon-lucide-globe>`
 			}];
 		});
 	} catch {
 		return [];
 	}
 }
-var y = t(async (t) => {
-	let n = t.trim(), i = await _(n), a = await v(n);
-	if (n.length < 2) return s([
+var _ = async (e, n) => {
+	let r = e.trim(), i = await h(r), o = await g(r);
+	if (r.length < 2) return a([
 		...i,
-		...a,
+		...o,
 		...i.length ? i : [{
 			label: "Type at least 2 characters to search",
 			value: "",
 			selectable: !1
 		}]
-	], (e) => {
-		let t = e;
-		return typeof t.value == "string" ? `${t.value}:${t.targetKind ?? "default"}` : void 0;
-	});
-	let o = [];
+	], (e) => typeof e.value == "string" ? `${e.value}:${e.targetKind ?? "default"}` : void 0);
+	let s = [];
 	try {
-		o = await r.directory.search({
-			query: n,
-			sources: f
+		s = await t.directory.search({
+			query: r,
+			sources: u,
+			maxFoafDistance: n?.maxFriendDistance ?? 0
 		});
 	} catch (e) {
-		if (!i.length && !a.length) throw e;
+		if (!i.length && !o.length) throw e;
 	}
-	let c = o.map((e) => ({
-		entry: e,
-		label: e.label
-	})).filter((e) => e !== void 0).map(({ entry: t, label: n }) => function(t, n) {
-		return {
-			label: n,
-			value: t.uri,
-			subjectType: t.subjectType,
-			icon: e(t)
-		};
-	}(t, n));
-	return s([
+	let c = (await Promise.all(s.map(async (e) => {
+		try {
+			let t = await p(e.uri, e.label);
+			return t ? {
+				entry: e,
+				label: t.label
+			} : void 0;
+		} catch {}
+	}))).filter((e) => e !== void 0).map(({ entry: e, label: t }) => ({
+		label: t,
+		value: e.uri,
+		subjectType: e.subjectType
+	}));
+	return a([
 		...i,
-		...a,
+		...o,
 		...c
-	], (e) => {
-		let t = e;
-		return typeof t.value == "string" ? `${t.value}:${t.targetKind ?? "default"}` : void 0;
-	});
-});
-export { y as accessPrincipalOptionsProvider, h as resolveAccessTarget };
+	], (e) => typeof e.value == "string" ? `${e.value}:${e.targetKind ?? "default"}` : void 0);
+};
+export { u as ACCESS_DIRECTORY_SOURCES, _ as accessPrincipalOptionsProvider, p as resolveAccessTarget };
 
 //# sourceMappingURL=accessTargetResolver.esm.js.map

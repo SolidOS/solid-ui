@@ -1,0 +1,2 @@
+Object.defineProperties(exports,{__esModule:{value:!0},[Symbol.toStringTag]:{value:`Module`}});const e=require("./PeoplePicker.cjs.js");var t=e;Object.defineProperty(exports,"PeoplePicker",{enumerable:!0,get:function(){return e}}),exports.default=t;
+//# sourceMappingURL=index.cjs.js.map

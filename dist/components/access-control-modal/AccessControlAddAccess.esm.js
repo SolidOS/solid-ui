@@ -1,20 +1,19 @@
 import { customElement as e } from "../../lib/components/decorators.esm.js";
-import t from "../../lib/components/web-component/WebComponent.esm.js";
+import i from "../../lib/components/web-component/WebComponent.esm.js";
 import "../../lib/components/index.esm.js";
-import { html as n, nothing as r } from "lit";
-import { property as i, query as a } from "lit/decorators.js";
+import { html as a, nothing as u } from "lit";
+import { property as t, query as n } from "lit/decorators.js";
 import { ACCESS_ROLES as o } from "solid-logic";
-import "../../_virtual/~icons/lucide/book-user.esm.js";
-import "../../_virtual/~icons/lucide/user-round.esm.js";
-import "../../_virtual/~icons/lucide/users.esm.js";
 import "../../_virtual/~icons/lucide/circle-x.esm.js";
 import "../../_virtual/~icons/lucide/globe.esm.js";
 import "../button/index.esm.js";
 import "../combobox/index.esm.js";
 import "../combobox-option/index.esm.js";
+import "../people-picker/index.esm.js";
 import s from "./AccessControlAddAccess.styles.css.esm.js";
+import { accessPrincipalOptionsProvider as c } from "./accessTargetResolver.esm.js";
 // src/components/access-control-modal/AccessControlAddAccess.ts
-var c, l, u, d, f, p, m, h, g, _, v, y, b, x, S, C, w, T, E, D, O, k, A, j, M, N, P, F, I, L, R, z, B, V, H, U, W, G;
+var l, r, d, f, p, m, h, g, _, v, y, b, x, S, C, w, T, E, D, O, k, A, j, M, N, P, F, ee, I, L, R, z, B, V, H, U, W, G;
 function K(e, t, n) {
 	(function(e, t) {
 		if (t.has(e)) throw TypeError("Cannot initialize the same private elements twice on an object");
@@ -47,7 +46,7 @@ function Q(e, t) {
 	for (var n, r, i = Q.call, a = typeof Symbol < "u" && (n = e[Symbol.toPrimitive]) != null, o = a ? 1 : 2; o--;) if ((a || typeof (n = t === "string" == !o ? e.valueOf : e.toString) == "function") && (typeof (r = a ? i.call(n, e, t || "default") : i.call(n, e)) != "object" && typeof r != "function" || !r)) return r;
 	throw TypeError(a ? "@@toPrimitive must return a primitive value." : "Cannot convert object to primitive value");
 }
-function ee(e, t, n) {
+function te(e, t, n) {
 	typeof t == "symbol" && (t = (t = t.description) === void 0 ? "" : "[" + t + "]");
 	try {
 		Object.defineProperty(e, "name", {
@@ -57,79 +56,74 @@ function ee(e, t, n) {
 	} catch {}
 	return e;
 }
-function te(e) {
+function ne(e) {
 	return e;
 }
-function ne(e) {
-	if (e.sources.includes("contacts") || e.sources.includes("groups")) return n`<icon-lucide-book-user></icon-lucide-book-user>`;
-	if (e.sources.includes("friends")) return n`<icon-lucide-users></icon-lucide-users>`;
-	if (e.sources.includes("catalog")) return n`<icon-lucide-user-round></icon-lucide-user-round>`;
-}
-C = [e("solid-ui-access-control-add-access")];
+w = [e("solid-ui-access-control-add-access")];
 var $;
-new (W = (d = /*#__PURE__*/ new WeakMap(), f = /*#__PURE__*/ new WeakMap(), p = /*#__PURE__*/ new WeakMap(), m = /*#__PURE__*/ new WeakMap(), h = /*#__PURE__*/ new WeakMap(), g = /*#__PURE__*/ new WeakMap(), _ = /*#__PURE__*/ new WeakMap(), v = /*#__PURE__*/ new WeakMap(), y = /*#__PURE__*/ new WeakMap(), b = /*#__PURE__*/ new WeakMap(), G = (w = i({ reflect: !0 }), E = i({ attribute: !1 }), O = i({ attribute: !1 }), A = i({ attribute: !1 }), M = i({ attribute: !1 }), P = i({ type: Boolean }), I = i({ attribute: !1 }), R = i({ type: Boolean }), B = i({ type: Boolean }), H = a(".access-role-select--top"), "layout"), u = class extends (c = t) {
+new (W = (f = /*#__PURE__*/ new WeakMap(), p = /*#__PURE__*/ new WeakMap(), m = /*#__PURE__*/ new WeakMap(), h = /*#__PURE__*/ new WeakMap(), g = /*#__PURE__*/ new WeakMap(), _ = /*#__PURE__*/ new WeakMap(), v = /*#__PURE__*/ new WeakMap(), y = /*#__PURE__*/ new WeakMap(), b = /*#__PURE__*/ new WeakMap(), x = /*#__PURE__*/ new WeakMap(), G = (T = t({ reflect: !0 }), D = t({ attribute: !1 }), k = t({ attribute: !1 }), j = t({ attribute: !1 }), N = t({ attribute: !1 }), F = t({ type: Boolean }), I = t({ attribute: !1 }), R = t({ type: Boolean }), B = t({ type: Boolean }), H = n(".access-role-select--top"), "layout"), d = class extends (l = i) {
 	constructor(...e) {
-		super(...e), K(this, d, (x(this), T(this, "desktop"))), K(this, f, D(this, "")), K(this, p, k(this, "No Access")), K(this, m, j(this, [])), K(this, h, N(this, "")), K(this, g, F(this, !1)), K(this, _, L(this, null)), K(this, v, z(this, !1)), K(this, y, V(this, !1)), K(this, b, U(this, null));
+		super(...e), K(this, f, (S(this), E(this, "desktop"))), K(this, p, O(this, "")), K(this, m, A(this, "No Access")), K(this, h, M(this, [])), K(this, g, P(this, "")), K(this, _, ee(this, !1)), K(this, v, L(this, [])), K(this, y, z(this, !1)), K(this, b, V(this, !1)), K(this, x, U(this, null));
 	}
 	get [G]() {
-		return J(d, this);
-	}
-	set layout(e) {
-		q(d, this, e);
-	}
-	get principalInputValue() {
 		return J(f, this);
 	}
-	set principalInputValue(e) {
+	set layout(e) {
 		q(f, this, e);
 	}
-	get addAccessRoleValue() {
+	get principalInputValue() {
 		return J(p, this);
 	}
-	set addAccessRoleValue(e) {
+	set principalInputValue(e) {
 		q(p, this, e);
 	}
-	get pendingAccessGrants() {
+	get addAccessRoleValue() {
 		return J(m, this);
 	}
-	set pendingAccessGrants(e) {
+	set addAccessRoleValue(e) {
 		q(m, this, e);
 	}
-	get inputError() {
+	get pendingAccessGrants() {
 		return J(h, this);
 	}
-	set inputError(e) {
+	set pendingAccessGrants(e) {
 		q(h, this, e);
 	}
-	get disabled() {
+	get inputError() {
 		return J(g, this);
 	}
-	set disabled(e) {
+	set inputError(e) {
 		q(g, this, e);
 	}
-	get asyncOptionsProvider() {
+	get disabled() {
 		return J(_, this);
 	}
-	set asyncOptionsProvider(e) {
+	set disabled(e) {
 		q(_, this, e);
 	}
-	get showAdvancedToggle() {
+	get directorySources() {
 		return J(v, this);
 	}
-	set showAdvancedToggle(e) {
+	set directorySources(e) {
 		q(v, this, e);
 	}
-	get advancedSharingOpen() {
+	get showAdvancedToggle() {
 		return J(y, this);
 	}
-	set advancedSharingOpen(e) {
+	set showAdvancedToggle(e) {
 		q(y, this, e);
 	}
-	get roleCombobox() {
+	get advancedSharingOpen() {
 		return J(b, this);
 	}
-	set roleCombobox(e) {
+	set advancedSharingOpen(e) {
 		q(b, this, e);
+	}
+	get roleCombobox() {
+		return J(x, this);
+	}
+	set roleCombobox(e) {
+		q(x, this, e);
 	}
 	focusAdvancedToggle() {
 		this.renderRoot.querySelector(".access-control-advanced-toggle")?.focus();
@@ -146,21 +140,20 @@ new (W = (d = /*#__PURE__*/ new WeakMap(), f = /*#__PURE__*/ new WeakMap(), p = 
 			composed: !0
 		}));
 	}
-	onPrincipalInput(e) {
-		let t = this.getEventValue(e);
+	onPeopleInput(e) {
 		this.dispatchEvent(new CustomEvent("target-input", {
-			detail: { value: t },
+			detail: e.detail,
 			bubbles: !0,
 			composed: !0
 		}));
 	}
-	onPrincipalSelect(e) {
+	onPersonSelected(e) {
 		let t = e.detail.option;
 		typeof t.value == "string" && this.dispatchEvent(new CustomEvent("target-selected", {
 			detail: {
 				value: t.value,
 				label: t.label,
-				subjectType: t.subjectType,
+				subjectType: t.metadata?.subjectType,
 				targetKind: t.targetKind
 			},
 			bubbles: !0,
@@ -179,23 +172,12 @@ new (W = (d = /*#__PURE__*/ new WeakMap(), f = /*#__PURE__*/ new WeakMap(), p = 
 			e && (e.value = "No Access");
 		}
 	}
-	onPendingGrantRemove(e) {
-		this.dispatchEvent(new CustomEvent("pending-grant-removed", {
-			detail: { index: e },
-			bubbles: !0,
-			composed: !0
-		}));
-	}
-	getEventValue(e) {
-		let t = e.currentTarget;
-		return typeof t?.value == "string" ? t.value : "";
-	}
 	render() {
-		return n`
+		return a`
       <section class="access-grants-form" aria-label="Add access">
         <div class="access-grants-form-heading">
           <p>Add person, group or software agent URL.</p>
-          ${this.showAdvancedToggle ? n`
+          ${this.showAdvancedToggle ? a`
               <button
                 type="button"
                 class="access-control-advanced-toggle"
@@ -208,22 +190,22 @@ new (W = (d = /*#__PURE__*/ new WeakMap(), f = /*#__PURE__*/ new WeakMap(), p = 
                 </span>
                 <span>Advanced</span>
               </button>
-            ` : r}
+            ` : u}
         </div>
         <div class="access-grants-form-main">
           <div class="access-grants-input">
-            <solid-ui-combobox
-              class="access-principal-combobox"
+            <solid-ui-people-picker
               .disabled=${this.disabled}
               label="Add person, group or software agent URL."
-              .srOnlyLabel=${!0}
-              .value=${this.principalInputValue}
               placeholder="Paste a link or enter a name"
-              .asyncOptionsProvider=${this.asyncOptionsProvider}
-              @input=${this.onPrincipalInput}
-              @change=${this.onPrincipalSelect}
-            ></solid-ui-combobox>
-            ${this.inputError ? n`<p class="access-principal-error" role="alert">${this.inputError}</p>` : r}
+              .value=${this.principalInputValue}
+              .directorySources=${this.directorySources}
+              .maxFriendDistance=${0}
+              .optionsProvider=${c}
+              @people-input=${this.onPeopleInput}
+              @person-selected=${this.onPersonSelected}
+            ></solid-ui-people-picker>
+            ${this.inputError ? a`<p class="access-principal-error" role="alert">${this.inputError}</p>` : u}
             ${this.renderPendingAccessGrants()}
           </div>
           <solid-ui-combobox
@@ -234,7 +216,7 @@ new (W = (d = /*#__PURE__*/ new WeakMap(), f = /*#__PURE__*/ new WeakMap(), p = 
             .value=${this.addAccessRoleValue}
             @change=${this.onRoleChange}
           >
-            ${o.map((e) => n`
+            ${o.map((e) => a`
                 <solid-ui-combobox-option value=${e}>${e}</solid-ui-combobox-option>
               `)}
           </solid-ui-combobox>
@@ -242,13 +224,20 @@ new (W = (d = /*#__PURE__*/ new WeakMap(), f = /*#__PURE__*/ new WeakMap(), p = 
       </section>
     `;
 	}
+	onPendingGrantRemove(e) {
+		this.dispatchEvent(new CustomEvent("pending-grant-removed", {
+			detail: { index: e },
+			bubbles: !0,
+			composed: !0
+		}));
+	}
 	renderPendingAccessGrants() {
-		return this.pendingAccessGrants.length ? n`
+		return this.pendingAccessGrants.length ? a`
       <div class="access-grants-pending">
-        ${this.pendingAccessGrants.map((e, t) => n`
+        ${this.pendingAccessGrants.map((e, t) => a`
           <div class="access-grants-pending-item">
             <span class="access-grants-pending-item-label">
-              ${e.targetKind === "trustedApp" ? n`<icon-lucide-globe style="width: 13px; height: 13px; vertical-align: -2px;"></icon-lucide-globe>` : r}
+              ${e.targetKind === "trustedApp" ? a`<icon-lucide-globe style="width: 13px; height: 13px; vertical-align: -2px;"></icon-lucide-globe>` : u}
               ${e.label}
             </span>
             <solid-ui-button
@@ -264,9 +253,9 @@ new (W = (d = /*#__PURE__*/ new WeakMap(), f = /*#__PURE__*/ new WeakMap(), p = 
           </div>
         `)}
       </div>
-    ` : r;
+    ` : u;
 	}
-}, {e: [T, D, k, j, N, F, L, z, V, U, x], c: [$, S]} = function(e, t, n, r, i, a) {
+}, {e: [E, O, A, M, P, ee, L, z, V, U, S], c: [$, C]} = function(e, t, n, r, i, a) {
 	function o(e, t, n) {
 		return function(r, i) {
 			return n && n(r), e[t].call(r, i);
@@ -289,13 +278,13 @@ new (W = (d = /*#__PURE__*/ new WeakMap(), f = /*#__PURE__*/ new WeakMap(), p = 
 			n || Array.isArray(_) || (_ = [_]);
 			var b = {}, x = [], S = i === 3 ? "get" : i === 4 || p ? "set" : "value";
 			d ? (f || p ? b = {
-				get: ee(function() {
+				get: te(function() {
 					return v(this);
 				}, r, "get"),
 				set: function(e) {
 					t[4](this, e);
 				}
-			} : b[S] = v, f || ee(b[S], r, i === 2 ? "" : S)) : f || (b = Object.getOwnPropertyDescriptor(e, r));
+			} : b[S] = v, f || te(b[S], r, i === 2 ? "" : S)) : f || (b = Object.getOwnPropertyDescriptor(e, r));
 		}
 		for (var C = e, w = _.length - 1; w >= 0; w -= n ? 2 : 1) {
 			var T = _[w], E = n ? _[w - 1] : void 0, D = {}, O = {
@@ -384,41 +373,41 @@ new (W = (d = /*#__PURE__*/ new WeakMap(), f = /*#__PURE__*/ new WeakMap(), p = 
 			return n.length && [u(l(e, [n], r, e.name, 5, f, t), f), s.bind(null, t, e)];
 		}
 	};
-}(u, [
+}(d, [
 	[
-		w,
+		T,
 		1,
 		"layout"
 	],
 	[
-		E,
+		D,
 		1,
 		"principalInputValue"
 	],
 	[
-		O,
+		k,
 		1,
 		"addAccessRoleValue"
 	],
 	[
-		A,
+		j,
 		1,
 		"pendingAccessGrants"
 	],
 	[
-		M,
+		N,
 		1,
 		"inputError"
 	],
 	[
-		P,
+		F,
 		1,
 		"disabled"
 	],
 	[
 		I,
 		1,
-		"asyncOptionsProvider"
+		"directorySources"
 	],
 	[
 		R,
@@ -435,11 +424,11 @@ new (W = (d = /*#__PURE__*/ new WeakMap(), f = /*#__PURE__*/ new WeakMap(), p = 
 		1,
 		"roleCombobox"
 	]
-], C, 0, void 0, c), u), l = class extends te {
+], w, 0, void 0, l), d), r = class extends ne {
 	constructor() {
-		super($), X(this, "styles", s), S();
+		super($), X(this, "styles", s), C();
 	}
-}, X(l, W, void 0), l)();
-export { $ as default, ne as directoryEntryOptionIcon };
+}, X(r, W, void 0), r)();
+export { $ as default };
 
 //# sourceMappingURL=AccessControlAddAccess.esm.js.map

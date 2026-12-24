@@ -8,38 +8,30 @@ import { fileExplorerContext as o } from "../../lib/file-explorer/context.esm.js
 // src/components/file-explorer-provider/FileExplorerProvider.ts
 var s, c, l, u, d, f, p, m, h, g, _, v, y, b, x, S, C, w, T, E, D, O;
 function k(e, t, n) {
-	return (t = P(t)) in e ? Object.defineProperty(e, t, {
-		value: n,
-		enumerable: !0,
-		configurable: !0,
-		writable: !0
-	}) : e[t] = n, e;
-}
-function A(e, t, n) {
 	(function(e, t) {
 		if (t.has(e)) throw TypeError("Cannot initialize the same private elements twice on an object");
 	})(e, t), t.set(e, n);
 }
-function j(e, t, n) {
-	return e.set(N(e, t), n), n;
+function A(e, t, n) {
+	return e.set(M(e, t), n), n;
 }
-function M(e, t) {
-	return e.get(N(e, t));
+function j(e, t) {
+	return e.get(M(e, t));
 }
-function N(e, t, n) {
+function M(e, t, n) {
 	if (typeof e == "function" ? e === t : e.has(t)) return arguments.length < 3 ? t : n;
 	throw TypeError("Private element is not present on this object");
 }
-function P(e) {
-	var t = F(e, "string");
+function N(e) {
+	var t = P(e, "string");
 	return typeof t == "symbol" ? t : t + "";
 }
-function F(e, t) {
+function P(e, t) {
 	if (typeof e != "object" && typeof e != "function" || !e) return e;
-	for (var n, r, i = F.call, a = typeof Symbol < "u" && (n = e[Symbol.toPrimitive]) != null, o = a ? 1 : 2; o--;) if ((a || typeof (n = t === "string" == !o ? e.valueOf : e.toString) == "function") && (typeof (r = a ? i.call(n, e, t || "default") : i.call(n, e)) != "object" && typeof r != "function" || !r)) return r;
+	for (var n, r, i = P.call, a = typeof Symbol < "u" && (n = e[Symbol.toPrimitive]) != null, o = a ? 1 : 2; o--;) if ((a || typeof (n = t === "string" == !o ? e.valueOf : e.toString) == "function") && (typeof (r = a ? i.call(n, e, t || "default") : i.call(n, e)) != "object" && typeof r != "function" || !r)) return r;
 	throw TypeError(a ? "@@toPrimitive must return a primitive value." : "Cannot convert object to primitive value");
 }
-function I(e, t, n) {
+function F(e, t, n) {
 	typeof t == "symbol" && (t = (t = t.description) === void 0 ? "" : "[" + t + "]");
 	try {
 		Object.defineProperty(e, "name", {
@@ -50,60 +42,67 @@ function I(e, t, n) {
 	return e;
 }
 d = [e("solid-ui-file-explorer-provider")];
-var L, R = /*#__PURE__*/ new WeakMap(), z = /*#__PURE__*/ new WeakMap(), B = /*#__PURE__*/ new WeakMap(), V = /*#__PURE__*/ new WeakMap(), H = /*#__PURE__*/ new WeakMap(), U = /*#__PURE__*/ new WeakMap(), W = /*#__PURE__*/ new WeakMap(), G = /*#__PURE__*/ new WeakMap();
+var I, L = /*#__PURE__*/ new WeakMap(), R = /*#__PURE__*/ new WeakMap(), z = /*#__PURE__*/ new WeakMap(), B = /*#__PURE__*/ new WeakMap(), V = /*#__PURE__*/ new WeakMap(), H = /*#__PURE__*/ new WeakMap(), U = /*#__PURE__*/ new WeakMap(), W = /*#__PURE__*/ new WeakMap();
 O = (f = i({ attribute: !1 }), m = i({ attribute: !1 }), g = i({ attribute: !1 }), v = i({ attribute: !1 }), b = i({ attribute: !1 }), S = a(), w = a(), E = n({ context: o }), "context"), c = class extends (s = r) {
 	constructor(...e) {
-		super(...e), A(this, R, (l(this), p(this))), A(this, z, h(this)), A(this, B, _(this)), A(this, V, y(this, [])), A(this, H, x(this)), A(this, U, C(this)), A(this, W, T(this, !1)), A(this, G, D(this)), k(this, "registerEditor", (e) => (this.editor = e, () => {
+		super(...e), k(this, L, (l(this), p(this))), k(this, R, h(this)), k(this, z, _(this)), k(this, B, y(this, [])), k(this, V, x(this)), k(this, H, C(this)), k(this, U, T(this, !1)), k(this, W, D(this)), function(e, t, n) {
+			return (t = N(t)) in e ? Object.defineProperty(e, t, {
+				value: n,
+				enumerable: !0,
+				configurable: !0,
+				writable: !0
+			}) : e[t] = n, e;
+		}(this, "registerEditor", (e) => (this.editor = e, () => {
 			this.editor === e && (this.editor = void 0);
 		}));
 	}
 	get [O]() {
-		return M(R, this);
+		return j(L, this);
 	}
 	set context(e) {
-		j(R, this, e);
+		A(L, this, e);
 	}
 	get subjectUri() {
-		return M(z, this);
+		return j(R, this);
 	}
 	set subjectUri(e) {
-		j(z, this, e);
+		A(R, this, e);
 	}
 	get pane() {
-		return M(B, this);
+		return j(z, this);
 	}
 	set pane(e) {
-		j(B, this, e);
+		A(z, this, e);
 	}
 	get relevantPanes() {
-		return M(V, this);
+		return j(B, this);
 	}
 	set relevantPanes(e) {
-		j(V, this, e);
+		A(B, this, e);
 	}
 	get soloPane() {
-		return M(H, this);
+		return j(V, this);
 	}
 	set soloPane(e) {
-		j(H, this, e);
+		A(V, this, e);
 	}
 	get editor() {
-		return M(U, this);
+		return j(H, this);
 	}
 	set editor(e) {
-		j(U, this, e);
+		A(H, this, e);
 	}
 	get isDirty() {
-		return M(W, this);
+		return j(U, this);
 	}
 	set isDirty(e) {
-		j(W, this, e);
+		A(U, this, e);
 	}
 	get value() {
-		return M(G, this);
+		return j(W, this);
 	}
 	set value(e) {
-		j(G, this, e);
+		A(W, this, e);
 	}
 	willUpdate() {
 		this.value = {
@@ -127,7 +126,7 @@ O = (f = i({ attribute: !1 }), m = i({ attribute: !1 }), g = i({ attribute: !1 }
 	render() {
 		return t`<slot></slot>`;
 	}
-}, {e: [p, h, _, y, x, C, T, D, l], c: [L, u]} = function(e, t, n, r, i, a) {
+}, {e: [p, h, _, y, x, C, T, D, l], c: [I, u]} = function(e, t, n, r, i, a) {
 	function o(e, t, n) {
 		return function(r, i) {
 			return n && n(r), e[t].call(r, i);
@@ -150,13 +149,13 @@ O = (f = i({ attribute: !1 }), m = i({ attribute: !1 }), g = i({ attribute: !1 }
 			n || Array.isArray(_) || (_ = [_]);
 			var b = {}, x = [], S = i === 3 ? "get" : i === 4 || p ? "set" : "value";
 			d ? (f || p ? b = {
-				get: I(function() {
+				get: F(function() {
 					return v(this);
 				}, r, "get"),
 				set: function(e) {
 					t[4](this, e);
 				}
-			} : b[S] = v, f || I(b[S], r, i === 2 ? "" : S)) : f || (b = Object.getOwnPropertyDescriptor(e, r));
+			} : b[S] = v, f || F(b[S], r, i === 2 ? "" : S)) : f || (b = Object.getOwnPropertyDescriptor(e, r));
 		}
 		for (var C = e, w = _.length - 1; w >= 0; w -= n ? 2 : 1) {
 			var T = _[w], E = n ? _[w - 1] : void 0, D = {}, O = {
@@ -233,7 +232,7 @@ O = (f = i({ attribute: !1 }), m = i({ attribute: !1 }), g = i({ attribute: !1 }
 					if (!0 === x || x === 3 && m !== 4 || x === 4 && m !== 3) throw Error("Attempted to decorate a public method/accessor that has the same name as a previously decorated public method/accessor. This is not currently supported by the decorators plugin. Property name was: " + h);
 					u.set(b, !(m > 2) || m);
 				}
-				l(v ? e : e.prototype, p, _, g ? "#" + h : P(h), m, r, v ? a ||= [] : i ||= [], o, v, g, y, m === 1, v && g ? c : n);
+				l(v ? e : e.prototype, p, _, g ? "#" + h : N(h), m, r, v ? a ||= [] : i ||= [], o, v, g, y, m === 1, v && g ? c : n);
 			}
 		}
 		return d(i), d(a), o;
@@ -287,6 +286,6 @@ O = (f = i({ attribute: !1 }), m = i({ attribute: !1 }), g = i({ attribute: !1 }
 		"value"
 	]
 ], d, 0, void 0, s), u();
-export { L as default };
+export { I as default };
 
 //# sourceMappingURL=FileExplorerProvider.esm.js.map

@@ -86,7 +86,16 @@ var u = r.acl, d = {
 				break;
 			default: n.setAttribute("style", l.group);
 		}
-		n.innerText = d[e] || g(e);
+		n.innerText = d[e] || function(e) {
+			let t = "", n = [
+				"Read",
+				"Append",
+				"Write",
+				"Control"
+			];
+			for (let r = 0; r < 4; r++) e & 1 << r && (t += n[r]);
+			return t;
+		}(e);
 		let r = this.controller.dom.createElement("div");
 		if (r.setAttribute("style", l.group), this.controller.isEditable) switch (e) {
 			case 1:
@@ -157,23 +166,63 @@ var u = r.acl, d = {
 			return Promise.reject(e);
 		}
 	}
-	async handleDroppedUri(t, n, r = !1) {
-		let i = _(t, this.store), a = e(t);
-		if (!i && !r) {
-			c(`   Not obvious: looking up dropped thing ${a}`);
+	async handleDroppedUri(t, n, i = !1) {
+		let a = function(t, n) {
+			let i = e(t), a = n.findTypeURIs(i);
+			for (let e in a) c("    drop object type includes: " + e);
+			if (t.startsWith("http") && t.split("/").length === 3) return {
+				pred: "origin",
+				obj: i
+			};
+			if (t.startsWith("http") && t.split("/").length === 4 && t.endsWith("/")) return c("Assuming final slash on dragged origin URI was unintended!"), {
+				pred: "origin",
+				obj: e(t.slice(0, -1))
+			};
+			if (r.vcard("WebID").uri in a) return {
+				pred: "agent",
+				obj: i
+			};
+			if (r.vcard("Group").uri in a) return {
+				pred: "agentGroup",
+				obj: i
+			};
+			if (i.sameTerm(r.foaf("Agent")) || i.sameTerm(r.acl("AuthenticatedAgent")) || i.sameTerm(r.rdf("Resource")) || i.sameTerm(r.owl("Thing"))) return {
+				pred: "agentClass",
+				obj: i
+			};
+			if (r.vcard("Individual").uri in a || r.foaf("Person").uri in a || r.foaf("Agent").uri in a) {
+				let t = n.any(i, r.foaf("preferredURI"));
+				return t ? {
+					pred: "agent",
+					obj: e(t)
+				} : {
+					pred: "agent",
+					obj: i
+				};
+			}
+			return r.solid("AppProvider").uri in a ? {
+				pred: "origin",
+				obj: i
+			} : r.solid("AppProviderClass").uri in a ? {
+				pred: "originClass",
+				obj: i
+			} : (c("    Triage fails for " + t), null);
+		}(t, this.store), o = e(t);
+		if (!a && !i) {
+			c(`   Not obvious: looking up dropped thing ${o}`);
 			try {
-				await this._store?.fetcher?.load(a.doc());
+				await this._store?.fetcher?.load(o.doc());
 			} catch (e) {
 				let t = `Ignore error looking up dropped thing: ${e}`;
 				return s(t), Promise.reject(Error(t));
 			}
 			return this.handleDroppedUri(t, n, !0);
 		}
-		if (!i) {
-			let e = Object.keys(this.store.findTypeURIs(a)), n = e.length > 0 ? `Detected RDF types: ${e.join(", ")}` : "No RDF type was detected for this URI.", r = `Error: Failed to add access target: ${t} is not a recognized ACL target type. Expected one of: vcard:WebID, vcard:Group, foaf:Person, foaf:Agent, solid:AppProvider, solid:AppProviderClass, or recognized ACL classes. Hint: try dropping a WebID profile URI, a vcard:Group URI, or a web app origin.` + n;
+		if (!a) {
+			let e = Object.keys(this.store.findTypeURIs(o)), n = e.length > 0 ? `Detected RDF types: ${e.join(", ")}` : "No RDF type was detected for this URI.", r = `Error: Failed to add access target: ${t} is not a recognized ACL target type. Expected one of: vcard:WebID, vcard:Group, foaf:Person, foaf:Agent, solid:AppProvider, solid:AppProviderClass, or recognized ACL classes. Hint: try dropping a WebID profile URI, a vcard:Group URI, or a web app origin.` + n;
 			return s(r), Promise.reject(Error(r));
 		}
-		this.setACLCombo(n, t, i, this.controller.subject);
+		this.setACLCombo(n, t, a, this.controller.subject);
 	}
 	setACLCombo(e, t, n, r) {
 		e in this.byCombo || (this.byCombo[e] = []), this.removeAgentFromCombos(t), this.byCombo[e].push([n.pred, n.obj.uri]), c(`ACL: setting access to ${r} by ${n.pred}: ${n.obj}`);
@@ -194,57 +243,6 @@ function h(e) {
 	], n = [];
 	for (let r = 0; r < 4; r++) e & 1 << r && n.push("http://www.w3.org/ns/auth/acl#" + t[r]);
 	return n.sort(), n.join("\n");
-}
-function g(e) {
-	let t = "", n = [
-		"Read",
-		"Append",
-		"Write",
-		"Control"
-	];
-	for (let r = 0; r < 4; r++) e & 1 << r && (t += n[r]);
-	return t;
-}
-function _(t, n) {
-	let i = e(t), a = n.findTypeURIs(i);
-	for (let e in a) c("    drop object type includes: " + e);
-	if (t.startsWith("http") && t.split("/").length === 3) return {
-		pred: "origin",
-		obj: i
-	};
-	if (t.startsWith("http") && t.split("/").length === 4 && t.endsWith("/")) return c("Assuming final slash on dragged origin URI was unintended!"), {
-		pred: "origin",
-		obj: e(t.slice(0, -1))
-	};
-	if (r.vcard("WebID").uri in a) return {
-		pred: "agent",
-		obj: i
-	};
-	if (r.vcard("Group").uri in a) return {
-		pred: "agentGroup",
-		obj: i
-	};
-	if (i.sameTerm(r.foaf("Agent")) || i.sameTerm(r.acl("AuthenticatedAgent")) || i.sameTerm(r.rdf("Resource")) || i.sameTerm(r.owl("Thing"))) return {
-		pred: "agentClass",
-		obj: i
-	};
-	if (r.vcard("Individual").uri in a || r.foaf("Person").uri in a || r.foaf("Agent").uri in a) {
-		let t = n.any(i, r.foaf("preferredURI"));
-		return t ? {
-			pred: "agent",
-			obj: e(t)
-		} : {
-			pred: "agent",
-			obj: i
-		};
-	}
-	return r.solid("AppProvider").uri in a ? {
-		pred: "origin",
-		obj: i
-	} : r.solid("AppProviderClass").uri in a ? {
-		pred: "originClass",
-		obj: i
-	} : (c("    Triage fails for " + t), null);
 }
 export { m as AccessGroups };
 

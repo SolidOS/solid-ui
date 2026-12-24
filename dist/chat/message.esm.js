@@ -112,22 +112,22 @@ async function V(e, t, n, r) {
 }
 function H(t, n, r, a, o) {
 	async function s(e) {
-		await c(P.value, !0);
+		await c(j.value, !0);
 	}
 	async function c(i, s) {
-		s && (P.setAttribute("style", N + "color: #bbb;"), P.disabled = !0);
+		s && (j.setAttribute("style", N + "color: #bbb;"), j.disabled = !0);
 		let c;
 		try {
 			c = await t.updateMessage(i, o, null, a.thread);
 		} catch (e) {
-			(r.statusArea || O).appendChild(d(M, "Error writing message: " + e));
+			(r.statusArea || T).appendChild(d(M, "Error writing message: " + e));
 			return;
 		}
 		await async function(i, c) {
 			if (await e(t, n, i, !1, a, r), o) {
-				let e = O.originalRow;
-				e.parentNode ? e.parentNode.removeChild(e) : (p("No parentNode on old message " + e.textContent), e.style.backgroundColor = "#fee", e.style.visibility = "hidden"), O.parentNode.removeChild(O);
-			} else s && (P.value = "", P.setAttribute("style", N), P.disabled = !1, P.scrollIntoView(a.newestFirst), P.focus(), P.select());
+				let e = T.originalRow;
+				e.parentNode ? e.parentNode.removeChild(e) : (p("No parentNode on old message " + e.textContent), e.style.backgroundColor = "#fee", e.style.visibility = "hidden"), T.parentNode.removeChild(T);
+			} else s && (j.value = "", j.setAttribute("style", N), j.disabled = !1, j.scrollIntoView(a.newestFirst), j.focus(), j.select());
 		}(c, i);
 	}
 	function f(e) {
@@ -138,40 +138,38 @@ function H(t, n, r, a, o) {
 	}
 	let g = async function(e) {
 		for (let t of e) await c(t);
-	};
-	function _() {
-		if (a.menuHandler) {
-			let e = m(M, y.iconBase + "noun_243787.svg", "More");
-			e.setAttribute("style", E.buttonStyle + "float: right;"), j.appendChild(e);
-		}
-		a.menuHandler;
-		let e = b.currentUser();
-		if (R(k, e, "", null), P = M.createElement("textarea"), A.innerHTML = "", A.appendChild(P), P.rows = 3, o && (P.value = x.anyValue(o, w.sioc("content"), null, o.doc())), P.setAttribute("style", N + "background-color: #eef;"), P.addEventListener("keydown", async function(e) {
-			e.code === "Enter" && (!e.shiftKey && !a.shiftEnterSendsMessage || e.shiftKey && a.shiftEnterSendsMessage) && await s(e);
-		}, !1), l(P, g, f), j.innerHTML = "", F = m(M, T, "Send"), F.style.float = "right", F.addEventListener("click", (e) => s(), !1), j.appendChild(F), o) {
-			let e = j.appendChild(h(M));
-			e.style.float = "left", e.addEventListener("click", (e) => function(e) {
-				e.originalRow.style.visibility = "visible", e.parentNode.removeChild(e);
-			}(O), !1), j.appendChild(e);
-		}
-		let n = t.dateFolder.leafDocumentFromDate(/* @__PURE__ */ new Date());
-		A.appendChild(C.cameraButton(M, x, function() {
-			return $rdf.sym(n.dir().uri + "Image_" + Date.now() + ".png");
-		}, async function(e) {
-			e && await c(e.uri);
-		})), D(t.channel, t.channel.doc());
-	}
-	let v, T;
-	o ? (v = x.anyValue(o, w.dct("created"), null, o.doc()), T = y.iconBase + "noun_1180158.svg") : (T = y.iconBase + "noun_383448.svg", v = "9999-01-01T00:00:00Z");
-	let O = M.createElement("tr"), k = M.createElement("td"), A = M.createElement("td"), j = M.createElement("td");
-	O.appendChild(k), O.appendChild(A), O.appendChild(j), O.AJAR_date = v;
-	let P, F;
+	}, _, v;
+	o ? (_ = x.anyValue(o, w.dct("created"), null, o.doc()), v = y.iconBase + "noun_1180158.svg") : (v = y.iconBase + "noun_383448.svg", _ = "9999-01-01T00:00:00Z");
+	let T = M.createElement("tr"), O = M.createElement("td"), k = M.createElement("td"), A = M.createElement("td");
+	T.appendChild(O), T.appendChild(k), T.appendChild(A), T.AJAR_date = _;
+	let j, P;
 	return S({
-		div: A,
+		div: k,
 		dom: M
 	}).then((e) => {
-		_(), Object.assign(e, r), i(e).then((e) => {});
-	}), O;
+		(function() {
+			if (a.menuHandler) {
+				let e = m(M, y.iconBase + "noun_243787.svg", "More");
+				e.setAttribute("style", E.buttonStyle + "float: right;"), A.appendChild(e);
+			}
+			a.menuHandler;
+			let e = b.currentUser();
+			if (R(O, e, "", null), j = M.createElement("textarea"), k.innerHTML = "", k.appendChild(j), j.rows = 3, o && (j.value = x.anyValue(o, w.sioc("content"), null, o.doc())), j.setAttribute("style", N + "background-color: #eef;"), j.addEventListener("keydown", async function(e) {
+				e.code === "Enter" && (!e.shiftKey && !a.shiftEnterSendsMessage || e.shiftKey && a.shiftEnterSendsMessage) && await s(e);
+			}, !1), l(j, g, f), A.innerHTML = "", P = m(M, v, "Send"), P.style.float = "right", P.addEventListener("click", (e) => s(), !1), A.appendChild(P), o) {
+				let e = A.appendChild(h(M));
+				e.style.float = "left", e.addEventListener("click", (e) => function(e) {
+					e.originalRow.style.visibility = "visible", e.parentNode.removeChild(e);
+				}(T), !1), A.appendChild(e);
+			}
+			let n = t.dateFolder.leafDocumentFromDate(/* @__PURE__ */ new Date());
+			k.appendChild(C.cameraButton(M, x, function() {
+				return $rdf.sym(n.dir().uri + "Image_" + Date.now() + ".png");
+			}, async function(e) {
+				e && await c(e.uri);
+			})), D(t.channel, t.channel.doc());
+		})(), Object.assign(e, r), i(e).then((e) => {});
+	}), T;
 }
 export { R as creatorAndDate, z as creatorAndDateHorizontal, F as elementForImageURI, H as renderMessageEditor, B as renderMessageRow, V as switchToEditor };
 

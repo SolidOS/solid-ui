@@ -24,8 +24,18 @@ function l(o, l, u, d) {
 		}, c);
 	}), x.style.visibility = "collapse";
 	let S = y.appendChild(o.createElement("td")).appendChild(a(o));
-	S.addEventListener("click", (e) => {
-		E(m, p);
+	S.addEventListener("click", (t) => {
+		{
+			let t = m, n = p, r = t.type;
+			e("Putting " + t.size + " bytes of " + r + " to " + n), l.fetcher.webOperation("PUT", n.uri, {
+				data: t,
+				contentType: r
+			}).then((t) => {
+				e("ok saved " + n), T(), d(n);
+			}, (e) => {
+				T(), alert(e);
+			});
+		}
 	}), S.style.visibility = "collapse";
 	function C() {
 		if (h = v.appendChild(o.createElement("video")), h.setAttribute("controls", "1"), h.setAttribute("autoplay", "1"), h.setAttribute("style", n.controlStyle), !navigator.mediaDevices) throw Error("navigator.mediaDevices not available");
@@ -36,17 +46,6 @@ function l(o, l, u, d) {
 	let w = { video: !0 };
 	function T() {
 		h && h.srcObject && h.srcObject.getVideoTracks().forEach((e) => e.stop());
-	}
-	function E(t, n) {
-		let r = t.type;
-		e("Putting " + t.size + " bytes of " + r + " to " + n), l.fetcher.webOperation("PUT", n.uri, {
-			data: t,
-			contentType: r
-		}).then((t) => {
-			e("ok saved " + n), T(), d(n);
-		}, (e) => {
-			T(), alert(e);
-		});
 	}
 	return C(), f;
 }

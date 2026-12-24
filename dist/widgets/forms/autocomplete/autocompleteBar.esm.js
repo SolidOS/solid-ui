@@ -28,7 +28,7 @@ async function g(n, g, _, v, y, b) {
 	O.setAttribute("data-testid", "edit-button");
 	let k = !0;
 	function A() {
-		k ? (d(O, !1), d(C, !1), d(w, !1)) : (d(O, !0), d(C, !1), d(w, !1));
+		k ? d(O, !1) : d(O, !0), d(C, !1), d(w, !1);
 	}
 	let j = {
 		acceptButton: C,

@@ -1,8 +1,8 @@
 import "../../lib/components/index.esm.js";
 import { customElement as e } from "../../lib/components/decorators.esm.js";
-import t from "../../lib/components/web-component/WebComponent.esm.js";
-import { property as n } from "lit/decorators.js";
-import { html as r, nothing as i } from "lit";
+import c from "../../lib/components/web-component/WebComponent.esm.js";
+import { property as t } from "lit/decorators.js";
+import { html as l, nothing as i } from "lit";
 import "../button/index.esm.js";
 import "../menu/index.esm.js";
 import "../menu-item/index.esm.js";
@@ -15,7 +15,7 @@ import "../../_virtual/~icons/lucide/trash-2.esm.js";
 import a from "./ResourceActionsMenu.styles.css.esm.js";
 import { isContainerSubject as o } from "../../utils/podUtils.esm.js";
 // src/components/resource-actions-menu/ResourceActionsMenu.ts
-var s, c, l, u, d, f, p, m, h, g, _, v, y, b, x, S, C, w, T, E, D, O, k, A, j, M, N, P, F, I, L, R, z, B, V, H, U, W, G, K, q;
+var s, n, r, u, d, f, p, m, h, g, _, v, y, b, x, S, C, w, T, E, D, O, k, A, j, M, N, P, F, I, L, R, z, B, V, H, U, W, G, K, q;
 function J(e, t, n) {
 	(function(e, t) {
 		if (t.has(e)) throw TypeError("Cannot initialize the same private elements twice on an object");
@@ -63,10 +63,10 @@ function re(e) {
 }
 C = [e("solid-ui-resource-actions-menu")];
 var $;
-new (K = (u = /*#__PURE__*/ new WeakMap(), d = /*#__PURE__*/ new WeakMap(), f = /*#__PURE__*/ new WeakMap(), p = /*#__PURE__*/ new WeakMap(), m = /*#__PURE__*/ new WeakMap(), h = /*#__PURE__*/ new WeakMap(), g = /*#__PURE__*/ new WeakMap(), _ = /*#__PURE__*/ new WeakMap(), v = /*#__PURE__*/ new WeakMap(), y = /*#__PURE__*/ new WeakMap(), b = /*#__PURE__*/ new WeakMap(), q = (w = n({ attribute: !1 }), E = n({ type: String }), O = n({ attribute: !1 }), A = n({ attribute: !1 }), M = n({ attribute: !1 }), P = n({ type: Boolean }), I = n({ type: Boolean }), R = n({ type: Boolean }), B = n({ type: Boolean }), H = n({
+new (K = (u = /*#__PURE__*/ new WeakMap(), d = /*#__PURE__*/ new WeakMap(), f = /*#__PURE__*/ new WeakMap(), p = /*#__PURE__*/ new WeakMap(), m = /*#__PURE__*/ new WeakMap(), h = /*#__PURE__*/ new WeakMap(), g = /*#__PURE__*/ new WeakMap(), _ = /*#__PURE__*/ new WeakMap(), v = /*#__PURE__*/ new WeakMap(), y = /*#__PURE__*/ new WeakMap(), b = /*#__PURE__*/ new WeakMap(), q = (w = t({ attribute: !1 }), E = t({ type: String }), O = t({ attribute: !1 }), A = t({ attribute: !1 }), M = t({ attribute: !1 }), P = t({ type: Boolean }), I = t({ type: Boolean }), R = t({ type: Boolean }), B = t({ type: Boolean }), H = t({
 	type: Boolean,
 	attribute: "show-access-in-menu"
-}), W = n({ attribute: !1 }), "store"), l = class extends (s = t) {
+}), W = t({ attribute: !1 }), "store"), r = class extends (s = c) {
 	constructor(...e) {
 		super(...e), J(this, u, (x(this), T(this))), J(this, d, D(this)), J(this, f, k(this, void 0)), J(this, p, j(this, void 0)), J(this, m, N(this, void 0)), J(this, h, F(this, !1)), J(this, g, L(this, !1)), J(this, _, z(this, !1)), J(this, v, V(this, !1)), J(this, y, U(this, !1)), J(this, b, G(this, []));
 	}
@@ -138,7 +138,7 @@ new (K = (u = /*#__PURE__*/ new WeakMap(), d = /*#__PURE__*/ new WeakMap(), f = 
 	}
 	render() {
 		let e = !o(this.store, this.subjectUri) && this.isMobile && this.paneSupportsEditing && this.canEdit && !!this.handleEditingClick, t = this.canManageAccess && !!this.handleAccessClick && (this.showAccessInMenu || this.isMobile), n = this.menuItems.filter((e) => typeof e.action == "function");
-		return r`
+		return l`
       <solid-ui-menu>
         <solid-ui-button
           slot="trigger"
@@ -150,31 +150,31 @@ new (K = (u = /*#__PURE__*/ new WeakMap(), d = /*#__PURE__*/ new WeakMap(), f = 
           <icon-lucide-ellipsis-vertical slot="icon" class="ellipsisIcon"></icon-lucide-ellipsis-vertical>
           <span class="sr-only">More options</span>
         </solid-ui-button>
-        ${n.map((e) => r`
+        ${n.map((e) => l`
           <solid-ui-menu-item @solid-ui-select=${(t) => e.action(t)}>
-            ${typeof e.icon == "string" ? r`<img slot="left-icon" src=${e.icon} alt="">` : e.icon ?? r`<icon-lucide-file slot="left-icon" aria-hidden="true"></icon-lucide-file>`}
+            ${typeof e.icon == "string" ? l`<img slot="left-icon" src=${e.icon} alt="">` : e.icon ?? l`<icon-lucide-file slot="left-icon" aria-hidden="true"></icon-lucide-file>`}
             ${e.label}
           </solid-ui-menu-item>
         `)}
-        ${this.subjectUri ? r`
+        ${this.subjectUri ? l`
               <solid-ui-menu-item href=${this.subjectUri}>
                 <icon-lucide-square-arrow-out-up-right slot="left-icon"></icon-lucide-square-arrow-out-up-right>
                 Open in New Tab
               </solid-ui-menu-item>
             ` : i}
-        ${e ? r`
+        ${e ? l`
               <solid-ui-menu-item @solid-ui-select=${this.handleEditingClick}>
                 <icon-lucide-pencil slot="left-icon"></icon-lucide-pencil>
                 Edit
               </solid-ui-menu-item>
             ` : i}
-        ${this.handleDeleteClick ? r`
+        ${this.handleDeleteClick ? l`
               <solid-ui-menu-item @solid-ui-select=${this.handleDeleteClick}>
                 <icon-lucide-trash-2 slot="left-icon" aria-hidden="true"></icon-lucide-trash-2>
                 Delete
               </solid-ui-menu-item>
             ` : i}
-        ${t ? r`
+        ${t ? l`
               <solid-ui-menu-item @solid-ui-select=${this.handleAccessClick}>
                 <icon-lucide-user-round-cog slot="left-icon"></icon-lucide-user-round-cog>
                 Manage Access
@@ -301,7 +301,7 @@ new (K = (u = /*#__PURE__*/ new WeakMap(), d = /*#__PURE__*/ new WeakMap(), f = 
 			return n.length && [u(l(e, [n], r, e.name, 5, f, t), f), s.bind(null, t, e)];
 		}
 	};
-}(l, [
+}(r, [
 	[
 		w,
 		1,
@@ -357,11 +357,11 @@ new (K = (u = /*#__PURE__*/ new WeakMap(), d = /*#__PURE__*/ new WeakMap(), f = 
 		1,
 		"menuItems"
 	]
-], C, 0, void 0, s), l), c = class extends re {
+], C, 0, void 0, s), r), n = class extends re {
 	constructor() {
 		super($), Q(this, "styles", a), S();
 	}
-}, Q(c, K, void 0), c)();
+}, Q(n, K, void 0), n)();
 export { $ as default };
 
 //# sourceMappingURL=ResourceActionsMenu.esm.js.map

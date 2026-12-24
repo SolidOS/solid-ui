@@ -6,30 +6,19 @@ import { property as i } from "lit/decorators.js";
 // src/components/select-option/SelectOption.ts
 var a, o, s, c, l, u, d, f;
 function p(e, t, n) {
-	(function(e, t) {
-		if (t.has(e)) throw TypeError("Cannot initialize the same private elements twice on an object");
-	})(e, t), t.set(e, n);
-}
-function m(e, t, n) {
-	return e.set(g(e, t), n), n;
-}
-function h(e, t) {
-	return e.get(g(e, t));
-}
-function g(e, t, n) {
 	if (typeof e == "function" ? e === t : e.has(t)) return arguments.length < 3 ? t : n;
 	throw TypeError("Private element is not present on this object");
 }
-function _(e) {
-	var t = v(e, "string");
+function m(e) {
+	var t = h(e, "string");
 	return typeof t == "symbol" ? t : t + "";
 }
-function v(e, t) {
+function h(e, t) {
 	if (typeof e != "object" && typeof e != "function" || !e) return e;
-	for (var n, r, i = v.call, a = typeof Symbol < "u" && (n = e[Symbol.toPrimitive]) != null, o = a ? 1 : 2; o--;) if ((a || typeof (n = t === "string" == !o ? e.valueOf : e.toString) == "function") && (typeof (r = a ? i.call(n, e, t || "default") : i.call(n, e)) != "object" && typeof r != "function" || !r)) return r;
+	for (var n, r, i = h.call, a = typeof Symbol < "u" && (n = e[Symbol.toPrimitive]) != null, o = a ? 1 : 2; o--;) if ((a || typeof (n = t === "string" == !o ? e.valueOf : e.toString) == "function") && (typeof (r = a ? i.call(n, e, t || "default") : i.call(n, e)) != "object" && typeof r != "function" || !r)) return r;
 	throw TypeError(a ? "@@toPrimitive must return a primitive value." : "Cannot convert object to primitive value");
 }
-function y(e, t, n) {
+function g(e, t, n) {
 	typeof t == "symbol" && (t = (t = t.description) === void 0 ? "" : "[" + t + "]");
 	try {
 		Object.defineProperty(e, "name", {
@@ -40,24 +29,33 @@ function y(e, t, n) {
 	return e;
 }
 l = [e("solid-ui-select-option")];
-var b, x = /*#__PURE__*/ new WeakMap();
+var _, v = /*#__PURE__*/ new WeakMap();
 f = (u = i({
 	type: String,
 	reflect: !0
 }), "value"), o = class extends (a = t) {
 	constructor(...e) {
-		super(...e), p(this, x, (s(this), d(this, "")));
+		super(...e), function(e, t, n) {
+			(function(e, t) {
+				if (t.has(e)) throw TypeError("Cannot initialize the same private elements twice on an object");
+			})(e, t), t.set(e, n);
+		}(this, v, (s(this), d(this, "")));
 	}
 	get [f]() {
-		return h(x, this);
+		return function(e, t) {
+			return e.get(p(e, t));
+		}(v, this);
 	}
 	set value(e) {
-		m(x, this, e);
+		{
+			let t = v, n = this;
+			t.set(p(t, n), e);
+		}
 	}
 	render() {
 		return n`${r}`;
 	}
-}, {e: [d, s], c: [b, c]} = function(e, t, n, r, i, a) {
+}, {e: [d, s], c: [_, c]} = function(e, t, n, r, i, a) {
 	function o(e, t, n) {
 		return function(r, i) {
 			return n && n(r), e[t].call(r, i);
@@ -75,21 +73,21 @@ f = (u = i({
 		function h(e) {
 			if (!m(e)) throw TypeError("Attempted to access private element on non-instance");
 		}
-		var g, _ = t[0], v = t[3], b = !l;
+		var _, v = t[0], y = t[3], b = !l;
 		if (!b) {
-			n || Array.isArray(_) || (_ = [_]);
+			n || Array.isArray(v) || (v = [v]);
 			var x = {}, S = [], C = i === 3 ? "get" : i === 4 || p ? "set" : "value";
 			d ? (f || p ? x = {
-				get: y(function() {
-					return v(this);
+				get: g(function() {
+					return y(this);
 				}, r, "get"),
 				set: function(e) {
 					t[4](this, e);
 				}
-			} : x[C] = v, f || y(x[C], r, i === 2 ? "" : C)) : f || (x = Object.getOwnPropertyDescriptor(e, r));
+			} : x[C] = y, f || g(x[C], r, i === 2 ? "" : C)) : f || (x = Object.getOwnPropertyDescriptor(e, r));
 		}
-		for (var w = e, T = _.length - 1; T >= 0; T -= n ? 2 : 1) {
-			var E = _[T], D = n ? _[T - 1] : void 0, O = {}, k = {
+		for (var w = e, T = v.length - 1; T >= 0; T -= n ? 2 : 1) {
+			var E = v[T], D = n ? v[T - 1] : void 0, O = {}, k = {
 				kind: [
 					"field",
 					"accessor",
@@ -106,7 +104,7 @@ f = (u = i({
 				}.bind(null, O)
 			};
 			try {
-				if (b) (g = c(E.call(D, w, k), "class decorators", "return")) && (w = g);
+				if (b) (_ = c(E.call(D, w, k), "class decorators", "return")) && (w = _);
 				else {
 					var A, j;
 					k.static = u, k.private = d, d ? i === 2 ? A = function(e) {
@@ -123,7 +121,7 @@ f = (u = i({
 						get: x.get,
 						set: x.set
 					} : x[C], k), p) {
-						if (typeof w == "object" && w) (g = c(w.get, "accessor.get")) && (x.get = g), (g = c(w.set, "accessor.set")) && (x.set = g), (g = c(w.init, "accessor.init")) && S.push(g);
+						if (typeof w == "object" && w) (_ = c(w.get, "accessor.get")) && (x.get = _), (_ = c(w.set, "accessor.set")) && (x.set = _), (_ = c(w.init, "accessor.init")) && S.push(_);
 						else if (w !== void 0) throw TypeError("accessor decorators must return an object with get, set, or init properties or void 0");
 					} else c(w, (f ? "field" : "method") + " decorators", "return") && (f ? S.push(w) : x[C] = w);
 				}
@@ -157,13 +155,13 @@ f = (u = i({
 		for (var f = 0; f < t.length; f++) {
 			var p = t[f];
 			if (Array.isArray(p)) {
-				var m = p[1], h = p[2], g = p.length > 3, v = 16 & m, y = !!(8 & m), b = (m &= 7) == 0, x = h + "/" + y;
-				if (!b && !g) {
+				var h = p[1], g = p[2], _ = p.length > 3, v = 16 & h, y = !!(8 & h), b = (h &= 7) == 0, x = g + "/" + y;
+				if (!b && !_) {
 					var S = u.get(x);
-					if (!0 === S || S === 3 && m !== 4 || S === 4 && m !== 3) throw Error("Attempted to decorate a public method/accessor that has the same name as a previously decorated public method/accessor. This is not currently supported by the decorators plugin. Property name was: " + h);
-					u.set(x, !(m > 2) || m);
+					if (!0 === S || S === 3 && h !== 4 || S === 4 && h !== 3) throw Error("Attempted to decorate a public method/accessor that has the same name as a previously decorated public method/accessor. This is not currently supported by the decorators plugin. Property name was: " + g);
+					u.set(x, !(h > 2) || h);
 				}
-				l(y ? e : e.prototype, p, v, g ? "#" + h : _(h), m, r, y ? a ||= [] : i ||= [], o, y, g, b, m === 1, y && g ? c : n);
+				l(y ? e : e.prototype, p, v, _ ? "#" + g : m(g), h, r, y ? a ||= [] : i ||= [], o, y, _, b, h === 1, y && _ ? c : n);
 			}
 		}
 		return d(i), d(a), o;
@@ -180,6 +178,6 @@ f = (u = i({
 	1,
 	"value"
 ]], l, 0, void 0, a), c();
-export { b as default };
+export { _ as default };
 
 //# sourceMappingURL=SelectOption.esm.js.map

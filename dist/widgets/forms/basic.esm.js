@@ -41,9 +41,7 @@ function m(n, o, f, m, h, g, _) {
 	let M = v.any(h, r.ui("maxLength"));
 	O.setAttribute("maxLength", M ? "" + M : a.basicMaxLength), g ||= p(m, x, g);
 	let N = v.any(m, x, void 0, g);
-	if ((N ||= v.any(h, r.ui("default"))) && N.value && T.uriPrefix ? O.value = decodeURIComponent(N.value.replace(T.uriPrefix, "")).replace(/ /g, "") : N && 
-	/* istanbul ignore next */
-	(O.value = N.value || N.value || ""), O.setAttribute("style", D), !v.updater) throw Error("kb has no updater");
+	if ((N ||= v.any(h, r.ui("default"))) && N.value && T.uriPrefix ? O.value = decodeURIComponent(N.value.replace(T.uriPrefix, "")).replace(/ /g, "") : N && (O.value = N.value || N.value || ""), O.setAttribute("style", D), !v.updater) throw Error("kb has no updater");
 	return v.updater.editable(g.uri) ? (O.addEventListener("keyup", function(e) {
 		T.pattern && O.setAttribute("style", D + (O.value.match(T.pattern) ? "color: green;" : "color: red;"));
 	}, !0), O.addEventListener("change", function(i) {
@@ -57,7 +55,6 @@ function m(n, o, f, m, h, g, _) {
 		let o = v.statementsMatching(m, x), c;
 		T.namedNode ? c = v.sym(O.value) : T.uriPrefix ? (c = encodeURIComponent(O.value.replace(/ /g, "")), c = v.sym(T.uriPrefix + O.value)) : c = T.dt ? new e(O.value.trim(), void 0, r.xsd(T.dt)) : new e(O.value);
 		let l = o.map((e) => t(e.subject, e.predicate, c, e.why));
-		l.length === 0 && (l = [t(m, x, c, g)]);
 		function u(e, t, n) {
 			let r = [];
 			/* istanbul ignore next */
@@ -74,7 +71,7 @@ function m(n, o, f, m, h, g, _) {
 				t ? u(c, o, n) : n(e, t, r);
 			});
 		}
-		u(o, l, function(e, t, r) {
+		l.length === 0 && (l = [t(m, x, c, g)]), u(o, l, function(e, t, r) {
 			t ? (a && (O.disabled = !1), O.setAttribute("style", D)) : b.appendChild(s(n, r)), _(t, r);
 		});
 	}, !0), O.addEventListener("blur", function(e) {
@@ -83,7 +80,7 @@ function m(n, o, f, m, h, g, _) {
 			let e = new Event("change", { bubbles: !0 });
 			O.dispatchEvent(e);
 		}
-	}, !0), b) : (O.readOnly = !0, O.style = i.textInputStyleUneditable + E, C && O.value === "" && (b.style.display = "none"), b);
+	}, !0)) : (O.readOnly = !0, O.style = i.textInputStyleUneditable + E, C && O.value === "" && (b.style.display = "none")), b;
 }
 export { m as basicField, f as fieldLabel, p as fieldStore, d as renderNameValuePair };
 

@@ -5,13 +5,14 @@ import { style as n } from "../lib/style.esm.js";
 function r(t, r, i) {
 	let a = function(e) {
 		return e.split("\n").map((e) => e.trim()).filter((e) => e && e[0] !== "#");
-	}, o = function(e) {
+	};
+	t || e("@@@ addTargetListeners: ele " + t), t.addEventListener("dragover", function(e) {
 		e.preventDefault(), e.stopPropagation(), e.dataTransfer.dropEffect = "copy";
-	}, s = function(t) {
+	}), t.addEventListener("dragenter", function(t) {
 		t.preventDefault(), t.stopPropagation(), e("dragenter event dropEffect: " + t.dataTransfer.dropEffect), this.localStyle && (this.savedStyle ||= n.dragEvent), t.dataTransfer.dropEffect = "link", e("dragenter event dropEffect 2: " + t.dataTransfer.dropEffect);
-	}, c = function(t) {
+	}), t.addEventListener("dragleave", function(t) {
 		t.stopPropagation(), e("dragleave event dropEffect: " + t.dataTransfer.dropEffect), this.localStyle = this.savedStyle ? this.savedStyle : n.dropEvent;
-	}, l = function(t) {
+	}), t.addEventListener("drop", function(t) {
 		t.preventDefault && t.preventDefault(), t.stopPropagation && t.stopPropagation(), e("Drop event. dropEffect: " + t.dataTransfer.dropEffect), e("Drop event. types: " + (t.dataTransfer.types ? t.dataTransfer.types.join(", ") : "NOPE"));
 		let o = null, s;
 		if (t.dataTransfer.types) {
@@ -32,10 +33,7 @@ function r(t, r, i) {
 			o === null && n && n.slice(0, 4) === "http" && (o = [n], e("Warning: Poor man's drop: using text for URI"));
 		} else o = a(t.dataTransfer.getData("Text")), e("WARNING non-standard drop event: " + o[0]);
 		return e("Dropped URI list (2): " + o), o && r(o), this.localStyle = n.restoreStyle, !1;
-	};
-	(function(t) {
-		t || e("@@@ addTargetListeners: ele " + t), t.addEventListener("dragover", o), t.addEventListener("dragenter", s), t.addEventListener("dragleave", c), t.addEventListener("drop", l);
-	})(t, r);
+	});
 }
 function i(t, n) {
 	t.setAttribute("draggable", "true"), t.addEventListener("dragstart", function(r) {

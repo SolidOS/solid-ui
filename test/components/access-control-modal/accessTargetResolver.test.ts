@@ -26,6 +26,28 @@ describe('access-control target resolver', () => {
     })
   })
 
+  it('keeps a URL as the fallback label for a classified target without profile labels', async () => {
+    const classifySpy = vi.spyOn(solidLogicSingleton.acl, 'classifyAccessControlSubject')
+      .mockResolvedValueOnce({
+        kind: 'agentGroup',
+        subjectValue: 'https://example.test/groups/team.ttl#this'
+      })
+    const loadSpy = vi.spyOn(solidLogicSingleton.store.fetcher, 'load')
+      .mockResolvedValueOnce([])
+
+    await expect(resolveAccessTarget(
+      'https://example.test/groups/team.ttl#this',
+      'https://example.test/groups/team.ttl#this'
+    )).resolves.toEqual({
+      subjectType: 'agentGroup',
+      subjectValue: 'https://example.test/groups/team.ttl#this',
+      label: 'https://example.test/groups/team.ttl#this'
+    })
+
+    classifySpy.mockRestore()
+    loadSpy.mockRestore()
+  })
+
   it('returns a non-selectable prompt for a short query', async () => {
     await expect(accessPrincipalOptionsProvider('x')).resolves.toEqual([{
       label: 'Type at least 2 characters to search',
@@ -62,7 +84,8 @@ describe('access-control target resolver', () => {
       expect(loadProfileSpy).toHaveBeenCalledWith(me)
       expect(directorySearchSpy).toHaveBeenCalledWith({
         query: 'trusted',
-        sources: ['contacts', 'friends', 'groups']
+        sources: ['contacts', 'friends', 'groups'],
+        maxFoafDistance: 0
       })
       expect(options).toHaveLength(1)
       expect(options[0]).toEqual(expect.objectContaining({
@@ -95,7 +118,7 @@ describe('access-control target resolver', () => {
     loadSpy.mockRestore()
   })
 
-  it('keeps directory entries whose WebID profile is not readable', async () => {
+  it('filters directory entries whose WebID profile is not readable', async () => {
     const directorySearchSpy = vi.spyOn(solidLogicSingleton.directory, 'search').mockResolvedValue([{
       kind: 'person',
       uri: 'https://private-contact.example/profile#me',
@@ -108,14 +131,8 @@ describe('access-control target resolver', () => {
       .mockRejectedValue(new Error('profile is not readable'))
 
     try {
-      await expect(accessPrincipalOptionsProvider('private contact')).resolves.toEqual([
-        expect.objectContaining({
-          label: 'Private Contact',
-          value: 'https://private-contact.example/profile#me',
-          subjectType: 'agent'
-        })
-      ])
-      expect(classifySpy).not.toHaveBeenCalled()
+      await expect(accessPrincipalOptionsProvider('private contact')).resolves.toEqual([])
+      expect(classifySpy).toHaveBeenCalledWith('https://private-contact.example/profile#me')
     } finally {
       directorySearchSpy.mockRestore()
       classifySpy.mockRestore()
@@ -141,6 +158,13 @@ describe('access-control target resolver', () => {
         sources: ['friends']
       }
     ])
+    const classifySpy = vi.spyOn(solidLogicSingleton.acl, 'classifyAccessControlSubject')
+      .mockResolvedValue({
+        kind: 'agent',
+        subjectValue: 'https://shared-contact.example/profile#me'
+      })
+    const loadSpy = vi.spyOn(solidLogicSingleton.store.fetcher, 'load')
+      .mockResolvedValue([])
 
     try {
       await expect(accessPrincipalOptionsProvider('shared contact')).resolves.toEqual([
@@ -152,6 +176,8 @@ describe('access-control target resolver', () => {
       ])
     } finally {
       directorySearchSpy.mockRestore()
+      classifySpy.mockRestore()
+      loadSpy.mockRestore()
     }
   })
 })

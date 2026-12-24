@@ -1,4 +1,4 @@
-import { Util as e, st as t, sym as n, uri as r } from "rdflib";
+import { Util as _, st as O, sym as ee, uri as k } from "rdflib";
 import { icons as i } from "../lib/iconBase.esm.js";
 import a from "../lib/ns.esm.js";
 import { label as o } from "../utils/label.esm.js";
@@ -8,36 +8,35 @@ import { info as l } from "../lib/log.esm.js";
 import { makeDraggable as u, makeDropTarget as d, uploadFiles as f } from "./dragAndDrop.esm.js";
 import { store as p } from "solid-logic";
 import { escapeForXML as m, getTarget as h, syncTableToArray as g } from "../utils/index.esm.js";
-import _ from "../lib/newperson.esm.js";
+import e from "../lib/newperson.esm.js";
 import { errorMessageBlock as v } from "./error.esm.js";
 import { addClickListenerToElement as y, createImageDiv as b, wrapDivInATR as x } from "./widgetHelpers.esm.js";
 import { createLinkForURI as S, linkIcon as C } from "./buttons/iconLinks.esm.js";
 // src/widgets/buttons.ts
 var { iconBase: w } = i, T = w + "noun_1180156.svg", E = w + "noun_1180158.svg";
-function D(e) {
-	let t = e && e.statusArea || e && e.div || null;
-	if (t) return t;
-	let n = e && e.dom;
-	if (!n && typeof document < "u" && (n = document), n) {
-		let r = n.getElementsByTagName("body")[0];
-		return t = n.createElement("div"), r.insertBefore(t, r.firstElementChild), e && (e.statusArea = t), t;
-	}
-	return null;
-}
-function O(e, t) {
+function D(e, t) {
 	if (!t) return;
-	let n = D(e);
+	let n = function(e) {
+		let t = e && e.statusArea || e && e.div || null;
+		if (t) return t;
+		let n = e && e.dom;
+		if (!n && typeof document < "u" && (n = document), n) {
+			let r = n.getElementsByTagName("body")[0];
+			return t = n.createElement("div"), r.insertBefore(t, r.firstElementChild), e && (e.statusArea = t), t;
+		}
+		return null;
+	}(e);
 	c("Complaint: " + t), n ? n.appendChild(v(e && e.dom || document, t)) : alert(t);
 }
-function k(e) {
+function t(e) {
 	for (; e.firstChild;) e.removeChild(e.firstChild);
 	return e;
 }
-function A(e) {
+function n(e) {
 	let t = e.search(/logFile=/), n = e.search(/&rulesFile=/);
 	return e.substring(t + 8, n);
 }
-function j(e, t) {
+function r(e, t) {
 	if (!e) return "???";
 	let n = [
 		"Jan",
@@ -60,7 +59,7 @@ function j(e, t) {
 		return "shortdate:" + e;
 	}
 }
-function M(e, t) {
+function A(e, t) {
 	return t.split("{").map(function(t) {
 		let n = t.split("}")[0];
 		return t ? ("000" + (e["get" + n]() + ({ Month: 1 }[n] || 0))).slice(-({
@@ -69,11 +68,11 @@ function M(e, t) {
 		}[n] || 2)) + t.split("}")[1] : "";
 	}).join("");
 }
-function ee() {
-	return M(/* @__PURE__ */ new Date(), "{FullYear}-{Month}-{Date}T{Hours}:{Minutes}:{Seconds}.{Milliseconds}");
+function j() {
+	return A(/* @__PURE__ */ new Date(), "{FullYear}-{Month}-{Date}T{Hours}:{Minutes}:{Seconds}.{Milliseconds}");
 }
-function te() {
-	return M(/* @__PURE__ */ new Date(), "{Hours}:{Minutes}:{Seconds}.{Milliseconds}");
+function M() {
+	return A(/* @__PURE__ */ new Date(), "{Hours}:{Minutes}:{Seconds}.{Milliseconds}");
 }
 function N(e, t) {
 	let n = p, r = function(e) {
@@ -87,7 +86,7 @@ function N(e, t) {
 		});
 	}
 }
-function ne(e, t) {
+function te(e, t) {
 	return t.each(e, a.sioc("avatar")).concat(t.each(e, a.foaf("img"))).concat(t.each(e, a.vcard("logo"))).concat(t.each(e, a.vcard("hasPhoto"))).concat(t.each(e, a.vcard("photo"))).concat(t.each(e, a.foaf("depiction")));
 }
 var P = {
@@ -96,9 +95,9 @@ var P = {
 	"solid:Pod": "noun_Cabinet_1434380.svg",
 	"vcard:Group": "noun_339237.svg",
 	"vcard:Organization": "noun_143899.svg",
-	"vcard:Individual": _,
-	"schema:Person": _,
-	"foaf:Person": _,
+	"vcard:Individual": e,
+	"schema:Person": e,
+	"foaf:Person": e,
 	"foaf:Agent": "noun_98053.svg",
 	"acl:AuthenticatedAgent": "noun_99101.svg",
 	"prov:SoftwareAgent": "noun_Robot_849764.svg",
@@ -144,15 +143,15 @@ function R(e, t, n) {
 	return e.setAttribute("src", w + "noun_10636_grey.svg"), !1;
 }
 function z(e, t) {
-	let n = p, i = {};
+	let n = p, r = {};
 	for (let e in P) {
-		let t = e.split(":")[0], n = e.split(":")[1], o = a[t](n), s = P[e];
-		s.startsWith("data:") ? i[o.uri] = s : i[o.uri] = r.join(s, w);
+		let t = e.split(":")[0], n = e.split(":")[1], i = a[t](n), o = P[e];
+		o.startsWith("data:") ? r[i.uri] = o : r[i.uri] = k.join(o, w);
 	}
-	if (!R(e, t, i) && t.uri) {
+	if (!R(e, t, r) && t.uri) {
 		if (!n.fetcher) throw Error("kb has no fetcher");
 		n.fetcher.nowOrWhenFetched(t.doc(), void 0, (n) => {
-			n && R(e, t, i);
+			n && R(e, t, r);
 		});
 	}
 }
@@ -168,38 +167,13 @@ function B(e, t) {
 	}
 	return z(n, t), n;
 }
-function re(e, t, n, r, a) {
-	function o() {
-		t.remove(), a();
-	}
-	function c() {
-		o();
-		let e = r();
-		if (e && typeof e.then == "function") return e.then(a);
-		a();
-	}
-	let l = e.createElement("div");
-	l.style.cssText = s.confirmPopupStyle, l.style.position = "absolute", l.style.top = "-1em", l.style.display = "grid", l.style.gridTemplateColumns = "auto auto";
-	let u = e.createElement("div");
-	u.style.gridColumn = "1/2", u.style.gridRow = "1";
-	let d = e.createElement("div");
-	d.style.gridColumn = "1/2", d.style.gridRow = "2";
-	let f = U(e, o);
-	l.appendChild(f), f.style.gridColumn = "1", f.style.gridRow = "2";
-	let p = l.appendChild(e.createElement("button"));
-	p.style.cssText = s.buttonStyle, p.style.gridRow = "2", p.style.gridColumn = "2", p.textContent = "Cancel";
-	let m = H(e, i.iconBase + "noun_925021.svg", "Delete it");
-	l.appendChild(m), m.style.gridRow = "1", m.style.gridColumn = "1";
-	let h = l.appendChild(e.createElement("button"));
-	return h.style.cssText = s.buttonStyle, h.style.gridRow = "1", h.style.gridColumn = "2", h.textContent = n, l.appendChild(h), m.addEventListener("click", c), h.addEventListener("click", c), p.addEventListener("click", o), l;
-}
-function V(e, t, n, r, i) {
-	let a = w + "noun_2188_red.svg", o = e.createElement("img");
-	o.setAttribute("src", a), o.tabIndex = 0, o.setAttribute("role", "button"), o.setAttribute("style", s.smallButtonStyle), o.style.float = "right";
-	let c = "Remove this " + n;
-	return o.title = c, o.setAttribute("aria-label", c), o.classList.add("hoverControlHide"), o.addEventListener("click", function() {
-		let n = "button:not([disabled]), solid-ui-button:not([disabled]), a[href], input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex=\"-1\"])", a = [];
-		function s(e) {
+function V(e, t, n, r, a) {
+	let o = w + "noun_2188_red.svg", c = e.createElement("img");
+	c.setAttribute("src", o), c.tabIndex = 0, c.setAttribute("role", "button"), c.setAttribute("style", s.smallButtonStyle), c.style.float = "right";
+	let l = "Remove this " + n;
+	return c.title = l, c.setAttribute("aria-label", l), c.classList.add("hoverControlHide"), c.addEventListener("click", function() {
+		let n = "button:not([disabled]), solid-ui-button:not([disabled]), a[href], input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex=\"-1\"])", o = [];
+		function u(e) {
 			if (e.matches("solid-ui-button")) {
 				let t = e.shadowRoot?.querySelector("button");
 				if (t) {
@@ -209,36 +183,60 @@ function V(e, t, n, r, i) {
 			}
 			e.focus();
 		}
-		if (i) for (let e = t; e; e = e.parentElement) {
+		if (a) for (let e = t; e; e = e.parentElement) {
 			let t = Array.from(e.querySelectorAll(n));
-			a.push({
+			o.push({
 				element: e,
-				index: t.indexOf(o)
+				index: t.indexOf(c)
 			});
 		}
-		let l = e.createElement("div");
-		i ? (i.querySelector(":scope > [data-delete-confirmation]")?.remove(), l.setAttribute("data-delete-confirmation", ""), l.setAttribute("role", "dialog"), l.setAttribute("aria-label", c), i.appendChild(l)) : (t.insertBefore(l, o), l.style.position = "relative");
-		let u = re(e, l, c, r, function() {
-			if (!i) return;
-			if (o.isConnected) {
-				s(o);
+		let d = e.createElement("div");
+		a ? (a.querySelector(":scope > [data-delete-confirmation]")?.remove(), d.setAttribute("data-delete-confirmation", ""), d.setAttribute("role", "dialog"), d.setAttribute("aria-label", l), a.appendChild(d)) : (t.insertBefore(d, c), d.style.position = "relative");
+		let f = function(e, t, n, r, a) {
+			function o() {
+				t.remove(), a();
+			}
+			function c() {
+				o();
+				let e = r();
+				if (e && typeof e.then == "function") return e.then(a);
+				a();
+			}
+			let l = e.createElement("div");
+			l.style.cssText = s.confirmPopupStyle, l.style.position = "absolute", l.style.top = "-1em", l.style.display = "grid", l.style.gridTemplateColumns = "auto auto";
+			let u = e.createElement("div");
+			u.style.gridColumn = "1/2", u.style.gridRow = "1";
+			let d = e.createElement("div");
+			d.style.gridColumn = "1/2", d.style.gridRow = "2";
+			let f = U(e, o);
+			l.appendChild(f), f.style.gridColumn = "1", f.style.gridRow = "2";
+			let p = l.appendChild(e.createElement("button"));
+			p.style.cssText = s.buttonStyle, p.style.gridRow = "2", p.style.gridColumn = "2", p.textContent = "Cancel";
+			let m = H(e, i.iconBase + "noun_925021.svg", "Delete it");
+			l.appendChild(m), m.style.gridRow = "1", m.style.gridColumn = "1";
+			let h = l.appendChild(e.createElement("button"));
+			return h.style.cssText = s.buttonStyle, h.style.gridRow = "1", h.style.gridColumn = "2", h.textContent = n, l.appendChild(h), m.addEventListener("click", c), h.addEventListener("click", c), p.addEventListener("click", o), l;
+		}(e, d, l, r, function() {
+			if (!a) return;
+			if (c.isConnected) {
+				u(c);
 				return;
 			}
-			for (let e of a) {
+			for (let e of o) {
 				if (!e.element.isConnected) continue;
 				let t = e.element.querySelectorAll(n);
 				if (t.length) {
-					s(t[Math.min(Math.max(e.index, 0), t.length - 1)]);
+					u(t[Math.min(Math.max(e.index, 0), t.length - 1)]);
 					return;
 				}
 			}
-			let e = a.find((e) => e.element.isConnected);
+			let e = o.find((e) => e.element.isConnected);
 			e && (e.element.tabIndex = -1, e.element.focus());
 		});
-		l.appendChild(u), i && (u.style.position = "static", u.style.top = "", Array.from(u.querySelectorAll("button")).find((e) => e.textContent === "Cancel")?.focus());
-	}), o.addEventListener("keydown", (e) => {
-		(e.key === "Enter" || e.key === " ") && (e.preventDefault(), o.click());
-	}), t.classList.add("hoverControl"), t.appendChild(o), o.setAttribute("data-testid", "deleteButtonWithCheck"), o;
+		d.appendChild(f), a && (f.style.position = "static", f.style.top = "", Array.from(f.querySelectorAll("button")).find((e) => e.textContent === "Cancel")?.focus());
+	}), c.addEventListener("keydown", (e) => {
+		(e.key === "Enter" || e.key === " ") && (e.preventDefault(), c.click());
+	}), t.classList.add("hoverControl"), t.appendChild(c), c.setAttribute("data-testid", "deleteButtonWithCheck"), c;
 }
 function H(e, t, n, r, i = {
 	buttonColor: "Primary",
@@ -262,19 +260,18 @@ function U(e, t) {
 function W(e, t) {
 	return H(e, E, "Continue", t);
 }
-function ie(e, t, n, r, i, c) {
+function ne(e, t, n, r, i, c) {
 	return new Promise(function(t, l) {
 		let u = e.createElement("div");
 		r ||= a.foaf("name"), c ||= i ? o(i) : "  ";
 		let d = c + " " + o(r) + ": ";
 		u.appendChild(e.createElement("p")).textContent = d;
 		let f = e.createElement("input");
-		f.setAttribute("type", "text"), f.setAttribute("size", "100"), f.setAttribute("maxLength", "2048"), f.setAttribute("style", s.textInputStyle), f.select(), u.appendChild(f), n.appendChild(u);
 		function p() {
 			let e = f.value.trim();
 			e ? (u.remove(), t(e)) : (f.setCustomValidity(`Enter ${d.replace(/:\s*$/, "").trim()}.`), f.reportValidity());
 		}
-		f.addEventListener("input", function() {
+		f.setAttribute("type", "text"), f.setAttribute("size", "100"), f.setAttribute("maxLength", "2048"), f.setAttribute("style", s.textInputStyle), f.select(), u.appendChild(f), n.appendChild(u), f.addEventListener("input", function() {
 			f.setCustomValidity("");
 		}, !1), f.addEventListener("keyup", function(e) {
 			e.keyCode === 13 && p();
@@ -316,7 +313,7 @@ function J(e, t, n, r) {
 	let i = t.appendChild(e.createElement("div"));
 	i.setAttribute("style", s.linkDivStyle), r.deleteFunction && V(e, i, r.noun || "one", r.deleteFunction, r.confirmationContainer), n.uri && (r.link !== !1 && S(e, i, n), u(t, n));
 }
-function ae(e, t, n) {
+function re(e, t, n) {
 	let r = e.createElement("div");
 	r.setAttribute("style", s.renderAsDivStyle), n ||= {};
 	let i = n.image || B(e, t);
@@ -326,77 +323,77 @@ function Y(e) {
 	if (e.refresh) e.refresh();
 	else for (let t = 0; t < e.children.length; t++) Y(e.children[t]);
 }
-function oe(e, r, i, o = {}) {
-	let s = /* @__PURE__ */ new Set(), l = !!(o.renderSupportingInfo || o.renderNameSuffix), u = o.refreshOnDocumentLoad ?? !0, m = function(e) {
-		let n = E.updater;
+function ie(e, t, n, r = {}) {
+	let i = /* @__PURE__ */ new Set(), o = !!(r.renderSupportingInfo || r.renderNameSuffix), s = r.refreshOnDocumentLoad ?? !0, l = function(e) {
+		let n = C.updater;
 		if (!n) throw Error("kb has no updater");
-		return new Promise((i) => n.update(t(r, C, e, b), [], function(e, t, n, r) {
-			t ? _() : O(void 0, "Error deleting one: " + n), i();
+		return new Promise((r) => n.update(O(t, x, e, v), [], function(e, t, n, i) {
+			t ? m() : D(void 0, "Error deleting one: " + n), r();
 		}));
 	};
-	function h(t) {
-		let n = t, r = { noun: T };
-		if (r.renderSupportingInfo = o.renderSupportingInfo, r.renderNameSuffix = o.renderNameSuffix, r.confirmationContainer = o.confirmationContainer, l && u && t?.uri && E.fetcher) {
-			let e = t.doc(), n = e?.uri ? E.fetcher.requested?.[e.uri] : void 0, r = n !== "done" && n !== "failed";
-			e?.uri && r && !s.has(e.uri) && (s.add(e.uri), E.fetcher.nowOrWhenFetched(e, void 0, () => {
-				s.delete(e.uri), _();
+	function u(t) {
+		let n = t, a = { noun: S };
+		if (a.renderSupportingInfo = r.renderSupportingInfo, a.renderNameSuffix = r.renderNameSuffix, a.confirmationContainer = r.confirmationContainer, o && s && t?.uri && C.fetcher) {
+			let e = t.doc(), n = e?.uri ? C.fetcher.requested?.[e.uri] : void 0, r = n !== "done" && n !== "failed";
+			e?.uri && r && !i.has(e.uri) && (i.add(e.uri), C.fetcher.nowOrWhenFetched(e, void 0, () => {
+				i.delete(e.uri), m();
 			}));
 		}
-		return x && (r.deleteFunction = function() {
-			return m(n);
-		}), G(e, C, t, r);
+		return y && (a.deleteFunction = function() {
+			return l(n);
+		}), G(e, x, t, a);
 	}
-	let _ = function() {
-		let e = E.each(r, C);
-		e.sort(), g(j, e, h, l ? function(e, t) {
-			return h(t);
+	let m = function() {
+		let e = C.each(t, x);
+		e.sort(), g(A, e, u, o ? function(e, t) {
+			return u(t);
 		} : void 0);
 	};
-	function v(e) {
-		let i = [];
+	function h(e) {
+		let n = [];
 		if (e.forEach(function(e) {
-			let a = n(e);
-			c("Dropped on attachemnt " + e), i.push(t(r, C, a, b));
-		}), !E.updater) throw Error("kb has no updater");
-		E.updater.update([], i, function(e, t, n, r) {
-			t ? _() : O(void 0, "Error adding one: " + n);
+			let r = ee(e);
+			c("Dropped on attachemnt " + e), n.push(O(t, x, r, v));
+		}), !C.updater) throw Error("kb has no updater");
+		C.updater.update([], n, function(e, t, n, r) {
+			t ? m() : D(void 0, "Error adding one: " + n);
 		});
 	}
-	function y(e) {
-		f(E.fetcher, e, o.uploadFolder?.uri, o.uploadFolder?.uri, function(e, n) {
-			let i = [t(r, C, E.sym(n), b)];
-			if (!E.updater) throw Error("kb has no updater");
-			E.updater.update([], i, function(e, t, n, r) {
-				t ? _() : O(void 0, "Error adding link to uploaded file: " + n);
+	function _(e) {
+		f(C.fetcher, e, r.uploadFolder?.uri, r.uploadFolder?.uri, function(e, n) {
+			let r = [O(t, x, C.sym(n), v)];
+			if (!C.updater) throw Error("kb has no updater");
+			C.updater.update([], r, function(e, t, n, r) {
+				t ? m() : D(void 0, "Error adding link to uploaded file: " + n);
 			});
 		});
 	}
-	let b = o.doc || r.doc();
-	o.modify === void 0 && (o.modify = !0);
-	let x = o.modify, S = o.promptIcon || w + "noun_748003.svg", C = o.predicate || a.wf("attachment"), T = o.noun || "attachment", E = p, D = i.appendChild(e.createElement("table"));
-	D.setAttribute("style", "margin-top: 1em; margin-bottom: 1em;");
-	let k = D.appendChild(e.createElement("tr")), A = k.appendChild(e.createElement("td")), j = k.appendChild(e.createElement("td")).appendChild(e.createElement("table"));
-	if (j.appendChild(e.createElement("tr")), D.refresh = _, _(), x) {
-		let t = H(e, S, "Drop attachments here");
-		A.appendChild(t);
-		let n = o.uploadFolder ? y : null;
-		d(t, v, n);
-		let r = t.querySelector("img");
-		if (r && d(r, v, n), d(A, v, n), o.uploadFolder) {
-			let t = $(e, y);
-			A.appendChild(t);
+	let v = r.doc || t.doc();
+	r.modify === void 0 && (r.modify = !0);
+	let y = r.modify, b = r.promptIcon || w + "noun_748003.svg", x = r.predicate || a.wf("attachment"), S = r.noun || "attachment", C = p, T = n.appendChild(e.createElement("table"));
+	T.setAttribute("style", "margin-top: 1em; margin-bottom: 1em;");
+	let E = T.appendChild(e.createElement("tr")), k = E.appendChild(e.createElement("td")), A = E.appendChild(e.createElement("td")).appendChild(e.createElement("table"));
+	if (A.appendChild(e.createElement("tr")), T.refresh = m, m(), y) {
+		let t = H(e, b, "Drop attachments here");
+		k.appendChild(t);
+		let n = r.uploadFolder ? _ : null;
+		d(t, h, n);
+		let i = t.querySelector("img");
+		if (i && d(i, h, n), d(k, h, n), r.uploadFolder) {
+			let t = $(e, _);
+			k.appendChild(t);
 		}
 	}
-	return D;
+	return T;
 }
-function se(e) {
+function ae(e) {
 	e.preventDefault(), e.stopPropagation();
 	let t = h(e).getAttribute("href");
 	if (!t) return c("openHrefInOutlineMode: No href found!\n");
 	let n = window.document;
 	n.outlineManager ? n.outlineManager.GotoSubject(p.sym(t), !0, void 0, !0, void 0) : window && window.panes && window.panes.getOutliner ? window.panes.getOutliner().GotoSubject(p.sym(t), !0, void 0, !0, void 0) : c("ERROR: Can't access outline manager in this config");
 }
-function ce(e) {
+function oe(e) {
 	if (e.uri === void 0) return;
 	let t = e.uri;
 	if (t.slice(0, 7) !== "http://") return;
@@ -410,7 +407,7 @@ function ce(e) {
 	}
 	return p.sym("http://tabulator.org/wiki/annnotation/" + t);
 }
-function le() {
+function se() {
 	let e = {};
 	return p.statementsMatching(void 0, a.rdf("type"), void 0).forEach(function(t) {
 		t.object.value && (e[t.object.value] = !0);
@@ -420,7 +417,7 @@ function le() {
 		t.value && (e[t.value] = !0);
 	}), e;
 }
-function ue(e) {
+function ce(e) {
 	let t = {}, n = {}, r = {}, i = 0, o = 0, s = 0, c = e.predicateIndex;
 	for (let e in c) c[e][0].object.termType === "Literal" ? (n[e] = !0, o++) : (r[e] = !0, i++);
 	let u = e.each(void 0, a.rdf("type"), a.rdf("Property"));
@@ -430,19 +427,19 @@ function ue(e) {
 	}
 	return t.op = r, t.dp = n, l(`propertyTriage: ${i} non-lit, ${o} literal. ${s} unknown.`), t;
 }
-function de(e, t) {
+function le(e, t) {
 	let n = e.createElement("button");
 	return n.setAttribute("type", "button"), n.textContent = "Goto " + o(t), n.addEventListener("click", function(n) {
 		e.outlineManager.GotoSubject(t, !0, void 0, !0, void 0);
 	}, !0), n;
 }
-function et(e, t) {
+function ue(e, t) {
 	let n = e.createElement("button");
 	return n.setAttribute("type", "button"), n.textContent = "✕", n.addEventListener("click", function(e) {
 		t.parentNode.removeChild(t);
 	}, !0), n;
 }
-function tt(e, t, n, r, i, a, o, s, c) {
+function de(e, t, n, r, i, a, o, s, c) {
 	return X(e.createElement("div"), e, t, n, r, i, a, o, s, c);
 }
 function X(e, t, n, r, i, a, o, s, c, l) {
@@ -472,26 +469,26 @@ function X(e, t, n, r, i, a, o, s, c, l) {
 	return e;
 }
 var Z = {};
-function nt(e, t) {
+function et(e, t) {
 	let n = e.querySelectorAll("link");
 	for (let e = 0; e < n.length; e++) if ((n[e].getAttribute("rel") || "") === "stylesheet" && (n[e].getAttribute("href") || "") === t) return;
 	let r = e.createElement("link");
 	r.setAttribute("rel", "stylesheet"), r.setAttribute("type", "text/css"), r.setAttribute("href", t), e.getElementsByTagName("head")[0].appendChild(r);
 }
-function rt(e) {
+function tt(e) {
 	return Q(e, "audio");
 }
-function it(e) {
+function nt(e) {
 	return Q(e, "video");
 }
-function Q(t, n) {
-	let r = {
+function Q(e, t) {
+	let n = {
 		audio: "http://purl.org/dc/dcmitype/Sound",
 		image: "http://purl.org/dc/dcmitype/Image",
 		video: "http://purl.org/dc/dcmitype/MovingImage"
-	}, i = n || "image", a = p.findTypeURIs(t), o = e.mediaTypeClass(i + "/*").uri.split("*")[0];
-	for (let e in a) if (e.startsWith(o)) return !0;
-	return r[i] in a;
+	}, r = t || "image", i = p.findTypeURIs(e), a = _.mediaTypeClass(r + "/*").uri.split("*")[0];
+	for (let e in i) if (e.startsWith(a)) return !0;
+	return n[r] in i;
 }
 function $(e, t) {
 	let n = e.createElement("div"), r = n.appendChild(e.createElement("input"));
@@ -550,6 +547,6 @@ Z = {
 		}
 	}
 };
-export { nt as addStyleSheet, le as allClassURIs, ie as askName, oe as attachmentList, H as button, U as cancelButton, k as clearElement, O as complain, W as continueButton, J as createLinkDiv, q as createNameDiv, ce as defaultAnnotationStore, V as deleteButtonWithCheck, A as extractLogURI, B as faviconOrDefault, $ as fileUploadButtonDiv, L as findImage, I as findImageFromURI, M as formatDateTime, P as iconForClass, ne as imagesOf, Z as index, rt as isAudio, Q as isImage, it as isVideo, de as linkButton, se as openHrefInOutlineMode, G as personTR, ue as propertyTriage, Y as refreshTree, et as removeButton, ae as renderAsDiv, K as renderAsRow, tt as selectorPanel, X as selectorPanelRefresh, z as setImage, N as setName, j as shortDate, te as shortTime, ee as timestamp };
+export { et as addStyleSheet, se as allClassURIs, ne as askName, ie as attachmentList, H as button, U as cancelButton, t as clearElement, D as complain, W as continueButton, J as createLinkDiv, q as createNameDiv, oe as defaultAnnotationStore, V as deleteButtonWithCheck, n as extractLogURI, B as faviconOrDefault, $ as fileUploadButtonDiv, L as findImage, I as findImageFromURI, A as formatDateTime, P as iconForClass, te as imagesOf, Z as index, tt as isAudio, Q as isImage, nt as isVideo, le as linkButton, ae as openHrefInOutlineMode, G as personTR, ce as propertyTriage, Y as refreshTree, ue as removeButton, re as renderAsDiv, K as renderAsRow, de as selectorPanel, X as selectorPanelRefresh, z as setImage, N as setName, r as shortDate, M as shortTime, j as timestamp };
 
 //# sourceMappingURL=buttons.esm.js.map

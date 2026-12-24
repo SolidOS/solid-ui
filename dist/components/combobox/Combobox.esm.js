@@ -1,9 +1,9 @@
 import { customElement as e } from "../../lib/components/decorators.esm.js";
-import t from "../../lib/components/form-control-component/FormControlComponent.esm.js";
+import a from "../../lib/components/form-control-component/FormControlComponent.esm.js";
 import "../../lib/components/index.esm.js";
-import { Task as n } from "@lit/task";
-import { html as r, nothing as i } from "lit";
-import { property as a, query as o, state as s } from "lit/decorators.js";
+import { Task as o } from "@lit/task";
+import { html as s, nothing as i } from "lit";
+import { property as t, query as n, state as r } from "lit/decorators.js";
 import { debounce as c } from "../../lib/timing.esm.js";
 import "../../_virtual/~icons/lucide/chevron-down.esm.js";
 import "../../_virtual/~icons/svg-spinners/3-dots-fade.esm.js";
@@ -62,26 +62,26 @@ function nt(e) {
 }
 O = [e("solid-ui-combobox")];
 var $;
-new (ce = (p = /*#__PURE__*/ new WeakMap(), m = /*#__PURE__*/ new WeakMap(), h = /*#__PURE__*/ new WeakMap(), g = /*#__PURE__*/ new WeakMap(), _ = /*#__PURE__*/ new WeakMap(), v = /*#__PURE__*/ new WeakMap(), y = /*#__PURE__*/ new WeakMap(), b = /*#__PURE__*/ new WeakMap(), x = /*#__PURE__*/ new WeakMap(), S = /*#__PURE__*/ new WeakMap(), C = /*#__PURE__*/ new WeakMap(), w = /*#__PURE__*/ new WeakMap(), T = /*#__PURE__*/ new WeakMap(), le = (k = a({
+new (ce = (p = /*#__PURE__*/ new WeakMap(), m = /*#__PURE__*/ new WeakMap(), h = /*#__PURE__*/ new WeakMap(), g = /*#__PURE__*/ new WeakMap(), _ = /*#__PURE__*/ new WeakMap(), v = /*#__PURE__*/ new WeakMap(), y = /*#__PURE__*/ new WeakMap(), b = /*#__PURE__*/ new WeakMap(), x = /*#__PURE__*/ new WeakMap(), S = /*#__PURE__*/ new WeakMap(), C = /*#__PURE__*/ new WeakMap(), w = /*#__PURE__*/ new WeakMap(), T = /*#__PURE__*/ new WeakMap(), le = (k = t({
 	type: Boolean,
 	reflect: !0,
 	attribute: "select-only"
-}), j = a({
+}), j = t({
 	type: String,
 	attribute: "async-options-url"
-}), te = a({
+}), te = t({
 	type: String,
 	attribute: "async-options-results-field"
-}), re = a({
+}), re = t({
 	type: String,
 	attribute: "async-options-label-field"
-}), ae = a({
+}), ae = t({
 	type: String,
 	attribute: "async-options-value-field"
-}), M = a({ type: Function }), P = a({ type: Array }), I = o("input"), R = a({
+}), M = t({ type: Function }), P = t({ type: Array }), I = n("input"), R = t({
 	type: Boolean,
 	reflect: !0
-}), B = s(), H = s(), W = s(), K = s(), "selectOnly"), f = class extends (u = t) {
+}), B = r(), H = r(), W = r(), K = r(), "selectOnly"), f = class extends (u = a) {
 	get [le]() {
 		return Y(p, this);
 	}
@@ -181,7 +181,7 @@ new (ce = (p = /*#__PURE__*/ new WeakMap(), m = /*#__PURE__*/ new WeakMap(), h =
 	}
 	render() {
 		let e = this.getFilteredOptions(), t = (this.open && this.activeIndex >= 0 ? e[this.activeIndex] : void 0) === void 0 ? void 0 : this.getOptionId(this.activeIndex), n = this.placeholder || "Combobox";
-		return r`
+		return s`
       ${this.controlTrait.renderLabel()}
       <wa-popup
         placement="bottom"
@@ -229,14 +229,14 @@ new (ce = (p = /*#__PURE__*/ new WeakMap(), m = /*#__PURE__*/ new WeakMap(), h =
           ?hidden=${!this.open}
           @mousedown=${this.onListboxMouseDown}
         >
-          ${e.map((e, t) => e.selectable === !1 ? r`<div class="non-selectable-option">${e.template ?? e.label}</div>` : r`<div
+          ${e.map((e, t) => e.selectable === !1 ? s`<div class="non-selectable-option">${e.template ?? e.label}</div>` : s`<div
                   id=${this.getOptionId(t)}
                   role="option"
                   aria-selected=${e.value === this.value ? "true" : "false"}
                   data-active=${t === this.activeIndex || i}
                   @mousemove=${() => this.setActiveIndex(t)}
                 >
-                  ${e.icon ? r`
+                  ${e.icon ? s`
                       <span class="option-content">
                         <span class="option-icon" aria-hidden="true">${e.icon}</span>
                         <span>${e.template ?? e.label}</span>
@@ -254,7 +254,7 @@ new (ce = (p = /*#__PURE__*/ new WeakMap(), m = /*#__PURE__*/ new WeakMap(), h =
 			pending: () => [{
 				value: "",
 				label: "Loading...",
-				template: r`<icon-svg-spinners-3-dots-fade></icon-svg-spinners-3-dots-fade>`,
+				template: s`<icon-svg-spinners-3-dots-fade></icon-svg-spinners-3-dots-fade>`,
 				selectable: !1
 			}],
 			error: (e) => {
@@ -262,7 +262,7 @@ new (ce = (p = /*#__PURE__*/ new WeakMap(), m = /*#__PURE__*/ new WeakMap(), h =
 				return [{
 					value: "",
 					label: n,
-					template: r`<span class="message message--${t ? "error" : "info"}">${n}</span>`,
+					template: s`<span class="message message--${t ? "error" : "info"}">${n}</span>`,
 					selectable: !1
 				}];
 			}
@@ -295,7 +295,7 @@ new (ce = (p = /*#__PURE__*/ new WeakMap(), m = /*#__PURE__*/ new WeakMap(), h =
 		}
 	}
 	updateAsyncOptionsTask() {
-		!this.asyncOptionsUrl && !this.asyncOptionsProvider ? this.asyncOptionsTask = void 0 : this.asyncOptionsTask ??= new n(this, async ([e]) => {
+		!this.asyncOptionsUrl && !this.asyncOptionsProvider ? this.asyncOptionsTask = void 0 : this.asyncOptionsTask ??= new o(this, async ([e]) => {
 			if (this.asyncOptionsProvider) {
 				let t = await this.asyncOptionsProvider(e);
 				if (t.length === 0) throw new Q("No results found");

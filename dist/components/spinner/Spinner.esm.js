@@ -7,38 +7,27 @@ import i from "./Spinner.styles.css.esm.js";
 // src/components/spinner/Spinner.ts
 var a, o, s, c, l, u, d, f, p, m, h;
 function g(e, t, n) {
-	(function(e, t) {
-		if (t.has(e)) throw TypeError("Cannot initialize the same private elements twice on an object");
-	})(e, t), t.set(e, n);
-}
-function _(e, t, n) {
-	return e.set(y(e, t), n), n;
-}
-function v(e, t) {
-	return e.get(y(e, t));
-}
-function y(e, t, n) {
 	if (typeof e == "function" ? e === t : e.has(t)) return arguments.length < 3 ? t : n;
 	throw TypeError("Private element is not present on this object");
 }
-function b(e, t, n) {
-	return (t = x(t)) in e ? Object.defineProperty(e, t, {
+function _(e, t, n) {
+	return (t = v(t)) in e ? Object.defineProperty(e, t, {
 		value: n,
 		enumerable: !0,
 		configurable: !0,
 		writable: !0
 	}) : e[t] = n, e;
 }
-function x(e) {
-	var t = S(e, "string");
+function v(e) {
+	var t = y(e, "string");
 	return typeof t == "symbol" ? t : t + "";
 }
-function S(e, t) {
+function y(e, t) {
 	if (typeof e != "object" && typeof e != "function" || !e) return e;
-	for (var n, r, i = S.call, a = typeof Symbol < "u" && (n = e[Symbol.toPrimitive]) != null, o = a ? 1 : 2; o--;) if ((a || typeof (n = t === "string" == !o ? e.valueOf : e.toString) == "function") && (typeof (r = a ? i.call(n, e, t || "default") : i.call(n, e)) != "object" && typeof r != "function" || !r)) return r;
+	for (var n, r, i = y.call, a = typeof Symbol < "u" && (n = e[Symbol.toPrimitive]) != null, o = a ? 1 : 2; o--;) if ((a || typeof (n = t === "string" == !o ? e.valueOf : e.toString) == "function") && (typeof (r = a ? i.call(n, e, t || "default") : i.call(n, e)) != "object" && typeof r != "function" || !r)) return r;
 	throw TypeError(a ? "@@toPrimitive must return a primitive value." : "Cannot convert object to primitive value");
 }
-function C(e, t, n) {
+function b(e, t, n) {
 	typeof t == "symbol" && (t = (t = t.description) === void 0 ? "" : "[" + t + "]");
 	try {
 		Object.defineProperty(e, "name", {
@@ -48,20 +37,29 @@ function C(e, t, n) {
 	} catch {}
 	return e;
 }
-function w(e) {
+function x(e) {
 	return e;
 }
 d = [e("solid-ui-spinner")];
-var T;
+var S;
 new (m = (c = /*#__PURE__*/ new WeakMap(), h = (f = r({ type: String }), "label"), s = class extends (a = t) {
 	constructor(...e) {
-		super(...e), g(this, c, (l(this), p(this, "Loading")));
+		super(...e), function(e, t, n) {
+			(function(e, t) {
+				if (t.has(e)) throw TypeError("Cannot initialize the same private elements twice on an object");
+			})(e, t), t.set(e, n);
+		}(this, c, (l(this), p(this, "Loading")));
 	}
 	get [h]() {
-		return v(c, this);
+		return function(e, t) {
+			return e.get(g(e, t));
+		}(c, this);
 	}
 	set label(e) {
-		_(c, this, e);
+		{
+			let t = c, n = this;
+			t.set(g(t, n), e);
+		}
 	}
 	render() {
 		return n`
@@ -69,7 +67,7 @@ new (m = (c = /*#__PURE__*/ new WeakMap(), h = (f = r({ type: String }), "label"
       <span class="sr-only">${this.label}</span>
     `;
 	}
-}, {e: [p, l], c: [T, u]} = function(e, t, n, r, i, a) {
+}, {e: [p, l], c: [S, u]} = function(e, t, n, r, i, a) {
 	function o(e, t, n) {
 		return function(r, i) {
 			return n && n(r), e[t].call(r, i);
@@ -90,15 +88,15 @@ new (m = (c = /*#__PURE__*/ new WeakMap(), h = (f = r({ type: String }), "label"
 		var g, _ = t[0], v = t[3], y = !l;
 		if (!y) {
 			n || Array.isArray(_) || (_ = [_]);
-			var b = {}, x = [], S = i === 3 ? "get" : i === 4 || p ? "set" : "value";
-			d ? (f || p ? b = {
-				get: C(function() {
+			var x = {}, S = [], C = i === 3 ? "get" : i === 4 || p ? "set" : "value";
+			d ? (f || p ? x = {
+				get: b(function() {
 					return v(this);
 				}, r, "get"),
 				set: function(e) {
 					t[4](this, e);
 				}
-			} : b[S] = v, f || C(b[S], r, i === 2 ? "" : S)) : f || (b = Object.getOwnPropertyDescriptor(e, r));
+			} : x[C] = v, f || b(x[C], r, i === 2 ? "" : C)) : f || (x = Object.getOwnPropertyDescriptor(e, r));
 		}
 		for (var w = e, T = _.length - 1; T >= 0; T -= n ? 2 : 1) {
 			var E = _[T], D = n ? _[T - 1] : void 0, O = {}, k = {
@@ -122,8 +120,8 @@ new (m = (c = /*#__PURE__*/ new WeakMap(), h = (f = r({ type: String }), "label"
 				else {
 					var A, j;
 					k.static = u, k.private = d, d ? i === 2 ? A = function(e) {
-						return h(e), b.value;
-					} : (i < 4 && (A = o(b, "get", h)), i !== 3 && (j = o(b, "set", h))) : (A = function(e) {
+						return h(e), x.value;
+					} : (i < 4 && (A = o(x, "get", h)), i !== 3 && (j = o(x, "set", h))) : (A = function(e) {
 						return e[r];
 					}, (i < 2 || i === 4) && (j = function(e, t) {
 						e[r] = t;
@@ -132,21 +130,21 @@ new (m = (c = /*#__PURE__*/ new WeakMap(), h = (f = r({ type: String }), "label"
 						return r in e;
 					} };
 					if (A && (M.get = A), j && (M.set = j), w = E.call(D, p ? {
-						get: b.get,
-						set: b.set
-					} : b[S], k), p) {
-						if (typeof w == "object" && w) (g = c(w.get, "accessor.get")) && (b.get = g), (g = c(w.set, "accessor.set")) && (b.set = g), (g = c(w.init, "accessor.init")) && x.push(g);
+						get: x.get,
+						set: x.set
+					} : x[C], k), p) {
+						if (typeof w == "object" && w) (g = c(w.get, "accessor.get")) && (x.get = g), (g = c(w.set, "accessor.set")) && (x.set = g), (g = c(w.init, "accessor.init")) && S.push(g);
 						else if (w !== void 0) throw TypeError("accessor decorators must return an object with get, set, or init properties or void 0");
-					} else c(w, (f ? "field" : "method") + " decorators", "return") && (f ? x.push(w) : b[S] = w);
+					} else c(w, (f ? "field" : "method") + " decorators", "return") && (f ? S.push(w) : x[C] = w);
 				}
 			} finally {
 				O.v = !0;
 			}
 		}
 		return (f || p) && l.push(function(e, t) {
-			for (var n = x.length - 1; n >= 0; n--) t = x[n].call(e, t);
+			for (var n = S.length - 1; n >= 0; n--) t = S[n].call(e, t);
 			return t;
-		}), f || y || (d ? p ? l.push(o(b, "get"), o(b, "set")) : l.push(i === 2 ? b[S] : o.call.bind(b[S])) : Object.defineProperty(e, r, b)), w;
+		}), f || y || (d ? p ? l.push(o(x, "get"), o(x, "set")) : l.push(i === 2 ? x[C] : o.call.bind(x[C])) : Object.defineProperty(e, r, x)), w;
 	}
 	function u(e, t) {
 		return Object.defineProperty(e, Symbol.metadata || Symbol.for("Symbol.metadata"), {
@@ -169,13 +167,13 @@ new (m = (c = /*#__PURE__*/ new WeakMap(), h = (f = r({ type: String }), "label"
 		for (var f = 0; f < t.length; f++) {
 			var p = t[f];
 			if (Array.isArray(p)) {
-				var m = p[1], h = p[2], g = p.length > 3, _ = 16 & m, v = !!(8 & m), y = (m &= 7) == 0, b = h + "/" + v;
-				if (!y && !g) {
-					var S = u.get(b);
+				var m = p[1], h = p[2], g = p.length > 3, _ = 16 & m, y = !!(8 & m), b = (m &= 7) == 0, x = h + "/" + y;
+				if (!b && !g) {
+					var S = u.get(x);
 					if (!0 === S || S === 3 && m !== 4 || S === 4 && m !== 3) throw Error("Attempted to decorate a public method/accessor that has the same name as a previously decorated public method/accessor. This is not currently supported by the decorators plugin. Property name was: " + h);
-					u.set(b, !(m > 2) || m);
+					u.set(x, !(m > 2) || m);
 				}
-				l(v ? e : e.prototype, p, _, g ? "#" + h : x(h), m, r, v ? a ||= [] : i ||= [], o, v, g, y, m === 1, v && g ? c : n);
+				l(y ? e : e.prototype, p, _, g ? "#" + h : v(h), m, r, y ? a ||= [] : i ||= [], o, y, g, b, m === 1, y && g ? c : n);
 			}
 		}
 		return d(i), d(a), o;
@@ -191,11 +189,11 @@ new (m = (c = /*#__PURE__*/ new WeakMap(), h = (f = r({ type: String }), "label"
 	f,
 	1,
 	"label"
-]], d, 0, void 0, a), s), o = class extends w {
+]], d, 0, void 0, a), s), o = class extends x {
 	constructor() {
-		super(T), b(this, "styles", i), u();
+		super(S), _(this, "styles", i), u();
 	}
-}, b(o, m, void 0), o)();
-export { T as default };
+}, _(o, m, void 0), o)();
+export { S as default };
 
 //# sourceMappingURL=Spinner.esm.js.map

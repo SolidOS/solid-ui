@@ -1,6 +1,6 @@
-import { t as e } from "../chunks/DialogProvider-Cv-AF7OV.js";
+import { t } from "../chunks/DialogProvider-D04_RRa4.js";
 // src/components/dialog-provider/index.ts
-var t = e;
-export { e as DialogProvider, t as default };
+var e = t;
+export { t as DialogProvider, e as default };
 
 //# sourceMappingURL=dialog-provider.js.map

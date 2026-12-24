@@ -1,9 +1,7 @@
 import { WebComponent } from '../../lib/components';
 import { PropertyValues } from 'lit';
-import { AccessRole, DirectoryEntry } from 'solid-logic';
-import { AsyncComboboxOptionsProvider } from '../combobox';
+import { AccessRole, DirectorySource } from 'solid-logic';
 import { PendingAccessGrant } from './types';
-export declare function directoryEntryOptionIcon(entry: DirectoryEntry): import('lit-html').TemplateResult<1> | undefined;
 export default class AccessControlAddAccess extends WebComponent {
     static styles: import('lit').CSSResult;
     accessor layout: 'desktop' | 'mobile';
@@ -12,19 +10,18 @@ export default class AccessControlAddAccess extends WebComponent {
     accessor pendingAccessGrants: PendingAccessGrant[];
     accessor inputError: string;
     accessor disabled: boolean;
-    accessor asyncOptionsProvider: AsyncComboboxOptionsProvider | null;
+    accessor directorySources: DirectorySource[];
     accessor showAdvancedToggle: boolean;
     accessor advancedSharingOpen: boolean;
     private accessor roleCombobox;
     focusAdvancedToggle(): void;
     protected updated(changedProperties: PropertyValues<this>): void;
     private onAdvancedSharingToggle;
-    private onPrincipalInput;
-    private onPrincipalSelect;
+    private onPeopleInput;
+    private onPersonSelected;
     private onRoleChange;
-    private onPendingGrantRemove;
-    private getEventValue;
     protected render(): import('lit-html').TemplateResult<1>;
+    private onPendingGrantRemove;
     private renderPendingAccessGrants;
 }
 //# sourceMappingURL=AccessControlAddAccess.d.ts.map

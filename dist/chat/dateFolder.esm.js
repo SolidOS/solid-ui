@@ -25,7 +25,7 @@ var o = class {
 			}
 			function c(e) {
 				let t = e.uri.slice(0, -1).split("/").slice(-1)[0];
-				return !!"0123456789".includes(t[0]);
+				return "0123456789".includes(t[0]);
 			}
 			function l(e) {
 				return (e = e.filter(c)).sort(), i || e.reverse(), e.pop();
@@ -62,7 +62,7 @@ var o = class {
 			let i = n.each(t, r.ldp("contains"));
 			if ((i = i.filter(function(e) {
 				let t = e.uri.slice(0, -1).split("/").slice(-1)[0];
-				return !!"0123456789".includes(t[0]);
+				return "0123456789".includes(t[0]);
 			})).length === 0) throw Error(" @@@  No children to         parent2 " + t);
 			return i.sort(), e && i.reverse(), i[0];
 		}

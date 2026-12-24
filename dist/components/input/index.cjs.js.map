@@ -1,1 +1,1 @@
-{"version":3,"file":"index.cjs.js","names":["Input","require_Input","input_default"],"sources":["../../../src/components/input/index.ts"],"sourcesContent":["import Input from './Input'\n\nexport { Input }\nexport default Input\n"],"mappings":"A,iIAGA,IAAAE,EAAeF,E"}
+{"version":3,"file":"index.cjs.js","names":["input_default","Input"],"sources":["../../../src/components/input/index.ts"],"sourcesContent":["import Input from './Input'\n\nexport { Input }\nexport default Input\n"],"mappings":"A,iIAGA,IAAAA,EAAeC,E"}
