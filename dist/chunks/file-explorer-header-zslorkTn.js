@@ -2,7 +2,7 @@ import { w as i } from "./solidLogicSingleton.esm-2bni0w7x.js";
 import { S as e, _ as t, c as o, i as n, o as a, p as r, r as s, u as c } from "./components-DQNxlZo8.js";
 import { n as l, t as u } from "./context-vZ37C8DX.js";
 import { t as d } from "./events-CPcHcK_r.js";
-import { a as f, i as p, n as m } from "./ResourceActionsMenu-BStHUlTS.js";
+import { a as f, i as p, n as m } from "./ResourceActionsMenu-BpYax7JW.js";
 import { t as h } from "./query-vH8svLrb.js";
 import { u as g } from "./style-qNI_xj4o.js";
 import { S as _ } from "./widgets-CnVeEDME.js";
@@ -1034,4 +1034,4 @@ new (so = (Y = /*#__PURE__*/ new WeakMap(), di = /*#__PURE__*/ new WeakMap(), ea
 var is = rs;
 export { rs as n, is as t };
 
-//# sourceMappingURL=file-explorer-header-lXNy8hoh.js.map
+//# sourceMappingURL=file-explorer-header-zslorkTn.js.map

@@ -59,7 +59,7 @@ function I(e, t, n) {
 function L(e) {
 	return e;
 }
-g = [e("resource-delete-dialog")];
+g = [e("solid-ui-resource-delete-dialog")];
 var R;
 new (D = (l = /*#__PURE__*/ new WeakMap(), u = /*#__PURE__*/ new WeakMap(), d = /*#__PURE__*/ new WeakMap(), f = /*#__PURE__*/ new WeakMap(), p = /*#__PURE__*/ new WeakMap(), O = (_ = r({ type: String }), y = r({ type: Boolean }), x = r({ attribute: !1 }), C = i(), T = i(), "resourceName"), c = class extends (o = t) {
 	get [O]() {

@@ -1,4 +1,4 @@
-import{n}from"./rolldown-runtime-DUjHZjTj.js";import{B as r,P as e}from"./components-Y1dj86rC.js";import{t}from"./button-CdEwWQQv.js";import{n as i,t as a}from"./Menu-DmGkixvw.js";function o(n,r){let e=n.target,t=e.parentElement.querySelectorAll(`solid-ui-menu-item`);for(let n of t)n.selected=!1;e.selected=!0,alert(r)}var s,c,l;function u(){return(u=n((()=>{e(),t(),i(),a(),s={title:`Basic UI/Menu`,render:()=>r`
+import{n}from"./rolldown-runtime-DUjHZjTj.js";import{B as r,P as e}from"./components-Y1dj86rC.js";import{t}from"./button-CdEwWQQv.js";import{n as i,t as a}from"./Menu-82uOXBo0.js";function o(n,r){let e=n.target,t=e.parentElement.querySelectorAll(`solid-ui-menu-item`);for(let n of t)n.selected=!1;e.selected=!0,alert(r)}var s,c,l;function u(){return(u=n((()=>{e(),t(),i(),a(),s={title:`Basic UI/Menu`,render:()=>r`
         <solid-ui-menu>
             <solid-ui-button slot="trigger">
                 Open Menu

@@ -92,7 +92,7 @@ function de(e, t, n) {
 function et(e) {
 	return e;
 }
-D = [e("resource-delete-dialog")];
+D = [e("solid-ui-resource-delete-dialog")];
 var I;
 new (oe = (b = /*#__PURE__*/ new WeakMap(), x = /*#__PURE__*/ new WeakMap(), S = /*#__PURE__*/ new WeakMap(), C = /*#__PURE__*/ new WeakMap(), w = /*#__PURE__*/ new WeakMap(), se = (O = t({ type: String }), A = t({ type: Boolean }), ee = t({ attribute: !1 }), ne = r(), ie = r(), "resourceName"), y = class extends (_ = i) {
 	get [se]() {
@@ -801,4 +801,4 @@ new (ur = (z = /*#__PURE__*/ new WeakMap(), B = /*#__PURE__*/ new WeakMap(), V =
 }, ti(L, ur, void 0), L)();
 export { m as a, h as i, nt as n, I as r, $ as t };
 
-//# sourceMappingURL=ResourceActionsMenu-BStHUlTS.js.map
+//# sourceMappingURL=ResourceActionsMenu-BpYax7JW.js.map

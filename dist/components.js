@@ -13,7 +13,7 @@ import "./components/dialog-provider.js";
 import "./chunks/dialog-sPRxAZnz.js";
 import "./chunks/dialogs-root-B09JL_MW.js";
 import "./chunks/error-state-CxLYU3_z.js";
-import "./chunks/file-explorer-header-lXNy8hoh.js";
+import "./chunks/file-explorer-header-zslorkTn.js";
 import "./chunks/guard-Bh8GCUDl.js";
 import "./chunks/input-BZBDf_XZ.js";
 import "./chunks/login-button-icf-pJ__.js";
