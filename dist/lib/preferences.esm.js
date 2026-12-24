@@ -32,7 +32,7 @@ function m(t, r) {
 }
 function h(t, i) {
 	return new Promise(function(a, o) {
-		r(i).then((r) => {
+		i.me ? r(i).then((r) => {
 			if (!r.preferencesFile) {
 				n("Not doing private class preferences as no access to preferences file. " + r.preferencesFileError);
 				return;
@@ -52,7 +52,7 @@ function h(t, i) {
 			});
 		}, (e) => {
 			o(e);
-		});
+		}) : a(i);
 	});
 }
 function g(e, t, n, r) {

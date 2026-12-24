@@ -329,7 +329,9 @@ function K(e, t, n) {
 }
 async function q() {
 	try {
-		let { me: e, preferencesFile: t, preferencesFileError: n } = await F({});
+		let e = l.currentUser();
+		if (!e) return [];
+		let { preferencesFile: t, preferencesFileError: n } = await F({});
 		if (!t || n) throw Error(n);
 		return f.store.each(e, v.rdf("type"), null, t.doc());
 	} catch (e) {

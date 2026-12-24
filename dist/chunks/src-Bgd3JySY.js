@@ -561,7 +561,9 @@ function bn(e, t, n) {
 }
 async function xn() {
 	try {
-		let { me: e, preferencesFile: t, preferencesFileError: n } = await ln({});
+		let e = j.currentUser();
+		if (!e) return [];
+		let { preferencesFile: t, preferencesFileError: n } = await ln({});
 		if (!t || n) throw Error(n);
 		return w.store.each(e, O.rdf("type"), null, t.doc());
 	} catch (e) {
@@ -3961,7 +3963,7 @@ function nd(e, t) {
 }
 function rd(e, t) {
 	return new Promise(function(n, r) {
-		ln(t).then((t) => {
+		t.me ? ln(t).then((t) => {
 			if (!t.preferencesFile) {
 				P("Not doing private class preferences as no access to preferences file. " + t.preferencesFileError);
 				return;
@@ -3981,7 +3983,7 @@ function rd(e, t) {
 			});
 		}, (e) => {
 			r(e);
-		});
+		}) : n(t);
 	});
 }
 function id(e, t, n, r) {
@@ -22256,4 +22258,4 @@ CV = class {
 wV = typeof window < "u" ? window.document : null;
 export { Tt as C, dr as S, xr as _, lf as a, pr as b, of as c, ld as d, cd as f, ll as g, hl as h, uf as i, rf as l, Cu as m, CV as n, cf as o, wu as p, df as r, sf as s, wV as t, bd as u, yr as v, ur as x, hr as y };
 
-//# sourceMappingURL=src-jyrm6NwE.js.map
+//# sourceMappingURL=src-Bgd3JySY.js.map
