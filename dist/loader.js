@@ -1,12 +1,12 @@
-import { v as e } from "./chunks/solidLogicSingleton.esm-DzlgYsjc.js";
-import { a as t, c as n, n as r, o as i, s as a, t as o } from "./chunks/auth-CS0CZ0TD.js";
-import { l as s, m as c, t as l } from "./chunks/style-CM1xyzW2.js";
+import { v as e } from "./chunks/solidLogicSingleton.esm-m2rmAput.js";
+import { a as t, c as n, n as r, o as i, s as a, t as o } from "./chunks/auth-B6P23vVU.js";
+import { l as s, m as c, t as l } from "./chunks/style-YiuNGXFD.js";
 import "./components.js";
-import { a as u, b as d, t as f } from "./chunks/widgets-DsExxO72.js";
+import { a as u, b as d, t as f } from "./chunks/widgets-uVUn0UA-.js";
 import { S as p, a as m, b as h, g, h as _, m as v, n as y, o as b, t as x, x as S } from "./chunks/components-DUjPuwq2.js";
 import { n as C, t as w } from "./chunks/dialogs-BneIkewB.js";
 import { t as T } from "./chunks/show-dialog-CZ-U8QT3.js";
 import { n as E, t as D } from "./chunks/context-B2CcXiGn.js";
 import { i as O, n as k, r as A, t as j } from "./chunks/events-CPcHcK_r.js";
-import { C as M, S as N, _ as P, a as F, b as I, c as L, d as R, f as z, g as B, h as V, i as H, l as U, m as W, n as G, o as K, p as q, r as J, s as Y, t as X, u as Z, v as Q, x as $, y as ee } from "./chunks/src-BwuBjB0o.js";
+import { C as M, S as N, _ as P, a as F, b as I, c as L, d as R, f as z, g as B, h as V, i as H, l as U, m as W, n as G, o as K, p as q, r as J, s as Y, t as X, u as Z, v as Q, x as $, y as ee } from "./chunks/src-Cl6CKRCQ.js";
 export { n as Account, S as CloseDialogEvent, G as CodeEditor, t as DEFAULT_AUTH_CONTEXT, v as DEFAULT_DIALOG_CONTEXT, D as DEFAULT_FILE_EXPLORER_CONTEXT, o as DEFAULT_SIGNUP_URL, C as Dialog, m as DialogComponent, h as DialogTrait, j as FILE_EXPLORER_BACK_EVENT, k as FILE_EXPLORER_MANAGE_ACCESS_EVENT, A as FILE_EXPLORER_OPEN_PANE_EVENT, x as FormControlComponent, y as FormControlTrait, a as NoopAuth, T as ShowDialogEvent, r as SolidAuth, b as WebComponent, $ as acl, N as aclControl, i as authContext, F as composeExplorer, I as create, L as createTypes, p as customElement, _ as dialogContext, X as dom, E as fileExplorerContext, g as generateId, K as getPreferredPane, Y as getRelevantPanes, d as icons, W as infiniteMessageArea, U as initFooter, Z as initHeader, O as isExplorerEvent, u as language, c as log, M as login, ee as matrix, Q as media, P as messageArea, e as ns, V as pad, B as participation, q as preferences, J as preparePaneMenuItems, H as resolvePaneIcon, w as showDialog, l as style, z as table, R as tabs, s as utils, f as widgets };
