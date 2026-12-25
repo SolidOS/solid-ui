@@ -1375,7 +1375,7 @@ export function selectorPanelRefresh (
   const refreshItem = function (box: HTMLElement, x: NamedNode) {
     // Scope to hold item and x
     let item: any
-    // eslint-disable-next-line prefer-const
+     
     let image: HTMLImageElement
 
     const setStyle = function () {
@@ -1390,7 +1390,7 @@ export function selectorPanelRefresh (
       image.setAttribute('title', already.length ? already.length : 'attach' as any)
     }
     const f = index.twoLine.widgetForClass(type)
-    // eslint-disable-next-line prefer-const
+     
     item = f(dom, x)
     item.setAttribute('style', style0)
 
