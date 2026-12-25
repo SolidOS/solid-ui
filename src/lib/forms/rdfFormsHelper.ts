@@ -1,6 +1,6 @@
 import { sym, LiveStore, parse } from 'rdflib'
 import type { Term } from 'rdflib/lib/tf-types'
-// eslint-disable-next-line camelcase
+ 
 import type { Quad_Subject, NamedNode } from 'rdflib/lib/tf-types'
 import ns from '../../lib/ns'
 
@@ -98,7 +98,7 @@ export function sortBySequence (
  * @param subject a form field, e.g. `namedNode('https://timbl.com/timbl/Public/Test/Forms/individualForm.ttl#fullNameField')`
  * @returns the URI of the most specific known class, e.g. `http://www.w3.org/ns/ui#SingleLineTextField`
  */
-// eslint-disable-next-line camelcase
+ 
 export function mostSpecificClassURI (store: LiveStore, subject: Quad_Subject): string {
   const typeUri = store.findTypeURIs(subject)
   const specificTypes = store.bottomTypeURIs(typeUri) // most specific
