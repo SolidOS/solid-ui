@@ -2,7 +2,8 @@ import { customElement, WebComponent } from '@/lib/components'
 import { html, nothing } from 'lit'
 import { consume } from '@lit/context'
 import { property, query, state } from 'lit/decorators.js'
-import { AuthContext, authContext, DEFAULT_AUTH_CONTEXT } from '@/lib/auth'
+import type { AuthContext } from '@/lib/auth'
+import { DEFAULT_PROVIDER_CONTEXT, providerContext, type ProviderContext } from '@/lib/provider/context'
 import { getSuggestedIssuers } from 'solid-logic'
 import type Dialog from '@/components/dialog'
 import type Combobox from '@/components/combobox'
@@ -33,8 +34,12 @@ export default class LoginModal extends WebComponent {
   @state()
   private accessor submitting: boolean = false
 
-  @consume({ context: authContext, subscribe: true })
-  private accessor auth: AuthContext = DEFAULT_AUTH_CONTEXT
+  @consume({ context: providerContext, subscribe: true })
+  private accessor providerContext: ProviderContext = DEFAULT_PROVIDER_CONTEXT
+
+  private get auth (): AuthContext {
+    return this.providerContext.auth
+  }
 
   @query('solid-ui-dialog')
   private accessor dialog: Dialog | null = null

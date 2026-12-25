@@ -2,7 +2,8 @@ import { consume } from '@lit/context'
 import { html, nothing, TemplateResult } from 'lit'
 import { property } from 'lit/decorators.js'
 import { customElement, WebComponent } from '@/lib/components'
-import { authContext, AuthContext, DEFAULT_AUTH_CONTEXT } from '@/lib/auth'
+import type { AuthContext } from '@/lib/auth'
+import { DEFAULT_PROVIDER_CONTEXT, providerContext, type ProviderContext } from '@/lib/provider/context'
 
 import '@/components/avatar'
 import '@/components/button'
@@ -37,8 +38,12 @@ export default class Account extends WebComponent {
   @property({ type: Array })
   accessor menuItems: AccountMenuItem[] = []
 
-  @consume({ context: authContext, subscribe: true })
-  private accessor auth: AuthContext = DEFAULT_AUTH_CONTEXT
+  @consume({ context: providerContext, subscribe: true })
+  private accessor providerContext: ProviderContext = DEFAULT_PROVIDER_CONTEXT
+
+  private get auth (): AuthContext {
+    return this.providerContext.auth
+  }
 
   private unsubscribeSessionUpdated?: () => void
 

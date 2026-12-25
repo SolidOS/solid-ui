@@ -10,6 +10,9 @@ import '../../src/components/file-explorer-header'
 import type FileExplorerHeaderControls from '../../src/components/file-explorer-header/FileExplorerHeaderControls'
 import { isExplorerEvent } from '../../src/lib/file-explorer/events'
 import { composeExplorer } from '../../src/lib/file-explorer/compose-explorer'
+import { ContextProvider } from '@lit/context'
+import { providerContext } from '../../src/lib/provider/context'
+import { DEFAULT_AUTH_CONTEXT } from '../../src/lib/auth'
 
 const context: DataBrowserContext = {
   dom: document,
@@ -28,6 +31,15 @@ const composition = {
   pane,
   relevantPanes: [pane],
   header: { paneIcon: '', menuItems: [] }
+}
+
+// Explorers read the store from the page's solid-ui-provider, as in the data browser
+function mountExplorer (provider: HTMLElement) {
+  const host = document.createElement('div')
+  const contextProvider = new ContextProvider(host, { context: providerContext, initialValue: { auth: DEFAULT_AUTH_CONTEXT, store: solidLogicSingleton.store } })
+  host.append(provider)
+  document.body.appendChild(host)
+  return contextProvider
 }
 
 afterEach(() => {
@@ -135,7 +147,7 @@ describe('explorer composition', () => {
       ...composition,
       context: { ...context, session: { ...context.session, logic } }
     })
-    document.body.appendChild(provider)
+    mountExplorer(provider)
     const header = provider.querySelector('solid-ui-file-explorer-header')!
 
     await vi.waitFor(() => expect(header.responseMetadata.canDelete).toBe(true))
@@ -186,7 +198,7 @@ describe('explorer composition', () => {
       ...composition,
       context: { ...context, session: { ...context.session, logic } }
     })
-    document.body.appendChild(provider)
+    mountExplorer(provider)
     const header = provider.querySelector('solid-ui-file-explorer-header')!
     await vi.waitFor(() => expect(header.responseMetadata.canDelete).toBe(true))
     await header.updateComplete
@@ -227,7 +239,7 @@ describe('explorer composition', () => {
       ...composition,
       context: { ...context, session: { ...context.session, logic } }
     })
-    document.body.appendChild(provider)
+    mountExplorer(provider)
     const header = provider.querySelector('solid-ui-file-explorer-header')!
 
     await vi.waitFor(() => expect(header.responseMetadata.canDelete).toBe(true))
@@ -268,7 +280,7 @@ describe('explorer composition', () => {
       ...composition,
       context: { ...context, session: { ...context.session, logic } }
     })
-    document.body.appendChild(provider)
+    mountExplorer(provider)
     const header = provider.querySelector('solid-ui-file-explorer-header')!
 
     await vi.waitFor(() => expect(fetchMetadataWithDelete).toHaveBeenCalledTimes(1))

@@ -3,6 +3,7 @@ import { customElement, WebComponent } from '@/lib/components'
 import * as utils from '@/utils'
 import * as widgets from '@/widgets/index'
 import { DEFAULT_FILE_EXPLORER_CONTEXT, fileExplorerContext } from '@/lib/file-explorer/context'
+import { DEFAULT_PROVIDER_CONTEXT, providerContext, type ProviderContext } from '@/lib/provider/context'
 import '@/components/button'
 import { property, query, state } from 'lit/decorators.js'
 import type { PropertyValues } from 'lit'
@@ -27,6 +28,9 @@ export default class FileExplorerHeaderSummary extends WebComponent {
 
   @consume({ context: fileExplorerContext, subscribe: true })
   accessor fileExplorerContext = DEFAULT_FILE_EXPLORER_CONTEXT
+
+  @consume({ context: providerContext, subscribe: true })
+  accessor providerContext: ProviderContext = DEFAULT_PROVIDER_CONTEXT
 
   @property({ attribute: false })
   accessor paneIcon: PaneIcon | undefined
@@ -108,7 +112,7 @@ export default class FileExplorerHeaderSummary extends WebComponent {
   }
 
   private renderContainerResourceHeader (label: string, isPublic: boolean) {
-    const itemCount = getContainerItemCount(this.fileExplorerContext?.store, this.fileExplorerContext?.subjectUri) ?? 0
+    const itemCount = getContainerItemCount(this.providerContext.store, this.fileExplorerContext?.subjectUri) ?? 0
     return html`
       <div class="container-info">
         <h1>
@@ -141,7 +145,7 @@ export default class FileExplorerHeaderSummary extends WebComponent {
     const subject = this.fileExplorerContext?.subjectUri ? sym(this.fileExplorerContext.subjectUri) : undefined
     const label = subject ? utils.label(subject) : ''
     const isPublic = this.responseMetadata.isPublic
-    const isContainerResource = isContainerSubject(this.fileExplorerContext?.store, this.fileExplorerContext?.subjectUri)
+    const isContainerResource = isContainerSubject(this.providerContext.store, this.fileExplorerContext?.subjectUri)
 
     return html`
       <div class="file-explorer-header-summary">

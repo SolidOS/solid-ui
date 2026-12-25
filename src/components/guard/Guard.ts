@@ -1,7 +1,8 @@
 import { customElement, WebComponent } from '@/lib/components'
 import { consume } from '@lit/context'
 import { html } from 'lit'
-import { authContext, AuthContext, DEFAULT_AUTH_CONTEXT } from '@/lib/auth'
+import type { AuthContext } from '@/lib/auth'
+import { DEFAULT_PROVIDER_CONTEXT, providerContext, type ProviderContext } from '@/lib/provider/context'
 
 @customElement('solid-ui-guard')
 export default class Guard extends WebComponent {
@@ -10,8 +11,12 @@ export default class Guard extends WebComponent {
     loggedIn: (component: Guard) => !!component.auth.account,
   }
 
-  @consume({ context: authContext, subscribe: true })
-  private accessor auth: AuthContext = DEFAULT_AUTH_CONTEXT
+  @consume({ context: providerContext, subscribe: true })
+  private accessor providerContext: ProviderContext = DEFAULT_PROVIDER_CONTEXT
+
+  private get auth (): AuthContext {
+    return this.providerContext.auth
+  }
 
   private unsubscribeSessionUpdated?: () => void
 

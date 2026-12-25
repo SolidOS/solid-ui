@@ -3,10 +3,11 @@ import { provide } from '@lit/context'
 import { html, type PropertyValues } from 'lit'
 import { property } from 'lit/decorators.js'
 import StorybookAuth from '../auth/StorybookAuth'
-import { Account, authContext } from '@/lib/auth'
+import { Account } from '@/lib/auth'
+import type { LiveStore } from 'rdflib'
 
 import '@/components/dialogs-root'
-import { storeContext, StoreContext } from '@/lib/forms/store/StoreContext'
+import { providerContext, type ProviderContext } from '@/lib/provider/context'
 import StorybookStore from '../store/StorybookStore'
 
 @customElement('storybook-provider')
@@ -20,14 +21,25 @@ export class StorybookProvider extends WebComponent {
   @property({ type: Boolean, reflect: true })
   accessor initialized = true
 
-  @provide({ context: authContext })
-  private accessor auth = new StorybookAuth()
+  // Stories can supply their own mock store through the `createStore` parameter
+  @property({ attribute: false })
+  accessor store: LiveStore | undefined
 
-  @provide({ context: storeContext })
-  private accessor store: StoreContext = new StorybookStore()
+  private readonly auth = new StorybookAuth()
+  private readonly defaultStore = new StorybookStore().store
+
+  @provide({ context: providerContext })
+  accessor provider: ProviderContext = {
+    auth: this.auth,
+    store: this.defaultStore
+  }
 
   willUpdate (changedProperties: PropertyValues<this>) {
     super.willUpdate(changedProperties)
+
+    if (changedProperties.has('store')) {
+      this.provider = { auth: this.auth, store: this.store ?? this.defaultStore }
+    }
 
     this.auth.initialized = this.initialized
 
@@ -38,10 +50,6 @@ export class StorybookProvider extends WebComponent {
     }
 
     this.auth.account = new Account(this.webId, this.avatarUrl)
-
-    if (this.store) {
-      // read `store` so the property is considered used
-    }
   }
 
   protected render () {

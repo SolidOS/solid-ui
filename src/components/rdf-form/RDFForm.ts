@@ -7,7 +7,8 @@ import ns from '../../lib/ns'
 import { fetchData, findForm, sortBySequence } from '../../lib/forms/rdfFormsHelper'
 import { sym, LiveStore } from 'rdflib'
 import '@/components/rdf-input'
-import { DEFAULT_STORE, storeContext, StoreContext } from '@/lib/forms/store/StoreContext'
+import { DEFAULT_PROVIDER_CONTEXT, providerContext, type ProviderContext } from '@/lib/provider/context'
+import { error } from '../../lib/debug'
 
 const urlConverter = {
   fromAttribute (value: string | null): URL | null {
@@ -30,14 +31,15 @@ const hrefFromUrlValue = (value: URL | null): string =>
 
 @customElement('solid-ui-rdf-form')
 export default class RDFForm extends WebComponent {
-    @consume({ context: storeContext, subscribe: true })
-    private accessor storeContext: StoreContext = DEFAULT_STORE
-
+    // @property makes context updates show up in changedProperties so a new store reloads the form
+    @consume({ context: providerContext, subscribe: true })
     @property({ attribute: false })
-    accessor passedInStore: LiveStore | null = null
+    accessor providerContext: ProviderContext = DEFAULT_PROVIDER_CONTEXT
+
+    private loadRequest = 0
 
     private get currentStore (): LiveStore {
-      return this.passedInStore ?? this.storeContext.store
+      return this.providerContext.store
     }
 
     @state()
@@ -144,28 +146,34 @@ export default class RDFForm extends WebComponent {
 
     protected override willUpdate (changedProperties: PropertyValues<this>) {
       super.willUpdate(changedProperties)
-      if (changedProperties.has('formUrl') ||
-        changedProperties.has('subjectUrl') ||
-        changedProperties.has('passedInStore')
+      const providerChanged = changedProperties.has('providerContext')
+      if (providerChanged) {
+        this.entireDataIsReadonly = true
+        this._documentsLoaded = false
+      }
+      if (providerChanged ||
+        changedProperties.has('formUrl') ||
+        changedProperties.has('subjectUrl')
       ) {
         this.loadDocumentsIfNeeded()
       }
     }
 
     private async loadDocumentsIfNeeded () {
-      const store = this.currentStore
       const formUrl = hrefFromUrlValue(this.formUrl)
       const subjectUrl = hrefFromUrlValue(this.subjectUrl)
 
+      const request = ++this.loadRequest
       if (!formUrl || !subjectUrl) return
-
       try {
+        const store = this.currentStore
         await fetchData(store, formUrl)
         await fetchData(store, subjectUrl)
+        if (request !== this.loadRequest) return
         this._loadVersion += 1
         this._documentsLoaded = true
-      } catch (error) {
-        console.error('Failed to load RDF documents', error)
+      } catch (err) {
+        error('Failed to load RDF documents', err)
       }
     }
 }
