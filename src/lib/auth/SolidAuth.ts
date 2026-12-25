@@ -33,7 +33,10 @@ export default class SolidAuth implements AuthContext {
   ) {}
 
   setStore (store: LiveStore) {
-    this.store = store
+    if (this.store !== store) {
+      this.store = store
+      this.profileLoaded = false
+    }
   }
 
   async initialize () {
@@ -57,13 +60,14 @@ export default class SolidAuth implements AuthContext {
   }
 
   async loadProfile () {
-    if (this.profileLoaded || !this.account) {
+    const account = this.account
+    if (this.profileLoaded || !account) {
       return
     }
 
     this.profileLoaded = true
 
-    await solidLogicSingleton.profile.loadMe()
+    await this.store.fetcher.load(this.store.sym(account.webId).doc())
 
     this.listeners.forEach(listener => listener())
   }

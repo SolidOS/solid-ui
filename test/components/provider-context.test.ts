@@ -83,6 +83,28 @@ describe('solid-ui-provider context', () => {
     expect(secondFlag).toHaveBeenCalledOnce()
   })
 
+  it('loads profiles into the provider store and reloads them after store replacement', async () => {
+    vi.spyOn(authSession, 'webId', 'get').mockReturnValue('https://alice.example/profile/card#me')
+    vi.spyOn(authSession, 'isActive', 'get').mockReturnValue(true)
+    const firstLoad = vi.fn(async () => undefined)
+    const secondLoad = vi.fn(async () => undefined)
+    const createStore = (load: typeof firstLoad) => ({
+      any: vi.fn(),
+      fetcher: { load },
+      sym: vi.fn(() => ({ doc: () => ({ uri: 'https://alice.example/profile/card' }) }))
+    }) as unknown as LiveStore
+    const firstStore = createStore(firstLoad)
+    const secondStore = createStore(secondLoad)
+    const auth = new SolidAuth('https://solidproject.org/get_a_pod', firstStore)
+
+    await auth.loadProfile()
+    auth.setStore(secondStore)
+    await auth.loadProfile()
+
+    expect(firstLoad).toHaveBeenCalledOnce()
+    expect(secondLoad).toHaveBeenCalledOnce()
+  })
+
   it('lets file-explorer descendants share the provider store instead of the pane context store', async () => {
     const hostStore = new LiveStore([])
     const provider = document.createElement('solid-ui-provider') as Provider
