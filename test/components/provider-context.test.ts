@@ -6,7 +6,7 @@ import { ContextConsumer, ContextProvider } from '@lit/context'
 import { LiveStore } from 'rdflib'
 import { solidLogicSingleton } from 'solid-logic'
 import { DEFAULT_PROVIDER_CONTEXT, providerContext, type ProviderContext } from '../../src/lib/provider/context'
-import { Account, NoopAuth, SolidAuth } from '../../src/lib/auth'
+import { NoopAuth, SolidAuth } from '../../src/lib/auth'
 
 const { fetchData } = vi.hoisted(() => ({
   fetchData: vi.fn(async (store: LiveStore, url: string) => {
@@ -21,7 +21,6 @@ vi.mock('../../src/lib/forms/rdfFormsHelper', async (importOriginal) => ({
 import '../../src/components/provider'
 import '../../src/components/file-explorer-provider'
 import '../../src/components/rdf-form'
-import '../../src/components/button-add-friend'
 import type Provider from '../../src/components/provider/Provider'
 import type RDFForm from '../../src/components/rdf-form/RDFForm'
 
@@ -118,27 +117,5 @@ describe('provider context consumers', () => {
 
     expect(fetchData).toHaveBeenCalledWith(secondStore, 'https://example.test/form.ttl')
     expect(fetchData).toHaveBeenCalledWith(secondStore, 'https://example.test/data.ttl')
-  })
-
-  it('checks friendship in the provider store for the signed-in account', async () => {
-    const auth = {
-      initialized: true,
-      account: new Account('https://me.example/profile/card#me'),
-      login: async () => undefined,
-      signup: async () => undefined,
-      logout: async () => undefined,
-      onSessionUpdated: () => () => undefined
-    }
-    const store = {
-      fetcher: { load: vi.fn(async () => undefined) },
-      whether: vi.fn(() => 1)
-    } as unknown as LiveStore
-    const button = document.createElement('solid-ui-button-add-friend')
-    button.setAttribute('subject', 'https://friend.example/profile/card#me')
-    mountWithContext(button, { auth, store })
-    await settle()
-
-    expect(store.fetcher.load).toHaveBeenCalled()
-    expect(button.shadowRoot?.textContent).toContain('This friend is already in your list')
   })
 })

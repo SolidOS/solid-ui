@@ -163,9 +163,8 @@ export default class RDFForm extends WebComponent {
       const formUrl = hrefFromUrlValue(this.formUrl)
       const subjectUrl = hrefFromUrlValue(this.subjectUrl)
 
-      if (!formUrl || !subjectUrl) return
-
       const request = ++this.loadRequest
+      if (!formUrl || !subjectUrl) return
       try {
         const store = this.currentStore
         await fetchData(store, formUrl)
