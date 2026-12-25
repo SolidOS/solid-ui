@@ -15,6 +15,6 @@ class NoopProviderContext extends NoopStore implements ProviderContext {
 
 export const DEFAULT_PROVIDER_CONTEXT: ProviderContext = new NoopProviderContext()
 
-// The single context published by <solid-ui-provider>. The host that owns the store
-// (e.g. solid-panes' initMainPage) should set `provider.store` so components share its graph.
+// The single context published by <solid-ui-provider>. The provider defaults to the
+// solid-logic singleton and can be given another store by its owning host.
 export const providerContext = createContext<ProviderContext>(Symbol('solid-ui-provider'))

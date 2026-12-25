@@ -17,7 +17,7 @@ export default class Provider extends WebComponent {
   @property({ attribute: false })
   accessor store: LiveStore = solidLogicSingleton.store
 
-  private readonly auth = new SolidAuth()
+  private readonly auth = new SolidAuth(DEFAULT_SIGNUP_URL, this.store)
 
   @provide({ context: providerContext })
   accessor value: ProviderContext = {
@@ -35,6 +35,7 @@ export default class Provider extends WebComponent {
     super.willUpdate(changedProperties)
 
     if (changedProperties.has('store')) {
+      this.auth.setStore(this.store)
       this.value = { auth: this.auth, store: this.store }
     }
 

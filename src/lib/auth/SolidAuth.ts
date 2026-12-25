@@ -1,5 +1,6 @@
 import Account from '@/lib/auth/Account'
 import ns from '@/lib/ns'
+import type { LiveStore } from 'rdflib'
 import { authn, authSession, reloadOnIdentityReplaced, solidLogicSingleton } from 'solid-logic'
 import { AuthContext } from '@/lib/auth'
 import { showDialog } from '@/lib/dialogs'
@@ -8,8 +9,7 @@ import LoginModal from '@/components/login-modal'
 
 export const DEFAULT_SIGNUP_URL = 'https://solidproject.org/get_a_pod'
 
-function findAccountImage (webId: string): string | undefined {
-  const store = solidLogicSingleton.store
+function findAccountImage (store: LiveStore, webId: string): string | undefined {
   const me = store.sym(webId)
   const image =
     store.any(me, ns.sioc('avatar')) ||
@@ -27,11 +27,18 @@ export default class SolidAuth implements AuthContext {
   private profileLoaded = false
   private listeners: (() => unknown)[] = []
 
-  constructor (public signupUrl: string = DEFAULT_SIGNUP_URL) {}
+  constructor (
+    public signupUrl: string = DEFAULT_SIGNUP_URL,
+    private store: LiveStore = solidLogicSingleton.store
+  ) {}
+
+  setStore (store: LiveStore) {
+    this.store = store
+  }
 
   async initialize () {
     authSession.events.on('sessionRestore', () => {
-      ;(solidLogicSingleton.store.updater as any).flagAuthorizationMetadata()
+      ;(this.store.updater as any).flagAuthorizationMetadata()
     })
 
     // An identity that was actively established was replaced while the session
@@ -73,7 +80,7 @@ export default class SolidAuth implements AuthContext {
       return null
     }
 
-    const avatarUrl = findAccountImage(webId)
+    const avatarUrl = findAccountImage(this.store, webId)
 
     return new Account(webId, avatarUrl)
   }
@@ -86,7 +93,7 @@ export default class SolidAuth implements AuthContext {
     }
 
     // clear authorization metadata from store
-    ;(solidLogicSingleton.store.updater as any).flagAuthorizationMetadata()
+    ;(this.store.updater as any).flagAuthorizationMetadata()
 
     const preLoginRedirectHash = new URL(window.location.href).hash
     if (preLoginRedirectHash) {

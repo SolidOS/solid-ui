@@ -4,7 +4,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { LitElement } from 'lit'
 import { ContextConsumer, ContextProvider } from '@lit/context'
 import { LiveStore } from 'rdflib'
-import { solidLogicSingleton } from 'solid-logic'
+import { authSession, solidLogicSingleton } from 'solid-logic'
 import { DEFAULT_PROVIDER_CONTEXT, providerContext, type ProviderContext } from '../../src/lib/provider/context'
 import { NoopAuth, SolidAuth } from '../../src/lib/auth'
 
@@ -61,6 +61,26 @@ describe('solid-ui-provider context', () => {
 
     expect(probe.consumer.value?.store).toBe(hostStore)
     expect(probe.consumer.value?.auth).toBe(initial?.auth)
+  })
+
+  it('invalidates authorization metadata on the provider store after store replacement', async () => {
+    vi.spyOn(authSession, 'login').mockImplementation(async () => undefined as never)
+    const firstFlag = vi.fn()
+    const secondFlag = vi.fn()
+    const firstStore = { updater: { flagAuthorizationMetadata: firstFlag } } as unknown as LiveStore
+    const secondStore = { updater: { flagAuthorizationMetadata: secondFlag } } as unknown as LiveStore
+    const provider = document.createElement('solid-ui-provider') as Provider
+    provider.store = firstStore
+    document.body.append(provider)
+    await provider.updateComplete
+
+    await (provider.value.auth as SolidAuth).login('https://issuer.example')
+    provider.store = secondStore
+    await provider.updateComplete
+    await (provider.value.auth as SolidAuth).login('https://issuer.example')
+
+    expect(firstFlag).toHaveBeenCalledOnce()
+    expect(secondFlag).toHaveBeenCalledOnce()
   })
 
   it('lets file-explorer descendants share the provider store instead of the pane context store', async () => {
