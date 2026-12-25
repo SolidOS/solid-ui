@@ -1,4 +1,4 @@
-/* eslint-disable camelcase */
+ 
 /**
  * Signing in, signing up, profile and preferences reloading
  * Type index management
