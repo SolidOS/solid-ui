@@ -2,6 +2,7 @@ import { sym } from 'rdflib'
 import type { SolidLogic } from 'solid-logic'
 import { customElement, WebComponent } from '@/lib/components'
 import { DEFAULT_FILE_EXPLORER_CONTEXT, fileExplorerContext } from '@/lib/file-explorer/context'
+import { DEFAULT_PROVIDER_CONTEXT, providerContext, type ProviderContext } from '@/lib/provider/context'
 import { FILE_EXPLORER_BACK_EVENT } from '@/lib/file-explorer/events'
 import { property, state } from 'lit/decorators.js'
 import { consume } from '@lit/context'
@@ -28,6 +29,9 @@ export default class FileExplorerHeader extends WebComponent {
 
   @consume({ context: fileExplorerContext, subscribe: true })
   accessor fileExplorerContext = DEFAULT_FILE_EXPLORER_CONTEXT
+
+  @consume({ context: providerContext, subscribe: true })
+  accessor providerContext: ProviderContext = DEFAULT_PROVIDER_CONTEXT
 
   @property({ attribute: false })
   accessor menuItems: Array<{ label: string, action: (event: Event) => void }> = []
@@ -104,7 +108,7 @@ export default class FileExplorerHeader extends WebComponent {
   protected willUpdate () {
     const subjectUri = this.fileExplorerContext?.subjectUri
     const logic = this.logic
-    const store = this.fileExplorerContext?.store
+    const store = this.providerContext.store
     this.setAuthSession(this.isConnected ? logic?.authn.authSession : undefined)
     if (!this.isConnected) return
     if (subjectUri !== this._loadedMetadataForUri || logic !== this._loadedMetadataLogic || store !== this._loadedMetadataStore) {
@@ -123,7 +127,7 @@ export default class FileExplorerHeader extends WebComponent {
     try {
       const metadata = await logic.resource.fetchMetadataWithDelete(sym(subjectUri))
       if (generation === this._metadataGeneration && this.fileExplorerContext.subjectUri === subjectUri &&
-        this.logic === logic && this.fileExplorerContext.store === store) {
+        this.logic === logic && this.providerContext.store === store) {
         this.responseMetadata = {
           modified: metadata.modified,
           isPublic: metadata.access.isPublic,
@@ -135,7 +139,7 @@ export default class FileExplorerHeader extends WebComponent {
       }
     } catch (err) {
       if (generation === this._metadataGeneration && this.fileExplorerContext.subjectUri === subjectUri &&
-        this.logic === logic && this.fileExplorerContext.store === store) {
+        this.logic === logic && this.providerContext.store === store) {
         this.responseMetadata = this.getDefaultResponseMetadata()
         warn('Failed to load response metadata', err)
       }

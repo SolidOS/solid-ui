@@ -2,8 +2,10 @@ import { customElement, WebComponent } from '@/lib/components'
 import { provide } from '@lit/context'
 import { html, type PropertyValues } from 'lit'
 import { property } from 'lit/decorators.js'
-import { authContext } from '@/lib/auth'
 import { SolidAuth, DEFAULT_SIGNUP_URL } from '@/lib/auth'
+import type { LiveStore } from 'rdflib'
+import { solidLogicSingleton } from 'solid-logic'
+import { providerContext, type ProviderContext } from '@/lib/provider/context'
 
 import '@/components/dialogs-root'
 
@@ -12,8 +14,16 @@ export default class Provider extends WebComponent {
   @property({ type: String, reflect: true })
   accessor signupUrl: string | undefined
 
-  @provide({ context: authContext })
-  private accessor auth = new SolidAuth()
+  @property({ attribute: false })
+  accessor store: LiveStore = solidLogicSingleton.store
+
+  private readonly auth = new SolidAuth()
+
+  @provide({ context: providerContext })
+  accessor value: ProviderContext = {
+    auth: this.auth,
+    store: this.store
+  }
 
   async connectedCallback () {
     super.connectedCallback()
@@ -23,6 +33,10 @@ export default class Provider extends WebComponent {
 
   protected willUpdate (changedProperties: PropertyValues<this>) {
     super.willUpdate(changedProperties)
+
+    if (changedProperties.has('store')) {
+      this.value = { auth: this.auth, store: this.store }
+    }
 
     if (changedProperties.has('signupUrl')) {
       this.auth.signupUrl = this.signupUrl ?? DEFAULT_SIGNUP_URL

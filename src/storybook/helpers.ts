@@ -65,6 +65,7 @@ export const withProvider = defineDecorator((story, context) => {
         webId=${attributes.webId}
         avatarUrl=${attributes.avatarUrl}
         .initialized=${attributes.initialized}
+        .store=${context.parameters.createStore?.(context.args)}
         style="
           --solid-ui-color-primary: ${colors.primary};
           --solid-ui-color-primary-hover: ${colors.hover};

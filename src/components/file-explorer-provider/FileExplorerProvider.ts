@@ -36,7 +36,6 @@ export default class FileExplorerProvider extends WebComponent {
 
   protected willUpdate () {
     this.value = {
-      store: this.context?.session.store,
       subjectUri: this.subjectUri,
       pane: this.pane,
       layout: this.context?.environment?.layout ?? 'desktop',

@@ -1,4 +1,3 @@
-import type { LiveStore } from 'rdflib'
 import type { PaneDefinition } from 'pane-registry'
 import { createContext } from '@lit/context'
 import { noopContext } from '@/lib/context/noopContext'
@@ -8,7 +7,6 @@ export interface FileExplorerEditor {
 }
 
 export interface FileExplorerContext {
-  readonly store: LiveStore | undefined
   readonly subjectUri: string | undefined
   readonly pane: PaneDefinition | undefined
   readonly layout: 'desktop' | 'mobile'

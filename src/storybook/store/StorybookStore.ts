@@ -1,8 +1,7 @@
-import { StoreContext } from '@/lib/forms/store/StoreContext'
 import * as rdf from 'rdflib'
 import { LiveStore } from 'rdflib'
 
-export default class StorybookStore implements StoreContext {
+export default class StorybookStore {
   public store: LiveStore = createStore()
 }
 
